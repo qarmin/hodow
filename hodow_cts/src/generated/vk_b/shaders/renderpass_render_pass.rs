@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::render_pass_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_render_pass.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_render_pass.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_render_pass.glsl")
+} else {
+    ""
+};
 
 static SPV_RENDER_PASS_GRID_FLOAT_0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 164);
 static SPV_RENDER_PASS_GRID_FLOAT_0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 164, 403);
@@ -72,4 +76,5 @@ pub static RENDER_PASS_GRID_UINT: GridProgram = GridProgram {
     programs: BinaryCollection::new(&PROGRAMS_RENDER_PASS_GRID_UINT),
 };
 
-pub static ALL_GRID_PROGRAM: [&GridProgram; 3] = [&RENDER_PASS_GRID_FLOAT, &RENDER_PASS_GRID_SINT, &RENDER_PASS_GRID_UINT];
+pub static ALL_GRID_PROGRAM: [&GridProgram; 3] =
+    [&RENDER_PASS_GRID_FLOAT, &RENDER_PASS_GRID_SINT, &RENDER_PASS_GRID_UINT];

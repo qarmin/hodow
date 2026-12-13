@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::fragment_shading_barycentric::weight_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fragment_shading_barycentric_weights.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fragment_shading_barycentric_weights.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fragment_shading_barycentric_weights.glsl")
+} else {
+    ""
+};
 
 static SPV_WEIGHTS_VERTEX_PERSPECTIVE_DEFAULT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 314);
 static SPV_WEIGHTS_VERTEX_PERSPECTIVE_DEFAULT_FRAG_REFERENCE: &[u32] = spirv_words(SPIRV_BLOB, 314, 125);

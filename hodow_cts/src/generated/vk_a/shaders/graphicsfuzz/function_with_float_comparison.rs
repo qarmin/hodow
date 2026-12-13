@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("function_with_float_comparison.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("function_with_float_comparison.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("function_with_float_comparison.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_FUNCTION_WITH_FLOAT_COMPARISON_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_FUNCTION_WITH_FLOAT_COMPARISON_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 1276);

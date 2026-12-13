@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opspecconstantop_bitwiseand.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opspecconstantop_bitwiseand.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opspecconstantop_bitwiseand.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPSPECCONSTANTOP_BITWISEAND_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 201);
 static PROGRAMS_SPVASM_OPSPECCONSTANTOP_BITWISEAND: [ProgramBinary; 1] = [ProgramBinary {

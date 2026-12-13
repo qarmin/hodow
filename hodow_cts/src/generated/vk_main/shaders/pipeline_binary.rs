@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::binary_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_binary.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_binary.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_binary.glsl")
+} else {
+    ""
+};
 
 static SPV_BINARY_COMPUTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 196);
 static PROGRAMS_BINARY_COMPUTE: [ProgramBinary; 1] = [ProgramBinary {
@@ -101,4 +105,5 @@ pub static BINARY_BLOB_KEYS: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_BINARY_BLOB_KEYS),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&BINARY_COMPUTE, &BINARY_GRAPHICS, &BINARY_SPEC, &BINARY_BLOB_KEYS];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] =
+    [&BINARY_COMPUTE, &BINARY_GRAPHICS, &BINARY_SPEC, &BINARY_BLOB_KEYS];

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::fragment_shading_rate::basic_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fragment_shading_rate_basic.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fragment_shading_rate_basic.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fragment_shading_rate_basic.glsl")
+} else {
+    ""
+};
 
 static SPV_CS_S16_W151_H431_D0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 553);
 static PROGRAMS_CS_S16_W151_H431_D0: [ProgramBinary; 1] = [ProgramBinary {

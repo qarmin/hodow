@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_mesh_subgroupballotinclusivebitcount.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_other_mesh_subgroupballotinclusivebitcount.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_mesh_subgroupballotinclusivebitcount.glsl")
 } else {
@@ -26,17 +28,21 @@ pub static SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_MESH: SubgroupMe
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_MESH),
 };
 
-static PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 1761),
-}];
+static PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 1761),
+    }];
 
-pub static SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_other/mesh/subgroupballotinclusivebitcount_requiredsubgroupsize_mesh",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=;stage=mesh;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_other/mesh/subgroupballotinclusivebitcount_requiredsubgroupsize_mesh",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=;stage=mesh;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 1194, 1183);
 static SPV_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_TASK_MESH: &[u32] = spirv_words(SPIRV_BLOB, 2377, 100);
@@ -72,8 +78,11 @@ static PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUB
     },
 ];
 
-pub static SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot_other/mesh/subgroupballotinclusivebitcount_requiredsubgroupsize_task",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=;stage=task;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot_other/mesh/subgroupballotinclusivebitcount_requiredsubgroupsize_task",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=;stage=task;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_OTHER_MESH_SUBGROUPBALLOTINCLUSIVEBITCOUNT_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };

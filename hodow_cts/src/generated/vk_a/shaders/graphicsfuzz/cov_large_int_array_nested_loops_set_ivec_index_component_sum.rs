@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_large_int_array_nested_loops_set_ivec_index_component_sum.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_large_int_array_nested_loops_set_ivec_index_component_sum.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_large_int_array_nested_loops_set_ivec_index_component_sum.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_LARGE_INT_ARRAY_NESTED_LOOPS_SET_IVEC_INDEX_COMPONENT_SUM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_LARGE_INT_ARRAY_NESTED_LOOPS_SET_IVEC_INDEX_COMPONENT_SUM_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 696);
+static SPV_GFZ_COV_LARGE_INT_ARRAY_NESTED_LOOPS_SET_IVEC_INDEX_COMPONENT_SUM_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_LARGE_INT_ARRAY_NESTED_LOOPS_SET_IVEC_INDEX_COMPONENT_SUM_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 696);
 static PROGRAMS_GFZ_COV_LARGE_INT_ARRAY_NESTED_LOOPS_SET_IVEC_INDEX_COMPONENT_SUM: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

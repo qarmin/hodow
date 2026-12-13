@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_framebuffer_common.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_framebuffer_common.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_framebuffer_common.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_FRAMEBUFFER_COMMON_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 197);
 static SPV_SG_FRAMEBUFFER_COMMON_PROGRAMS_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 197, 99);

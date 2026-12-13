@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::shader_render::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_render.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_render.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_render.glsl")
+} else {
+    ""
+};
 
 static SPV_SR_RETURN_SINGLE_RETURN_VERTEX_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 236);
 static SPV_SR_RETURN_SINGLE_RETURN_VERTEX_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 236, 102);

@@ -7,14 +7,20 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::float_controls2_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fp16_input_args_rem.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fp16_input_args_rem.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fp16_input_args_rem.glsl")
+} else {
+    ""
+};
 
-static SPV_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 319);
-static PROGRAMS_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 0, 3717),
-}];
+static SPV_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 319);
+static PROGRAMS_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 0, 3717),
+    }];
 
 pub static FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC: FloatControls2Case = FloatControls2Case {
     name: "fp16/input_args/rem_testedWithout_NotNaN_arg1_nan_arg2_one_res_nan_exec",
@@ -22,12 +28,14 @@ pub static FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC: Flo
     programs: BinaryCollection::new(&PROGRAMS_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_EXEC),
 };
 
-static SPV_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_DECO_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 319, 323);
-static PROGRAMS_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_DECO: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_DECO_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 3717, 3815),
-}];
+static SPV_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_DECO_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 319, 323);
+static PROGRAMS_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_DECO: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_DECO_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 3717, 3815),
+    }];
 
 pub static FC2_FP16_REM_TESTEDWITHOUT_NOTNAN_ARG1_NAN_ARG2_ONE_RES_NAN_DECO: FloatControls2Case = FloatControls2Case {
     name: "fp16/input_args/rem_testedWithout_NotNaN_arg1_nan_arg2_one_res_nan_deco",

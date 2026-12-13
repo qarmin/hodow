@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_enable_bits_pixel_location_negate_not_equal_one.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_enable_bits_pixel_location_negate_not_equal_one.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_enable_bits_pixel_location_negate_not_equal_one.glsl")
 } else {

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tensor::graphics_pipeline_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tensor_graphics_pipeline.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tensor_graphics_pipeline.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tensor_graphics_pipeline.glsl")
+} else {
+    ""
+};
 
 static SPV_GRAPHICS_PIPELINE_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 502);
 static SPV_GRAPHICS_PIPELINE_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 502, 293);

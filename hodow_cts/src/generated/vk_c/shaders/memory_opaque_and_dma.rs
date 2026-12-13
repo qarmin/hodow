@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::memory::opaque_and_dma_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("memory_opaque_and_dma.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("memory_opaque_and_dma.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("memory_opaque_and_dma.glsl")
+} else {
+    ""
+};
 
 static SPV_OPAQUE_AND_DMA_SAMPLE_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 273);
 static SPV_OPAQUE_AND_DMA_SAMPLE_PROGRAMS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 273, 180);

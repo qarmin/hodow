@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::shadow_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_shadow_1d.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_shadow_1d.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_shadow_1d.glsl")
+} else {
+    ""
+};
 
 static SPV_PROGRAM_1D_SHADOW_VERTEX_1D_SHADOW: &[u32] = spirv_words(SPIRV_BLOB, 0, 169);
 static SPV_PROGRAM_1D_SHADOW_FRAGMENT_1D_SHADOW: &[u32] = spirv_words(SPIRV_BLOB, 169, 330);

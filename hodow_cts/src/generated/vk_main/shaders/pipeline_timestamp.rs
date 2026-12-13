@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::timestamp_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_timestamp.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_timestamp.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_timestamp.glsl")
+} else {
+    ""
+};
 
 static SPV_TS_BASIC_GRAPHICS_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_TS_BASIC_GRAPHICS_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 173, 95);
@@ -105,4 +109,5 @@ pub static TS_SEQUENTIAL: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_TS_SEQUENTIAL),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&TS_BASIC_GRAPHICS, &TS_ADV_GRAPHICS, &TS_BASIC_COMPUTE, &TS_SEQUENTIAL];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] =
+    [&TS_BASIC_GRAPHICS, &TS_ADV_GRAPHICS, &TS_BASIC_COMPUTE, &TS_SEQUENTIAL];

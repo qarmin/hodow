@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_compute_fragments.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_compute_fragments.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_compute_fragments.glsl")
+} else {
+    ""
+};
 
 static SPV_CMP_FLOAT16_FUNCTION_F16_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 744);
 static PROGRAMS_CMP_FLOAT16_FUNCTION_F16: [ProgramBinary; 1] = [ProgramBinary {
@@ -1077,7 +1081,8 @@ pub static CMP_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR: ComputeFragmen
     programs: BinaryCollection::new(&PROGRAMS_CMP_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_SCALAR),
 };
 
-static SPV_CMP_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 91941, 780);
+static SPV_CMP_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 91941, 780);
 static PROGRAMS_CMP_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_CMP_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_SCALAR_COMPUTE,
@@ -1441,7 +1446,8 @@ pub static CMP_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR: ComputeFragmen
     programs: BinaryCollection::new(&PROGRAMS_CMP_FLOAT16_LOGICAL_NAN_OPFORDGREATERTHANEQUAL_VECTOR),
 };
 
-static SPV_CMP_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 111253, 698);
+static SPV_CMP_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 111253, 698);
 static PROGRAMS_CMP_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_CMP_FLOAT16_LOGICAL_NAN_OPFUNORDGREATERTHANEQUAL_VECTOR_COMPUTE,

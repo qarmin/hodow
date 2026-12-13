@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_loop_condition_bitfield_extract_set_array_elements.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_loop_condition_bitfield_extract_set_array_elements.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_loop_condition_bitfield_extract_set_array_elements.glsl")
 } else {

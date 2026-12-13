@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::fractional_spacing_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_fractional_spacing.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_fractional_spacing.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_fractional_spacing.glsl")
+} else {
+    ""
+};
 
 static SPV_FRACTIONAL_SPACING_ODD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 42);
 static SPV_FRACTIONAL_SPACING_ODD_TESC: &[u32] = spirv_words(SPIRV_BLOB, 42, 204);

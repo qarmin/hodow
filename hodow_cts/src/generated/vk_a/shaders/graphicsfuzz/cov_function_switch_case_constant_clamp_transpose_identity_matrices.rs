@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_switch_case_constant_clamp_transpose_identity_matrices.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_switch_case_constant_clamp_transpose_identity_matrices.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_switch_case_constant_clamp_transpose_identity_matrices.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 479);
+static SPV_GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 479);
 static PROGRAMS_GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_M
     },
 ];
 
-pub static GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-function-switch-case-constant-clamp-transpose-identity-matrices",
-    passes: "32,32,0,0,0,255/0:u:0000803e0000000000000000000000000000803f000000000000000000000000;1:u:0000000000000000000000000000000001000000000000000000000000000000/",
-    expects: "0,0,0,32,32,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES),
-};
+pub static GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-function-switch-case-constant-clamp-transpose-identity-matrices",
+        passes: "32,32,0,0,0,255/0:u:0000803e0000000000000000000000000000803f000000000000000000000000;1:u:0000000000000000000000000000000001000000000000000000000000000000/",
+        expects: "0,0,0,32,32,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_FUNCTION_SWITCH_CASE_CONSTANT_CLAMP_TRANSPOSE_IDENTITY_MATRICES,
+        ),
+    };

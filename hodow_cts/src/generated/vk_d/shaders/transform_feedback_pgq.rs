@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::transform_feedback::primitives_generated_query_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("transform_feedback_pgq.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("transform_feedback_pgq.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("transform_feedback_pgq.glsl")
+} else {
+    ""
+};
 
 static SPV_PGQ_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 206);
 static SPV_PGQ_PROGRAMS_VERT_PS: &[u32] = spirv_words(SPIRV_BLOB, 206, 222);

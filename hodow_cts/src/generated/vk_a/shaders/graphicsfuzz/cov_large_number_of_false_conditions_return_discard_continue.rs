@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_large_number_of_false_conditions_return_discard_continue.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_large_number_of_false_conditions_return_discard_continue.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_large_number_of_false_conditions_return_discard_continue.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_LARGE_NUMBER_OF_FALSE_CONDITIONS_RETURN_DISCARD_CONTINUE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_LARGE_NUMBER_OF_FALSE_CONDITIONS_RETURN_DISCARD_CONTINUE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 2164);
+static SPV_GFZ_COV_LARGE_NUMBER_OF_FALSE_CONDITIONS_RETURN_DISCARD_CONTINUE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_LARGE_NUMBER_OF_FALSE_CONDITIONS_RETURN_DISCARD_CONTINUE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 2164);
 static PROGRAMS_GFZ_COV_LARGE_NUMBER_OF_FALSE_CONDITIONS_RETURN_DISCARD_CONTINUE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

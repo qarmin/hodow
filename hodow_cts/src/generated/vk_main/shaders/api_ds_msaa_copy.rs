@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::depth_stencil_msaa_copy_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_ds_msaa_copy.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_ds_msaa_copy.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_ds_msaa_copy.glsl")
+} else {
+    ""
+};
 
 static SPV_DS_MSAA_FILL_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 171);
 static SPV_DS_MSAA_FILL_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 171, 45);

@@ -6,28 +6,34 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_clustered_framebuffer_subgroupclusteredxor_bvec4.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_clustered_framebuffer_subgroupclusteredxor_bvec4.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_clustered_framebuffer_subgroupclusteredxor_bvec4.glsl")
 } else {
     ""
 };
 
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 4423);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 4423);
 static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 0, 7327),
 }];
 
-pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/clustered/framebuffer/subgroupclusteredxor_bvec4_vertex",
-    spec: "feature=clustered;type=b32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_VERTEX),
-};
+pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/clustered/framebuffer/subgroupclusteredxor_bvec4_vertex",
+        spec: "feature=clustered;type=b32;comps=4;rss=0;check=0x1;req=;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_VERTEX),
+    };
 
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 4423, 4553);
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 8976, 4573);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4423, 4553);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8976, 4573);
 static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +47,17 @@ static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL: [
     },
 ];
 
-pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/clustered/framebuffer/subgroupclusteredxor_bvec4_tess_eval",
-    spec: "feature=clustered;type=b32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL),
-};
+pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/clustered/framebuffer/subgroupclusteredxor_bvec4_tess_eval",
+        spec: "feature=clustered;type=b32;comps=4;rss=0;check=0x1;req=;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 13549, 4606);
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 18155, 4639);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 13549, 4606);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 18155, 4639);
 static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +71,17 @@ static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL
     },
 ];
 
-pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/clustered/framebuffer/subgroupclusteredxor_bvec4_tess_control",
-    spec: "feature=clustered;type=b32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL),
-};
+pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/clustered/framebuffer/subgroupclusteredxor_bvec4_tess_control",
+        spec: "feature=clustered;type=b32;comps=4;rss=0;check=0x1;req=;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 22794, 4499);
-static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 27293, 4523);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 22794, 4499);
+static SPV_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 27293, 4523);
 static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,8 +95,9 @@ static PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY: [P
     },
 ];
 
-pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/clustered/framebuffer/subgroupclusteredxor_bvec4_geometry",
-    spec: "feature=clustered;type=b32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY),
-};
+pub static SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/clustered/framebuffer/subgroupclusteredxor_bvec4_geometry",
+        spec: "feature=clustered;type=b32;comps=4;rss=0;check=0x1;req=;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_CLUSTERED_FRAMEBUFFER_SUBGROUPCLUSTEREDXOR_BVEC4_GEOMETRY),
+    };

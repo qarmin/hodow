@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::property_nv_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_nv_property.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_nv_property.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_nv_property.glsl")
+} else {
+    ""
+};
 
 static SPV_NV_PROPERTY_MAX_DRAW_MESH_TASKS_COUNT_WITH_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 0, 217);
 static SPV_NV_PROPERTY_MAX_DRAW_MESH_TASKS_COUNT_WITH_TASK_MESH: &[u32] = spirv_words(SPIRV_BLOB, 217, 120);

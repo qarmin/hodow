@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::subgroups::uniform_control_flow_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_uniform_control_flow.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_uniform_control_flow.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_uniform_control_flow.glsl")
+} else {
+    ""
+};
 
 static SPV_SUBGROUP_UCF_LARGE_FULL_SUBGROUP_RECONVERGE00_FILL: &[u32] = spirv_words(SPIRV_BLOB, 0, 464);
 static SPV_SUBGROUP_UCF_LARGE_FULL_SUBGROUP_RECONVERGE00_TEST: &[u32] = spirv_words(SPIRV_BLOB, 464, 599);

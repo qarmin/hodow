@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::memory_commitment_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_memory_commitment.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_memory_commitment.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_memory_commitment.glsl")
+} else {
+    ""
+};
 
 static SPV_MEMORY_COMMITMENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 139);
 static SPV_MEMORY_COMMITMENT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 139, 184);

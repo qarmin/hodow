@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::winding_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_winding.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_winding.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_winding.glsl")
+} else {
+    ""
+};
 
 static SPV_WINDING_TRIANGLES_CW_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 42);
 static SPV_WINDING_TRIANGLES_CW_TESC: &[u32] = spirv_words(SPIRV_BLOB, 42, 206);

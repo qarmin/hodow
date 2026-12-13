@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_loop_initializer_value_increased_inside.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_loop_initializer_value_increased_inside.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_loop_initializer_value_increased_inside.glsl")
 } else {

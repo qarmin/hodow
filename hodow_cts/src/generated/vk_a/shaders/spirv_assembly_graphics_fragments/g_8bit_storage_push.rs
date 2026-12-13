@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("g_8bit_storage_push.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("g_8bit_storage_push.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("g_8bit_storage_push.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 628);
 static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 628, 408);
@@ -30,9 +34,12 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_VERT),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 1036, 449);
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 1485, 778);
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2263, 695);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 1036, 449);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 1485, 778);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2263, 695);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -56,14 +63,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=-1;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=-1;pc8=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSC),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 2958, 599);
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 3557, 874);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2958, 599);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3557, 874);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -87,13 +97,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=-1;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=-1;pc8=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_TESSE),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 4431, 756);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 4431, 756);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -118,7 +130,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_GEOM),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 5187, 587);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 5187, 587);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -138,7 +151,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_FRAG),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5774, 628);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 5774, 628);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -152,13 +166,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 6402, 778);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 6402, 778);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -182,13 +200,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 7180, 874);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 7180, 874);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -212,13 +234,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 8054, 756);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 8054, 756);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -237,13 +263,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8810, 587);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 8810, 587);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -257,13 +287,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 9397, 628);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 9397, 628);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -277,13 +311,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 10025, 778);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 10025, 778);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -307,13 +345,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 10803, 874);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 10803, 874);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -337,13 +379,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 11677, 756);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 11677, 756);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -362,13 +408,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 12433, 587);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 12433, 587);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -382,13 +432,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 13020, 628);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 13020, 628);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -402,13 +456,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 13648, 778);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 13648, 778);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -432,13 +490,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 14426, 874);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 14426, 874);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -462,13 +524,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 15300, 756);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 15300, 756);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -487,13 +553,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 16056, 587);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 16056, 587);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -507,13 +577,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_scalar_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_SCALAR_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 16643, 628);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 16643, 628);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -533,7 +607,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_VERT),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 17271, 778);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 17271, 778);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -557,13 +632,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSC: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=-1;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=-1;pc8=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSC),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 18049, 874);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 18049, 874);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -587,13 +664,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSE: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=-1;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=-1;pc8=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_TESSE),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 18923, 756);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 18923, 756);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -618,7 +697,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_GEOM),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 19679, 587);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 19679, 587);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -638,7 +718,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_FRAG),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 20266, 628);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 20266, 628);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -652,13 +733,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 20894, 778);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 20894, 778);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -682,13 +767,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 21672, 874);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 21672, 874);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -712,13 +801,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 22546, 756);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 22546, 756);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -737,13 +830,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 23302, 587);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 23302, 587);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -757,13 +854,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 23889, 628);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 23889, 628);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -777,13 +878,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 24517, 778);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 24517, 778);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -807,13 +912,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 25295, 874);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 25295, 874);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -837,13 +946,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 26169, 756);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 26169, 756);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -862,13 +975,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 26925, 587);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 26925, 587);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -882,13 +999,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 27512, 628);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 27512, 628);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -902,13 +1023,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 28140, 778);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 28140, 778);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -932,13 +1057,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 28918, 874);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 28918, 874);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -962,13 +1091,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 29792, 756);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 29792, 756);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -987,13 +1120,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 30548, 587);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 30548, 587);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1007,13 +1144,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_scalar_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=scalar;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_SCALAR_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 31135, 632);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 31135, 632);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1033,7 +1174,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_VERT),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 31767, 782);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 31767, 782);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1057,13 +1199,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSC: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=-1;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=-1;pc8=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSC),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 32549, 878);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 32549, 878);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1087,13 +1231,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSE: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=-1;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=-1;pc8=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_TESSE),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 33427, 760);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 33427, 760);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1118,7 +1264,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_GEOM),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 34187, 591);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 34187, 591);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1138,7 +1285,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_FRAG),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 34778, 632);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 34778, 632);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1152,13 +1300,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 35410, 782);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 35410, 782);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1182,13 +1334,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 36192, 878);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 36192, 878);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1212,13 +1368,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 37070, 760);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 37070, 760);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1237,13 +1397,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 37830, 591);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 37830, 591);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1257,13 +1421,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 38421, 632);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 38421, 632);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1277,13 +1445,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 39053, 782);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 39053, 782);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1307,13 +1479,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 39835, 878);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 39835, 878);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1337,13 +1513,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 40713, 760);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 40713, 760);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1362,13 +1542,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 41473, 591);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 41473, 591);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1382,13 +1566,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 42064, 632);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 42064, 632);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1402,13 +1590,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 42696, 782);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 42696, 782);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1432,13 +1624,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 43478, 878);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 43478, 878);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1462,13 +1658,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 44356, 760);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 44356, 760);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1487,13 +1687,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 45116, 591);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 45116, 591);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1507,13 +1711,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/sint_vector_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=1;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_SINT_VECTOR_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 45707, 632);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 45707, 632);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1533,7 +1741,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_VERT),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 46339, 782);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 46339, 782);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1557,13 +1766,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSC: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=-1;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=-1;pc8=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSC),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 47121, 878);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 47121, 878);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1587,13 +1798,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSE: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=-1;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=-1;pc8=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_TESSE),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 47999, 760);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 47999, 760);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1618,7 +1831,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_GEOM),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 48759, 591);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 48759, 591);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1638,7 +1852,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_FRAG),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 49350, 632);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 49350, 632);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1652,13 +1867,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 49982, 782);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 49982, 782);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1682,13 +1901,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 50764, 878);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 50764, 878);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1712,13 +1935,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 51642, 760);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 51642, 760);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1737,13 +1964,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 52402, 591);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 52402, 591);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1757,13 +1988,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=4;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 52993, 632);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 52993, 632);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1777,13 +2012,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 53625, 782);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 53625, 782);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1807,13 +2046,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 54407, 878);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 54407, 878);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1837,13 +2080,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 55285, 760);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 55285, 760);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1862,13 +2109,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 56045, 591);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 56045, 591);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1882,13 +2133,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=5;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 56636, 632);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 56636, 632);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -1902,13 +2157,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 57268, 782);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 57268, 782);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1932,13 +2191,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 58050, 878);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 58050, 878);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1962,13 +2225,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 58928, 760);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 58928, 760);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -1987,13 +2254,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 59688, 591);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 59688, 591);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2007,13 +2278,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_32/uint_vector_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage;gen=s8pi;seed=push_constant_int_8_to_32;kind=vector;signed=0;res=4;cidx=6;pc8=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_32_UINT_VECTOR_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 60279, 641);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 60279, 641);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2033,7 +2308,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_VERT),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 60920, 791);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 60920, 791);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2057,13 +2333,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSC: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=-1;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=-1;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSC),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 61711, 887);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 61711, 887);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2087,13 +2365,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSE: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=-1;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=-1;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_TESSE),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 62598, 769);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 62598, 769);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2118,7 +2398,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_GEOM),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 63367, 600);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 63367, 600);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2138,7 +2419,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_FRAG),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 63967, 641);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 63967, 641);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2152,13 +2434,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 64608, 791);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 64608, 791);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2182,13 +2468,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 65399, 887);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 65399, 887);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2212,13 +2502,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 66286, 769);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 66286, 769);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2237,13 +2531,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 67055, 600);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 67055, 600);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2257,13 +2555,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 67655, 641);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 67655, 641);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2277,13 +2579,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 68296, 791);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 68296, 791);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2307,13 +2613,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 69087, 887);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 69087, 887);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2337,13 +2647,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 69974, 769);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 69974, 769);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2362,13 +2676,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 70743, 600);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 70743, 600);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2382,13 +2700,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 71343, 641);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 71343, 641);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2402,13 +2724,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 71984, 791);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 71984, 791);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2432,13 +2758,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 72775, 887);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 72775, 887);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2462,13 +2792,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 73662, 769);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 73662, 769);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2487,13 +2821,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 74431, 600);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 74431, 600);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2507,13 +2845,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_scalar_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_SCALAR_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 75031, 641);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 75031, 641);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2533,7 +2875,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_VERT),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 75672, 791);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 75672, 791);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2557,13 +2900,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSC: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=-1;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=-1;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSC),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 76463, 887);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 76463, 887);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2587,13 +2932,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSE: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=-1;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=-1;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_TESSE),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 77350, 769);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 77350, 769);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2618,7 +2965,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_GEOM),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 78119, 600);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 78119, 600);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2638,7 +2986,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_FRAG),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 78719, 641);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 78719, 641);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2652,13 +3001,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 79360, 791);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 79360, 791);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2682,13 +3035,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 80151, 887);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 80151, 887);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2712,13 +3069,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 81038, 769);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 81038, 769);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2737,13 +3098,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 81807, 600);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 81807, 600);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2757,13 +3122,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 82407, 641);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 82407, 641);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2777,13 +3146,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 83048, 791);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 83048, 791);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2807,13 +3180,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 83839, 887);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 83839, 887);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2837,13 +3214,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 84726, 769);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 84726, 769);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2862,13 +3243,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 85495, 600);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 85495, 600);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2882,13 +3267,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 86095, 641);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 86095, 641);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2902,13 +3291,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 86736, 791);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 86736, 791);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2932,13 +3325,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 87527, 887);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 87527, 887);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2962,13 +3359,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 88414, 769);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 88414, 769);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2987,13 +3388,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 89183, 600);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 89183, 600);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3007,13 +3412,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_scalar_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=scalar;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_SCALAR_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 89783, 649);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 89783, 649);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3033,7 +3442,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_VERT),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 90432, 799);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 90432, 799);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3057,13 +3467,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSC: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=-1;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=-1;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSC),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 91231, 895);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 91231, 895);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3087,13 +3499,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSE: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=-1;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=-1;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_TESSE),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 92126, 777);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 92126, 777);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3118,7 +3532,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_GEOM),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 92903, 608);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 92903, 608);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3138,7 +3553,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_FRAG),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 93511, 649);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 93511, 649);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3152,13 +3568,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 94160, 799);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 94160, 799);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3182,13 +3602,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 94959, 895);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 94959, 895);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3212,13 +3636,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 95854, 777);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 95854, 777);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3237,13 +3665,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 96631, 608);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 96631, 608);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3257,13 +3689,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 97239, 649);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 97239, 649);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3277,13 +3713,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 97888, 799);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 97888, 799);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3307,13 +3747,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 98687, 895);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 98687, 895);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3337,13 +3781,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 99582, 777);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 99582, 777);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3362,13 +3810,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 100359, 608);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 100359, 608);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3382,13 +3834,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 100967, 649);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 100967, 649);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3402,13 +3858,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 101616, 799);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 101616, 799);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3432,13 +3892,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 102415, 895);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 102415, 895);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3462,13 +3926,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 103310, 777);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 103310, 777);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3487,13 +3955,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 104087, 608);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 104087, 608);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3507,13 +3979,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/sint_vector_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=1;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_SINT_VECTOR_CONST_IDX_6_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 104695, 649);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 104695, 649);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3533,7 +4009,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_VERT),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 105344, 799);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 105344, 799);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3557,13 +4034,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSC: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=-1;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=-1;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSC),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 106143, 895);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 106143, 895);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3587,13 +4066,15 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSE: [P
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=-1;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=-1;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_TESSE),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 107038, 777);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 107038, 777);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3618,7 +4099,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_GEOM),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 107815, 608);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 107815, 608);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3638,7 +4120,8 @@ pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_FRAG),
 };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 108423, 649);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 108423, 649);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3652,13 +4135,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 109072, 799);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 109072, 799);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3682,13 +4169,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 109871, 895);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 109871, 895);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3712,13 +4203,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 110766, 777);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 110766, 777);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3737,13 +4232,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 111543, 608);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 111543, 608);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3757,13 +4256,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_4_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=4;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_4_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 112151, 649);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 112151, 649);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3777,13 +4280,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 112800, 799);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 112800, 799);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3807,13 +4314,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 113599, 895);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 113599, 895);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3837,13 +4348,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 114494, 777);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 114494, 777);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3862,13 +4377,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 115271, 608);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 115271, 608);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3882,13 +4401,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_5_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=5;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_5_FRAG,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 115879, 649);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 115879, 649);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -3902,13 +4425,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_VERT),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_VERT,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 116528, 799);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 116528, 799);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3932,13 +4459,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSC),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSC,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 117327, 895);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 117327, 895);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -3962,13 +4493,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSE),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_TESSE,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 118222, 777);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 118222, 777);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -3987,13 +4522,17 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_GEOM),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_GEOM,
+        ),
+    };
 
-static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 118999, 608);
+static SPV_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 118999, 608);
 static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -4007,8 +4546,11 @@ static PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX
     },
 ];
 
-pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_FRAG),
-};
+pub static GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "8bit_storage/push_constant_int_8_to_16/uint_vector_const_idx_6_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_8bit_storage,VK_KHR_16bit_storage;gen=s8pi;seed=push_constant_int_8_to_16;kind=vector;signed=0;res=2;cidx=6;pc8=1;ub16=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_8BIT_STORAGE_PUSH_CONSTANT_INT_8_TO_16_UINT_VECTOR_CONST_IDX_6_FRAG,
+        ),
+    };

@@ -45,14 +45,54 @@ pub mod glsl_es310_swizzles;
 pub mod glsl_440_linkage;
 
 pub static FILES: [FileData; 10] = [
-    FileData { group: &[], name: "arrays", cases: &glsl_es310_arrays::CASES },
-    FileData { group: &[], name: "conditionals", cases: &glsl_es310_conditionals::CASES },
-    FileData { group: &[], name: "constant_expressions", cases: &glsl_es310_constant_expressions::CASES },
-    FileData { group: &[], name: "constants", cases: &glsl_es310_constants::CASES },
-    FileData { group: &[], name: "conversions", cases: &glsl_es310_conversions::CASES },
-    FileData { group: &[], name: "functions", cases: &glsl_es310_functions::CASES },
-    FileData { group: &[], name: "linkage", cases: &glsl_es310_linkage::CASES },
-    FileData { group: &[], name: "scoping", cases: &glsl_es310_scoping::CASES },
-    FileData { group: &[], name: "swizzles", cases: &glsl_es310_swizzles::CASES },
-    FileData { group: &["440"], name: "linkage", cases: &glsl_440_linkage::CASES },
+    FileData {
+        group: &[],
+        name: "arrays",
+        cases: &glsl_es310_arrays::CASES,
+    },
+    FileData {
+        group: &[],
+        name: "conditionals",
+        cases: &glsl_es310_conditionals::CASES,
+    },
+    FileData {
+        group: &[],
+        name: "constant_expressions",
+        cases: &glsl_es310_constant_expressions::CASES,
+    },
+    FileData {
+        group: &[],
+        name: "constants",
+        cases: &glsl_es310_constants::CASES,
+    },
+    FileData {
+        group: &[],
+        name: "conversions",
+        cases: &glsl_es310_conversions::CASES,
+    },
+    FileData {
+        group: &[],
+        name: "functions",
+        cases: &glsl_es310_functions::CASES,
+    },
+    FileData {
+        group: &[],
+        name: "linkage",
+        cases: &glsl_es310_linkage::CASES,
+    },
+    FileData {
+        group: &[],
+        name: "scoping",
+        cases: &glsl_es310_scoping::CASES,
+    },
+    FileData {
+        group: &[],
+        name: "swizzles",
+        cases: &glsl_es310_swizzles::CASES,
+    },
+    FileData {
+        group: &["440"],
+        name: "linkage",
+        cases: &glsl_440_linkage::CASES,
+    },
 ];

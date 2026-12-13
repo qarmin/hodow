@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_loops_global_loop_counter_fragcoord_negative_always_false.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_loops_global_loop_counter_fragcoord_negative_always_false.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_loops_global_loop_counter_fragcoord_negative_always_false.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 547);
+static SPV_GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 547);
 static PROGRAMS_GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWA
     },
 ];
 
-pub static GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-nested-loops-global-loop-counter-fragcoord-negative-always-false",
-    passes: "256,256,0,0,0,255/0:u:0a0000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000/",
-    expects: "0,0,0,256,256,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE),
-};
+pub static GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-nested-loops-global-loop-counter-fragcoord-negative-always-false",
+        passes: "256,256,0,0,0,255/0:u:0a0000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000/",
+        expects: "0,0,0,256,256,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_NESTED_LOOPS_GLOBAL_LOOP_COUNTER_FRAGCOORD_NEGATIVE_ALWAYS_FALSE,
+        ),
+    };

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::array_compatible_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_2d_array_compatible.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_2d_array_compatible.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_2d_array_compatible.glsl")
+} else {
+    ""
+};
 
 static SPV_ARRAY_COMPATIBLE_2D_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 332);
 static PROGRAMS_ARRAY_COMPATIBLE_2D: [ProgramBinary; 1] = [ProgramBinary {
@@ -71,5 +75,9 @@ pub static ARRAY_COMPATIBLE_3D_L4_T5: ArrayCompatiblePrograms = ArrayCompatibleP
     programs: BinaryCollection::new(&PROGRAMS_ARRAY_COMPATIBLE_3D_L4_T5),
 };
 
-pub static ALL_ARRAY_COMPATIBLE_PROGRAMS: [&ArrayCompatiblePrograms; 4] =
-    [&ARRAY_COMPATIBLE_2D, &ARRAY_COMPATIBLE_3D_L1_T8, &ARRAY_COMPATIBLE_3D_L7_T16, &ARRAY_COMPATIBLE_3D_L4_T5];
+pub static ALL_ARRAY_COMPATIBLE_PROGRAMS: [&ArrayCompatiblePrograms; 4] = [
+    &ARRAY_COMPATIBLE_2D,
+    &ARRAY_COMPATIBLE_3D_L1_T8,
+    &ARRAY_COMPATIBLE_3D_L7_T16,
+    &ARRAY_COMPATIBLE_3D_L4_T5,
+];

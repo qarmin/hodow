@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_size.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_size.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_size.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 413);
 static PROGRAMS_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE: [ProgramBinary; 1] = [ProgramBinary {
@@ -43,7 +47,8 @@ pub static SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE),
 };
 
-static SPV_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_MESH: &[u32] = spirv_words(SPIRV_BLOB, 915, 433);
+static SPV_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_MESH: &[u32] =
+    spirv_words(SPIRV_BLOB, 915, 433);
 static PROGRAMS_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
     name: "mesh",
     spirv: SPV_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_MESH,
@@ -56,8 +61,10 @@ pub static SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
 };
 
-static SPV_SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TASK: &[u32] = spirv_words(SPIRV_BLOB, 1348, 422);
-static SPV_SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_MESH: &[u32] = spirv_words(SPIRV_BLOB, 1770, 96);
+static SPV_SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_TASK: &[u32] =
+    spirv_words(SPIRV_BLOB, 1348, 422);
+static SPV_SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_MESH: &[u32] =
+    spirv_words(SPIRV_BLOB, 1770, 96);
 static PROGRAMS_SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "task",
@@ -77,11 +84,12 @@ pub static SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16: Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_SIZE_CONTROL_MESH_TASK_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16),
 };
 
-static PROGRAMS_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 668),
-}];
+static PROGRAMS_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_SPIRV16_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 668),
+    }];
 
 pub static SG_SIZE_CONTROL_MESH_MESH_ALLOW_VARYING_SUBGROUP_SIZE_FLAGS_SPIRV16: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/size_control/mesh/mesh_allow_varying_subgroup_size_flags_spirv16",

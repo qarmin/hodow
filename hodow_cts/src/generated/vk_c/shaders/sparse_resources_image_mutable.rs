@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::sparse_resources::image_sparse_residency_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("sparse_resources_image_mutable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("sparse_resources_image_mutable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("sparse_resources_image_mutable.glsl")
+} else {
+    ""
+};
 
 static SPV_MUTABLE_2D_R32_UINT_R16G16_SINT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 355);
 static PROGRAMS_MUTABLE_2D_R32_UINT_R16G16_SINT: [ProgramBinary; 1] = [ProgramBinary {

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::descriptor_indexing::sets_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("descriptor_indexing_sets.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("descriptor_indexing_sets.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("descriptor_indexing_sets.glsl")
+} else {
+    ""
+};
 
 static SPV_STORAGE_BUFFER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 391);
 static SPV_STORAGE_BUFFER_VERT_WRITES: &[u32] = spirv_words(SPIRV_BLOB, 391, 482);

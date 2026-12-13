@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::physical_storage_buffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_physical_storage_buffer.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_physical_storage_buffer.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_physical_storage_buffer.glsl")
+} else {
+    ""
+};
 
 static SPV_PSB_PUSH_CONSTANTS_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 424);
 static PROGRAMS_PSB_PUSH_CONSTANTS: [ProgramBinary; 1] = [ProgramBinary {
@@ -62,5 +66,9 @@ pub static PSB_PTR_ACCESS_CHAIN_FROM_UBO: PhysicalStorageBufferCase = PhysicalSt
     programs: BinaryCollection::new(&PROGRAMS_PSB_PTR_ACCESS_CHAIN_FROM_UBO),
 };
 
-pub static ALL_PHYSICAL_STORAGE_BUFFER_CASE: [&PhysicalStorageBufferCase; 4] =
-    [&PSB_PUSH_CONSTANTS, &PSB_PUSH_CONSTANTS_FUNCTION, &PSB_ADDRS_IN_SSBO, &PSB_PTR_ACCESS_CHAIN_FROM_UBO];
+pub static ALL_PHYSICAL_STORAGE_BUFFER_CASE: [&PhysicalStorageBufferCase; 4] = [
+    &PSB_PUSH_CONSTANTS,
+    &PSB_PUSH_CONSTANTS_FUNCTION,
+    &PSB_ADDRS_IN_SSBO,
+    &PSB_PTR_ACCESS_CHAIN_FROM_UBO,
+];

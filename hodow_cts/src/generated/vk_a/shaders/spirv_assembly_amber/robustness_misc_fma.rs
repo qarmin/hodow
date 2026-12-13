@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("robustness_misc_fma.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("robustness_misc_fma.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("robustness_misc_fma.glsl")
+} else {
+    ""
+};
 
 static SPV_AMBER_ROBUSTNESS_MISC_FMA_TEST_HANG_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 257);
 static PROGRAMS_AMBER_ROBUSTNESS_MISC_FMA_TEST_HANG: [ProgramBinary; 1] = [ProgramBinary {

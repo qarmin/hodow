@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("array_idx_multiplied_by_for_loop_idx.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("array_idx_multiplied_by_for_loop_idx.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("array_idx_multiplied_by_for_loop_idx.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_ARRAY_IDX_MULTIPLIED_BY_FOR_LOOP_IDX_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_ARRAY_IDX_MULTIPLIED_BY_FOR_LOOP_IDX_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 697);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_draw_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_graphics_draw.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_graphics_draw.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_graphics_draw.glsl")
+} else {
+    ""
+};
 
 static SPV_DRAW_NONE_NODP_NOES_VERT_NORMAL: &[u32] = spirv_words(SPIRV_BLOB, 0, 202);
 static SPV_DRAW_NONE_NODP_NOES_FRAG_NORMAL: &[u32] = spirv_words(SPIRV_BLOB, 202, 256);

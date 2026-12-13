@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::rasterization::frag_side_effects_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("rasterization_frag_side_effects.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("rasterization_frag_side_effects.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("rasterization_frag_side_effects.glsl")
+} else {
+    ""
+};
 
 static SPV_FSE_KILL_BEGIN_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 205);
 static SPV_FSE_KILL_BEGIN_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 205, 297);

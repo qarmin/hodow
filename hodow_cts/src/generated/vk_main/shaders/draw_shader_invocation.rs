@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::shader_invocation_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_shader_invocation.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_shader_invocation.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_shader_invocation.glsl")
+} else {
+    ""
+};
 
 static SPV_HELPER_INVOCATION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 280);
 static SPV_HELPER_INVOCATION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 280, 813);
@@ -69,4 +73,8 @@ pub static HELPER_INVOCATION_VOLATILE_MEM_MODEL: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_HELPER_INVOCATION_VOLATILE_MEM_MODEL),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&HELPER_INVOCATION, &HELPER_INVOCATION_VOLATILE, &HELPER_INVOCATION_VOLATILE_MEM_MODEL];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &HELPER_INVOCATION,
+    &HELPER_INVOCATION_VOLATILE,
+    &HELPER_INVOCATION_VOLATILE_MEM_MODEL,
+];

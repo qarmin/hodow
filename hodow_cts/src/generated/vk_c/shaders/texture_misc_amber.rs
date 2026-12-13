@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::misc_amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_misc_amber.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_misc_amber.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_misc_amber.glsl")
+} else {
+    ""
+};
 
 static SPV_UFLOAT_NEGATIVE_VALUES_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 281);
 static SPV_UFLOAT_NEGATIVE_VALUES_VERIFY: &[u32] = spirv_words(SPIRV_BLOB, 281, 496);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::basic_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_basic_draw.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_basic_draw.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_basic_draw.glsl")
+} else {
+    ""
+};
 
 static SPV_BASIC_DRAW_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 194);
 static SPV_BASIC_DRAW_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 194, 95);

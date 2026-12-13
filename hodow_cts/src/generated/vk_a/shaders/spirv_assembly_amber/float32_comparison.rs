@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("float32_comparison.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("float32_comparison.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("float32_comparison.glsl")
+} else {
+    ""
+};
 
 static SPV_AMBER_FLOAT32_COMPARISON_1_FREXPSTRUCT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 453);
 static PROGRAMS_AMBER_FLOAT32_COMPARISON_1_FREXPSTRUCT: [ProgramBinary; 1] = [ProgramBinary {

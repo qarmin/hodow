@@ -1,13 +1,17 @@
 use std::arch::mips::*;
 
 #[allow(unused_imports)]
-use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
 use crate::cpu::Verdict;
+#[allow(unused_imports)]
+use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
 
 pub(super) fn test_mips_msa_msa_fmadd_w() -> Result<Verdict, String> {
     unsafe {
-        let _result = core::hint::black_box(__msa_fmadd_w(0 /* v4f32 */, 0 /* v4f32 */, 0 /* v4f32 */));
+        let _result = core::hint::black_box(__msa_fmadd_w(
+            0, /* v4f32 */
+            0, /* v4f32 */
+            0, /* v4f32 */
+        ));
 
         crate::cpu::fuzz(&mut || {
             let _ = __msa_fmadd_w(0 /* v4f32 */, 0 /* v4f32 */, 0 /* v4f32 */);
@@ -18,7 +22,11 @@ pub(super) fn test_mips_msa_msa_fmadd_w() -> Result<Verdict, String> {
 
 pub(super) fn test_mips_msa_msa_fmadd_d() -> Result<Verdict, String> {
     unsafe {
-        let _result = core::hint::black_box(__msa_fmadd_d(0 /* v2f64 */, 0 /* v2f64 */, 0 /* v2f64 */));
+        let _result = core::hint::black_box(__msa_fmadd_d(
+            0, /* v2f64 */
+            0, /* v2f64 */
+            0, /* v2f64 */
+        ));
 
         crate::cpu::fuzz(&mut || {
             let _ = __msa_fmadd_d(0 /* v2f64 */, 0 /* v2f64 */, 0 /* v2f64 */);

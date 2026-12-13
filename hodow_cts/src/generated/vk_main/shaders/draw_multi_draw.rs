@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::multi_draw_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_multi_draw.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_multi_draw.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_multi_draw.glsl")
+} else {
+    ""
+};
 
 static SPV_MULTI_DRAW_VERT_SV_ID: &[u32] = spirv_words(SPIRV_BLOB, 0, 307);
 static SPV_MULTI_DRAW_VERT_SV_NOID: &[u32] = spirv_words(SPIRV_BLOB, 307, 315);

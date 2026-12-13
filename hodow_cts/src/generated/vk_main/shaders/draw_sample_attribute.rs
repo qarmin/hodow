@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::sample_attribute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_sample_attribute.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_sample_attribute.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_sample_attribute.glsl")
+} else {
+    ""
+};
 
 static SPV_SAMPLE_ATTRIBUTE_DECORATION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 385);
 static SPV_SAMPLE_ATTRIBUTE_DECORATION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 385, 238);
@@ -70,4 +74,8 @@ pub static SAMPLE_ATTRIBUTE_SAMPLE_POSITION: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SAMPLE_ATTRIBUTE_SAMPLE_POSITION),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&SAMPLE_ATTRIBUTE_DECORATION, &SAMPLE_ATTRIBUTE_SAMPLE_ID, &SAMPLE_ATTRIBUTE_SAMPLE_POSITION];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &SAMPLE_ATTRIBUTE_DECORATION,
+    &SAMPLE_ATTRIBUTE_SAMPLE_ID,
+    &SAMPLE_ATTRIBUTE_SAMPLE_POSITION,
+];

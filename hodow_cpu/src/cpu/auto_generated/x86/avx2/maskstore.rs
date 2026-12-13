@@ -4,11 +4,11 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm_maskstore_epi32_impl() -> Result<Verdict, String> {
@@ -19,7 +19,8 @@ fn test_x86_avx2_mm_maskstore_epi32_impl() -> Result<Verdict, String> {
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -37,7 +38,8 @@ fn test_x86_avx2_mm_maskstore_epi32_normal2_impl() -> Result<Verdict, String> {
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 9, 1, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 9, 1, 7, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -55,7 +57,8 @@ fn test_x86_avx2_mm_maskstore_epi32_normal3_impl() -> Result<Verdict, String> {
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -73,7 +76,28 @@ fn test_x86_avx2_mm_maskstore_epi32_boundary_min_impl() -> Result<Verdict, Strin
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[-2147483648, -2147483648, -2147483648, -2147483648, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -2147483648,
+                -2147483648,
+                -2147483648,
+                -2147483648,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -91,7 +115,8 @@ fn test_x86_avx2_mm_maskstore_epi32_boundary_max_impl() -> Result<Verdict, Strin
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -109,7 +134,8 @@ fn test_x86_avx2_mm_maskstore_epi32_boundary_zero_impl() -> Result<Verdict, Stri
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -127,7 +153,8 @@ fn test_x86_avx2_mm_maskstore_epi32_boundary_allones_impl() -> Result<Verdict, S
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[-1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -145,7 +172,8 @@ fn test_x86_avx2_mm_maskstore_epi32_boundary_mixed_impl() -> Result<Verdict, Str
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[-2147483648, 1, 1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[-2147483648, 1, 1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -163,7 +191,13 @@ fn test_x86_avx2_mm_maskstore_epi32_asym_min_max_impl() -> Result<Verdict, Strin
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[2147483647, 2147483647, 2147483647, 2147483647, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                2147483647, 2147483647, 2147483647, 2147483647, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -181,7 +215,8 @@ fn test_x86_avx2_mm_maskstore_epi32_asym_max_min_impl() -> Result<Verdict, Strin
         _mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -199,7 +234,8 @@ fn test_x86_avx2_mm256_maskstore_epi32_impl() -> Result<Verdict, String> {
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -217,7 +253,8 @@ fn test_x86_avx2_mm256_maskstore_epi32_normal2_impl() -> Result<Verdict, String>
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 9, 1, 7, 1, 5, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 9, 1, 7, 1, 5, 1, 3, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -235,7 +272,8 @@ fn test_x86_avx2_mm256_maskstore_epi32_normal3_impl() -> Result<Verdict, String>
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -248,12 +286,51 @@ pub(super) fn test_x86_avx2_mm256_maskstore_epi32_normal3() -> Result<Verdict, S
 fn test_x86_avx2_mm256_maskstore_epi32_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1i32; 16]);
-        let mask = create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]);
-        let a = create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]);
+        let mask = create__m256i_from_i32_array([
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+        ]);
+        let a = create__m256i_from_i32_array([
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+        ]);
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[-2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -2147483648,
+                -2147483648,
+                -2147483648,
+                -2147483648,
+                -2147483648,
+                -2147483648,
+                -2147483648,
+                -2147483648,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -266,12 +343,31 @@ pub(super) fn test_x86_avx2_mm256_maskstore_epi32_boundary_min() -> Result<Verdi
 fn test_x86_avx2_mm256_maskstore_epi32_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1i32; 16]);
-        let mask = create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]);
-        let a = create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]);
+        let mask = create__m256i_from_i32_array([
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+        ]);
+        let a = create__m256i_from_i32_array([
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+        ]);
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -289,7 +385,8 @@ fn test_x86_avx2_mm256_maskstore_epi32_boundary_zero_impl() -> Result<Verdict, S
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -307,7 +404,8 @@ fn test_x86_avx2_mm256_maskstore_epi32_boundary_allones_impl() -> Result<Verdict
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -325,7 +423,11 @@ fn test_x86_avx2_mm256_maskstore_epi32_boundary_mixed_impl() -> Result<Verdict, 
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[-2147483648, 1, 1, -1, -2147483648, 1, 1, -1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(
+            &result,
+            &[-2147483648, 1, 1, -1, -2147483648, 1, 1, -1, 1, 1, 1, 1, 1, 1, 1, 1],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -338,12 +440,37 @@ pub(super) fn test_x86_avx2_mm256_maskstore_epi32_boundary_mixed() -> Result<Ver
 fn test_x86_avx2_mm256_maskstore_epi32_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1i32; 16]);
-        let mask = create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]);
-        let a = create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]);
+        let mask = create__m256i_from_i32_array([
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+        ]);
+        let a = create__m256i_from_i32_array([
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+        ]);
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 1, 1,
+                1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -356,12 +483,31 @@ pub(super) fn test_x86_avx2_mm256_maskstore_epi32_asym_min_max() -> Result<Verdi
 fn test_x86_avx2_mm256_maskstore_epi32_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1i32; 16]);
-        let mask = create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]);
-        let a = create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]);
+        let mask = create__m256i_from_i32_array([
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+        ]);
+        let a = create__m256i_from_i32_array([
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+        ]);
         _mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i32; 16]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi32(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -379,7 +525,8 @@ fn test_x86_avx2_mm_maskstore_epi64_impl() -> Result<Verdict, String> {
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -397,7 +544,8 @@ fn test_x86_avx2_mm_maskstore_epi64_normal2_impl() -> Result<Verdict, String> {
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 9, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 9, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -415,7 +563,8 @@ fn test_x86_avx2_mm_maskstore_epi64_normal3_impl() -> Result<Verdict, String> {
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -433,7 +582,8 @@ fn test_x86_avx2_mm_maskstore_epi64_boundary_min_impl() -> Result<Verdict, Strin
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[-9223372036854775808, -9223372036854775808, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[-9223372036854775808, -9223372036854775808, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -451,7 +601,8 @@ fn test_x86_avx2_mm_maskstore_epi64_boundary_max_impl() -> Result<Verdict, Strin
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -469,7 +620,8 @@ fn test_x86_avx2_mm_maskstore_epi64_boundary_zero_impl() -> Result<Verdict, Stri
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -487,7 +639,8 @@ fn test_x86_avx2_mm_maskstore_epi64_boundary_allones_impl() -> Result<Verdict, S
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[-1, -1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[-1, -1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -505,7 +658,8 @@ fn test_x86_avx2_mm_maskstore_epi64_boundary_mixed_impl() -> Result<Verdict, Str
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[-9223372036854775808, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[-9223372036854775808, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -523,7 +677,8 @@ fn test_x86_avx2_mm_maskstore_epi64_asym_min_max_impl() -> Result<Verdict, Strin
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[9223372036854775807, 9223372036854775807, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[9223372036854775807, 9223372036854775807, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -541,7 +696,8 @@ fn test_x86_avx2_mm_maskstore_epi64_asym_max_min_impl() -> Result<Verdict, Strin
         _mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -559,7 +715,8 @@ fn test_x86_avx2_mm256_maskstore_epi64_impl() -> Result<Verdict, String> {
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -577,7 +734,8 @@ fn test_x86_avx2_mm256_maskstore_epi64_normal2_impl() -> Result<Verdict, String>
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 9, 1, 7, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 9, 1, 7, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -595,7 +753,8 @@ fn test_x86_avx2_mm256_maskstore_epi64_normal3_impl() -> Result<Verdict, String>
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -613,7 +772,20 @@ fn test_x86_avx2_mm256_maskstore_epi64_boundary_min_impl() -> Result<Verdict, St
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[-9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -9223372036854775808,
+                -9223372036854775808,
+                -9223372036854775808,
+                -9223372036854775808,
+                1,
+                1,
+                1,
+                1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -631,7 +803,8 @@ fn test_x86_avx2_mm256_maskstore_epi64_boundary_max_impl() -> Result<Verdict, St
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -649,7 +822,8 @@ fn test_x86_avx2_mm256_maskstore_epi64_boundary_zero_impl() -> Result<Verdict, S
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -667,7 +841,8 @@ fn test_x86_avx2_mm256_maskstore_epi64_boundary_allones_impl() -> Result<Verdict
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[-1, -1, -1, -1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -685,7 +860,8 @@ fn test_x86_avx2_mm256_maskstore_epi64_boundary_mixed_impl() -> Result<Verdict, 
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[-9223372036854775808, 1, 1, -1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[-9223372036854775808, 1, 1, -1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -703,7 +879,20 @@ fn test_x86_avx2_mm256_maskstore_epi64_asym_min_max_impl() -> Result<Verdict, St
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                9223372036854775807,
+                9223372036854775807,
+                9223372036854775807,
+                9223372036854775807,
+                1,
+                1,
+                1,
+                1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -721,7 +910,8 @@ fn test_x86_avx2_mm256_maskstore_epi64_asym_max_min_impl() -> Result<Verdict, St
         _mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[i64; 8]>());
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_epi64(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::image_atomic_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_image_atomic.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_image_atomic.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_image_atomic.glsl")
+} else {
+    ""
+};
 
 static SPV_IMAGE_ATOMIC_DESCRIPTOR_SET_32BIT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 241);
 static PROGRAMS_IMAGE_ATOMIC_DESCRIPTOR_SET_32BIT: [ProgramBinary; 1] = [ProgramBinary {

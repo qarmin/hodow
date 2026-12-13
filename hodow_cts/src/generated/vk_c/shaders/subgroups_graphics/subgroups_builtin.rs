@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_builtin.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_builtin.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_builtin.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_BUILTIN_MASK_VAR_GRAPHICS_SUBGROUPEQMASK_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 750);
 static SPV_SG_BUILTIN_MASK_VAR_GRAPHICS_SUBGROUPEQMASK_TESC: &[u32] = spirv_words(SPIRV_BLOB, 750, 853);

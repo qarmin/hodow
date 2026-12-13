@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::function_params_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_function_params.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_function_params.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_function_params.glsl")
+} else {
+    ""
+};
 
 static SPV_FUNCTION_PARAMS_PASSTHROUGH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static SPV_FUNCTION_PARAMS_GREEN_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 177, 88);

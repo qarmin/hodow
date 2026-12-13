@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::fragment_ops::early_fragment_samplecount_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fragment_ops_early_fragment_samplecount.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fragment_ops_early_fragment_samplecount.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fragment_ops_early_fragment_samplecount.glsl")
+} else {
+    ""
+};
 
 static SPV_SC_PLAIN_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_SC_PLAIN_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 126, 143);

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_bitwise_or_uniform_zero_tenth_bit_loop_limit_find_lsb.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_bitwise_or_uniform_zero_tenth_bit_loop_limit_find_lsb.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_bitwise_or_uniform_zero_tenth_bit_loop_limit_find_lsb.glsl")
 } else {
@@ -14,7 +16,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 };
 
 static SPV_GFZ_COV_BITWISE_OR_UNIFORM_ZERO_TENTH_BIT_LOOP_LIMIT_FIND_LSB_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_BITWISE_OR_UNIFORM_ZERO_TENTH_BIT_LOOP_LIMIT_FIND_LSB_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 420);
+static SPV_GFZ_COV_BITWISE_OR_UNIFORM_ZERO_TENTH_BIT_LOOP_LIMIT_FIND_LSB_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 420);
 static PROGRAMS_GFZ_COV_BITWISE_OR_UNIFORM_ZERO_TENTH_BIT_LOOP_LIMIT_FIND_LSB: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

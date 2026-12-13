@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_global_variables_fragcoord_condition_call_twice.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_global_variables_fragcoord_condition_call_twice.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_global_variables_fragcoord_condition_call_twice.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FUNCTION_GLOBAL_VARIABLES_FRAGCOORD_CONDITION_CALL_TWICE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FUNCTION_GLOBAL_VARIABLES_FRAGCOORD_CONDITION_CALL_TWICE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 690);
+static SPV_GFZ_COV_FUNCTION_GLOBAL_VARIABLES_FRAGCOORD_CONDITION_CALL_TWICE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FUNCTION_GLOBAL_VARIABLES_FRAGCOORD_CONDITION_CALL_TWICE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 690);
 static PROGRAMS_GFZ_COV_FUNCTION_GLOBAL_VARIABLES_FRAGCOORD_CONDITION_CALL_TWICE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

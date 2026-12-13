@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::image_sampling_instance::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_sampler.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_sampler.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_sampler.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_F_1D_TEX_TEX_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 162);
 static SPV_GFX_F_1D_TEX_TEX_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 162, 255);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::framebuffer_attachment_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_framebuffer_attachment.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_framebuffer_attachment.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_framebuffer_attachment.glsl")
+} else {
+    ""
+};
 
 static SPV_FB_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_FB_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 126, 91);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_common.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_common.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_common.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_NO_SUBGROUP_PROGRAMS_VERT_NOSUBGROUP: &[u32] = spirv_words(SPIRV_BLOB, 0, 282);
 static SPV_SG_NO_SUBGROUP_PROGRAMS_TESC_NOSUBGROUP: &[u32] = spirv_words(SPIRV_BLOB, 282, 372);

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_ext.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_ballot_ext.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_ballot_ext.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 1111);
 static PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,14 +26,17 @@ pub static SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE),
 };
 
-static PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 0, 1933),
-}];
+static PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 0, 1933),
+    }];
 
 pub static SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/ballot/ext_shader_subgroup_ballot/compute/compute_requiredsubgroupsize",
     spec: "feature=ballot;type=u32;comps=1;rss=1;check=0x7;req=arb;inputs=nonzero:std430:u32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_COMPUTE_REQUIREDSUBGROUPSIZE,
+    ),
 };

@@ -20,9 +20,19 @@ fn is_supported(extensions: &[String], name: &str) -> bool {
 pub const RELEASED_API_VERSIONS: [(u32, u32); 5] = [(1, 4), (1, 3), (1, 2), (1, 1), (1, 0)];
 
 /// `instExtDeviceFun`: the device level entry points an instance extension adds
-pub const INSTANCE_EXTENSION_DEVICE_FUNCTIONS: &[(&str, &[&str])] = &[
-    ("VK_EXT_debug_utils", &["vkSetDebugUtilsObjectNameEXT", "vkSetDebugUtilsObjectTagEXT", "vkQueueBeginDebugUtilsLabelEXT", "vkQueueEndDebugUtilsLabelEXT", "vkQueueInsertDebugUtilsLabelEXT", "vkCmdBeginDebugUtilsLabelEXT", "vkCmdEndDebugUtilsLabelEXT", "vkCmdInsertDebugUtilsLabelEXT"]),
-];
+pub const INSTANCE_EXTENSION_DEVICE_FUNCTIONS: &[(&str, &[&str])] = &[(
+    "VK_EXT_debug_utils",
+    &[
+        "vkSetDebugUtilsObjectNameEXT",
+        "vkSetDebugUtilsObjectTagEXT",
+        "vkQueueBeginDebugUtilsLabelEXT",
+        "vkQueueEndDebugUtilsLabelEXT",
+        "vkQueueInsertDebugUtilsLabelEXT",
+        "vkCmdBeginDebugUtilsLabelEXT",
+        "vkCmdEndDebugUtilsLabelEXT",
+        "vkCmdInsertDebugUtilsLabelEXT",
+    ],
+)];
 
 #[allow(unused_variables)]
 fn check_vk_ext_acquire_drm_display(v: (u32, u32), inst: &[String], dev: &[String]) -> bool {
@@ -294,7 +304,10 @@ fn check_vk_amdx_dense_geometry_format(v: (u32, u32), inst: &[String], dev: &[St
     if !is_supported(dev, "VK_AMDX_dense_geometry_format") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_acceleration_structure") && (is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_extended_flags") || is_supported(dev, "VK_KHR_maintenance5")))
+    (is_supported(dev, "VK_KHR_acceleration_structure")
+        && (is_compatible(1, 4, v)
+            || is_supported(dev, "VK_KHR_extended_flags")
+            || is_supported(dev, "VK_KHR_maintenance5")))
 }
 
 #[allow(unused_variables)]
@@ -302,7 +315,12 @@ fn check_vk_amdx_shader_enqueue(v: (u32, u32), inst: &[String], dev: &[String]) 
     if !is_supported(dev, "VK_AMDX_shader_enqueue") {
         return true;
     }
-    (((is_supported(dev, "VK_KHR_synchronization2") && (is_compatible(1, 2, v) || is_supported(dev, "VK_KHR_spirv_1_4")) && is_supported(dev, "VK_EXT_extended_dynamic_state")) || is_compatible(1, 3, v)) && (is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_maintenance5")) && is_supported(dev, "VK_KHR_pipeline_library"))
+    (((is_supported(dev, "VK_KHR_synchronization2")
+        && (is_compatible(1, 2, v) || is_supported(dev, "VK_KHR_spirv_1_4"))
+        && is_supported(dev, "VK_EXT_extended_dynamic_state"))
+        || is_compatible(1, 3, v))
+        && (is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_maintenance5"))
+        && is_supported(dev, "VK_KHR_pipeline_library"))
 }
 
 #[allow(unused_variables)]
@@ -326,7 +344,9 @@ fn check_vk_amd_display_native_hdr(v: (u32, u32), inst: &[String], dev: &[String
     if !is_supported(dev, "VK_AMD_display_native_hdr") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(inst, "VK_KHR_get_surface_capabilities2") && is_supported(dev, "VK_KHR_swapchain"))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(inst, "VK_KHR_get_surface_capabilities2")
+        && is_supported(dev, "VK_KHR_swapchain"))
 }
 
 #[allow(unused_variables)]
@@ -382,7 +402,11 @@ fn check_vk_android_external_memory_android_hardware_buffer(v: (u32, u32), inst:
     if !is_supported(dev, "VK_ANDROID_external_memory_android_hardware_buffer") {
         return true;
     }
-    (((is_supported(dev, "VK_KHR_sampler_ycbcr_conversion") && is_supported(dev, "VK_KHR_external_memory") && is_supported(dev, "VK_KHR_dedicated_allocation")) || is_compatible(1, 1, v)) && is_supported(dev, "VK_EXT_queue_family_foreign"))
+    (((is_supported(dev, "VK_KHR_sampler_ycbcr_conversion")
+        && is_supported(dev, "VK_KHR_external_memory")
+        && is_supported(dev, "VK_KHR_dedicated_allocation"))
+        || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_EXT_queue_family_foreign"))
 }
 
 #[allow(unused_variables)]
@@ -390,7 +414,10 @@ fn check_vk_arm_data_graph(v: (u32, u32), inst: &[String], dev: &[String]) -> bo
     if !is_supported(dev, "VK_ARM_data_graph") {
         return true;
     }
-    (is_compatible(1, 3, v) && (is_supported(dev, "VK_KHR_extended_flags") || (is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_maintenance5"))) && is_supported(dev, "VK_KHR_deferred_host_operations"))
+    (is_compatible(1, 3, v)
+        && (is_supported(dev, "VK_KHR_extended_flags")
+            || (is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_maintenance5")))
+        && is_supported(dev, "VK_KHR_deferred_host_operations"))
 }
 
 #[allow(unused_variables)]
@@ -454,7 +481,9 @@ fn check_vk_arm_render_pass_striped(v: (u32, u32), inst: &[String], dev: &[Strin
     if !is_supported(dev, "VK_ARM_render_pass_striped") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_synchronization2")) || is_compatible(1, 3, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_synchronization2"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -529,7 +558,8 @@ fn check_vk_ext_attachment_feedback_loop_dynamic_state(v: (u32, u32), inst: &[St
     if !is_supported(dev, "VK_EXT_attachment_feedback_loop_dynamic_state") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_EXT_attachment_feedback_loop_layout"))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_EXT_attachment_feedback_loop_layout"))
 }
 
 #[allow(unused_variables)]
@@ -673,7 +703,12 @@ fn check_vk_ext_descriptor_buffer(v: (u32, u32), inst: &[String], dev: &[String]
     if !is_supported(dev, "VK_EXT_descriptor_buffer") {
         return true;
     }
-    (((((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_buffer_device_address") && is_supported(dev, "VK_EXT_descriptor_indexing")) || is_compatible(1, 2, v)) && is_supported(dev, "VK_KHR_synchronization2")) || is_compatible(1, 3, v))
+    (((((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_buffer_device_address")
+        && is_supported(dev, "VK_EXT_descriptor_indexing"))
+        || is_compatible(1, 2, v))
+        && is_supported(dev, "VK_KHR_synchronization2"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -681,7 +716,9 @@ fn check_vk_ext_descriptor_heap(v: (u32, u32), inst: &[String], dev: &[String]) 
     if !is_supported(dev, "VK_EXT_descriptor_heap") {
         return true;
     }
-    (((is_supported(dev, "VK_KHR_extended_flags") || is_supported(dev, "VK_KHR_maintenance5")) && (is_supported(dev, "VK_KHR_buffer_device_address") || is_compatible(1, 2, v))) || is_compatible(1, 4, v))
+    (((is_supported(dev, "VK_KHR_extended_flags") || is_supported(dev, "VK_KHR_maintenance5"))
+        && (is_supported(dev, "VK_KHR_buffer_device_address") || is_compatible(1, 2, v)))
+        || is_compatible(1, 4, v))
 }
 
 #[allow(unused_variables)]
@@ -692,7 +729,8 @@ fn check_vk_ext_descriptor_indexing(v: (u32, u32), inst: &[String], dev: &[Strin
     if !is_supported(dev, "VK_EXT_descriptor_indexing") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_maintenance3")) || is_compatible(1, 1, v))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_maintenance3"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -700,7 +738,8 @@ fn check_vk_ext_device_address_binding_report(v: (u32, u32), inst: &[String], de
     if !is_supported(dev, "VK_EXT_device_address_binding_report") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(inst, "VK_EXT_debug_utils"))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(inst, "VK_EXT_debug_utils"))
 }
 
 #[allow(unused_variables)]
@@ -716,7 +755,10 @@ fn check_vk_ext_device_generated_commands(v: (u32, u32), inst: &[String], dev: &
     if !is_supported(dev, "VK_EXT_device_generated_commands") {
         return true;
     }
-    (((is_supported(dev, "VK_KHR_buffer_device_address") || is_compatible(1, 2, v)) && (is_supported(dev, "VK_KHR_extended_flags") || (is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_maintenance5")))) || is_compatible(1, 3, v))
+    (((is_supported(dev, "VK_KHR_buffer_device_address") || is_compatible(1, 2, v))
+        && (is_supported(dev, "VK_KHR_extended_flags")
+            || (is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_maintenance5"))))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -748,7 +790,9 @@ fn check_vk_ext_dynamic_rendering_unused_attachments(v: (u32, u32), inst: &[Stri
     if !is_supported(dev, "VK_EXT_dynamic_rendering_unused_attachments") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_dynamic_rendering")) || is_compatible(1, 3, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_dynamic_rendering"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -834,7 +878,10 @@ fn check_vk_ext_fragment_density_map_offset(v: (u32, u32), inst: &[String], dev:
     if !is_supported(dev, "VK_EXT_fragment_density_map_offset") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_EXT_fragment_density_map") && (is_supported(dev, "VK_KHR_create_renderpass2") || is_compatible(1, 2, v)) && (is_compatible(1, 3, v) || is_supported(dev, "VK_KHR_dynamic_rendering")))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_EXT_fragment_density_map")
+        && (is_supported(dev, "VK_KHR_create_renderpass2") || is_compatible(1, 2, v))
+        && (is_compatible(1, 3, v) || is_supported(dev, "VK_KHR_dynamic_rendering")))
 }
 
 #[allow(unused_variables)]
@@ -858,7 +905,10 @@ fn check_vk_ext_full_screen_exclusive(v: (u32, u32), inst: &[String], dev: &[Str
     if !is_supported(dev, "VK_EXT_full_screen_exclusive") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(inst, "VK_KHR_surface") && is_supported(inst, "VK_KHR_get_surface_capabilities2") && is_supported(dev, "VK_KHR_swapchain"))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(inst, "VK_KHR_surface")
+        && is_supported(inst, "VK_KHR_get_surface_capabilities2")
+        && is_supported(dev, "VK_KHR_swapchain"))
 }
 
 #[allow(unused_variables)]
@@ -866,7 +916,8 @@ fn check_vk_ext_global_priority_query(v: (u32, u32), inst: &[String], dev: &[Str
     if !is_supported(dev, "VK_EXT_global_priority_query") {
         return true;
     }
-    ((is_supported(dev, "VK_EXT_global_priority") || is_supported(dev, "VK_KHR_global_priority")) && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
+    ((is_supported(dev, "VK_EXT_global_priority") || is_supported(dev, "VK_KHR_global_priority"))
+        && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
 }
 
 #[allow(unused_variables)]
@@ -874,7 +925,8 @@ fn check_vk_ext_graphics_pipeline_library(v: (u32, u32), inst: &[String], dev: &
     if !is_supported(dev, "VK_EXT_graphics_pipeline_library") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_pipeline_library"))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_pipeline_library"))
 }
 
 #[allow(unused_variables)]
@@ -893,7 +945,10 @@ fn check_vk_ext_host_image_copy(v: (u32, u32), inst: &[String], dev: &[String]) 
     if !is_supported(dev, "VK_EXT_host_image_copy") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_copy_commands2") && is_supported(dev, "VK_KHR_format_feature_flags2")) || is_compatible(1, 3, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_copy_commands2")
+        && is_supported(dev, "VK_KHR_format_feature_flags2"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -912,7 +967,8 @@ fn check_vk_ext_image_2d_view_of_3d(v: (u32, u32), inst: &[String], dev: &[Strin
     if !is_supported(dev, "VK_EXT_image_2d_view_of_3d") {
         return true;
     }
-    ((is_supported(dev, "VK_KHR_maintenance1") && is_supported(inst, "VK_KHR_get_physical_device_properties2")) || is_compatible(1, 1, v))
+    ((is_supported(dev, "VK_KHR_maintenance1") && is_supported(inst, "VK_KHR_get_physical_device_properties2"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -936,7 +992,12 @@ fn check_vk_ext_image_drm_format_modifier(v: (u32, u32), inst: &[String], dev: &
     if !is_supported(dev, "VK_EXT_image_drm_format_modifier") {
         return true;
     }
-    ((((is_supported(dev, "VK_KHR_bind_memory2") && is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_sampler_ycbcr_conversion")) || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_image_format_list")) || is_compatible(1, 2, v))
+    ((((is_supported(dev, "VK_KHR_bind_memory2")
+        && is_supported(inst, "VK_KHR_get_physical_device_properties2")
+        && is_supported(dev, "VK_KHR_sampler_ycbcr_conversion"))
+        || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_image_format_list"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -955,7 +1016,8 @@ fn check_vk_ext_image_sliced_view_of_3d(v: (u32, u32), inst: &[String], dev: &[S
     if !is_supported(dev, "VK_EXT_image_sliced_view_of_3d") {
         return true;
     }
-    ((is_supported(dev, "VK_KHR_maintenance1") && is_supported(inst, "VK_KHR_get_physical_device_properties2")) || is_compatible(1, 1, v))
+    ((is_supported(dev, "VK_KHR_maintenance1") && is_supported(inst, "VK_KHR_get_physical_device_properties2"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -990,7 +1052,8 @@ fn check_vk_ext_inline_uniform_block(v: (u32, u32), inst: &[String], dev: &[Stri
     if !is_supported(dev, "VK_EXT_inline_uniform_block") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_maintenance1")) || is_compatible(1, 1, v))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_maintenance1"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -1038,7 +1101,8 @@ fn check_vk_ext_memory_decompression(v: (u32, u32), inst: &[String], dev: &[Stri
     if !is_supported(dev, "VK_EXT_memory_decompression") {
         return true;
     }
-    ((is_compatible(1, 1, v) || is_supported(inst, "VK_KHR_get_physical_device_properties2")) && (is_compatible(1, 2, v) || is_supported(dev, "VK_KHR_buffer_device_address")))
+    ((is_compatible(1, 1, v) || is_supported(inst, "VK_KHR_get_physical_device_properties2"))
+        && (is_compatible(1, 2, v) || is_supported(dev, "VK_KHR_buffer_device_address")))
 }
 
 #[allow(unused_variables)]
@@ -1070,7 +1134,8 @@ fn check_vk_ext_multisampled_render_to_single_sampled(v: (u32, u32), inst: &[Str
     if !is_supported(dev, "VK_EXT_multisampled_render_to_single_sampled") {
         return true;
     }
-    ((is_supported(dev, "VK_KHR_create_renderpass2") && is_supported(dev, "VK_KHR_depth_stencil_resolve")) || is_compatible(1, 2, v))
+    ((is_supported(dev, "VK_KHR_create_renderpass2") && is_supported(dev, "VK_KHR_depth_stencil_resolve"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -1110,7 +1175,8 @@ fn check_vk_ext_opacity_micromap(v: (u32, u32), inst: &[String], dev: &[String])
     if !is_supported(dev, "VK_EXT_opacity_micromap") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_acceleration_structure") && (is_supported(dev, "VK_KHR_synchronization2") || is_compatible(1, 3, v)))
+    (is_supported(dev, "VK_KHR_acceleration_structure")
+        && (is_supported(dev, "VK_KHR_synchronization2") || is_compatible(1, 3, v)))
 }
 
 #[allow(unused_variables)]
@@ -1199,7 +1265,10 @@ fn check_vk_ext_present_timing(v: (u32, u32), inst: &[String], dev: &[String]) -
     if !is_supported(dev, "VK_EXT_present_timing") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_swapchain") && is_supported(dev, "VK_KHR_present_id2") && is_supported(inst, "VK_KHR_get_surface_capabilities2") && is_supported(dev, "VK_KHR_calibrated_timestamps"))
+    (is_supported(dev, "VK_KHR_swapchain")
+        && is_supported(dev, "VK_KHR_present_id2")
+        && is_supported(inst, "VK_KHR_get_surface_capabilities2")
+        && is_supported(dev, "VK_KHR_calibrated_timestamps"))
 }
 
 #[allow(unused_variables)]
@@ -1379,7 +1448,9 @@ fn check_vk_ext_shader_module_identifier(v: (u32, u32), inst: &[String], dev: &[
     if !is_supported(dev, "VK_EXT_shader_module_identifier") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_EXT_pipeline_creation_cache_control")) || is_compatible(1, 3, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_EXT_pipeline_creation_cache_control"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -1387,7 +1458,9 @@ fn check_vk_ext_shader_object(v: (u32, u32), inst: &[String], dev: &[String]) ->
     if !is_supported(dev, "VK_EXT_shader_object") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_dynamic_rendering")) || is_compatible(1, 3, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_dynamic_rendering"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -1462,7 +1535,9 @@ fn check_vk_ext_swapchain_maintenance1(v: (u32, u32), inst: &[String], dev: &[St
     if !is_supported(dev, "VK_EXT_swapchain_maintenance1") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_swapchain") && (is_supported(inst, "VK_EXT_surface_maintenance1") || is_supported(inst, "VK_KHR_surface_maintenance1")) && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
+    (is_supported(dev, "VK_KHR_swapchain")
+        && (is_supported(inst, "VK_EXT_surface_maintenance1") || is_supported(inst, "VK_KHR_surface_maintenance1"))
+        && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
 }
 
 #[allow(unused_variables)]
@@ -1559,7 +1634,8 @@ fn check_vk_fuchsia_buffer_collection(v: (u32, u32), inst: &[String], dev: &[Str
     if !is_supported(dev, "VK_FUCHSIA_buffer_collection") {
         return true;
     }
-    (is_supported(dev, "VK_FUCHSIA_external_memory") && (is_supported(dev, "VK_KHR_sampler_ycbcr_conversion") || is_compatible(1, 1, v)))
+    (is_supported(dev, "VK_FUCHSIA_external_memory")
+        && (is_supported(dev, "VK_KHR_sampler_ycbcr_conversion") || is_compatible(1, 1, v)))
 }
 
 #[allow(unused_variables)]
@@ -1567,7 +1643,8 @@ fn check_vk_fuchsia_external_memory(v: (u32, u32), inst: &[String], dev: &[Strin
     if !is_supported(dev, "VK_FUCHSIA_external_memory") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_external_memory_capabilities") && is_supported(dev, "VK_KHR_external_memory")) || is_compatible(1, 1, v))
+    ((is_supported(inst, "VK_KHR_external_memory_capabilities") && is_supported(dev, "VK_KHR_external_memory"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -1575,7 +1652,8 @@ fn check_vk_fuchsia_external_semaphore(v: (u32, u32), inst: &[String], dev: &[St
     if !is_supported(dev, "VK_FUCHSIA_external_semaphore") {
         return true;
     }
-    ((is_compatible(1, 1, v) || is_supported(inst, "VK_KHR_external_semaphore_capabilities")) && (is_compatible(1, 1, v) || is_supported(dev, "VK_KHR_external_semaphore")))
+    ((is_compatible(1, 1, v) || is_supported(inst, "VK_KHR_external_semaphore_capabilities"))
+        && (is_compatible(1, 1, v) || is_supported(dev, "VK_KHR_external_semaphore")))
 }
 
 #[allow(unused_variables)]
@@ -1607,7 +1685,9 @@ fn check_vk_huawei_hdr_vivid(v: (u32, u32), inst: &[String], dev: &[String]) -> 
     if !is_supported(dev, "VK_HUAWEI_hdr_vivid") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_swapchain") && is_supported(dev, "VK_EXT_hdr_metadata"))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_swapchain")
+        && is_supported(dev, "VK_EXT_hdr_metadata"))
 }
 
 #[allow(unused_variables)]
@@ -1615,7 +1695,8 @@ fn check_vk_huawei_invocation_mask(v: (u32, u32), inst: &[String], dev: &[String
     if !is_supported(dev, "VK_HUAWEI_invocation_mask") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_ray_tracing_pipeline") && (is_supported(dev, "VK_KHR_synchronization2") || is_compatible(1, 3, v)))
+    (is_supported(dev, "VK_KHR_ray_tracing_pipeline")
+        && (is_supported(dev, "VK_KHR_synchronization2") || is_compatible(1, 3, v)))
 }
 
 #[allow(unused_variables)]
@@ -1623,7 +1704,9 @@ fn check_vk_huawei_subpass_shading(v: (u32, u32), inst: &[String], dev: &[String
     if !is_supported(dev, "VK_HUAWEI_subpass_shading") {
         return true;
     }
-    (((is_supported(dev, "VK_KHR_create_renderpass2") || is_compatible(1, 2, v)) && is_supported(dev, "VK_KHR_synchronization2")) || is_compatible(1, 3, v))
+    (((is_supported(dev, "VK_KHR_create_renderpass2") || is_compatible(1, 2, v))
+        && is_supported(dev, "VK_KHR_synchronization2"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -1666,7 +1749,9 @@ fn check_vk_khr_16bit_storage(v: (u32, u32), inst: &[String], dev: &[String]) ->
     if !is_supported(dev, "VK_KHR_16bit_storage") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_storage_buffer_storage_class")) || is_compatible(1, 1, v))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2")
+        && is_supported(dev, "VK_KHR_storage_buffer_storage_class"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -1677,7 +1762,9 @@ fn check_vk_khr_8bit_storage(v: (u32, u32), inst: &[String], dev: &[String]) -> 
     if !is_supported(dev, "VK_KHR_8bit_storage") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_storage_buffer_storage_class")) || is_compatible(1, 1, v))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2")
+        && is_supported(dev, "VK_KHR_storage_buffer_storage_class"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -1685,7 +1772,11 @@ fn check_vk_khr_acceleration_structure(v: (u32, u32), inst: &[String], dev: &[St
     if !is_supported(dev, "VK_KHR_acceleration_structure") {
         return true;
     }
-    (((is_compatible(1, 1, v) && is_supported(dev, "VK_EXT_descriptor_indexing") && is_supported(dev, "VK_KHR_buffer_device_address")) || is_compatible(1, 2, v)) && is_supported(dev, "VK_KHR_deferred_host_operations"))
+    (((is_compatible(1, 1, v)
+        && is_supported(dev, "VK_EXT_descriptor_indexing")
+        && is_supported(dev, "VK_KHR_buffer_device_address"))
+        || is_compatible(1, 2, v))
+        && is_supported(dev, "VK_KHR_deferred_host_operations"))
 }
 
 #[allow(unused_variables)]
@@ -1696,7 +1787,8 @@ fn check_vk_khr_buffer_device_address(v: (u32, u32), inst: &[String], dev: &[Str
     if !is_supported(dev, "VK_KHR_buffer_device_address") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_device_group")) || is_compatible(1, 1, v))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_device_group"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -1739,7 +1831,9 @@ fn check_vk_khr_copy_memory_indirect(v: (u32, u32), inst: &[String], dev: &[Stri
     if !is_supported(dev, "VK_KHR_copy_memory_indirect") {
         return true;
     }
-    (((is_compatible(1, 1, v) || is_supported(inst, "VK_KHR_get_physical_device_properties2")) && is_supported(dev, "VK_KHR_buffer_device_address")) || is_compatible(1, 2, v))
+    (((is_compatible(1, 1, v) || is_supported(inst, "VK_KHR_get_physical_device_properties2"))
+        && is_supported(dev, "VK_KHR_buffer_device_address"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -1788,7 +1882,12 @@ fn check_vk_khr_device_address_commands(v: (u32, u32), inst: &[String], dev: &[S
     if !is_supported(dev, "VK_KHR_device_address_commands") {
         return true;
     }
-    (((((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_buffer_device_address")) || is_compatible(1, 2, v)) && is_supported(dev, "VK_KHR_synchronization2") && is_supported(dev, "VK_EXT_extended_dynamic_state")) || is_compatible(1, 3, v))
+    (((((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_buffer_device_address"))
+        || is_compatible(1, 2, v))
+        && is_supported(dev, "VK_KHR_synchronization2")
+        && is_supported(dev, "VK_EXT_extended_dynamic_state"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -1837,7 +1936,9 @@ fn check_vk_khr_dynamic_rendering(v: (u32, u32), inst: &[String], dev: &[String]
     if !is_supported(dev, "VK_KHR_dynamic_rendering") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_depth_stencil_resolve")) || is_compatible(1, 2, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_depth_stencil_resolve"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -1964,7 +2065,9 @@ fn check_vk_khr_fragment_shading_rate(v: (u32, u32), inst: &[String], dev: &[Str
     if !is_supported(dev, "VK_KHR_fragment_shading_rate") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_create_renderpass2")) || is_compatible(1, 2, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_create_renderpass2"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -1986,7 +2089,10 @@ fn check_vk_khr_imageless_framebuffer(v: (u32, u32), inst: &[String], dev: &[Str
     if !is_supported(dev, "VK_KHR_imageless_framebuffer") {
         return true;
     }
-    ((((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_maintenance2")) || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_image_format_list")) || is_compatible(1, 2, v))
+    ((((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_maintenance2"))
+        || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_image_format_list"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -2175,7 +2281,8 @@ fn check_vk_khr_present_id(v: (u32, u32), inst: &[String], dev: &[String]) -> bo
     if !is_supported(dev, "VK_KHR_present_id") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_swapchain") && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
+    (is_supported(dev, "VK_KHR_swapchain")
+        && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
 }
 
 #[allow(unused_variables)]
@@ -2183,7 +2290,9 @@ fn check_vk_khr_present_id2(v: (u32, u32), inst: &[String], dev: &[String]) -> b
     if !is_supported(dev, "VK_KHR_present_id2") {
         return true;
     }
-    (is_supported(inst, "VK_KHR_get_surface_capabilities2") && is_supported(inst, "VK_KHR_surface") && is_supported(dev, "VK_KHR_swapchain"))
+    (is_supported(inst, "VK_KHR_get_surface_capabilities2")
+        && is_supported(inst, "VK_KHR_surface")
+        && is_supported(dev, "VK_KHR_swapchain"))
 }
 
 #[allow(unused_variables)]
@@ -2207,7 +2316,10 @@ fn check_vk_khr_present_wait2(v: (u32, u32), inst: &[String], dev: &[String]) ->
     if !is_supported(dev, "VK_KHR_present_wait2") {
         return true;
     }
-    (is_supported(inst, "VK_KHR_get_surface_capabilities2") && is_supported(inst, "VK_KHR_surface") && is_supported(dev, "VK_KHR_swapchain") && is_supported(dev, "VK_KHR_present_id2"))
+    (is_supported(inst, "VK_KHR_get_surface_capabilities2")
+        && is_supported(inst, "VK_KHR_surface")
+        && is_supported(dev, "VK_KHR_swapchain")
+        && is_supported(dev, "VK_KHR_present_id2"))
 }
 
 #[allow(unused_variables)]
@@ -2226,7 +2338,8 @@ fn check_vk_khr_ray_query(v: (u32, u32), inst: &[String], dev: &[String]) -> boo
     if !is_supported(dev, "VK_KHR_ray_query") {
         return true;
     }
-    ((is_supported(dev, "VK_KHR_spirv_1_4") || is_compatible(1, 2, v)) && is_supported(dev, "VK_KHR_acceleration_structure"))
+    ((is_supported(dev, "VK_KHR_spirv_1_4") || is_compatible(1, 2, v))
+        && is_supported(dev, "VK_KHR_acceleration_structure"))
 }
 
 #[allow(unused_variables)]
@@ -2242,7 +2355,8 @@ fn check_vk_khr_ray_tracing_pipeline(v: (u32, u32), inst: &[String], dev: &[Stri
     if !is_supported(dev, "VK_KHR_ray_tracing_pipeline") {
         return true;
     }
-    ((is_supported(dev, "VK_KHR_spirv_1_4") || is_compatible(1, 2, v)) && is_supported(dev, "VK_KHR_acceleration_structure"))
+    ((is_supported(dev, "VK_KHR_spirv_1_4") || is_compatible(1, 2, v))
+        && is_supported(dev, "VK_KHR_acceleration_structure"))
 }
 
 #[allow(unused_variables)]
@@ -2269,7 +2383,11 @@ fn check_vk_khr_sampler_ycbcr_conversion(v: (u32, u32), inst: &[String], dev: &[
     if !is_supported(dev, "VK_KHR_sampler_ycbcr_conversion") {
         return true;
     }
-    ((is_supported(dev, "VK_KHR_maintenance1") && is_supported(dev, "VK_KHR_bind_memory2") && is_supported(dev, "VK_KHR_get_memory_requirements2") && is_supported(inst, "VK_KHR_get_physical_device_properties2")) || is_compatible(1, 1, v))
+    ((is_supported(dev, "VK_KHR_maintenance1")
+        && is_supported(dev, "VK_KHR_bind_memory2")
+        && is_supported(dev, "VK_KHR_get_memory_requirements2")
+        && is_supported(inst, "VK_KHR_get_physical_device_properties2"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -2280,7 +2398,9 @@ fn check_vk_khr_separate_depth_stencil_layouts(v: (u32, u32), inst: &[String], d
     if !is_supported(dev, "VK_KHR_separate_depth_stencil_layouts") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_create_renderpass2")) || is_compatible(1, 2, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_create_renderpass2"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -2402,7 +2522,8 @@ fn check_vk_khr_shader_quad_control(v: (u32, u32), inst: &[String], dev: &[Strin
     if !is_supported(dev, "VK_KHR_shader_quad_control") {
         return true;
     }
-    (((is_compatible(1, 1, v) && is_supported(dev, "VK_KHR_vulkan_memory_model")) || is_compatible(1, 2, v)) && is_supported(dev, "VK_KHR_shader_maximal_reconvergence"))
+    (((is_compatible(1, 1, v) && is_supported(dev, "VK_KHR_vulkan_memory_model")) || is_compatible(1, 2, v))
+        && is_supported(dev, "VK_KHR_shader_maximal_reconvergence"))
 }
 
 #[allow(unused_variables)]
@@ -2467,7 +2588,9 @@ fn check_vk_khr_shared_presentable_image(v: (u32, u32), inst: &[String], dev: &[
     if !is_supported(dev, "VK_KHR_shared_presentable_image") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_swapchain") && is_supported(inst, "VK_KHR_get_surface_capabilities2") && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
+    (is_supported(dev, "VK_KHR_swapchain")
+        && is_supported(inst, "VK_KHR_get_surface_capabilities2")
+        && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
 }
 
 #[allow(unused_variables)]
@@ -2494,7 +2617,9 @@ fn check_vk_khr_swapchain_maintenance1(v: (u32, u32), inst: &[String], dev: &[St
     if !is_supported(dev, "VK_KHR_swapchain_maintenance1") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_swapchain") && is_supported(inst, "VK_KHR_surface_maintenance1") && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
+    (is_supported(dev, "VK_KHR_swapchain")
+        && is_supported(inst, "VK_KHR_surface_maintenance1")
+        && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
 }
 
 #[allow(unused_variables)]
@@ -2502,7 +2627,9 @@ fn check_vk_khr_swapchain_mutable_format(v: (u32, u32), inst: &[String], dev: &[
     if !is_supported(dev, "VK_KHR_swapchain_mutable_format") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_swapchain") && (is_supported(dev, "VK_KHR_maintenance2") || is_compatible(1, 1, v)) && (is_supported(dev, "VK_KHR_image_format_list") || is_compatible(1, 2, v)))
+    (is_supported(dev, "VK_KHR_swapchain")
+        && (is_supported(dev, "VK_KHR_maintenance2") || is_compatible(1, 1, v))
+        && (is_supported(dev, "VK_KHR_image_format_list") || is_compatible(1, 2, v)))
 }
 
 #[allow(unused_variables)]
@@ -2554,7 +2681,9 @@ fn check_vk_khr_variable_pointers(v: (u32, u32), inst: &[String], dev: &[String]
     if !is_supported(dev, "VK_KHR_variable_pointers") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_storage_buffer_storage_class")) || is_compatible(1, 1, v))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2")
+        && is_supported(dev, "VK_KHR_storage_buffer_storage_class"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -2597,7 +2726,8 @@ fn check_vk_khr_video_decode_queue(v: (u32, u32), inst: &[String], dev: &[String
     if !is_supported(dev, "VK_KHR_video_decode_queue") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_video_queue") && (is_supported(dev, "VK_KHR_synchronization2") || is_compatible(1, 3, v)))
+    (is_supported(dev, "VK_KHR_video_queue")
+        && (is_supported(dev, "VK_KHR_synchronization2") || is_compatible(1, 3, v)))
 }
 
 #[allow(unused_variables)]
@@ -2653,7 +2783,8 @@ fn check_vk_khr_video_encode_quantization_map(v: (u32, u32), inst: &[String], de
     if !is_supported(dev, "VK_KHR_video_encode_quantization_map") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_video_encode_queue") && (is_supported(dev, "VK_KHR_format_feature_flags2") || is_compatible(1, 3, v)))
+    (is_supported(dev, "VK_KHR_video_encode_queue")
+        && (is_supported(dev, "VK_KHR_format_feature_flags2") || is_compatible(1, 3, v)))
 }
 
 #[allow(unused_variables)]
@@ -2661,7 +2792,8 @@ fn check_vk_khr_video_encode_queue(v: (u32, u32), inst: &[String], dev: &[String
     if !is_supported(dev, "VK_KHR_video_encode_queue") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_video_queue") && (is_supported(dev, "VK_KHR_synchronization2") || is_compatible(1, 3, v)))
+    (is_supported(dev, "VK_KHR_video_queue")
+        && (is_supported(dev, "VK_KHR_synchronization2") || is_compatible(1, 3, v)))
 }
 
 #[allow(unused_variables)]
@@ -2827,7 +2959,9 @@ fn check_vk_nv_copy_memory_indirect(v: (u32, u32), inst: &[String], dev: &[Strin
     if !is_supported(dev, "VK_NV_copy_memory_indirect") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_buffer_device_address")) || is_compatible(1, 2, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_buffer_device_address"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -2843,7 +2977,8 @@ fn check_vk_nv_coverage_reduction_mode(v: (u32, u32), inst: &[String], dev: &[St
     if !is_supported(dev, "VK_NV_coverage_reduction_mode") {
         return true;
     }
-    (is_supported(dev, "VK_NV_framebuffer_mixed_samples") && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
+    (is_supported(dev, "VK_NV_framebuffer_mixed_samples")
+        && (is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)))
 }
 
 #[allow(unused_variables)]
@@ -2859,7 +2994,8 @@ fn check_vk_nv_dedicated_allocation_image_aliasing(v: (u32, u32), inst: &[String
     if !is_supported(dev, "VK_NV_dedicated_allocation_image_aliasing") {
         return true;
     }
-    ((is_supported(dev, "VK_KHR_dedicated_allocation") && is_supported(inst, "VK_KHR_get_physical_device_properties2")) || is_compatible(1, 1, v))
+    ((is_supported(dev, "VK_KHR_dedicated_allocation") && is_supported(inst, "VK_KHR_get_physical_device_properties2"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -2979,7 +3115,8 @@ fn check_vk_nv_low_latency2(v: (u32, u32), inst: &[String], dev: &[String]) -> b
     if !is_supported(dev, "VK_NV_low_latency2") {
         return true;
     }
-    ((is_compatible(1, 2, v) || is_supported(dev, "VK_KHR_timeline_semaphore")) && (is_supported(dev, "VK_KHR_present_id") || is_supported(dev, "VK_KHR_present_id2")))
+    ((is_compatible(1, 2, v) || is_supported(dev, "VK_KHR_timeline_semaphore"))
+        && (is_supported(dev, "VK_KHR_present_id") || is_supported(dev, "VK_KHR_present_id2")))
 }
 
 #[allow(unused_variables)]
@@ -2987,7 +3124,9 @@ fn check_vk_nv_memory_decompression(v: (u32, u32), inst: &[String], dev: &[Strin
     if !is_supported(dev, "VK_NV_memory_decompression") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_buffer_device_address")) || is_compatible(1, 2, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_buffer_device_address"))
+        || is_compatible(1, 2, v))
 }
 
 #[allow(unused_variables)]
@@ -3003,7 +3142,10 @@ fn check_vk_nv_optical_flow(v: (u32, u32), inst: &[String], dev: &[String]) -> b
     if !is_supported(dev, "VK_NV_optical_flow") {
         return true;
     }
-    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_KHR_format_feature_flags2") && is_supported(dev, "VK_KHR_synchronization2")) || is_compatible(1, 3, v))
+    (((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_KHR_format_feature_flags2")
+        && is_supported(dev, "VK_KHR_synchronization2"))
+        || is_compatible(1, 3, v))
 }
 
 #[allow(unused_variables)]
@@ -3027,7 +3169,10 @@ fn check_vk_nv_present_barrier(v: (u32, u32), inst: &[String], dev: &[String]) -
     if !is_supported(dev, "VK_NV_present_barrier") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(inst, "VK_KHR_surface") && is_supported(inst, "VK_KHR_get_surface_capabilities2") && is_supported(dev, "VK_KHR_swapchain"))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(inst, "VK_KHR_surface")
+        && is_supported(inst, "VK_KHR_get_surface_capabilities2")
+        && is_supported(dev, "VK_KHR_swapchain"))
 }
 
 #[allow(unused_variables)]
@@ -3059,7 +3204,9 @@ fn check_vk_nv_ray_tracing(v: (u32, u32), inst: &[String], dev: &[String]) -> bo
     if !is_supported(dev, "VK_NV_ray_tracing") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") && is_supported(dev, "VK_KHR_get_memory_requirements2")) || is_compatible(1, 1, v))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2")
+        && is_supported(dev, "VK_KHR_get_memory_requirements2"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -3163,7 +3310,11 @@ fn check_vk_ohos_external_memory(v: (u32, u32), inst: &[String], dev: &[String])
     if !is_supported(dev, "VK_OHOS_external_memory") {
         return true;
     }
-    (((is_supported(dev, "VK_KHR_sampler_ycbcr_conversion") && is_supported(dev, "VK_KHR_external_memory") && is_supported(dev, "VK_KHR_dedicated_allocation")) || is_compatible(1, 1, v)) && is_supported(dev, "VK_EXT_queue_family_foreign"))
+    (((is_supported(dev, "VK_KHR_sampler_ycbcr_conversion")
+        && is_supported(dev, "VK_KHR_external_memory")
+        && is_supported(dev, "VK_KHR_dedicated_allocation"))
+        || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_EXT_queue_family_foreign"))
 }
 
 #[allow(unused_variables)]
@@ -3195,7 +3346,8 @@ fn check_vk_qcom_filter_cubic_clamp(v: (u32, u32), inst: &[String], dev: &[Strin
     if !is_supported(dev, "VK_QCOM_filter_cubic_clamp") {
         return true;
     }
-    (is_supported(dev, "VK_EXT_filter_cubic") && (is_compatible(1, 2, v) || is_supported(dev, "VK_EXT_sampler_filter_minmax")))
+    (is_supported(dev, "VK_EXT_filter_cubic")
+        && (is_compatible(1, 2, v) || is_supported(dev, "VK_EXT_sampler_filter_minmax")))
 }
 
 #[allow(unused_variables)]
@@ -3211,7 +3363,8 @@ fn check_vk_qcom_fragment_density_map_offset(v: (u32, u32), inst: &[String], dev
     if !is_supported(dev, "VK_QCOM_fragment_density_map_offset") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && is_supported(dev, "VK_EXT_fragment_density_map"))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_EXT_fragment_density_map"))
 }
 
 #[allow(unused_variables)]
@@ -3283,7 +3436,9 @@ fn check_vk_qcom_tile_memory_heap(v: (u32, u32), inst: &[String], dev: &[String]
     if !is_supported(dev, "VK_QCOM_tile_memory_heap") {
         return true;
     }
-    ((is_supported(dev, "VK_KHR_get_memory_requirements2") && is_supported(inst, "VK_KHR_get_physical_device_properties2")) || is_compatible(1, 1, v))
+    ((is_supported(dev, "VK_KHR_get_memory_requirements2")
+        && is_supported(inst, "VK_KHR_get_physical_device_properties2"))
+        || is_compatible(1, 1, v))
 }
 
 #[allow(unused_variables)]
@@ -3315,7 +3470,11 @@ fn check_vk_qnx_external_memory_screen_buffer(v: (u32, u32), inst: &[String], de
     if !is_supported(dev, "VK_QNX_external_memory_screen_buffer") {
         return true;
     }
-    (((is_supported(dev, "VK_KHR_sampler_ycbcr_conversion") && is_supported(dev, "VK_KHR_external_memory") && is_supported(dev, "VK_KHR_dedicated_allocation")) || is_compatible(1, 1, v)) && is_supported(dev, "VK_EXT_queue_family_foreign"))
+    (((is_supported(dev, "VK_KHR_sampler_ycbcr_conversion")
+        && is_supported(dev, "VK_KHR_external_memory")
+        && is_supported(dev, "VK_KHR_dedicated_allocation"))
+        || is_compatible(1, 1, v))
+        && is_supported(dev, "VK_EXT_queue_family_foreign"))
 }
 
 #[allow(unused_variables)]
@@ -3355,7 +3514,8 @@ fn check_vk_valve_fragment_density_map_layered(v: (u32, u32), inst: &[String], d
     if !is_supported(dev, "VK_VALVE_fragment_density_map_layered") {
         return true;
     }
-    ((is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_extended_flags") || is_supported(dev, "VK_KHR_maintenance5")) && is_supported(dev, "VK_EXT_fragment_density_map"))
+    ((is_compatible(1, 4, v) || is_supported(dev, "VK_KHR_extended_flags") || is_supported(dev, "VK_KHR_maintenance5"))
+        && is_supported(dev, "VK_EXT_fragment_density_map"))
 }
 
 #[allow(unused_variables)]
@@ -3371,7 +3531,8 @@ fn check_vk_valve_shader_mixed_float_dot_product(v: (u32, u32), inst: &[String],
     if !is_supported(dev, "VK_VALVE_shader_mixed_float_dot_product") {
         return true;
     }
-    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v)) && (is_supported(dev, "VK_KHR_shader_float16_int8") || is_compatible(1, 2, v)))
+    ((is_supported(inst, "VK_KHR_get_physical_device_properties2") || is_compatible(1, 1, v))
+        && (is_supported(dev, "VK_KHR_shader_float16_int8") || is_compatible(1, 2, v)))
 }
 
 #[allow(unused_variables)]
@@ -3379,7 +3540,8 @@ fn check_vk_valve_video_encode_rgb_conversion(v: (u32, u32), inst: &[String], de
     if !is_supported(dev, "VK_VALVE_video_encode_rgb_conversion") {
         return true;
     }
-    (is_supported(dev, "VK_KHR_video_encode_queue") && (is_supported(dev, "VK_KHR_sampler_ycbcr_conversion") || is_compatible(1, 1, v)))
+    (is_supported(dev, "VK_KHR_video_encode_queue")
+        && (is_supported(dev, "VK_KHR_sampler_ycbcr_conversion") || is_compatible(1, 1, v)))
 }
 
 /// `instanceExtensionDependencies`
@@ -3394,17 +3556,35 @@ pub const INSTANCE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_EXT_surface_maintenance1", check_vk_ext_surface_maintenance1),
     ("VK_EXT_swapchain_colorspace", check_vk_ext_swapchain_colorspace),
     ("VK_FUCHSIA_imagepipe_surface", check_vk_fuchsia_imagepipe_surface),
-    ("VK_GGP_stream_descriptor_surface", check_vk_ggp_stream_descriptor_surface),
+    (
+        "VK_GGP_stream_descriptor_surface",
+        check_vk_ggp_stream_descriptor_surface,
+    ),
     ("VK_GOOGLE_surfaceless_query", check_vk_google_surfaceless_query),
     ("VK_KHR_android_surface", check_vk_khr_android_surface),
     ("VK_KHR_display", check_vk_khr_display),
-    ("VK_KHR_external_fence_capabilities", check_vk_khr_external_fence_capabilities),
-    ("VK_KHR_external_memory_capabilities", check_vk_khr_external_memory_capabilities),
-    ("VK_KHR_external_semaphore_capabilities", check_vk_khr_external_semaphore_capabilities),
+    (
+        "VK_KHR_external_fence_capabilities",
+        check_vk_khr_external_fence_capabilities,
+    ),
+    (
+        "VK_KHR_external_memory_capabilities",
+        check_vk_khr_external_memory_capabilities,
+    ),
+    (
+        "VK_KHR_external_semaphore_capabilities",
+        check_vk_khr_external_semaphore_capabilities,
+    ),
     ("VK_KHR_get_display_properties2", check_vk_khr_get_display_properties2),
-    ("VK_KHR_get_surface_capabilities2", check_vk_khr_get_surface_capabilities2),
+    (
+        "VK_KHR_get_surface_capabilities2",
+        check_vk_khr_get_surface_capabilities2,
+    ),
     ("VK_KHR_surface_maintenance1", check_vk_khr_surface_maintenance1),
-    ("VK_KHR_surface_protected_capabilities", check_vk_khr_surface_protected_capabilities),
+    (
+        "VK_KHR_surface_protected_capabilities",
+        check_vk_khr_surface_protected_capabilities,
+    ),
     ("VK_KHR_wayland_surface", check_vk_khr_wayland_surface),
     ("VK_KHR_win32_surface", check_vk_khr_win32_surface),
     ("VK_KHR_xcb_surface", check_vk_khr_xcb_surface),
@@ -3428,18 +3608,42 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_AMD_gpa_interface", check_vk_amd_gpa_interface),
     ("VK_AMD_shader_core_properties", check_vk_amd_shader_core_properties),
     ("VK_AMD_shader_core_properties2", check_vk_amd_shader_core_properties2),
-    ("VK_AMD_shader_early_and_late_fragment_tests", check_vk_amd_shader_early_and_late_fragment_tests),
+    (
+        "VK_AMD_shader_early_and_late_fragment_tests",
+        check_vk_amd_shader_early_and_late_fragment_tests,
+    ),
     ("VK_AMD_texture_gather_bias_lod", check_vk_amd_texture_gather_bias_lod),
-    ("VK_ANDROID_external_format_resolve", check_vk_android_external_format_resolve),
-    ("VK_ANDROID_external_memory_android_hardware_buffer", check_vk_android_external_memory_android_hardware_buffer),
+    (
+        "VK_ANDROID_external_format_resolve",
+        check_vk_android_external_format_resolve,
+    ),
+    (
+        "VK_ANDROID_external_memory_android_hardware_buffer",
+        check_vk_android_external_memory_android_hardware_buffer,
+    ),
     ("VK_ARM_data_graph", check_vk_arm_data_graph),
-    ("VK_ARM_data_graph_instruction_set_tosa", check_vk_arm_data_graph_instruction_set_tosa),
-    ("VK_ARM_data_graph_neural_accelerator_statistics", check_vk_arm_data_graph_neural_accelerator_statistics),
+    (
+        "VK_ARM_data_graph_instruction_set_tosa",
+        check_vk_arm_data_graph_instruction_set_tosa,
+    ),
+    (
+        "VK_ARM_data_graph_neural_accelerator_statistics",
+        check_vk_arm_data_graph_neural_accelerator_statistics,
+    ),
     ("VK_ARM_data_graph_optical_flow", check_vk_arm_data_graph_optical_flow),
     ("VK_ARM_format_pack", check_vk_arm_format_pack),
-    ("VK_ARM_performance_counters_by_region", check_vk_arm_performance_counters_by_region),
-    ("VK_ARM_pipeline_opacity_micromap", check_vk_arm_pipeline_opacity_micromap),
-    ("VK_ARM_rasterization_order_attachment_access", check_vk_arm_rasterization_order_attachment_access),
+    (
+        "VK_ARM_performance_counters_by_region",
+        check_vk_arm_performance_counters_by_region,
+    ),
+    (
+        "VK_ARM_pipeline_opacity_micromap",
+        check_vk_arm_pipeline_opacity_micromap,
+    ),
+    (
+        "VK_ARM_rasterization_order_attachment_access",
+        check_vk_arm_rasterization_order_attachment_access,
+    ),
     ("VK_ARM_render_pass_striped", check_vk_arm_render_pass_striped),
     ("VK_ARM_scheduling_controls", check_vk_arm_scheduling_controls),
     ("VK_ARM_shader_core_builtins", check_vk_arm_shader_core_builtins),
@@ -3449,16 +3653,28 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_ARM_tensors", check_vk_arm_tensors),
     ("VK_EXT_4444_formats", check_vk_ext_4444_formats),
     ("VK_EXT_astc_decode_mode", check_vk_ext_astc_decode_mode),
-    ("VK_EXT_attachment_feedback_loop_dynamic_state", check_vk_ext_attachment_feedback_loop_dynamic_state),
-    ("VK_EXT_attachment_feedback_loop_layout", check_vk_ext_attachment_feedback_loop_layout),
+    (
+        "VK_EXT_attachment_feedback_loop_dynamic_state",
+        check_vk_ext_attachment_feedback_loop_dynamic_state,
+    ),
+    (
+        "VK_EXT_attachment_feedback_loop_layout",
+        check_vk_ext_attachment_feedback_loop_layout,
+    ),
     ("VK_EXT_blend_operation_advanced", check_vk_ext_blend_operation_advanced),
     ("VK_EXT_border_color_swizzle", check_vk_ext_border_color_swizzle),
     ("VK_EXT_buffer_device_address", check_vk_ext_buffer_device_address),
     ("VK_EXT_calibrated_timestamps", check_vk_ext_calibrated_timestamps),
     ("VK_EXT_color_write_enable", check_vk_ext_color_write_enable),
     ("VK_EXT_conditional_rendering", check_vk_ext_conditional_rendering),
-    ("VK_EXT_conservative_rasterization", check_vk_ext_conservative_rasterization),
-    ("VK_EXT_cooperative_matrix_maintenance1", check_vk_ext_cooperative_matrix_maintenance1),
+    (
+        "VK_EXT_conservative_rasterization",
+        check_vk_ext_conservative_rasterization,
+    ),
+    (
+        "VK_EXT_cooperative_matrix_maintenance1",
+        check_vk_ext_cooperative_matrix_maintenance1,
+    ),
     ("VK_EXT_custom_border_color", check_vk_ext_custom_border_color),
     ("VK_EXT_custom_resolve", check_vk_ext_custom_resolve),
     ("VK_EXT_debug_marker", check_vk_ext_debug_marker),
@@ -3470,35 +3686,65 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_EXT_descriptor_buffer", check_vk_ext_descriptor_buffer),
     ("VK_EXT_descriptor_heap", check_vk_ext_descriptor_heap),
     ("VK_EXT_descriptor_indexing", check_vk_ext_descriptor_indexing),
-    ("VK_EXT_device_address_binding_report", check_vk_ext_device_address_binding_report),
+    (
+        "VK_EXT_device_address_binding_report",
+        check_vk_ext_device_address_binding_report,
+    ),
     ("VK_EXT_device_fault", check_vk_ext_device_fault),
-    ("VK_EXT_device_generated_commands", check_vk_ext_device_generated_commands),
+    (
+        "VK_EXT_device_generated_commands",
+        check_vk_ext_device_generated_commands,
+    ),
     ("VK_EXT_device_memory_report", check_vk_ext_device_memory_report),
     ("VK_EXT_discard_rectangles", check_vk_ext_discard_rectangles),
     ("VK_EXT_display_control", check_vk_ext_display_control),
-    ("VK_EXT_dynamic_rendering_unused_attachments", check_vk_ext_dynamic_rendering_unused_attachments),
+    (
+        "VK_EXT_dynamic_rendering_unused_attachments",
+        check_vk_ext_dynamic_rendering_unused_attachments,
+    ),
     ("VK_EXT_extended_dynamic_state", check_vk_ext_extended_dynamic_state),
     ("VK_EXT_extended_dynamic_state2", check_vk_ext_extended_dynamic_state2),
     ("VK_EXT_extended_dynamic_state3", check_vk_ext_extended_dynamic_state3),
-    ("VK_EXT_external_memory_acquire_unmodified", check_vk_ext_external_memory_acquire_unmodified),
+    (
+        "VK_EXT_external_memory_acquire_unmodified",
+        check_vk_ext_external_memory_acquire_unmodified,
+    ),
     ("VK_EXT_external_memory_dma_buf", check_vk_ext_external_memory_dma_buf),
     ("VK_EXT_external_memory_host", check_vk_ext_external_memory_host),
     ("VK_EXT_external_memory_metal", check_vk_ext_external_memory_metal),
     ("VK_EXT_fragment_density_map", check_vk_ext_fragment_density_map),
     ("VK_EXT_fragment_density_map2", check_vk_ext_fragment_density_map2),
-    ("VK_EXT_fragment_density_map_offset", check_vk_ext_fragment_density_map_offset),
-    ("VK_EXT_fragment_shader_interlock", check_vk_ext_fragment_shader_interlock),
+    (
+        "VK_EXT_fragment_density_map_offset",
+        check_vk_ext_fragment_density_map_offset,
+    ),
+    (
+        "VK_EXT_fragment_shader_interlock",
+        check_vk_ext_fragment_shader_interlock,
+    ),
     ("VK_EXT_frame_boundary", check_vk_ext_frame_boundary),
     ("VK_EXT_full_screen_exclusive", check_vk_ext_full_screen_exclusive),
     ("VK_EXT_global_priority_query", check_vk_ext_global_priority_query),
-    ("VK_EXT_graphics_pipeline_library", check_vk_ext_graphics_pipeline_library),
+    (
+        "VK_EXT_graphics_pipeline_library",
+        check_vk_ext_graphics_pipeline_library,
+    ),
     ("VK_EXT_hdr_metadata", check_vk_ext_hdr_metadata),
     ("VK_EXT_host_image_copy", check_vk_ext_host_image_copy),
     ("VK_EXT_host_query_reset", check_vk_ext_host_query_reset),
     ("VK_EXT_image_2d_view_of_3d", check_vk_ext_image_2d_view_of_3d),
-    ("VK_EXT_image_compression_control", check_vk_ext_image_compression_control),
-    ("VK_EXT_image_compression_control_swapchain", check_vk_ext_image_compression_control_swapchain),
-    ("VK_EXT_image_drm_format_modifier", check_vk_ext_image_drm_format_modifier),
+    (
+        "VK_EXT_image_compression_control",
+        check_vk_ext_image_compression_control,
+    ),
+    (
+        "VK_EXT_image_compression_control_swapchain",
+        check_vk_ext_image_compression_control_swapchain,
+    ),
+    (
+        "VK_EXT_image_drm_format_modifier",
+        check_vk_ext_image_drm_format_modifier,
+    ),
     ("VK_EXT_image_robustness", check_vk_ext_image_robustness),
     ("VK_EXT_image_sliced_view_of_3d", check_vk_ext_image_sliced_view_of_3d),
     ("VK_EXT_image_tiling_control", check_vk_ext_image_tiling_control),
@@ -3514,30 +3760,63 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_EXT_memory_priority", check_vk_ext_memory_priority),
     ("VK_EXT_mesh_shader", check_vk_ext_mesh_shader),
     ("VK_EXT_multi_draw", check_vk_ext_multi_draw),
-    ("VK_EXT_multisampled_render_to_single_sampled", check_vk_ext_multisampled_render_to_single_sampled),
-    ("VK_EXT_multisampled_render_to_swapchain", check_vk_ext_multisampled_render_to_swapchain),
+    (
+        "VK_EXT_multisampled_render_to_single_sampled",
+        check_vk_ext_multisampled_render_to_single_sampled,
+    ),
+    (
+        "VK_EXT_multisampled_render_to_swapchain",
+        check_vk_ext_multisampled_render_to_swapchain,
+    ),
     ("VK_EXT_mutable_descriptor_type", check_vk_ext_mutable_descriptor_type),
     ("VK_EXT_nested_command_buffer", check_vk_ext_nested_command_buffer),
     ("VK_EXT_non_seamless_cube_map", check_vk_ext_non_seamless_cube_map),
     ("VK_EXT_opacity_micromap", check_vk_ext_opacity_micromap),
-    ("VK_EXT_pageable_device_local_memory", check_vk_ext_pageable_device_local_memory),
+    (
+        "VK_EXT_pageable_device_local_memory",
+        check_vk_ext_pageable_device_local_memory,
+    ),
     ("VK_EXT_pci_bus_info", check_vk_ext_pci_bus_info),
     ("VK_EXT_physical_device_drm", check_vk_ext_physical_device_drm),
-    ("VK_EXT_pipeline_creation_cache_control", check_vk_ext_pipeline_creation_cache_control),
-    ("VK_EXT_pipeline_library_group_handles", check_vk_ext_pipeline_library_group_handles),
+    (
+        "VK_EXT_pipeline_creation_cache_control",
+        check_vk_ext_pipeline_creation_cache_control,
+    ),
+    (
+        "VK_EXT_pipeline_library_group_handles",
+        check_vk_ext_pipeline_library_group_handles,
+    ),
     ("VK_EXT_pipeline_properties", check_vk_ext_pipeline_properties),
-    ("VK_EXT_pipeline_protected_access", check_vk_ext_pipeline_protected_access),
+    (
+        "VK_EXT_pipeline_protected_access",
+        check_vk_ext_pipeline_protected_access,
+    ),
     ("VK_EXT_pipeline_robustness", check_vk_ext_pipeline_robustness),
-    ("VK_EXT_present_mode_fifo_latest_ready", check_vk_ext_present_mode_fifo_latest_ready),
+    (
+        "VK_EXT_present_mode_fifo_latest_ready",
+        check_vk_ext_present_mode_fifo_latest_ready,
+    ),
     ("VK_EXT_present_timing", check_vk_ext_present_timing),
     ("VK_EXT_primitive_restart_index", check_vk_ext_primitive_restart_index),
-    ("VK_EXT_primitive_topology_list_restart", check_vk_ext_primitive_topology_list_restart),
-    ("VK_EXT_primitives_generated_query", check_vk_ext_primitives_generated_query),
+    (
+        "VK_EXT_primitive_topology_list_restart",
+        check_vk_ext_primitive_topology_list_restart,
+    ),
+    (
+        "VK_EXT_primitives_generated_query",
+        check_vk_ext_primitives_generated_query,
+    ),
     ("VK_EXT_private_data", check_vk_ext_private_data),
     ("VK_EXT_provoking_vertex", check_vk_ext_provoking_vertex),
     ("VK_EXT_queue_family_foreign", check_vk_ext_queue_family_foreign),
-    ("VK_EXT_rasterization_order_attachment_access", check_vk_ext_rasterization_order_attachment_access),
-    ("VK_EXT_ray_tracing_invocation_reorder", check_vk_ext_ray_tracing_invocation_reorder),
+    (
+        "VK_EXT_rasterization_order_attachment_access",
+        check_vk_ext_rasterization_order_attachment_access,
+    ),
+    (
+        "VK_EXT_ray_tracing_invocation_reorder",
+        check_vk_ext_ray_tracing_invocation_reorder,
+    ),
     ("VK_EXT_rgba10x6_formats", check_vk_ext_rgba10x6_formats),
     ("VK_EXT_robustness2", check_vk_ext_robustness2),
     ("VK_EXT_sample_locations", check_vk_ext_sample_locations),
@@ -3546,50 +3825,95 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_EXT_shader_64bit_indexing", check_vk_ext_shader_64bit_indexing),
     ("VK_EXT_shader_atomic_float", check_vk_ext_shader_atomic_float),
     ("VK_EXT_shader_atomic_float2", check_vk_ext_shader_atomic_float2),
-    ("VK_EXT_shader_demote_to_helper_invocation", check_vk_ext_shader_demote_to_helper_invocation),
+    (
+        "VK_EXT_shader_demote_to_helper_invocation",
+        check_vk_ext_shader_demote_to_helper_invocation,
+    ),
     ("VK_EXT_shader_float8", check_vk_ext_shader_float8),
-    ("VK_EXT_shader_image_atomic_int64", check_vk_ext_shader_image_atomic_int64),
+    (
+        "VK_EXT_shader_image_atomic_int64",
+        check_vk_ext_shader_image_atomic_int64,
+    ),
     ("VK_EXT_shader_long_vector", check_vk_ext_shader_long_vector),
     ("VK_EXT_shader_module_identifier", check_vk_ext_shader_module_identifier),
     ("VK_EXT_shader_object", check_vk_ext_shader_object),
-    ("VK_EXT_shader_ocp_microscaling_types", check_vk_ext_shader_ocp_microscaling_types),
-    ("VK_EXT_shader_replicated_composites", check_vk_ext_shader_replicated_composites),
+    (
+        "VK_EXT_shader_ocp_microscaling_types",
+        check_vk_ext_shader_ocp_microscaling_types,
+    ),
+    (
+        "VK_EXT_shader_replicated_composites",
+        check_vk_ext_shader_replicated_composites,
+    ),
     ("VK_EXT_shader_split_barrier", check_vk_ext_shader_split_barrier),
-    ("VK_EXT_shader_subgroup_partitioned", check_vk_ext_shader_subgroup_partitioned),
+    (
+        "VK_EXT_shader_subgroup_partitioned",
+        check_vk_ext_shader_subgroup_partitioned,
+    ),
     ("VK_EXT_shader_tile_image", check_vk_ext_shader_tile_image),
-    ("VK_EXT_shader_uniform_buffer_unsized_array", check_vk_ext_shader_uniform_buffer_unsized_array),
+    (
+        "VK_EXT_shader_uniform_buffer_unsized_array",
+        check_vk_ext_shader_uniform_buffer_unsized_array,
+    ),
     ("VK_EXT_subgroup_size_control", check_vk_ext_subgroup_size_control),
     ("VK_EXT_subpass_merge_feedback", check_vk_ext_subpass_merge_feedback),
     ("VK_EXT_swapchain_maintenance1", check_vk_ext_swapchain_maintenance1),
     ("VK_EXT_texel_buffer_alignment", check_vk_ext_texel_buffer_alignment),
-    ("VK_EXT_texture_compression_astc_3d", check_vk_ext_texture_compression_astc_3d),
-    ("VK_EXT_texture_compression_astc_hdr", check_vk_ext_texture_compression_astc_hdr),
+    (
+        "VK_EXT_texture_compression_astc_3d",
+        check_vk_ext_texture_compression_astc_3d,
+    ),
+    (
+        "VK_EXT_texture_compression_astc_hdr",
+        check_vk_ext_texture_compression_astc_hdr,
+    ),
     ("VK_EXT_transform_feedback", check_vk_ext_transform_feedback),
     ("VK_EXT_vertex_attribute_divisor", check_vk_ext_vertex_attribute_divisor),
-    ("VK_EXT_vertex_attribute_robustness", check_vk_ext_vertex_attribute_robustness),
-    ("VK_EXT_vertex_input_dynamic_state", check_vk_ext_vertex_input_dynamic_state),
+    (
+        "VK_EXT_vertex_attribute_robustness",
+        check_vk_ext_vertex_attribute_robustness,
+    ),
+    (
+        "VK_EXT_vertex_input_dynamic_state",
+        check_vk_ext_vertex_input_dynamic_state,
+    ),
     ("VK_EXT_ycbcr_2plane_444_formats", check_vk_ext_ycbcr_2plane_444_formats),
     ("VK_EXT_ycbcr_image_arrays", check_vk_ext_ycbcr_image_arrays),
-    ("VK_EXT_zero_initialize_device_memory", check_vk_ext_zero_initialize_device_memory),
+    (
+        "VK_EXT_zero_initialize_device_memory",
+        check_vk_ext_zero_initialize_device_memory,
+    ),
     ("VK_FUCHSIA_buffer_collection", check_vk_fuchsia_buffer_collection),
     ("VK_FUCHSIA_external_memory", check_vk_fuchsia_external_memory),
     ("VK_FUCHSIA_external_semaphore", check_vk_fuchsia_external_semaphore),
     ("VK_GGP_frame_token", check_vk_ggp_frame_token),
     ("VK_GOOGLE_display_timing", check_vk_google_display_timing),
-    ("VK_HUAWEI_cluster_culling_shader", check_vk_huawei_cluster_culling_shader),
+    (
+        "VK_HUAWEI_cluster_culling_shader",
+        check_vk_huawei_cluster_culling_shader,
+    ),
     ("VK_HUAWEI_hdr_vivid", check_vk_huawei_hdr_vivid),
     ("VK_HUAWEI_invocation_mask", check_vk_huawei_invocation_mask),
     ("VK_HUAWEI_subpass_shading", check_vk_huawei_subpass_shading),
     ("VK_IMG_filter_linear_2d", check_vk_img_filter_linear_2d),
-    ("VK_IMG_relaxed_line_rasterization", check_vk_img_relaxed_line_rasterization),
+    (
+        "VK_IMG_relaxed_line_rasterization",
+        check_vk_img_relaxed_line_rasterization,
+    ),
     ("VK_INTEL_device_info", check_vk_intel_device_info),
-    ("VK_INTEL_shader_integer_functions2", check_vk_intel_shader_integer_functions2),
+    (
+        "VK_INTEL_shader_integer_functions2",
+        check_vk_intel_shader_integer_functions2,
+    ),
     ("VK_KHR_16bit_storage", check_vk_khr_16bit_storage),
     ("VK_KHR_8bit_storage", check_vk_khr_8bit_storage),
     ("VK_KHR_acceleration_structure", check_vk_khr_acceleration_structure),
     ("VK_KHR_buffer_device_address", check_vk_khr_buffer_device_address),
     ("VK_KHR_calibrated_timestamps", check_vk_khr_calibrated_timestamps),
-    ("VK_KHR_compute_shader_derivatives", check_vk_khr_compute_shader_derivatives),
+    (
+        "VK_KHR_compute_shader_derivatives",
+        check_vk_khr_compute_shader_derivatives,
+    ),
     ("VK_KHR_cooperative_matrix", check_vk_khr_cooperative_matrix),
     ("VK_KHR_copy_commands2", check_vk_khr_copy_commands2),
     ("VK_KHR_copy_memory_indirect", check_vk_khr_copy_memory_indirect),
@@ -3603,7 +3927,10 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_KHR_display_swapchain", check_vk_khr_display_swapchain),
     ("VK_KHR_driver_properties", check_vk_khr_driver_properties),
     ("VK_KHR_dynamic_rendering", check_vk_khr_dynamic_rendering),
-    ("VK_KHR_dynamic_rendering_local_read", check_vk_khr_dynamic_rendering_local_read),
+    (
+        "VK_KHR_dynamic_rendering_local_read",
+        check_vk_khr_dynamic_rendering_local_read,
+    ),
     ("VK_KHR_extended_flags", check_vk_khr_extended_flags),
     ("VK_KHR_external_fence", check_vk_khr_external_fence),
     ("VK_KHR_external_fence_fd", check_vk_khr_external_fence_fd),
@@ -3615,13 +3942,19 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_KHR_external_semaphore_fd", check_vk_khr_external_semaphore_fd),
     ("VK_KHR_external_semaphore_win32", check_vk_khr_external_semaphore_win32),
     ("VK_KHR_format_feature_flags2", check_vk_khr_format_feature_flags2),
-    ("VK_KHR_fragment_shader_barycentric", check_vk_khr_fragment_shader_barycentric),
+    (
+        "VK_KHR_fragment_shader_barycentric",
+        check_vk_khr_fragment_shader_barycentric,
+    ),
     ("VK_KHR_fragment_shading_rate", check_vk_khr_fragment_shading_rate),
     ("VK_KHR_global_priority", check_vk_khr_global_priority),
     ("VK_KHR_imageless_framebuffer", check_vk_khr_imageless_framebuffer),
     ("VK_KHR_incremental_present", check_vk_khr_incremental_present),
     ("VK_KHR_index_type_uint8", check_vk_khr_index_type_uint8),
-    ("VK_KHR_internally_synchronized_queues", check_vk_khr_internally_synchronized_queues),
+    (
+        "VK_KHR_internally_synchronized_queues",
+        check_vk_khr_internally_synchronized_queues,
+    ),
     ("VK_KHR_line_rasterization", check_vk_khr_line_rasterization),
     ("VK_KHR_maintenance10", check_vk_khr_maintenance10),
     ("VK_KHR_maintenance11", check_vk_khr_maintenance11),
@@ -3636,22 +3969,37 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_KHR_opacity_micromap", check_vk_khr_opacity_micromap),
     ("VK_KHR_performance_query", check_vk_khr_performance_query),
     ("VK_KHR_pipeline_binary", check_vk_khr_pipeline_binary),
-    ("VK_KHR_pipeline_executable_properties", check_vk_khr_pipeline_executable_properties),
-    ("VK_KHR_pipeline_library_group_handles", check_vk_khr_pipeline_library_group_handles),
+    (
+        "VK_KHR_pipeline_executable_properties",
+        check_vk_khr_pipeline_executable_properties,
+    ),
+    (
+        "VK_KHR_pipeline_library_group_handles",
+        check_vk_khr_pipeline_library_group_handles,
+    ),
     ("VK_KHR_portability_subset", check_vk_khr_portability_subset),
     ("VK_KHR_present_id", check_vk_khr_present_id),
     ("VK_KHR_present_id2", check_vk_khr_present_id2),
-    ("VK_KHR_present_mode_fifo_latest_ready", check_vk_khr_present_mode_fifo_latest_ready),
+    (
+        "VK_KHR_present_mode_fifo_latest_ready",
+        check_vk_khr_present_mode_fifo_latest_ready,
+    ),
     ("VK_KHR_present_wait", check_vk_khr_present_wait),
     ("VK_KHR_present_wait2", check_vk_khr_present_wait2),
     ("VK_KHR_push_descriptor", check_vk_khr_push_descriptor),
     ("VK_KHR_ray_query", check_vk_khr_ray_query),
     ("VK_KHR_ray_tracing_maintenance1", check_vk_khr_ray_tracing_maintenance1),
     ("VK_KHR_ray_tracing_pipeline", check_vk_khr_ray_tracing_pipeline),
-    ("VK_KHR_ray_tracing_position_fetch", check_vk_khr_ray_tracing_position_fetch),
+    (
+        "VK_KHR_ray_tracing_position_fetch",
+        check_vk_khr_ray_tracing_position_fetch,
+    ),
     ("VK_KHR_robustness2", check_vk_khr_robustness2),
     ("VK_KHR_sampler_ycbcr_conversion", check_vk_khr_sampler_ycbcr_conversion),
-    ("VK_KHR_separate_depth_stencil_layouts", check_vk_khr_separate_depth_stencil_layouts),
+    (
+        "VK_KHR_separate_depth_stencil_layouts",
+        check_vk_khr_separate_depth_stencil_layouts,
+    ),
     ("VK_KHR_shader_abort", check_vk_khr_shader_abort),
     ("VK_KHR_shader_atomic_int64", check_vk_khr_shader_atomic_int64),
     ("VK_KHR_shader_bfloat16", check_vk_khr_shader_bfloat16),
@@ -3662,14 +4010,32 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_KHR_shader_float_controls", check_vk_khr_shader_float_controls),
     ("VK_KHR_shader_float_controls2", check_vk_khr_shader_float_controls2),
     ("VK_KHR_shader_fma", check_vk_khr_shader_fma),
-    ("VK_KHR_shader_integer_dot_product", check_vk_khr_shader_integer_dot_product),
-    ("VK_KHR_shader_maximal_reconvergence", check_vk_khr_shader_maximal_reconvergence),
+    (
+        "VK_KHR_shader_integer_dot_product",
+        check_vk_khr_shader_integer_dot_product,
+    ),
+    (
+        "VK_KHR_shader_maximal_reconvergence",
+        check_vk_khr_shader_maximal_reconvergence,
+    ),
     ("VK_KHR_shader_quad_control", check_vk_khr_shader_quad_control),
-    ("VK_KHR_shader_relaxed_extended_instruction", check_vk_khr_shader_relaxed_extended_instruction),
-    ("VK_KHR_shader_subgroup_extended_types", check_vk_khr_shader_subgroup_extended_types),
+    (
+        "VK_KHR_shader_relaxed_extended_instruction",
+        check_vk_khr_shader_relaxed_extended_instruction,
+    ),
+    (
+        "VK_KHR_shader_subgroup_extended_types",
+        check_vk_khr_shader_subgroup_extended_types,
+    ),
     ("VK_KHR_shader_subgroup_rotate", check_vk_khr_shader_subgroup_rotate),
-    ("VK_KHR_shader_subgroup_uniform_control_flow", check_vk_khr_shader_subgroup_uniform_control_flow),
-    ("VK_KHR_shader_terminate_invocation", check_vk_khr_shader_terminate_invocation),
+    (
+        "VK_KHR_shader_subgroup_uniform_control_flow",
+        check_vk_khr_shader_subgroup_uniform_control_flow,
+    ),
+    (
+        "VK_KHR_shader_terminate_invocation",
+        check_vk_khr_shader_terminate_invocation,
+    ),
     ("VK_KHR_shader_untyped_pointers", check_vk_khr_shader_untyped_pointers),
     ("VK_KHR_shared_presentable_image", check_vk_khr_shared_presentable_image),
     ("VK_KHR_spirv_1_4", check_vk_khr_spirv_1_4),
@@ -3679,7 +4045,10 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_KHR_synchronization2", check_vk_khr_synchronization2),
     ("VK_KHR_timeline_semaphore", check_vk_khr_timeline_semaphore),
     ("VK_KHR_unified_image_layouts", check_vk_khr_unified_image_layouts),
-    ("VK_KHR_uniform_buffer_standard_layout", check_vk_khr_uniform_buffer_standard_layout),
+    (
+        "VK_KHR_uniform_buffer_standard_layout",
+        check_vk_khr_uniform_buffer_standard_layout,
+    ),
     ("VK_KHR_variable_pointers", check_vk_khr_variable_pointers),
     ("VK_KHR_vertex_attribute_divisor", check_vk_khr_vertex_attribute_divisor),
     ("VK_KHR_video_decode_av1", check_vk_khr_video_decode_av1),
@@ -3691,96 +4060,207 @@ pub const DEVICE_EXTENSION_DEPENDENCIES: &[(&str, IsSupportedFun)] = &[
     ("VK_KHR_video_encode_feedback2", check_vk_khr_video_encode_feedback2),
     ("VK_KHR_video_encode_h264", check_vk_khr_video_encode_h264),
     ("VK_KHR_video_encode_h265", check_vk_khr_video_encode_h265),
-    ("VK_KHR_video_encode_intra_refresh", check_vk_khr_video_encode_intra_refresh),
-    ("VK_KHR_video_encode_quantization_map", check_vk_khr_video_encode_quantization_map),
+    (
+        "VK_KHR_video_encode_intra_refresh",
+        check_vk_khr_video_encode_intra_refresh,
+    ),
+    (
+        "VK_KHR_video_encode_quantization_map",
+        check_vk_khr_video_encode_quantization_map,
+    ),
     ("VK_KHR_video_encode_queue", check_vk_khr_video_encode_queue),
     ("VK_KHR_video_maintenance1", check_vk_khr_video_maintenance1),
     ("VK_KHR_video_maintenance2", check_vk_khr_video_maintenance2),
     ("VK_KHR_video_queue", check_vk_khr_video_queue),
     ("VK_KHR_vulkan_memory_model", check_vk_khr_vulkan_memory_model),
     ("VK_KHR_win32_keyed_mutex", check_vk_khr_win32_keyed_mutex),
-    ("VK_KHR_workgroup_memory_explicit_layout", check_vk_khr_workgroup_memory_explicit_layout),
-    ("VK_KHR_zero_initialize_workgroup_memory", check_vk_khr_zero_initialize_workgroup_memory),
+    (
+        "VK_KHR_workgroup_memory_explicit_layout",
+        check_vk_khr_workgroup_memory_explicit_layout,
+    ),
+    (
+        "VK_KHR_zero_initialize_workgroup_memory",
+        check_vk_khr_zero_initialize_workgroup_memory,
+    ),
     ("VK_MESA_image_alignment_control", check_vk_mesa_image_alignment_control),
     ("VK_MSFT_layered_driver", check_vk_msft_layered_driver),
-    ("VK_NVX_multiview_per_view_attributes", check_vk_nvx_multiview_per_view_attributes),
+    (
+        "VK_NVX_multiview_per_view_attributes",
+        check_vk_nvx_multiview_per_view_attributes,
+    ),
     ("VK_NV_acquire_winrt_display", check_vk_nv_acquire_winrt_display),
-    ("VK_NV_cluster_acceleration_structure", check_vk_nv_cluster_acceleration_structure),
-    ("VK_NV_command_buffer_inheritance", check_vk_nv_command_buffer_inheritance),
-    ("VK_NV_compute_occupancy_priority", check_vk_nv_compute_occupancy_priority),
-    ("VK_NV_compute_shader_derivatives", check_vk_nv_compute_shader_derivatives),
+    (
+        "VK_NV_cluster_acceleration_structure",
+        check_vk_nv_cluster_acceleration_structure,
+    ),
+    (
+        "VK_NV_command_buffer_inheritance",
+        check_vk_nv_command_buffer_inheritance,
+    ),
+    (
+        "VK_NV_compute_occupancy_priority",
+        check_vk_nv_compute_occupancy_priority,
+    ),
+    (
+        "VK_NV_compute_shader_derivatives",
+        check_vk_nv_compute_shader_derivatives,
+    ),
     ("VK_NV_cooperative_matrix", check_vk_nv_cooperative_matrix),
     ("VK_NV_cooperative_matrix2", check_vk_nv_cooperative_matrix2),
-    ("VK_NV_cooperative_matrix_decode_vector", check_vk_nv_cooperative_matrix_decode_vector),
+    (
+        "VK_NV_cooperative_matrix_decode_vector",
+        check_vk_nv_cooperative_matrix_decode_vector,
+    ),
     ("VK_NV_cooperative_vector", check_vk_nv_cooperative_vector),
     ("VK_NV_copy_memory_indirect", check_vk_nv_copy_memory_indirect),
     ("VK_NV_corner_sampled_image", check_vk_nv_corner_sampled_image),
     ("VK_NV_coverage_reduction_mode", check_vk_nv_coverage_reduction_mode),
     ("VK_NV_cuda_kernel_launch", check_vk_nv_cuda_kernel_launch),
-    ("VK_NV_dedicated_allocation_image_aliasing", check_vk_nv_dedicated_allocation_image_aliasing),
-    ("VK_NV_descriptor_pool_overallocation", check_vk_nv_descriptor_pool_overallocation),
-    ("VK_NV_device_diagnostic_checkpoints", check_vk_nv_device_diagnostic_checkpoints),
+    (
+        "VK_NV_dedicated_allocation_image_aliasing",
+        check_vk_nv_dedicated_allocation_image_aliasing,
+    ),
+    (
+        "VK_NV_descriptor_pool_overallocation",
+        check_vk_nv_descriptor_pool_overallocation,
+    ),
+    (
+        "VK_NV_device_diagnostic_checkpoints",
+        check_vk_nv_device_diagnostic_checkpoints,
+    ),
     ("VK_NV_device_diagnostics_config", check_vk_nv_device_diagnostics_config),
     ("VK_NV_device_generated_commands", check_vk_nv_device_generated_commands),
-    ("VK_NV_device_generated_commands_compute", check_vk_nv_device_generated_commands_compute),
+    (
+        "VK_NV_device_generated_commands_compute",
+        check_vk_nv_device_generated_commands_compute,
+    ),
     ("VK_NV_displacement_micromap", check_vk_nv_displacement_micromap),
-    ("VK_NV_extended_sparse_address_space", check_vk_nv_extended_sparse_address_space),
+    (
+        "VK_NV_extended_sparse_address_space",
+        check_vk_nv_extended_sparse_address_space,
+    ),
     ("VK_NV_external_memory", check_vk_nv_external_memory),
     ("VK_NV_external_memory_rdma", check_vk_nv_external_memory_rdma),
     ("VK_NV_external_memory_win32", check_vk_nv_external_memory_win32),
-    ("VK_NV_fragment_shader_barycentric", check_vk_nv_fragment_shader_barycentric),
-    ("VK_NV_fragment_shading_rate_enums", check_vk_nv_fragment_shading_rate_enums),
-    ("VK_NV_inherited_viewport_scissor", check_vk_nv_inherited_viewport_scissor),
+    (
+        "VK_NV_fragment_shader_barycentric",
+        check_vk_nv_fragment_shader_barycentric,
+    ),
+    (
+        "VK_NV_fragment_shading_rate_enums",
+        check_vk_nv_fragment_shading_rate_enums,
+    ),
+    (
+        "VK_NV_inherited_viewport_scissor",
+        check_vk_nv_inherited_viewport_scissor,
+    ),
     ("VK_NV_linear_color_attachment", check_vk_nv_linear_color_attachment),
     ("VK_NV_low_latency2", check_vk_nv_low_latency2),
     ("VK_NV_memory_decompression", check_vk_nv_memory_decompression),
     ("VK_NV_mesh_shader", check_vk_nv_mesh_shader),
     ("VK_NV_optical_flow", check_vk_nv_optical_flow),
-    ("VK_NV_partitioned_acceleration_structure", check_vk_nv_partitioned_acceleration_structure),
+    (
+        "VK_NV_partitioned_acceleration_structure",
+        check_vk_nv_partitioned_acceleration_structure,
+    ),
     ("VK_NV_per_stage_descriptor_set", check_vk_nv_per_stage_descriptor_set),
     ("VK_NV_present_barrier", check_vk_nv_present_barrier),
     ("VK_NV_present_metering", check_vk_nv_present_metering),
     ("VK_NV_private_data_base_handle", check_vk_nv_private_data_base_handle),
     ("VK_NV_raw_access_chains", check_vk_nv_raw_access_chains),
     ("VK_NV_ray_tracing", check_vk_nv_ray_tracing),
-    ("VK_NV_ray_tracing_invocation_reorder", check_vk_nv_ray_tracing_invocation_reorder),
-    ("VK_NV_ray_tracing_linear_swept_spheres", check_vk_nv_ray_tracing_linear_swept_spheres),
+    (
+        "VK_NV_ray_tracing_invocation_reorder",
+        check_vk_nv_ray_tracing_invocation_reorder,
+    ),
+    (
+        "VK_NV_ray_tracing_linear_swept_spheres",
+        check_vk_nv_ray_tracing_linear_swept_spheres,
+    ),
     ("VK_NV_ray_tracing_motion_blur", check_vk_nv_ray_tracing_motion_blur),
     ("VK_NV_ray_tracing_validation", check_vk_nv_ray_tracing_validation),
-    ("VK_NV_representative_fragment_test", check_vk_nv_representative_fragment_test),
+    (
+        "VK_NV_representative_fragment_test",
+        check_vk_nv_representative_fragment_test,
+    ),
     ("VK_NV_scissor_exclusive", check_vk_nv_scissor_exclusive),
-    ("VK_NV_shader_atomic_float16_vector", check_vk_nv_shader_atomic_float16_vector),
+    (
+        "VK_NV_shader_atomic_float16_vector",
+        check_vk_nv_shader_atomic_float16_vector,
+    ),
     ("VK_NV_shader_image_footprint", check_vk_nv_shader_image_footprint),
     ("VK_NV_shader_sm_builtins", check_vk_nv_shader_sm_builtins),
-    ("VK_NV_shader_subgroup_partitioned", check_vk_nv_shader_subgroup_partitioned),
+    (
+        "VK_NV_shader_subgroup_partitioned",
+        check_vk_nv_shader_subgroup_partitioned,
+    ),
     ("VK_NV_shading_rate_image", check_vk_nv_shading_rate_image),
     ("VK_NV_win32_keyed_mutex", check_vk_nv_win32_keyed_mutex),
     ("VK_OHOS_external_memory", check_vk_ohos_external_memory),
-    ("VK_QCOM_cooperative_matrix_conversion", check_vk_qcom_cooperative_matrix_conversion),
+    (
+        "VK_QCOM_cooperative_matrix_conversion",
+        check_vk_qcom_cooperative_matrix_conversion,
+    ),
     ("VK_QCOM_data_graph_model", check_vk_qcom_data_graph_model),
     ("VK_QCOM_elapsed_timer_query", check_vk_qcom_elapsed_timer_query),
     ("VK_QCOM_filter_cubic_clamp", check_vk_qcom_filter_cubic_clamp),
     ("VK_QCOM_filter_cubic_weights", check_vk_qcom_filter_cubic_weights),
-    ("VK_QCOM_fragment_density_map_offset", check_vk_qcom_fragment_density_map_offset),
+    (
+        "VK_QCOM_fragment_density_map_offset",
+        check_vk_qcom_fragment_density_map_offset,
+    ),
     ("VK_QCOM_image_processing", check_vk_qcom_image_processing),
     ("VK_QCOM_image_processing2", check_vk_qcom_image_processing2),
     ("VK_QCOM_image_processing3", check_vk_qcom_image_processing3),
-    ("VK_QCOM_multiview_per_view_render_areas", check_vk_qcom_multiview_per_view_render_areas),
-    ("VK_QCOM_multiview_per_view_viewports", check_vk_qcom_multiview_per_view_viewports),
+    (
+        "VK_QCOM_multiview_per_view_render_areas",
+        check_vk_qcom_multiview_per_view_render_areas,
+    ),
+    (
+        "VK_QCOM_multiview_per_view_viewports",
+        check_vk_qcom_multiview_per_view_viewports,
+    ),
     ("VK_QCOM_queue_perf_hint", check_vk_qcom_queue_perf_hint),
     ("VK_QCOM_rotated_copy_commands", check_vk_qcom_rotated_copy_commands),
-    ("VK_QCOM_shader_multiple_wait_queues", check_vk_qcom_shader_multiple_wait_queues),
+    (
+        "VK_QCOM_shader_multiple_wait_queues",
+        check_vk_qcom_shader_multiple_wait_queues,
+    ),
     ("VK_QCOM_tile_memory_heap", check_vk_qcom_tile_memory_heap),
     ("VK_QCOM_tile_properties", check_vk_qcom_tile_properties),
     ("VK_QCOM_tile_shading", check_vk_qcom_tile_shading),
     ("VK_QCOM_ycbcr_degamma", check_vk_qcom_ycbcr_degamma),
-    ("VK_QNX_external_memory_screen_buffer", check_vk_qnx_external_memory_screen_buffer),
+    (
+        "VK_QNX_external_memory_screen_buffer",
+        check_vk_qnx_external_memory_screen_buffer,
+    ),
     ("VK_SEC_amigo_profiling", check_vk_sec_amigo_profiling),
-    ("VK_SEC_pipeline_cache_incremental_mode", check_vk_sec_pipeline_cache_incremental_mode),
-    ("VK_VALVE_buffer_device_address_allocation_alignment", check_vk_valve_buffer_device_address_allocation_alignment),
-    ("VK_VALVE_descriptor_set_host_mapping", check_vk_valve_descriptor_set_host_mapping),
-    ("VK_VALVE_fragment_density_map_layered", check_vk_valve_fragment_density_map_layered),
-    ("VK_VALVE_mutable_descriptor_type", check_vk_valve_mutable_descriptor_type),
-    ("VK_VALVE_shader_mixed_float_dot_product", check_vk_valve_shader_mixed_float_dot_product),
-    ("VK_VALVE_video_encode_rgb_conversion", check_vk_valve_video_encode_rgb_conversion),
+    (
+        "VK_SEC_pipeline_cache_incremental_mode",
+        check_vk_sec_pipeline_cache_incremental_mode,
+    ),
+    (
+        "VK_VALVE_buffer_device_address_allocation_alignment",
+        check_vk_valve_buffer_device_address_allocation_alignment,
+    ),
+    (
+        "VK_VALVE_descriptor_set_host_mapping",
+        check_vk_valve_descriptor_set_host_mapping,
+    ),
+    (
+        "VK_VALVE_fragment_density_map_layered",
+        check_vk_valve_fragment_density_map_layered,
+    ),
+    (
+        "VK_VALVE_mutable_descriptor_type",
+        check_vk_valve_mutable_descriptor_type,
+    ),
+    (
+        "VK_VALVE_shader_mixed_float_dot_product",
+        check_vk_valve_shader_mixed_float_dot_product,
+    ),
+    (
+        "VK_VALVE_video_encode_rgb_conversion",
+        check_vk_valve_video_encode_rgb_conversion,
+    ),
 ];

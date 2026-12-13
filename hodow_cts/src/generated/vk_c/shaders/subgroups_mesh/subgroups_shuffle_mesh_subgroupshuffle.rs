@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_shuffle_mesh_subgroupshuffle.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_shuffle_mesh_subgroupshuffle.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_shuffle_mesh_subgroupshuffle.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 843);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,11 +26,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 1343),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 1343),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_int8_t_requiredsubgroupsize_mesh",
@@ -87,11 +92,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC2_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC2_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 2856, 1343),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 2856, 1343),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i8vec2_requiredsubgroupsize_mesh",
@@ -151,11 +157,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC3_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC3_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 5470, 1343),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 5470, 1343),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i8vec3_requiredsubgroupsize_mesh",
@@ -215,11 +222,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC4_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC4_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 8084, 1343),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 8084, 1343),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i8vec4_requiredsubgroupsize_mesh",
@@ -279,11 +287,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT8_T_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT8_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 10698, 1404),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 10698, 1404),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int8_t_requiredsubgroupsize_mesh",
@@ -343,11 +352,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT8_T_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 13434, 1345),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 13434, 1345),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_uint8_t_requiredsubgroupsize_mesh",
@@ -407,11 +417,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC2_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC2_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 16052, 1343),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 16052, 1343),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u8vec2_requiredsubgroupsize_mesh",
@@ -471,11 +482,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC3_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC3_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 18666, 1343),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 18666, 1343),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u8vec3_requiredsubgroupsize_mesh",
@@ -535,11 +547,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC4_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC4_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 21280, 1343),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 21280, 1343),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u8vec4_requiredsubgroupsize_mesh",
@@ -599,17 +612,21 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 23894, 1406),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 23894, 1406),
+    }];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint8_t_requiredsubgroupsize_mesh",
-    spec: "feature=shuffle;type=u8;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint8_t_requiredsubgroupsize_mesh",
+        spec: "feature=shuffle;type=u8;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 16240, 858);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_TASK: [ProgramBinary; 2] = [
@@ -644,11 +661,14 @@ static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint8_t_requiredsubgroupsize_task",
-    spec: "feature=shuffle;type=u8;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint8_t_requiredsubgroupsize_task",
+        spec: "feature=shuffle;type=u8;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 17098, 836);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -663,11 +683,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 26634, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 26634, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_int16_t_requiredsubgroupsize_mesh",
@@ -727,11 +748,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC2_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC2_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 29254, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 29254, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i16vec2_requiredsubgroupsize_mesh",
@@ -791,11 +813,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC3_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC3_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 31874, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 31874, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i16vec3_requiredsubgroupsize_mesh",
@@ -855,11 +878,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC4_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC4_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 34494, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 34494, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i16vec4_requiredsubgroupsize_mesh",
@@ -919,17 +943,21 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 37114, 1407),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 37114, 1407),
+    }];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int16_t_requiredsubgroupsize_mesh",
-    spec: "feature=shuffle;type=i16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int16_t_requiredsubgroupsize_mesh",
+        spec: "feature=shuffle;type=i16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 24676, 851);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_TASK: [ProgramBinary; 2] = [
@@ -964,11 +992,14 @@ static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int16_t_requiredsubgroupsize_task",
-    spec: "feature=shuffle;type=i16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int16_t_requiredsubgroupsize_task",
+        spec: "feature=shuffle;type=i16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 25527, 836);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -983,11 +1014,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_MESH: SubgroupMeshCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 39856, 1348),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 39856, 1348),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_uint16_t_requiredsubgroupsize_mesh",
@@ -1047,11 +1079,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC2_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC2_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 42480, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 42480, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u16vec2_requiredsubgroupsize_mesh",
@@ -1111,11 +1144,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC3_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC3_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 45100, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 45100, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u16vec3_requiredsubgroupsize_mesh",
@@ -1175,11 +1209,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC4_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC4_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 47720, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 47720, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u16vec4_requiredsubgroupsize_mesh",
@@ -1239,17 +1274,21 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 50340, 1409),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 50340, 1409),
+    }];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint16_t_requiredsubgroupsize_mesh",
-    spec: "feature=shuffle;type=u16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint16_t_requiredsubgroupsize_mesh",
+        spec: "feature=shuffle;type=u16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 33105, 851);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_TASK: [ProgramBinary; 2] = [
@@ -1284,11 +1323,14 @@ static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint16_t_requiredsubgroupsize_task",
-    spec: "feature=shuffle;type=u16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint16_t_requiredsubgroupsize_task",
+        spec: "feature=shuffle;type=u16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 33956, 803);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1559,11 +1601,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT_MESH: SubgroupMeshCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 63014, 1335),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 63014, 1335),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int_requiredsubgroupsize_mesh",
@@ -1879,11 +1922,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT_MESH: SubgroupMeshCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 75544, 1337),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 75544, 1337),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint_requiredsubgroupsize_mesh",
@@ -1943,11 +1987,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT64_T_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 78146, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 78146, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_int64_t_requiredsubgroupsize_mesh",
@@ -2007,11 +2052,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC2_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC2_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 80766, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 80766, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i64vec2_requiredsubgroupsize_mesh",
@@ -2071,11 +2117,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC3_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC3_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 83386, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 83386, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i64vec3_requiredsubgroupsize_mesh",
@@ -2135,11 +2182,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC4_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC4_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 86006, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 86006, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_i64vec4_requiredsubgroupsize_mesh",
@@ -2199,17 +2247,21 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 88626, 1407),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 88626, 1407),
+    }];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int64_t_requiredsubgroupsize_mesh",
-    spec: "feature=shuffle;type=i64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int64_t_requiredsubgroupsize_mesh",
+        spec: "feature=shuffle;type=i64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 57666, 849);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_TASK: [ProgramBinary; 2] = [
@@ -2244,11 +2296,14 @@ static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int64_t_requiredsubgroupsize_task",
-    spec: "feature=shuffle;type=i64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_int64_t_requiredsubgroupsize_task",
+        spec: "feature=shuffle;type=i64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 58515, 834);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2263,11 +2318,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_MESH: SubgroupMeshCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 91368, 1348),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 91368, 1348),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_uint64_t_requiredsubgroupsize_mesh",
@@ -2327,11 +2383,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC2_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC2_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 93992, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 93992, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u64vec2_requiredsubgroupsize_mesh",
@@ -2391,11 +2448,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC3_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC3_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 96612, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 96612, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u64vec3_requiredsubgroupsize_mesh",
@@ -2455,11 +2513,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC4_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC4_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 99232, 1346),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 99232, 1346),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_u64vec4_requiredsubgroupsize_mesh",
@@ -2519,17 +2578,21 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 101852, 1409),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 101852, 1409),
+    }];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint64_t_requiredsubgroupsize_mesh",
-    spec: "feature=shuffle;type=u64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint64_t_requiredsubgroupsize_mesh",
+        spec: "feature=shuffle;type=u64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 66075, 849);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_TASK: [ProgramBinary; 2] = [
@@ -2564,11 +2627,14 @@ static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint64_t_requiredsubgroupsize_task",
-    spec: "feature=shuffle;type=u64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_uint64_t_requiredsubgroupsize_task",
+        spec: "feature=shuffle;type=u64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 66924, 836);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2583,11 +2649,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_MESH: SubgroupMeshCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 104598, 1352),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 104598, 1352),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_float16_t_requiredsubgroupsize_mesh",
@@ -2647,11 +2714,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC2_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC2_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 107230, 1348),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 107230, 1348),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_f16vec2_requiredsubgroupsize_mesh",
@@ -2711,11 +2779,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC3_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC3_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 109854, 1348),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 109854, 1348),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_f16vec3_requiredsubgroupsize_mesh",
@@ -2775,11 +2844,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC4_MESH: SubgroupMeshCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC4_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 112478, 1348),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 112478, 1348),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_F16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_f16vec4_requiredsubgroupsize_mesh",
@@ -2839,17 +2909,21 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 115102, 1413),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 115102, 1413),
+    }];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_float16_t_requiredsubgroupsize_mesh",
-    spec: "feature=shuffle;type=f16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_float16_t_requiredsubgroupsize_mesh",
+        spec: "feature=shuffle;type=f16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 74502, 851);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_TASK: [ProgramBinary; 2] = [
@@ -2884,11 +2958,14 @@ static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_float16_t_requiredsubgroupsize_task",
-    spec: "feature=shuffle;type=f16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:8:128|nonzero:std430:u32:1:128:ssbo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_float16_t_requiredsubgroupsize_task",
+        spec: "feature=shuffle;type=f16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:8:128|nonzero:std430:u32:1:128:ssbo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 75353, 806);
 static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_FLOAT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -3159,11 +3236,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 127780, 1339),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 127780, 1339),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_float_requiredsubgroupsize_mesh",
@@ -3223,11 +3301,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_DOUBLE_MESH: SubgroupMeshCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_DOUBLE_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_DOUBLE_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 130386, 1280),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_DOUBLE_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 130386, 1280),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_double_requiredsubgroupsize_mesh",
@@ -3479,11 +3558,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_DOUBLE_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_DOUBLE_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_DOUBLE_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 140326, 1341),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_DOUBLE_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 140326, 1341),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_double_requiredsubgroupsize_mesh",
@@ -3799,11 +3879,12 @@ pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_BOOL_MESH: SubgroupMeshCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_BOOL_MESH),
 };
 
-static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_BOOL_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 152868, 1337),
-}];
+static PROGRAMS_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_BOOL_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 152868, 1337),
+    }];
 
 pub static SG_SHUFFLE_MESH_SUBGROUPSHUFFLE_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/shuffle/mesh/subgroupshuffle_vec8_bool_requiredsubgroupsize_mesh",

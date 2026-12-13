@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_partitioned_graphics_subgroupinclusiveor_int.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_partitioned_graphics_subgroupinclusiveor_int.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_partitioned_graphics_subgroupinclusiveor_int.glsl")
 } else {
@@ -17,11 +19,14 @@ static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_VERT: &[u32] = spirv_
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_TESC: &[u32] = spirv_words(SPIRV_BLOB, 1938, 2037);
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_TESE: &[u32] = spirv_words(SPIRV_BLOB, 3975, 2066);
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_GEOMETRY_LINES: &[u32] = spirv_words(SPIRV_BLOB, 6041, 1944);
-static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 7985, 1944);
+static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_GEOMETRY_POINTS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7985, 1944);
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 9929, 2070);
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 11999, 2090);
-static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 14089, 1972);
-static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 16061, 1972);
+static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 14089, 1972);
+static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 16061, 1972);
 static SPV_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 18033, 1681);
 static PROGRAMS_SG_PARTITIONED_GRAPHICS_SUBGROUPINCLUSIVEOR_INT: [ProgramBinary; 10] = [
     ProgramBinary {

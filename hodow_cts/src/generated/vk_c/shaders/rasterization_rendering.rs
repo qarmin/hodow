@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::rasterization::rendering_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("rasterization_rendering.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("rasterization_rendering.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("rasterization_rendering.glsl")
+} else {
+    ""
+};
 
 static SPV_RENDERING_BASE_VERTEXT_SHADER: &[u32] = spirv_words(SPIRV_BLOB, 0, 242);
 static SPV_RENDERING_BASE_FRAGMENT_SHADER: &[u32] = spirv_words(SPIRV_BLOB, 242, 94);

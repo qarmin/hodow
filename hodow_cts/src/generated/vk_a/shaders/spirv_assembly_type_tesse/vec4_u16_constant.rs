@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec4_u16_constant.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec4_u16_constant.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec4_u16_constant.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC4_U16_CONSTANT_COMPOSITE_TESSE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC4_U16_CONSTANT_COMPOSITE_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 449, 599);
@@ -42,7 +46,8 @@ pub static TYPE_VEC4_U16_CONSTANT_COMPOSITE_TESSE: TypeGraphicsCase = TypeGraphi
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC4_U16_CONSTANT_COMPOSITE_TESSE),
 };
 
-static SPV_TYPE_VEC4_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2552, 1109);
+static SPV_TYPE_VEC4_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2552, 1109);
 static PROGRAMS_TYPE_VEC4_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",

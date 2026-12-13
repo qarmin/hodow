@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::workgroup_memory_explicit_layout_alias_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_wmel_alias.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_wmel_alias.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_wmel_alias.glsl")
+} else {
+    ""
+};
 
 static SPV_I8_TO_U8_DEFAULT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 346);
 static PROGRAMS_I8_TO_U8_DEFAULT: [ProgramBinary; 1] = [ProgramBinary {

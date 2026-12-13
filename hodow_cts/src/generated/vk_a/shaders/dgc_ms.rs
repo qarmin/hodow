@@ -222,4 +222,12 @@ pub static SPARSE_VBO: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SPARSE_VBO),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 7] = [&A2C_NOMASK, &A2C_MASK, &FSR_SS, &FSR_MS, &SAMPLE_ID, &ROBUST_VBO, &SPARSE_VBO];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 7] = [
+    &A2C_NOMASK,
+    &A2C_MASK,
+    &FSR_SS,
+    &FSR_MS,
+    &SAMPLE_ID,
+    &ROBUST_VBO,
+    &SPARSE_VBO,
+];

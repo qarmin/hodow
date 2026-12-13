@@ -7,11 +7,18 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::rasterization::shader_tile_image_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tile_coherent_helper.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tile_coherent_helper.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tile_coherent_helper.glsl")
+} else {
+    ""
+};
 
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 397);
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 397, 1018);
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 1415, 410);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 397);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 397, 1018);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 1415, 410);
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -30,13 +37,18 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r8g8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r8g8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT,
+        ),
+    };
 
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 1825, 1042);
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 2867, 410);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 1825, 1042);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 2867, 410);
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -55,12 +67,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r8g8_sint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r8g8_sint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_SINT,
+        ),
+    };
 
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_UINT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 3277, 1018);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_UINT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 3277, 1018);
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_UINT: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -79,12 +95,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r8g8b8a8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r8g8b8a8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_UINT,
+        ),
+    };
 
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_SINT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 4295, 1042);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_SINT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 4295, 1042);
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_SINT: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -103,12 +123,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_SINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r8g8b8a8_sint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_SINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_SINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r8g8b8a8_sint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8B8A8_SINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_UINT_PACK32: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_UINT_PACK32:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -126,12 +150,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_UINT_PACK32: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_a8b8g8r8_uint_pack32",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_UINT_PACK32),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_UINT_PACK32: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_a8b8g8r8_uint_pack32",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_UINT_PACK32,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_SINT_PACK32: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_SINT_PACK32:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -149,12 +177,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_SINT_PACK32: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_a8b8g8r8_sint_pack32",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_SINT_PACK32),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_SINT_PACK32: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_a8b8g8r8_sint_pack32",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A8B8G8R8_SINT_PACK32,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A2B10G10R10_UINT_PACK32: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A2B10G10R10_UINT_PACK32:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -172,10 +204,13 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A2B10G10R10_UINT_PACK32: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_a2b10g10r10_uint_pack32",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A2B10G10R10_UINT_PACK32),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A2B10G10R10_UINT_PACK32: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_a2b10g10r10_uint_pack32",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_A2B10G10R10_UINT_PACK32,
+        ),
+    };
 
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_UINT: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -195,10 +230,13 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_UINT,
+        ),
+    };
 
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SINT: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -218,13 +256,18 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16_sint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16_sint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SINT,
+        ),
+    };
 
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 5337, 1034);
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 6371, 406);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 5337, 1034);
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 6371, 406);
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -243,12 +286,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16_sfloat",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16_sfloat",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16_SFLOAT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_UINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_UINT: [ProgramBinary;
+    3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -266,12 +313,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16b16a16_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16b16a16_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_UINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SINT: [ProgramBinary;
+    3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -289,13 +340,18 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16b16a16_sint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16b16a16_sint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SINT,
+        ),
+    };
 
-static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SFLOAT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 6777, 1034);
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SFLOAT: [ProgramBinary; 3] = [
+static SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SFLOAT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 6777, 1034);
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SFLOAT:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -313,10 +369,13 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SFLOAT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16b16a16_sfloat",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SFLOAT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SFLOAT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r16g16b16a16_sfloat",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R16G16B16A16_SFLOAT,
+        ),
+    };
 
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_UINT: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -336,10 +395,13 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_UINT,
+        ),
+    };
 
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SINT: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -359,10 +421,13 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32_sint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32_sint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SINT,
+        ),
+    };
 
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SFLOAT: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -382,12 +447,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SFLOAT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32_sfloat",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SFLOAT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SFLOAT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32_sfloat",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32_SFLOAT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_UINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_UINT: [ProgramBinary;
+    3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -405,12 +474,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32b32a32_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32b32a32_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_UINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SINT: [ProgramBinary;
+    3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -428,12 +501,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32b32a32_sint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32b32a32_sint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SFLOAT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SFLOAT:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -451,12 +528,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SFLOAT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32b32a32_sfloat",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SFLOAT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SFLOAT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_color_samples_1_single_draw_single_patch_r32g32b32a32_sfloat",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R32G32B32A32_SFLOAT,
+        ),
+    };
 
-static SPV_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 7811, 1070);
+static SPV_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 7811, 1070);
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -475,12 +556,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d16_unorm",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM),
-};
+pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d16_unorm",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_X8_D24_UNORM_PACK32: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_X8_D24_UNORM_PACK32:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -498,10 +583,13 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_X8_D24_UNORM_PACK32: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_x8_d24_unorm_pack32",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_X8_D24_UNORM_PACK32),
-};
+pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_X8_D24_UNORM_PACK32: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_x8_d24_unorm_pack32",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_X8_D24_UNORM_PACK32,
+        ),
+    };
 
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT: [ProgramBinary; 3] = [
     ProgramBinary {
@@ -521,12 +609,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d32_sfloat",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d32_sfloat",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT: [ProgramBinary;
+    3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -544,12 +636,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d16_unorm_s8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d16_unorm_s8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT: [ProgramBinary;
+    3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -567,12 +663,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d24_unorm_s8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d24_unorm_s8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -590,12 +690,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PA
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d32_sfloat_s8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_depth_samples_1_single_draw_single_patch_d32_sfloat_s8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_DEPTH_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT,
+        ),
+    };
 
-static SPV_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_S8_UINT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8881, 1033);
+static SPV_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_S8_UINT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 8881, 1033);
 static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_S8_UINT: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -614,12 +718,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_S8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_stencil_samples_1_single_draw_single_patch_s8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_S8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_S8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_stencil_samples_1_single_draw_single_patch_s8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_S8_UINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -637,12 +745,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_stencil_samples_1_single_draw_single_patch_d16_unorm_s8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_stencil_samples_1_single_draw_single_patch_d16_unorm_s8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D16_UNORM_S8_UINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -660,12 +772,16 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_stencil_samples_1_single_draw_single_patch_d24_unorm_s8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_stencil_samples_1_single_draw_single_patch_d24_unorm_s8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D24_UNORM_S8_UINT,
+        ),
+    };
 
-static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT: [ProgramBinary; 3] = [
+static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT:
+    [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_TILE_COHERENT_HELPER_CLASS_COLOR_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_R8G8_UINT_VERT,
@@ -683,7 +799,10 @@ static PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_
     },
 ];
 
-pub static TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT: SharedProgram = SharedProgram {
-    name: "tile_coherent_helper_class_stencil_samples_1_single_draw_single_patch_d32_sfloat_s8_uint",
-    programs: BinaryCollection::new(&PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT),
-};
+pub static TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT: SharedProgram =
+    SharedProgram {
+        name: "tile_coherent_helper_class_stencil_samples_1_single_draw_single_patch_d32_sfloat_s8_uint",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TILE_COHERENT_HELPER_CLASS_STENCIL_SAMPLES_1_SINGLE_DRAW_SINGLE_PATCH_D32_SFLOAT_S8_UINT,
+        ),
+    };

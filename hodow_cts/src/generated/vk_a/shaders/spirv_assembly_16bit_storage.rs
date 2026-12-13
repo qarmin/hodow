@@ -9,14 +9,20 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::storage16_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_16bit_storage.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_16bit_storage.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_16bit_storage.glsl")
+} else {
+    ""
+};
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 255);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 0, 2287),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 255);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 0, 2287),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_float",
@@ -24,38 +30,50 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 255, 255);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 2287, 2294),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 255, 255);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 2287, 2294),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_const_idx_5_float",
-    spec: "group=u16to32;skip=114;cap=0;kind=float;count=128;stride=1;const=5;matrix=0;signed=0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_const_idx_5_float",
+        spec: "group=u16to32;skip=114;cap=0;kind=float;count=128;stride=1;const=5;matrix=0;signed=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 510, 255);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 4581, 2294),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 510, 255);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 4581, 2294),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_const_idx_8_float",
-    spec: "group=u16to32;skip=228;cap=0;kind=float;count=128;stride=1;const=8;matrix=0;signed=0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_const_idx_8_float",
+        spec: "group=u16to32;skip=228;cap=0;kind=float;count=128;stride=1;const=8;matrix=0;signed=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 765, 255);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 6875, 2303),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 765, 255);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 6875, 2303),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_vector_float",
@@ -63,12 +81,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 1020, 366);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 9178, 3347),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1020, 366);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 9178, 3347),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_matrix_float",
@@ -89,12 +109,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_FLOAT: Storage16Cas
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 1641, 255);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 14796, 2278),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1641, 255);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 14796, 2278),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_scalar_const_idx_5_float",
@@ -102,12 +124,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_5_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 1896, 255);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 17074, 2278),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1896, 255);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 17074, 2278),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_CONST_IDX_8_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_scalar_const_idx_8_float",
@@ -141,12 +165,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_MATRIX_FLOAT: Storage16Cas
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_MATRIX_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 2772, 256);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 24969, 2287),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2772, 256);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 24969, 2287),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_sint",
@@ -154,38 +180,50 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3028, 256);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 27256, 2294),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3028, 256);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 27256, 2294),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_sint_const_idx_5",
-    spec: "group=u16to32;skip=6764;cap=0;kind=int;count=128;stride=1;const=5;matrix=0;signed=1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_sint_const_idx_5",
+        spec: "group=u16to32;skip=6764;cap=0;kind=int;count=128;stride=1;const=5;matrix=0;signed=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_5,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3284, 256);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 29550, 2294),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3284, 256);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 29550, 2294),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_sint_const_idx_8",
-    spec: "group=u16to32;skip=6884;cap=0;kind=int;count=128;stride=1;const=8;matrix=0;signed=1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_sint_const_idx_8",
+        spec: "group=u16to32;skip=6884;cap=0;kind=int;count=128;stride=1;const=8;matrix=0;signed=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_CONST_IDX_8,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3540, 264);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 31844, 2368),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3540, 264);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 31844, 2368),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_uint",
@@ -193,38 +231,50 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3804, 264);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 34212, 2375),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3804, 264);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 34212, 2375),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_uint_const_idx_5",
-    spec: "group=u16to32;skip=7124;cap=0;kind=int;count=128;stride=1;const=5;matrix=0;signed=0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_uint_const_idx_5",
+        spec: "group=u16to32;skip=7124;cap=0;kind=int;count=128;stride=1;const=5;matrix=0;signed=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_5,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 4068, 264);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 36587, 2375),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4068, 264);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 36587, 2375),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_uint_const_idx_8",
-    spec: "group=u16to32;skip=7244;cap=0;kind=int;count=128;stride=1;const=8;matrix=0;signed=0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_scalar_uint_const_idx_8",
+        spec: "group=u16to32;skip=7244;cap=0;kind=int;count=128;stride=1;const=8;matrix=0;signed=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_CONST_IDX_8,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 4332, 256);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 38962, 2304),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4332, 256);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 38962, 2304),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_vector_sint",
@@ -232,12 +282,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_SINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 4588, 264);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 41266, 2385),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4588, 264);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 41266, 2385),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_BUFFER_BLOCK_VECTOR_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_buffer_block_vector_uint",
@@ -258,12 +310,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT: Storage16Case
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 5108, 256);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 45922, 2278),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 5108, 256);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 45922, 2278),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_scalar_sint_const_idx_5",
@@ -271,12 +325,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_5),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_8_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 5364, 256);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_8: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_8_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 48200, 2278),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_8_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 5364, 256);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_8: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_8_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 48200, 2278),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_SINT_CONST_IDX_8: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_scalar_sint_const_idx_8",
@@ -297,12 +353,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT: Storage16Case
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 5884, 264);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 52830, 2359),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 5884, 264);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 52830, 2359),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_scalar_uint_const_idx_5",
@@ -310,12 +368,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_5),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_8_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 6148, 264);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_8: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_8_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 55189, 2359),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_8_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 6148, 264);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_8: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_8_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 55189, 2359),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_SCALAR_UINT_CONST_IDX_8: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32/uniform_scalar_uint_const_idx_8",
@@ -349,12 +409,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_VECTOR_UINT: Storage16Case
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_UNIFORM_VECTOR_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 6932, 247);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 62205, 2231),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 6932, 247);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 62205, 2231),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_scalar_float_rtz",
@@ -362,12 +424,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 7179, 247);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 64436, 2231),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 7179, 247);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 64436, 2231),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_scalar_float_rte",
@@ -375,25 +439,32 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 7426, 243);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 7426, 243);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
     glsl: glsl_text(GLSL_BLOB, 66667, 2194),
 }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_scalar_float_unspecified_rnd_mode",
-    spec: "group=u32to16;skip=208;cap=0;kind=float;count=128;stride=1;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_scalar_float_unspecified_rnd_mode",
+        spec: "group=u32to16;skip=208;cap=0;kind=float;count=128;stride=1;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 7669, 247);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 68861, 2248),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 7669, 247);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 68861, 2248),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_vector_float_rtz",
@@ -401,12 +472,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 7916, 247);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 71109, 2248),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 7916, 247);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 71109, 2248),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_vector_float_rte",
@@ -414,25 +487,32 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 8163, 243);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 8163, 243);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
     glsl: glsl_text(GLSL_BLOB, 73357, 2211),
 }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_vector_float_unspecified_rnd_mode",
-    spec: "group=u32to16;skip=520;cap=0;kind=float;count=32;stride=1;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_vector_float_unspecified_rnd_mode",
+        spec: "group=u32to16;skip=520;cap=0;kind=float;count=32;stride=1;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 8406, 312);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 75568, 2858),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 8406, 312);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 75568, 2858),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_matrix_float_rtz",
@@ -440,12 +520,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 8718, 312);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 78426, 2858),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 8718, 312);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 78426, 2858),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_matrix_float_rte",
@@ -453,20 +535,26 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 9030, 304);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 9030, 304);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
     glsl: glsl_text(GLSL_BLOB, 81284, 2780),
 }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_matrix_float_unspecified_rnd_mode",
-    spec: "group=u32to16;skip=832;cap=0;kind=float;count=16;stride=1;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_matrix_float_unspecified_rnd_mode",
+        spec: "group=u32to16;skip=832;cap=0;kind=float;count=16;stride=1;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 9334, 247);
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 9334, 247);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTZ_COMPUTE,
@@ -479,7 +567,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTZ: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 9581, 247);
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 9581, 247);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTE_COMPUTE,
@@ -492,20 +581,26 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTE: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 9828, 243);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 88494, 2178),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 9828, 243);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 88494, 2178),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_32_to_16/uniform_scalar_float_unspecified_rnd_mode",
-    spec: "group=u32to16;skip=1912;cap=1;kind=float;count=128;stride=4;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_32_to_16/uniform_scalar_float_unspecified_rnd_mode",
+        spec: "group=u32to16;skip=1912;cap=1;kind=float;count=128;stride=4;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 10071, 247);
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 10071, 247);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTZ_COMPUTE,
@@ -518,7 +613,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTZ: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 10318, 247);
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 10318, 247);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTE_COMPUTE,
@@ -531,20 +627,26 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTE: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 10565, 243);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 95134, 2194),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 10565, 243);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 95134, 2194),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_32_to_16/uniform_vector_float_unspecified_rnd_mode",
-    spec: "group=u32to16;skip=2608;cap=1;kind=float;count=32;stride=1;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_32_to_16/uniform_vector_float_unspecified_rnd_mode",
+        spec: "group=u32to16;skip=2608;cap=1;kind=float;count=32;stride=1;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 10808, 312);
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 10808, 312);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTZ_COMPUTE,
@@ -557,7 +659,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTZ: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 11120, 312);
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11120, 312);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTE_COMPUTE,
@@ -570,25 +673,32 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTE: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 11432, 304);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 103010, 2763),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11432, 304);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 103010, 2763),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_32_to_16/uniform_matrix_float_unspecified_rnd_mode",
-    spec: "group=u32to16;skip=2920;cap=1;kind=float;count=16;stride=1;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_32_to_16/uniform_matrix_float_unspecified_rnd_mode",
+        spec: "group=u32to16;skip=2920;cap=1;kind=float;count=16;stride=1;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 11736, 244);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 105773, 2194),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11736, 244);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 105773, 2194),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_scalar_sint",
@@ -596,12 +706,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_SINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 11980, 252);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 107967, 2275),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11980, 252);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 107967, 2275),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_scalar_uint",
@@ -609,12 +721,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 12232, 244);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 110242, 2210),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 12232, 244);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 110242, 2210),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_vector_sint",
@@ -622,12 +736,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_SINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 12476, 252);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 112452, 2291),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 12476, 252);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 112452, 2291),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_32_to_16/uniform_buffer_block_vector_uint",
@@ -687,12 +803,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_UINT: Storage16Case
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_32_TO_16_UNIFORM_VECTOR_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 13720, 252);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 123649, 2280),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 13720, 252);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 123649, 2280),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_scalar_float_rtz",
@@ -700,12 +818,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 13972, 252);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 125929, 2280),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 13972, 252);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 125929, 2280),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_scalar_float_rte",
@@ -713,25 +833,32 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 14224, 248);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 14224, 248);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
     glsl: glsl_text(GLSL_BLOB, 128209, 2243),
 }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_scalar_float_unspecified_rnd_mode",
-    spec: "group=u64to16;cap=0;count=128;padding=0;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_scalar_float_unspecified_rnd_mode",
+        spec: "group=u64to16;cap=0;count=128;padding=0;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 14472, 252);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 130452, 2297),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 14472, 252);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 130452, 2297),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_vector_float_rtz",
@@ -739,12 +866,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 14724, 252);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 132749, 2297),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 14724, 252);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 132749, 2297),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_vector_float_rte",
@@ -752,25 +881,32 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 14976, 248);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 14976, 248);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
     glsl: glsl_text(GLSL_BLOB, 135046, 2260),
 }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_vector_float_unspecified_rnd_mode",
-    spec: "group=u64to16;cap=0;count=32;padding=0;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_vector_float_unspecified_rnd_mode",
+        spec: "group=u64to16;cap=0;count=32;padding=0;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 15224, 317);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 137306, 2907),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 15224, 317);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 137306, 2907),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_matrix_float_rtz",
@@ -778,12 +914,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 15541, 317);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 140213, 2907),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 15541, 317);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 140213, 2907),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_matrix_float_rte",
@@ -791,20 +929,26 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 15858, 309);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 15858, 309);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
     glsl: glsl_text(GLSL_BLOB, 143120, 2829),
 }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_matrix_float_unspecified_rnd_mode",
-    spec: "group=u64to16;cap=0;count=16;padding=0;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_64_to_16/uniform_buffer_block_matrix_float_unspecified_rnd_mode",
+        spec: "group=u64to16;cap=0;count=16;padding=0;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 16167, 252);
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 16167, 252);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTZ_COMPUTE,
@@ -817,7 +961,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTZ: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 16419, 252);
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 16419, 252);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTE_COMPUTE,
@@ -830,20 +975,26 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTE: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 16671, 248);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 150477, 2227),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 16671, 248);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 150477, 2227),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_64_to_16/uniform_scalar_float_unspecified_rnd_mode",
-    spec: "group=u64to16;cap=1;count=128;padding=8;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_64_to_16/uniform_scalar_float_unspecified_rnd_mode",
+        spec: "group=u64to16;cap=1;count=128;padding=8;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_SCALAR_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 16919, 252);
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 16919, 252);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTZ_COMPUTE,
@@ -856,7 +1007,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTZ: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 17171, 252);
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 17171, 252);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTE_COMPUTE,
@@ -869,20 +1021,26 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTE: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 17423, 248);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 157264, 2243),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 17423, 248);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 157264, 2243),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_64_to_16/uniform_vector_float_unspecified_rnd_mode",
-    spec: "group=u64to16;cap=1;count=32;padding=0;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_64_to_16/uniform_vector_float_unspecified_rnd_mode",
+        spec: "group=u64to16;cap=1;count=32;padding=0;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_VECTOR_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTZ_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 17671, 317);
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTZ_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 17671, 317);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTZ: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTZ_COMPUTE,
@@ -895,7 +1053,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTZ: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTZ),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 17988, 317);
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 17988, 317);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTE_COMPUTE,
@@ -908,25 +1067,32 @@ pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTE: Storage1
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_RTE),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 18305, 309);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 165287, 2812),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 18305, 309);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 165287, 2812),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_64_to_16/uniform_matrix_float_unspecified_rnd_mode",
-    spec: "group=u64to16;cap=1;count=16;padding=0;mode=3",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_64_to_16/uniform_matrix_float_unspecified_rnd_mode",
+        spec: "group=u64to16;cap=1;count=16;padding=0;mode=3",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_64_TO_16_UNIFORM_MATRIX_FLOAT_UNSPECIFIED_RND_MODE,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 18614, 257);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 168099, 2307),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 18614, 257);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 168099, 2307),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_64/uniform_buffer_block_scalar_float",
@@ -934,38 +1100,50 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 18871, 257);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 170406, 2314),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 18871, 257);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 170406, 2314),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_64/uniform_buffer_block_scalar_const_idx_5_float",
-    spec: "group=u16to64;cap=0;count=128;padding=0;const=5;kind=scalar",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_64/uniform_buffer_block_scalar_const_idx_5_float",
+        spec: "group=u16to64;cap=0;count=128;padding=0;const=5;kind=scalar",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_5_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 19128, 257);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 172720, 2314),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 19128, 257);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 172720, 2314),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_64/uniform_buffer_block_scalar_const_idx_8_float",
-    spec: "group=u16to64;cap=0;count=128;padding=0;const=8;kind=scalar",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_64/uniform_buffer_block_scalar_const_idx_8_float",
+        spec: "group=u16to64;cap=0;count=128;padding=0;const=8;kind=scalar",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_SCALAR_CONST_IDX_8_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 19385, 257);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 175034, 2324),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 19385, 257);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 175034, 2324),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_64/uniform_buffer_block_vector_float",
@@ -973,12 +1151,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_VECTOR_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 19642, 368);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 177358, 3368),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 19642, 368);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 177358, 3368),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_64/uniform_buffer_block_matrix_float",
@@ -986,7 +1166,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_BUFFER_BLOCK_MATRIX_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 20010, 257);
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 20010, 257);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_FLOAT_COMPUTE,
@@ -999,12 +1180,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_FLOAT: Storage16Cas
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 20267, 257);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 183017, 2298),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 20267, 257);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 183017, 2298),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_64/uniform_scalar_const_idx_5_float",
@@ -1012,12 +1195,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_5_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 20524, 257);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 185315, 2298),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 20524, 257);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 185315, 2298),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_64/uniform_scalar_const_idx_8_float",
@@ -1025,7 +1210,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_SCALAR_CONST_IDX_8_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_VECTOR_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 20781, 257);
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_VECTOR_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 20781, 257);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_VECTOR_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_VECTOR_FLOAT_COMPUTE,
@@ -1038,7 +1224,8 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_VECTOR_FLOAT: Storage16Cas
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_VECTOR_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_MATRIX_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 21038, 368);
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_MATRIX_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 21038, 368);
 static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_MATRIX_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_64_UNIFORM_MATRIX_FLOAT_COMPUTE,
@@ -1064,12 +1251,14 @@ pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_FLOAT: Storage16Case 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 21639, 237);
-static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 195372, 2138),
-}];
+static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 21639, 237);
+static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 195372, 2138),
+    }];
 
 pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/push_constant_16_to_32/scalar_const_idx_5_float",
@@ -1077,12 +1266,14 @@ pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_5_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 21876, 237);
-static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 197510, 2138),
-}];
+static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_8_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 21876, 237);
+static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_8_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_8_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 197510, 2138),
+    }];
 
 pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_CONST_IDX_8_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/push_constant_16_to_32/scalar_const_idx_8_float",
@@ -1129,12 +1320,14 @@ pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT: Storage16Case =
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT),
 };
 
-static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 22874, 238);
-static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 206543, 2138),
-}];
+static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 22874, 238);
+static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 206543, 2138),
+    }];
 
 pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5: Storage16Case = Storage16Case {
     name: "16bit_storage/push_constant_16_to_32/scalar_sint_const_idx_5",
@@ -1142,12 +1335,14 @@ pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_5),
 };
 
-static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_8_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 23112, 238);
-static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_8: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_8_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 208681, 2138),
-}];
+static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_8_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 23112, 238);
+static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_8: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_8_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 208681, 2138),
+    }];
 
 pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_SINT_CONST_IDX_8: Storage16Case = Storage16Case {
     name: "16bit_storage/push_constant_16_to_32/scalar_sint_const_idx_8",
@@ -1168,12 +1363,14 @@ pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT: Storage16Case =
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 23592, 246);
-static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 212999, 2218),
-}];
+static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 23592, 246);
+static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 212999, 2218),
+    }];
 
 pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5: Storage16Case = Storage16Case {
     name: "16bit_storage/push_constant_16_to_32/scalar_uint_const_idx_5",
@@ -1181,12 +1378,14 @@ pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_5),
 };
 
-static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_8_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 23838, 246);
-static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_8: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_8_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 215217, 2218),
-}];
+static SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_8_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 23838, 246);
+static PROGRAMS_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_8: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_8_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 215217, 2218),
+    }];
 
 pub static S16_16BIT_STORAGE_PUSH_CONSTANT_16_TO_32_SCALAR_UINT_CONST_IDX_8: Storage16Case = Storage16Case {
     name: "16bit_storage/push_constant_16_to_32/scalar_uint_const_idx_8",
@@ -1272,51 +1471,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_16_STRESS_TEST: Storage16Case = Stora
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_16_STRESS_TEST),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 25603, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 231267, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 25603, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 231267, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_0_float",
-    spec: "group=chain;cap=0;type=0;idx=0.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_0_float",
+        spec: "group=chain;cap=0;type=0;idx=0.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 25873, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 235084, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 25873, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 235084, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_0_int",
-    spec: "group=chain;cap=0;type=1;idx=0.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_0_int",
+        spec: "group=chain;cap=0;type=1;idx=0.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 26134, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 238839, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 26134, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 238839, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 26395, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 242594, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 26395, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 242594, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_0_float",
@@ -1324,12 +1540,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 26665, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 246394, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 26665, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 246394, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_0_int",
@@ -1337,12 +1555,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 26926, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 250132, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 26926, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 250132, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_0_uint",
@@ -1350,51 +1570,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 27187, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 253870, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 27187, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 253870, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_1_float",
-    spec: "group=chain;cap=0;type=0;idx=0.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_1_float",
+        spec: "group=chain;cap=0;type=0;idx=0.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 27457, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 257687, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 27457, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 257687, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_1_int",
-    spec: "group=chain;cap=0;type=1;idx=0.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_1_int",
+        spec: "group=chain;cap=0;type=1;idx=0.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 27718, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 261442, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 27718, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 261442, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 27979, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 265197, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 27979, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 265197, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_1_float",
@@ -1402,12 +1639,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 28249, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 268997, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 28249, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 268997, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_1_int",
@@ -1415,12 +1654,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 28510, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 272735, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 28510, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 272735, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_1_uint",
@@ -1428,51 +1669,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 28771, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 276473, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 28771, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 276473, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_2_float",
-    spec: "group=chain;cap=0;type=0;idx=0.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_2_float",
+        spec: "group=chain;cap=0;type=0;idx=0.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 29041, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 280290, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 29041, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 280290, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_2_int",
-    spec: "group=chain;cap=0;type=1;idx=0.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_2_int",
+        spec: "group=chain;cap=0;type=1;idx=0.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 29302, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 284045, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 29302, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 284045, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_0_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_0_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 29563, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 287800, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 29563, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 287800, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_2_float",
@@ -1480,12 +1738,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 29833, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 291600, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 29833, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 291600, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_2_int",
@@ -1493,12 +1753,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 30094, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 295338, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 30094, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 295338, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_0_2_uint",
@@ -1506,51 +1768,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_0_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 30355, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 299076, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 30355, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 299076, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_0_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_0_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 30626, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 302897, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 30626, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 302897, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_0_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_0_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 30888, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 306656, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 30888, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 306656, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 31150, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 310415, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 31150, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 310415, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_0_float",
@@ -1558,12 +1837,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 31421, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 314219, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 31421, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 314219, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_0_int",
@@ -1571,12 +1852,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 31683, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 317961, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 31683, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 317961, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_0_uint",
@@ -1584,51 +1867,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 31945, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 321703, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 31945, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 321703, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_1_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_1_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 32216, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 325524, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 32216, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 325524, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_1_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_1_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 32478, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 329283, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 32478, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 329283, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 32740, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 333042, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 32740, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 333042, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_1_float",
@@ -1636,12 +1936,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 33011, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 336846, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 33011, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 336846, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_1_int",
@@ -1649,12 +1951,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 33273, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 340588, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 33273, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 340588, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_1_uint",
@@ -1662,51 +1966,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 33535, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 344330, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 33535, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 344330, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_2_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_2_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 33806, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 348151, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 33806, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 348151, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_2_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_2_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 34068, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 351910, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 34068, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 351910, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_0_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_0_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 34330, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 355669, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 34330, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 355669, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_2_float",
@@ -1714,12 +2035,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 34601, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 359473, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 34601, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 359473, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_2_int",
@@ -1727,12 +2050,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 34863, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 363215, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 34863, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 363215, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_0_2_uint",
@@ -1740,51 +2065,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_0_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 35125, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 366957, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 35125, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 366957, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_0_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_0_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 35396, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 370778, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 35396, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 370778, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_0_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_0_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 35658, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 374537, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 35658, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 374537, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 35920, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 378296, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 35920, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 378296, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_0_float",
@@ -1792,12 +2134,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 36191, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 382100, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 36191, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 382100, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_0_int",
@@ -1805,12 +2149,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 36453, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 385842, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 36453, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 385842, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_0_uint",
@@ -1818,51 +2164,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 36715, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 389584, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 36715, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 389584, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_1_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_1_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 36986, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 393405, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 36986, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 393405, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_1_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_1_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 37248, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 397164, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 37248, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 397164, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 37510, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 400923, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 37510, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 400923, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_1_float",
@@ -1870,12 +2233,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 37781, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 404727, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 37781, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 404727, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_1_int",
@@ -1883,12 +2248,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 38043, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 408469, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 38043, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 408469, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_1_uint",
@@ -1896,51 +2263,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 38305, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 412211, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 38305, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 412211, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_2_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_2_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 38576, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 416032, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 38576, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 416032, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_2_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_2_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 38838, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 419791, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 38838, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 419791, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_1_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_1_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 39100, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 423550, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 39100, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 423550, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_2_float",
@@ -1948,12 +2332,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 39371, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 427354, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 39371, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 427354, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_2_int",
@@ -1961,12 +2347,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 39633, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 431096, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 39633, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 431096, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_1_2_uint",
@@ -1974,51 +2362,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_1_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 39895, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 434838, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 39895, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 434838, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_0_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_0_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 40166, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 438659, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 40166, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 438659, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_0_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_0_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 40428, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 442418, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 40428, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 442418, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 40690, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 446177, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 40690, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 446177, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_0_float",
@@ -2026,12 +2431,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 40961, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 449981, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 40961, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 449981, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_0_int",
@@ -2039,12 +2446,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 41223, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 453723, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 41223, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 453723, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_0_uint",
@@ -2052,51 +2461,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 41485, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 457465, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 41485, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 457465, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_1_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_1_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 41756, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 461286, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 41756, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 461286, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_1_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_1_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 42018, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 465045, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 42018, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 465045, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 42280, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 468804, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 42280, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 468804, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_1_float",
@@ -2104,12 +2530,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 42551, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 472608, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 42551, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 472608, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_1_int",
@@ -2117,12 +2545,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 42813, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 476350, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 42813, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 476350, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_1_uint",
@@ -2130,51 +2560,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 43075, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 480092, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 43075, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 480092, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_2_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_2_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 43346, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 483913, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 43346, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 483913, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_2_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_2_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 43608, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 487672, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 43608, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 487672, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_2_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_2_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 43870, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 491431, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 43870, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 491431, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_2_float",
@@ -2182,12 +2629,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 44141, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 495235, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 44141, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 495235, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_2_int",
@@ -2195,12 +2644,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 44403, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 498977, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 44403, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 498977, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_2_2_uint",
@@ -2208,51 +2659,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_2_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 44665, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 502719, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 44665, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 502719, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_0_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_0_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 44936, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 506540, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 44936, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 506540, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_0_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_0_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 45198, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 510299, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 45198, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 510299, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 45460, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 514058, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 45460, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 514058, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_0_float",
@@ -2260,12 +2728,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 45731, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 517862, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 45731, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 517862, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_0_int",
@@ -2273,12 +2743,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 45993, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 521604, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 45993, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 521604, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_0_uint",
@@ -2286,51 +2758,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 46255, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 525346, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 46255, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 525346, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_1_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_1_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 46526, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 529167, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 46526, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 529167, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_1_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_1_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 46788, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 532926, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 46788, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 532926, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 47050, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 536685, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 47050, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 536685, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_1_float",
@@ -2338,12 +2827,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 47321, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 540489, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 47321, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 540489, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_1_int",
@@ -2351,12 +2842,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 47583, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 544231, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 47583, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 544231, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_1_uint",
@@ -2364,51 +2857,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 47845, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 547973, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 47845, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 547973, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_2_float",
-    spec: "group=chain;cap=0;type=0;idx=0.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_2_float",
+        spec: "group=chain;cap=0;type=0;idx=0.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 48116, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 551794, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 48116, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 551794, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_2_int",
-    spec: "group=chain;cap=0;type=1;idx=0.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_2_int",
+        spec: "group=chain;cap=0;type=1;idx=0.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 48378, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 555553, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 48378, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 555553, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_1_3_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_1_3_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 48640, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 559312, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 48640, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 559312, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_2_float",
@@ -2416,12 +2926,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 48911, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 563116, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 48911, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 563116, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_2_int",
@@ -2429,12 +2941,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 49173, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 566858, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 49173, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 566858, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_1_3_2_uint",
@@ -2442,51 +2956,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_1_3_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 49435, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 570600, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 49435, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 570600, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_0_float",
-    spec: "group=chain;cap=0;type=0;idx=0.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_0_float",
+        spec: "group=chain;cap=0;type=0;idx=0.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 49705, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 574417, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 49705, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 574417, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_0_int",
-    spec: "group=chain;cap=0;type=1;idx=0.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_0_int",
+        spec: "group=chain;cap=0;type=1;idx=0.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 49966, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 578172, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 49966, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 578172, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 50227, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 581927, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 50227, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 581927, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_0_float",
@@ -2494,12 +3025,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 50497, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 585727, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 50497, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 585727, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_0_int",
@@ -2507,12 +3040,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 50758, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 589465, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 50758, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 589465, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_0_uint",
@@ -2520,51 +3055,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 51019, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 593203, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 51019, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 593203, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_1_float",
-    spec: "group=chain;cap=0;type=0;idx=0.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_1_float",
+        spec: "group=chain;cap=0;type=0;idx=0.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 51289, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 597020, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 51289, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 597020, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_1_int",
-    spec: "group=chain;cap=0;type=1;idx=0.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_1_int",
+        spec: "group=chain;cap=0;type=1;idx=0.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 51550, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 600775, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 51550, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 600775, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 51811, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 604530, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 51811, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 604530, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_1_float",
@@ -2572,12 +3124,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 52081, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 608330, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 52081, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 608330, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_1_int",
@@ -2585,12 +3139,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 52342, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 612068, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 52342, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 612068, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_1_uint",
@@ -2598,51 +3154,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 52603, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 615806, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 52603, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 615806, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_2_float",
-    spec: "group=chain;cap=0;type=0;idx=0.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_2_float",
+        spec: "group=chain;cap=0;type=0;idx=0.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 52873, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 619623, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 52873, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 619623, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_2_int",
-    spec: "group=chain;cap=0;type=1;idx=0.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_2_int",
+        spec: "group=chain;cap=0;type=1;idx=0.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 53134, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 623378, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 53134, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 623378, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=0.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_0_2_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=0.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_0_2_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 53395, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 627133, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 53395, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 627133, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_2_float",
@@ -2650,12 +3223,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 53665, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 630933, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 53665, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 630933, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_2_int",
@@ -2663,12 +3238,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 53926, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 634671, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 53926, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 634671, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_0_2_2_uint",
@@ -2676,51 +3253,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_0_2_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 54187, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 638409, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 54187, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 638409, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_0_float",
-    spec: "group=chain;cap=0;type=0;idx=1.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_0_float",
+        spec: "group=chain;cap=0;type=0;idx=1.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 54457, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 642226, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 54457, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 642226, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_0_int",
-    spec: "group=chain;cap=0;type=1;idx=1.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_0_int",
+        spec: "group=chain;cap=0;type=1;idx=1.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 54718, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 645981, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 54718, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 645981, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 54979, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 649736, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 54979, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 649736, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_0_float",
@@ -2728,12 +3322,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 55249, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 653536, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 55249, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 653536, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_0_int",
@@ -2741,12 +3337,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 55510, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 657274, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 55510, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 657274, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_0_uint",
@@ -2754,51 +3352,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 55771, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 661012, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 55771, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 661012, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_1_float",
-    spec: "group=chain;cap=0;type=0;idx=1.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_1_float",
+        spec: "group=chain;cap=0;type=0;idx=1.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 56041, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 664829, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 56041, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 664829, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_1_int",
-    spec: "group=chain;cap=0;type=1;idx=1.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_1_int",
+        spec: "group=chain;cap=0;type=1;idx=1.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 56302, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 668584, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 56302, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 668584, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 56563, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 672339, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 56563, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 672339, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_1_float",
@@ -2806,12 +3421,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 56833, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 676139, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 56833, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 676139, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_1_int",
@@ -2819,12 +3436,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 57094, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 679877, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 57094, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 679877, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_1_uint",
@@ -2832,51 +3451,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 57355, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 683615, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 57355, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 683615, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_2_float",
-    spec: "group=chain;cap=0;type=0;idx=1.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_2_float",
+        spec: "group=chain;cap=0;type=0;idx=1.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 57625, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 687432, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 57625, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 687432, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_2_int",
-    spec: "group=chain;cap=0;type=1;idx=1.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_2_int",
+        spec: "group=chain;cap=0;type=1;idx=1.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 57886, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 691187, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 57886, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 691187, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_0_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_0_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 58147, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 694942, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 58147, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 694942, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_2_float",
@@ -2884,12 +3520,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 58417, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 698742, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 58417, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 698742, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_2_int",
@@ -2897,12 +3535,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 58678, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 702480, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 58678, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 702480, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_0_2_uint",
@@ -2910,51 +3550,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_0_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 58939, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 706218, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 58939, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 706218, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_0_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_0_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 59210, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 710039, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 59210, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 710039, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_0_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_0_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 59472, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 713798, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 59472, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 713798, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 59734, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 717557, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 59734, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 717557, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_0_float",
@@ -2962,12 +3619,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 60005, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 721361, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 60005, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 721361, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_0_int",
@@ -2975,12 +3634,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 60267, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 725103, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 60267, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 725103, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_0_uint",
@@ -2988,51 +3649,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 60529, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 728845, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 60529, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 728845, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_1_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_1_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 60800, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 732666, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 60800, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 732666, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_1_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_1_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 61062, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 736425, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 61062, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 736425, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 61324, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 740184, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 61324, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 740184, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_1_float",
@@ -3040,12 +3718,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 61595, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 743988, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 61595, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 743988, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_1_int",
@@ -3053,12 +3733,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 61857, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 747730, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 61857, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 747730, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_1_uint",
@@ -3066,51 +3748,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 62119, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 751472, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 62119, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 751472, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_2_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_2_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 62390, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 755293, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 62390, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 755293, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_2_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_2_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 62652, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 759052, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 62652, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 759052, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_0_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_0_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 62914, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 762811, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 62914, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 762811, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_2_float",
@@ -3118,12 +3817,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 63185, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 766615, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 63185, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 766615, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_2_int",
@@ -3131,12 +3832,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 63447, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 770357, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 63447, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 770357, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_0_2_uint",
@@ -3144,51 +3847,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_0_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 63709, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 774099, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 63709, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 774099, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_0_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_0_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 63980, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 777920, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 63980, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 777920, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_0_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_0_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 64242, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 781679, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 64242, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 781679, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 64504, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 785438, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 64504, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 785438, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_0_float",
@@ -3196,12 +3916,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 64775, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 789242, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 64775, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 789242, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_0_int",
@@ -3209,12 +3931,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 65037, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 792984, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 65037, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 792984, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_0_uint",
@@ -3222,51 +3946,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 65299, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 796726, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 65299, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 796726, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_1_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_1_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 65570, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 800547, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 65570, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 800547, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_1_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_1_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 65832, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 804306, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 65832, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 804306, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 66094, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 808065, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 66094, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 808065, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_1_float",
@@ -3274,12 +4015,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 66365, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 811869, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 66365, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 811869, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_1_int",
@@ -3287,12 +4030,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 66627, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 815611, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 66627, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 815611, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_1_uint",
@@ -3300,51 +4045,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 66889, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 819353, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 66889, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 819353, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_2_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_2_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 67160, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 823174, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 67160, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 823174, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_2_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_2_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 67422, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 826933, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 67422, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 826933, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_1_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_1_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 67684, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 830692, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 67684, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 830692, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_2_float",
@@ -3352,12 +4114,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 67955, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 834496, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 67955, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 834496, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_2_int",
@@ -3365,12 +4129,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 68217, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 838238, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 68217, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 838238, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_1_2_uint",
@@ -3378,51 +4144,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_1_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 68479, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 841980, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 68479, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 841980, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_0_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_0_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 68750, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 845801, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 68750, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 845801, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_0_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_0_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 69012, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 849560, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 69012, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 849560, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 69274, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 853319, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 69274, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 853319, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_0_float",
@@ -3430,12 +4213,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 69545, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 857123, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 69545, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 857123, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_0_int",
@@ -3443,12 +4228,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 69807, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 860865, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 69807, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 860865, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_0_uint",
@@ -3456,51 +4243,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 70069, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 864607, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 70069, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 864607, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_1_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_1_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 70340, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 868428, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 70340, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 868428, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_1_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_1_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 70602, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 872187, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 70602, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 872187, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 70864, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 875946, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 70864, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 875946, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_1_float",
@@ -3508,12 +4312,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 71135, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 879750, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 71135, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 879750, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_1_int",
@@ -3521,12 +4327,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 71397, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 883492, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 71397, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 883492, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_1_uint",
@@ -3534,51 +4342,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 71659, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 887234, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 71659, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 887234, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_2_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_2_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 71930, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 891055, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 71930, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 891055, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_2_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_2_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 72192, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 894814, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 72192, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 894814, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_2_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_2_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 72454, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 898573, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 72454, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 898573, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_2_float",
@@ -3586,12 +4411,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 72725, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 902377, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 72725, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 902377, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_2_int",
@@ -3599,12 +4426,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 72987, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 906119, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 72987, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 906119, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_2_2_uint",
@@ -3612,51 +4441,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_2_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 73249, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 909861, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 73249, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 909861, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_0_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_0_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 73520, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 913682, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 73520, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 913682, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_0_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_0_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 73782, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 917441, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 73782, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 917441, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 74044, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 921200, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 74044, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 921200, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_0_float",
@@ -3664,12 +4510,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 74315, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 925004, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 74315, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 925004, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_0_int",
@@ -3677,12 +4525,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 74577, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 928746, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 74577, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 928746, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_0_uint",
@@ -3690,51 +4540,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 74839, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 932488, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 74839, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 932488, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_1_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_1_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 75110, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 936309, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 75110, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 936309, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_1_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_1_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 75372, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 940068, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 75372, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 940068, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 75634, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 943827, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 75634, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 943827, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_1_float",
@@ -3742,12 +4609,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 75905, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 947631, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 75905, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 947631, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_1_int",
@@ -3755,12 +4624,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 76167, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 951373, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 76167, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 951373, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_1_uint",
@@ -3768,51 +4639,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 76429, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 955115, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 76429, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 955115, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_2_float",
-    spec: "group=chain;cap=0;type=0;idx=1.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_2_float",
+        spec: "group=chain;cap=0;type=0;idx=1.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 76700, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 958936, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 76700, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 958936, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_2_int",
-    spec: "group=chain;cap=0;type=1;idx=1.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_2_int",
+        spec: "group=chain;cap=0;type=1;idx=1.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 76962, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 962695, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 76962, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 962695, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_1_3_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_1_3_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 77224, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 966454, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 77224, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 966454, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_2_float",
@@ -3820,12 +4708,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 77495, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 970258, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 77495, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 970258, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_2_int",
@@ -3833,12 +4723,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 77757, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 974000, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 77757, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 974000, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_1_3_2_uint",
@@ -3846,51 +4738,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_1_3_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 78019, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 977742, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 78019, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 977742, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_0_float",
-    spec: "group=chain;cap=0;type=0;idx=1.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_0_float",
+        spec: "group=chain;cap=0;type=0;idx=1.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 78289, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 981559, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 78289, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 981559, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_0_int",
-    spec: "group=chain;cap=0;type=1;idx=1.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_0_int",
+        spec: "group=chain;cap=0;type=1;idx=1.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 78550, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 985314, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 78550, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 985314, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 78811, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 989069, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 78811, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 989069, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_0_float",
@@ -3898,12 +4807,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 79081, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 992869, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 79081, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 992869, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_0_int",
@@ -3911,12 +4822,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 79342, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 996607, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 79342, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 996607, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_0_uint",
@@ -3924,51 +4837,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 79603, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1000345, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 79603, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1000345, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_1_float",
-    spec: "group=chain;cap=0;type=0;idx=1.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_1_float",
+        spec: "group=chain;cap=0;type=0;idx=1.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 79873, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1004162, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 79873, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1004162, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_1_int",
-    spec: "group=chain;cap=0;type=1;idx=1.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_1_int",
+        spec: "group=chain;cap=0;type=1;idx=1.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 80134, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1007917, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 80134, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1007917, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 80395, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1011672, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 80395, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1011672, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_1_float",
@@ -3976,12 +4906,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 80665, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1015472, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 80665, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1015472, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_1_int",
@@ -3989,12 +4921,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 80926, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1019210, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 80926, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1019210, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_1_uint",
@@ -4002,51 +4936,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 81187, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1022948, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 81187, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1022948, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_2_float",
-    spec: "group=chain;cap=0;type=0;idx=1.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_2_float",
+        spec: "group=chain;cap=0;type=0;idx=1.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 81457, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1026765, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 81457, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1026765, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_2_int",
-    spec: "group=chain;cap=0;type=1;idx=1.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_2_int",
+        spec: "group=chain;cap=0;type=1;idx=1.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 81718, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1030520, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 81718, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1030520, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=1.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_1_2_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=1.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_1_2_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 81979, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1034275, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 81979, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1034275, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_2_float",
@@ -4054,12 +5005,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 82249, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1038075, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 82249, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1038075, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_2_int",
@@ -4067,12 +5020,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 82510, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1041813, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 82510, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1041813, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_1_2_2_uint",
@@ -4080,51 +5035,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_1_2_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 82771, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1045551, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 82771, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1045551, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_0_float",
-    spec: "group=chain;cap=0;type=0;idx=2.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_0_float",
+        spec: "group=chain;cap=0;type=0;idx=2.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 83041, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1049368, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 83041, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1049368, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_0_int",
-    spec: "group=chain;cap=0;type=1;idx=2.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_0_int",
+        spec: "group=chain;cap=0;type=1;idx=2.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 83302, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1053123, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 83302, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1053123, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 83563, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1056878, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 83563, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1056878, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_0_float",
@@ -4132,12 +5104,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 83833, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1060678, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 83833, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1060678, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_0_int",
@@ -4145,12 +5119,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 84094, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1064416, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 84094, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1064416, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_0_uint",
@@ -4158,51 +5134,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 84355, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1068154, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 84355, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1068154, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_1_float",
-    spec: "group=chain;cap=0;type=0;idx=2.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_1_float",
+        spec: "group=chain;cap=0;type=0;idx=2.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 84625, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1071971, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 84625, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1071971, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_1_int",
-    spec: "group=chain;cap=0;type=1;idx=2.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_1_int",
+        spec: "group=chain;cap=0;type=1;idx=2.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 84886, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1075726, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 84886, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1075726, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 85147, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1079481, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 85147, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1079481, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_1_float",
@@ -4210,12 +5203,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 85417, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1083281, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 85417, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1083281, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_1_int",
@@ -4223,12 +5218,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 85678, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1087019, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 85678, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1087019, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_1_uint",
@@ -4236,51 +5233,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 85939, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1090757, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 85939, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1090757, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_2_float",
-    spec: "group=chain;cap=0;type=0;idx=2.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_2_float",
+        spec: "group=chain;cap=0;type=0;idx=2.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 86209, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1094574, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 86209, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1094574, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_2_int",
-    spec: "group=chain;cap=0;type=1;idx=2.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_2_int",
+        spec: "group=chain;cap=0;type=1;idx=2.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 86470, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1098329, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 86470, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1098329, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_0_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_0_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 86731, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1102084, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 86731, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1102084, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_2_float",
@@ -4288,12 +5302,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 87001, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1105884, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 87001, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1105884, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_2_int",
@@ -4301,12 +5317,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 87262, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1109622, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 87262, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1109622, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_0_2_uint",
@@ -4314,51 +5332,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_0_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 87523, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1113360, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 87523, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1113360, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_0_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_0_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 87794, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1117181, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 87794, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1117181, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_0_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_0_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 88056, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1120940, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 88056, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1120940, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 88318, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1124699, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 88318, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1124699, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_0_float",
@@ -4366,12 +5401,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 88589, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1128503, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 88589, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1128503, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_0_int",
@@ -4379,12 +5416,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 88851, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1132245, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 88851, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1132245, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_0_uint",
@@ -4392,51 +5431,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 89113, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1135987, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 89113, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1135987, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_1_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_1_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 89384, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1139808, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 89384, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1139808, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_1_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_1_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 89646, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1143567, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 89646, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1143567, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 89908, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1147326, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 89908, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1147326, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_1_float",
@@ -4444,12 +5500,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 90179, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1151130, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 90179, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1151130, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_1_int",
@@ -4457,12 +5515,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 90441, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1154872, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 90441, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1154872, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_1_uint",
@@ -4470,51 +5530,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 90703, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1158614, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 90703, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1158614, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_2_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_2_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 90974, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1162435, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 90974, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1162435, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_2_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_2_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 91236, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1166194, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 91236, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1166194, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_0_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_0_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 91498, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1169953, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 91498, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1169953, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_2_float",
@@ -4522,12 +5599,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 91769, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1173757, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 91769, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1173757, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_2_int",
@@ -4535,12 +5614,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 92031, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1177499, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 92031, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1177499, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_0_2_uint",
@@ -4548,51 +5629,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_0_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 92293, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1181241, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 92293, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1181241, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_0_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_0_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 92564, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1185062, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 92564, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1185062, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_0_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_0_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 92826, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1188821, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 92826, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1188821, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 93088, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1192580, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 93088, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1192580, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_0_float",
@@ -4600,12 +5698,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 93359, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1196384, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 93359, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1196384, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_0_int",
@@ -4613,12 +5713,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 93621, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1200126, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 93621, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1200126, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_0_uint",
@@ -4626,51 +5728,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 93883, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1203868, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 93883, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1203868, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_1_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_1_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 94154, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1207689, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 94154, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1207689, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_1_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_1_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 94416, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1211448, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 94416, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1211448, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 94678, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1215207, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 94678, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1215207, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_1_float",
@@ -4678,12 +5797,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 94949, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1219011, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 94949, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1219011, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_1_int",
@@ -4691,12 +5812,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 95211, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1222753, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 95211, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1222753, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_1_uint",
@@ -4704,51 +5827,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 95473, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1226495, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 95473, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1226495, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_2_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_2_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 95744, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1230316, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 95744, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1230316, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_2_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_2_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 96006, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1234075, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 96006, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1234075, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_1_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_1_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 96268, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1237834, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 96268, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1237834, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_2_float",
@@ -4756,12 +5896,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 96539, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1241638, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 96539, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1241638, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_2_int",
@@ -4769,12 +5911,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 96801, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1245380, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 96801, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1245380, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_1_2_uint",
@@ -4782,51 +5926,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_1_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 97063, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1249122, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 97063, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1249122, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_0_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_0_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 97334, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1252943, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 97334, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1252943, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_0_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_0_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 97596, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1256702, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 97596, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1256702, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 97858, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1260461, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 97858, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1260461, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_0_float",
@@ -4834,12 +5995,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 98129, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1264265, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 98129, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1264265, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_0_int",
@@ -4847,12 +6010,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 98391, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1268007, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 98391, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1268007, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_0_uint",
@@ -4860,51 +6025,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 98653, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1271749, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 98653, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1271749, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_1_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_1_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 98924, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1275570, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 98924, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1275570, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_1_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_1_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 99186, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1279329, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 99186, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1279329, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 99448, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1283088, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 99448, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1283088, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_1_float",
@@ -4912,12 +6094,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 99719, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1286892, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 99719, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1286892, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_1_int",
@@ -4925,12 +6109,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 99981, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1290634, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 99981, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1290634, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_1_uint",
@@ -4938,51 +6124,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 100243, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1294376, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 100243, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1294376, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_2_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_2_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 100514, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1298197, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 100514, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1298197, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_2_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_2_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 100776, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1301956, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 100776, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1301956, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_2_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_2_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 101038, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1305715, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 101038, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1305715, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_2_float",
@@ -4990,12 +6193,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 101309, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1309519, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 101309, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1309519, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_2_int",
@@ -5003,12 +6208,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 101571, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1313261, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 101571, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1313261, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_2_2_uint",
@@ -5016,51 +6223,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_2_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 101833, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1317003, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 101833, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1317003, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_0_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_0_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 102104, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1320824, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 102104, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1320824, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_0_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_0_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 102366, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1324583, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 102366, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1324583, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 102628, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1328342, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 102628, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1328342, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_0_float",
@@ -5068,12 +6292,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 102899, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1332146, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 102899, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1332146, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_0_int",
@@ -5081,12 +6307,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 103161, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1335888, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 103161, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1335888, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_0_uint",
@@ -5094,51 +6322,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 103423, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1339630, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 103423, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1339630, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_1_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_1_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 103694, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1343451, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 103694, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1343451, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_1_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_1_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 103956, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1347210, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 103956, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1347210, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 104218, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1350969, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 104218, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1350969, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_1_float",
@@ -5146,12 +6391,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 104489, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1354773, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 104489, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1354773, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_1_int",
@@ -5159,12 +6406,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 104751, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1358515, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 104751, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1358515, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_1_uint",
@@ -5172,51 +6421,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 105013, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1362257, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 105013, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1362257, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_2_float",
-    spec: "group=chain;cap=0;type=0;idx=2.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_2_float",
+        spec: "group=chain;cap=0;type=0;idx=2.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 105284, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1366078, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 105284, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1366078, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_2_int",
-    spec: "group=chain;cap=0;type=1;idx=2.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_2_int",
+        spec: "group=chain;cap=0;type=1;idx=2.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 105546, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1369837, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 105546, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1369837, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_1_3_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_1_3_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 105808, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1373596, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 105808, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1373596, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_2_float",
@@ -5224,12 +6490,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 106079, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1377400, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 106079, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1377400, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_2_int",
@@ -5237,12 +6505,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 106341, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1381142, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 106341, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1381142, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_1_3_2_uint",
@@ -5250,51 +6520,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_1_3_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 106603, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1384884, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 106603, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1384884, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_0_float",
-    spec: "group=chain;cap=0;type=0;idx=2.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_0_float",
+        spec: "group=chain;cap=0;type=0;idx=2.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 106873, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1388701, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 106873, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1388701, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_0_int",
-    spec: "group=chain;cap=0;type=1;idx=2.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_0_int",
+        spec: "group=chain;cap=0;type=1;idx=2.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 107134, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1392456, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 107134, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1392456, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 107395, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1396211, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 107395, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1396211, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_0_float",
@@ -5302,12 +6589,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 107665, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1400011, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 107665, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1400011, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_0_int",
@@ -5315,12 +6604,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 107926, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1403749, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 107926, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1403749, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_0_uint",
@@ -5328,51 +6619,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 108187, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1407487, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 108187, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1407487, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_1_float",
-    spec: "group=chain;cap=0;type=0;idx=2.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_1_float",
+        spec: "group=chain;cap=0;type=0;idx=2.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 108457, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1411304, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 108457, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1411304, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_1_int",
-    spec: "group=chain;cap=0;type=1;idx=2.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_1_int",
+        spec: "group=chain;cap=0;type=1;idx=2.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 108718, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1415059, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 108718, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1415059, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 108979, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1418814, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 108979, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1418814, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_1_float",
@@ -5380,12 +6688,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 109249, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1422614, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 109249, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1422614, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_1_int",
@@ -5393,12 +6703,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 109510, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1426352, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 109510, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1426352, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_1_uint",
@@ -5406,51 +6718,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 109771, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1430090, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 109771, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1430090, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_2_float",
-    spec: "group=chain;cap=0;type=0;idx=2.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_2_float",
+        spec: "group=chain;cap=0;type=0;idx=2.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 110041, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1433907, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 110041, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1433907, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_2_int",
-    spec: "group=chain;cap=0;type=1;idx=2.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_2_int",
+        spec: "group=chain;cap=0;type=1;idx=2.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 110302, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1437662, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 110302, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1437662, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=2.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_2_2_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=2.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_2_2_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 110563, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1441417, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 110563, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1441417, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_2_float",
@@ -5458,12 +6787,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 110833, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1445217, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 110833, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1445217, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_2_int",
@@ -5471,12 +6802,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 111094, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1448955, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 111094, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1448955, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_2_2_2_uint",
@@ -5484,51 +6817,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_2_2_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 111355, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1452693, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 111355, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1452693, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_0_float",
-    spec: "group=chain;cap=0;type=0;idx=3.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_0_float",
+        spec: "group=chain;cap=0;type=0;idx=3.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 111625, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1456510, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 111625, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1456510, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_0_int",
-    spec: "group=chain;cap=0;type=1;idx=3.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_0_int",
+        spec: "group=chain;cap=0;type=1;idx=3.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 111886, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1460265, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 111886, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1460265, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.0.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.0.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 112147, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1464020, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 112147, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1464020, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_0_float",
@@ -5536,12 +6886,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 112417, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1467820, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 112417, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1467820, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_0_int",
@@ -5549,12 +6901,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 112678, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1471558, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 112678, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1471558, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_0_uint",
@@ -5562,51 +6916,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 112939, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1475296, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 112939, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1475296, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_1_float",
-    spec: "group=chain;cap=0;type=0;idx=3.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_1_float",
+        spec: "group=chain;cap=0;type=0;idx=3.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 113209, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1479113, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 113209, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1479113, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_1_int",
-    spec: "group=chain;cap=0;type=1;idx=3.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_1_int",
+        spec: "group=chain;cap=0;type=1;idx=3.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 113470, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1482868, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 113470, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1482868, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.0.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.0.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 113731, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1486623, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 113731, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1486623, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_1_float",
@@ -5614,12 +6985,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 114001, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1490423, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 114001, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1490423, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_1_int",
@@ -5627,12 +7000,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 114262, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1494161, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 114262, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1494161, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_1_uint",
@@ -5640,51 +7015,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 114523, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1497899, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 114523, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1497899, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_2_float",
-    spec: "group=chain;cap=0;type=0;idx=3.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_2_float",
+        spec: "group=chain;cap=0;type=0;idx=3.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 114793, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1501716, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 114793, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1501716, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_2_int",
-    spec: "group=chain;cap=0;type=1;idx=3.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_2_int",
+        spec: "group=chain;cap=0;type=1;idx=3.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 115054, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1505471, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 115054, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1505471, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.0.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_0_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.0.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_0_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 115315, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1509226, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 115315, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1509226, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_2_float",
@@ -5692,12 +7084,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 115585, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1513026, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 115585, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1513026, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_2_int",
@@ -5705,12 +7099,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 115846, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1516764, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 115846, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1516764, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_0_2_uint",
@@ -5718,51 +7114,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_0_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 116107, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1520502, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 116107, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1520502, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_0_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_0_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 116378, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1524323, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 116378, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1524323, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_0_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_0_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 116640, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1528082, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 116640, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1528082, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 116902, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1531841, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 116902, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1531841, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_0_float",
@@ -5770,12 +7183,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 117173, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1535645, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 117173, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1535645, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_0_int",
@@ -5783,12 +7198,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 117435, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1539387, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 117435, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1539387, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_0_uint",
@@ -5796,51 +7213,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 117697, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1543129, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 117697, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1543129, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_1_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_1_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 117968, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1546950, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 117968, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1546950, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_1_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_1_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 118230, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1550709, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 118230, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1550709, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.0.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.0.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 118492, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1554468, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 118492, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1554468, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_1_float",
@@ -5848,12 +7282,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 118763, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1558272, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 118763, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1558272, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_1_int",
@@ -5861,12 +7297,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 119025, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1562014, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 119025, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1562014, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_1_uint",
@@ -5874,51 +7312,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 119287, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1565756, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 119287, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1565756, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_2_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_2_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 119558, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1569577, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 119558, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1569577, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_2_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_2_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 119820, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1573336, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 119820, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1573336, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.0.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_0_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.0.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_0_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 120082, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1577095, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 120082, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1577095, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_2_float",
@@ -5926,12 +7381,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 120353, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1580899, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 120353, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1580899, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_2_int",
@@ -5939,12 +7396,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 120615, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1584641, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 120615, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1584641, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_0_2_uint",
@@ -5952,51 +7411,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_0_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 120877, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1588383, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 120877, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1588383, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_0_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_0_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 121148, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1592204, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 121148, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1592204, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_0_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_0_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 121410, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1595963, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 121410, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1595963, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 121672, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1599722, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 121672, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1599722, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_0_float",
@@ -6004,12 +7480,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 121943, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1603526, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 121943, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1603526, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_0_int",
@@ -6017,12 +7495,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 122205, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1607268, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 122205, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1607268, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_0_uint",
@@ -6030,51 +7510,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 122467, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1611010, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 122467, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1611010, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_1_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_1_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 122738, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1614831, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 122738, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1614831, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_1_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_1_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 123000, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1618590, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 123000, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1618590, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.1.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.1.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 123262, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1622349, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 123262, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1622349, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_1_float",
@@ -6082,12 +7579,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 123533, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1626153, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 123533, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1626153, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_1_int",
@@ -6095,12 +7594,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 123795, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1629895, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 123795, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1629895, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_1_uint",
@@ -6108,51 +7609,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 124057, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1633637, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 124057, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1633637, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_2_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_2_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 124328, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1637458, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 124328, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1637458, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_2_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_2_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 124590, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1641217, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 124590, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1641217, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.1.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_1_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.1.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_1_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 124852, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1644976, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 124852, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1644976, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_2_float",
@@ -6160,12 +7678,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 125123, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1648780, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 125123, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1648780, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_2_int",
@@ -6173,12 +7693,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 125385, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1652522, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 125385, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1652522, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_1_2_uint",
@@ -6186,51 +7708,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_1_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 125647, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1656264, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 125647, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1656264, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_0_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_0_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 125918, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1660085, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 125918, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1660085, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_0_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_0_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 126180, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1663844, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 126180, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1663844, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 126442, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1667603, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 126442, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1667603, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_0_float",
@@ -6238,12 +7777,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 126713, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1671407, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 126713, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1671407, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_0_int",
@@ -6251,12 +7792,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 126975, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1675149, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 126975, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1675149, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_0_uint",
@@ -6264,51 +7807,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 127237, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1678891, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 127237, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1678891, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_1_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_1_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 127508, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1682712, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 127508, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1682712, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_1_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_1_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 127770, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1686471, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 127770, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1686471, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.2.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.2.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 128032, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1690230, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 128032, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1690230, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_1_float",
@@ -6316,12 +7876,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 128303, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1694034, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 128303, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1694034, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_1_int",
@@ -6329,12 +7891,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 128565, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1697776, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 128565, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1697776, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_1_uint",
@@ -6342,51 +7906,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 128827, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1701518, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 128827, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1701518, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_2_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_2_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 129098, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1705339, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 129098, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1705339, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_2_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_2_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 129360, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1709098, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 129360, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1709098, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.2.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_2_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.2.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_2_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 129622, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1712857, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 129622, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1712857, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_2_float",
@@ -6394,12 +7975,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 129893, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1716661, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 129893, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1716661, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_2_int",
@@ -6407,12 +7990,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 130155, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1720403, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 130155, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1720403, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_2_2_uint",
@@ -6420,51 +8005,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_2_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 130417, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1724145, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 130417, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1724145, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_0_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_0_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 130688, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1727966, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 130688, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1727966, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_0_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_0_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 130950, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1731725, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 130950, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1731725, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.3.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.3.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 131212, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1735484, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 131212, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1735484, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_0_float",
@@ -6472,12 +8074,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 131483, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1739288, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 131483, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1739288, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_0_int",
@@ -6485,12 +8089,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 131745, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1743030, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 131745, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1743030, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_0_uint",
@@ -6498,51 +8104,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 132007, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1746772, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 132007, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1746772, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_1_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_1_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 132278, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1750593, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 132278, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1750593, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_1_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_1_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 132540, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1754352, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 132540, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1754352, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.3.1",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.3.1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 132802, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1758111, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 132802, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1758111, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_1_float",
@@ -6550,12 +8173,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 133073, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1761915, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 133073, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1761915, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_1_int",
@@ -6563,12 +8188,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 133335, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1765657, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 133335, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1765657, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_1_uint",
@@ -6576,51 +8203,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 133597, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1769399, 3821),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 133597, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1769399, 3821),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_2_float",
-    spec: "group=chain;cap=0;type=0;idx=3.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_2_float",
+        spec: "group=chain;cap=0;type=0;idx=3.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 133868, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1773220, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 133868, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1773220, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_2_int",
-    spec: "group=chain;cap=0;type=1;idx=3.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_2_int",
+        spec: "group=chain;cap=0;type=1;idx=3.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 134130, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1776979, 3759),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 134130, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1776979, 3759),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.1.3.2",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_1_3_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.1.3.2",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_1_3_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 134392, 271);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1780738, 3804),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 134392, 271);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1780738, 3804),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_2_float",
@@ -6628,12 +8272,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT:
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 134663, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1784542, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 134663, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1784542, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_2_int",
@@ -6641,12 +8287,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 134925, 262);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1788284, 3742),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 134925, 262);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1788284, 3742),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_1_3_2_uint",
@@ -6654,51 +8302,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT: 
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_1_3_2_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 135187, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1792026, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 135187, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1792026, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_0_float",
-    spec: "group=chain;cap=0;type=0;idx=3.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_0_float",
+        spec: "group=chain;cap=0;type=0;idx=3.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 135457, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1795843, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 135457, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1795843, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_0_int",
-    spec: "group=chain;cap=0;type=1;idx=3.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_0_int",
+        spec: "group=chain;cap=0;type=1;idx=3.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 135718, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1799598, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 135718, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1799598, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_0_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.2.0.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_0_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.2.0.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_0_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 135979, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1803353, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 135979, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1803353, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_0_float",
@@ -6706,12 +8371,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 136249, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1807153, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 136249, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1807153, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_0_int",
@@ -6719,12 +8386,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 136510, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1810891, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 136510, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1810891, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_0_uint",
@@ -6732,51 +8401,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_0_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 136771, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1814629, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 136771, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1814629, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_1_float",
-    spec: "group=chain;cap=0;type=0;idx=3.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_1_float",
+        spec: "group=chain;cap=0;type=0;idx=3.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 137041, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1818446, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 137041, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1818446, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_1_int",
-    spec: "group=chain;cap=0;type=1;idx=3.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_1_int",
+        spec: "group=chain;cap=0;type=1;idx=3.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 137302, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1822201, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 137302, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1822201, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_1_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.2.1.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_1_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.2.1.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_1_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 137563, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1825956, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 137563, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1825956, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_1_float",
@@ -6784,12 +8470,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 137833, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1829756, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 137833, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1829756, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_1_int",
@@ -6797,12 +8485,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 138094, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1833494, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 138094, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1833494, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_1_uint",
@@ -6810,51 +8500,68 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT: St
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_1_UINT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 138355, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1837232, 3817),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 138355, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1837232, 3817),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_2_float",
-    spec: "group=chain;cap=0;type=0;idx=3.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_2_float",
+        spec: "group=chain;cap=0;type=0;idx=3.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_FLOAT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 138625, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1841049, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 138625, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1841049, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_2_int",
-    spec: "group=chain;cap=0;type=1;idx=3.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_2_int",
+        spec: "group=chain;cap=0;type=1;idx=3.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_INT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 138886, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1844804, 3755),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 138886, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1844804, 3755),
+    }];
 
-pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT: Storage16Case = Storage16Case {
-    name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_2_uint",
-    spec: "group=chain;cap=0;type=2;idx=3.2.2.0",
-    programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT),
-};
+pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT: Storage16Case =
+    Storage16Case {
+        name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_buffer_block_3_2_2_uint",
+        spec: "group=chain;cap=0;type=2;idx=3.2.2.0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_BUFFER_BLOCK_3_2_2_UINT,
+        ),
+    };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 139147, 270);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1848559, 3800),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 139147, 270);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1848559, 3800),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_2_float",
@@ -6862,12 +8569,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT: S
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_FLOAT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 139417, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1852359, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 139417, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1852359, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_2_int",
@@ -6875,12 +8584,14 @@ pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_INT),
 };
 
-static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 139678, 261);
-static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1856097, 3738),
-}];
+static SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 139678, 261);
+static PROGRAMS_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1856097, 3738),
+    }];
 
 pub static S16_16BIT_STORAGE_UNIFORM_16_TO_32_CHAINACCESS_UNIFORM_3_2_2_UINT: Storage16Case = Storage16Case {
     name: "16bit_storage/uniform_16_to_32_chainaccess/uniform_3_2_2_uint",

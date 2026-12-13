@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::rasterization::polygon_large_points_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("rasterization_polygon_points.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("rasterization_polygon_points.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("rasterization_polygon_points.glsl")
+} else {
+    ""
+};
 
 static SPV_POLYGON_POINTS_MESH_SIZED_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 440);
 static SPV_POLYGON_POINTS_MESH_SIZED_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 440, 88);

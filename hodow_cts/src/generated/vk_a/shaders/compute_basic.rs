@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::basic_compute_shader_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_basic.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_basic.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_basic.glsl")
+} else {
+    ""
+};
 
 static SPV_EMPTY_SHADER_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 70);
 static PROGRAMS_EMPTY_SHADER: [ProgramBinary; 1] = [ProgramBinary {
@@ -553,9 +557,15 @@ pub static SHARED_ATOMIC_OP_MULTIPLE_GROUPS: SharedVarAtomicOpCase = SharedVarAt
 
 pub static ALL_EMPTY_SHADER_CASE: [&EmptyShaderCase; 1] = [&EMPTY_SHADER];
 
-pub static ALL_EMPTY_WORK_GROUP_CASE: [&EmptyWorkGroupCase; 4] = [&EMPTY_WORKGROUP_X, &EMPTY_WORKGROUP_Y, &EMPTY_WORKGROUP_Z, &EMPTY_WORKGROUP_ALL];
+pub static ALL_EMPTY_WORK_GROUP_CASE: [&EmptyWorkGroupCase; 4] = [
+    &EMPTY_WORKGROUP_X,
+    &EMPTY_WORKGROUP_Y,
+    &EMPTY_WORKGROUP_Z,
+    &EMPTY_WORKGROUP_ALL,
+];
 
-pub static ALL_MAX_WORK_GROUP_SIZE_CASE: [&MaxWorkGroupSizeCase; 3] = [&MAX_LOCAL_SIZE_X, &MAX_LOCAL_SIZE_Y, &MAX_LOCAL_SIZE_Z];
+pub static ALL_MAX_WORK_GROUP_SIZE_CASE: [&MaxWorkGroupSizeCase; 3] =
+    [&MAX_LOCAL_SIZE_X, &MAX_LOCAL_SIZE_Y, &MAX_LOCAL_SIZE_Z];
 
 pub static ALL_BUFFER_TO_BUFFER_INVERT_CASE: [&BufferToBufferInvertCase; 7] = [
     &UBO_TO_SSBO_SINGLE_INVOCATION,
@@ -581,7 +591,11 @@ pub static ALL_WRITE_TO_MULTIPLE_SSBO_CASE: [&WriteToMultipleSsboCase; 4] = [
     &WRITE_MULTIPLE_UNSIZED_ARR_MULTIPLE_GROUPS,
 ];
 
-pub static ALL_SSBO_LOCAL_BARRIER_CASE: [&SsboLocalBarrierCase; 3] = [&SSBO_LOCAL_BARRIER_SINGLE_INVOCATION, &SSBO_LOCAL_BARRIER_SINGLE_GROUP, &SSBO_LOCAL_BARRIER_MULTIPLE_GROUPS];
+pub static ALL_SSBO_LOCAL_BARRIER_CASE: [&SsboLocalBarrierCase; 3] = [
+    &SSBO_LOCAL_BARRIER_SINGLE_INVOCATION,
+    &SSBO_LOCAL_BARRIER_SINGLE_GROUP,
+    &SSBO_LOCAL_BARRIER_MULTIPLE_GROUPS,
+];
 
 pub static ALL_SSBO_BARRIER_CASE: [&SsboBarrierCase; 2] = [&SSBO_CMD_BARRIER_SINGLE, &SSBO_CMD_BARRIER_MULTIPLE];
 

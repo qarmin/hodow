@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spv_null_in_phi_and_unroll.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spv_null_in_phi_and_unroll.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spv_null_in_phi_and_unroll.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_SPV_NULL_IN_PHI_AND_UNROLL_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_SPV_NULL_IN_PHI_AND_UNROLL_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 804);

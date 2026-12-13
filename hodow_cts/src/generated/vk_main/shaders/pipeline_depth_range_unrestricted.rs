@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::depth_range_unrestricted_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_depth_range_unrestricted.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_depth_range_unrestricted.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_depth_range_unrestricted.glsl")
+} else {
+    ""
+};
 
 static SPV_DEPTH_RANGE_UNRESTRICTED_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 193);
 static SPV_DEPTH_RANGE_UNRESTRICTED_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 193, 95);

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("stable_binarysearch_tree_with_loop_read_write_global.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "stable_binarysearch_tree_with_loop_read_write_global.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("stable_binarysearch_tree_with_loop_read_write_global.glsl")
 } else {
@@ -15,7 +17,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 
 static SPV_GFZ_STABLE_BINARYSEARCH_TREE_WITH_LOOP_READ_WRITE_GLOBAL_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_STABLE_BINARYSEARCH_TREE_WITH_LOOP_READ_WRITE_GLOBAL_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 1564);
-static SPV_GFZ_STABLE_BINARYSEARCH_TREE_WITH_LOOP_READ_WRITE_GLOBAL_FRAG_1: &[u32] = spirv_words(SPIRV_BLOB, 1841, 1886);
+static SPV_GFZ_STABLE_BINARYSEARCH_TREE_WITH_LOOP_READ_WRITE_GLOBAL_FRAG_1: &[u32] =
+    spirv_words(SPIRV_BLOB, 1841, 1886);
 static PROGRAMS_GFZ_STABLE_BINARYSEARCH_TREE_WITH_LOOP_READ_WRITE_GLOBAL: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",

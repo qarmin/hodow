@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::max_varyings_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_max_varyings.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_max_varyings.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_max_varyings.glsl")
+} else {
+    ""
+};
 
 static SPV_MAX_VARYINGS_VERTEX_OUT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 257);
 static SPV_MAX_VARYINGS_VERTEX_OUT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 257, 333);
@@ -86,4 +90,8 @@ pub static MAX_VARYINGS_GEOMETRY_OUT: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_MAX_VARYINGS_GEOMETRY_OUT),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&MAX_VARYINGS_VERTEX_OUT, &MAX_VARYINGS_TESS_EVAL_OUT, &MAX_VARYINGS_GEOMETRY_OUT];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &MAX_VARYINGS_VERTEX_OUT,
+    &MAX_VARYINGS_TESS_EVAL_OUT,
+    &MAX_VARYINGS_GEOMETRY_OUT,
+];

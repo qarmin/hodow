@@ -4,16 +4,18 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+        ])));
         check_array_equality(&result, &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -30,7 +32,9 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128() -> Result<Verdict, String> 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([
+            0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7,
+        ])));
         check_array_equality(&result, &[0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -47,7 +51,9 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_normal2() -> Result<Verdict, 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([
+            100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600,
+        ])));
         check_array_equality(&result, &[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -64,7 +70,24 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_normal3() -> Result<Verdict, 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+        ])));
         check_array_equality(&result, &[-2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +104,24 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_boundary_min() -> Result<Verd
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+        ])));
         check_array_equality(&result, &[2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -98,7 +138,9 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_boundary_max() -> Result<Verd
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ])));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -115,7 +157,9 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_boundary_zero() -> Result<Ver
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([
+            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+        ])));
         check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,7 +176,24 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_boundary_allones() -> Result<
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([
+            i32::MIN,
+            i32::MAX,
+            0,
+            -1,
+            i32::MIN,
+            i32::MAX,
+            0,
+            -1,
+            i32::MIN,
+            i32::MAX,
+            0,
+            -1,
+            i32::MIN,
+            i32::MAX,
+            0,
+            -1,
+        ])));
         check_array_equality(&result, &[-2147483648, 2147483647, 0, -1, -2147483648, 2147483647, 0, -1, -2147483648, 2147483647, 0, -1, -2147483648, 2147483647, 0, -1]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<0>(create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -149,7 +210,9 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_boundary_mixed() -> Result<Ve
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_imm_1_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<1>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<1>(create__m512i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+        ])));
         check_array_equality(&result, &[256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<1>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -166,7 +229,9 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_imm_1() -> Result<Verdict, St
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_imm_255_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<255>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<255>(create__m512i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+        ])));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<255>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -183,7 +248,9 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_imm_255() -> Result<Verdict, 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_imm_31_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<31>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<31>(create__m512i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+        ])));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<31>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -200,7 +267,9 @@ pub(super) fn test_x86_avx512bw_mm512_bslli_epi128_imm_31() -> Result<Verdict, S
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_bslli_epi128_imm_32_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<32>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512i_to_i32_array(_mm512_bslli_epi128::<32>(create__m512i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+        ])));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm512_bslli_epi128::<32>(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {

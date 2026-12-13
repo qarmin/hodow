@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec12_i16_variable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec12_i16_variable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec12_i16_variable.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC12_I16_VARIABLE_INITIALIZER_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 969);
 static PROGRAMS_TYPE_VEC12_I16_VARIABLE_INITIALIZER_COMP: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,7 +26,8 @@ pub static TYPE_VEC12_I16_VARIABLE_INITIALIZER_COMP: TypeCompCase = TypeCompCase
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_I16_VARIABLE_INITIALIZER_COMP),
 };
 
-static SPV_TYPE_VEC12_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 969, 982);
+static SPV_TYPE_VEC12_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 969, 982);
 static PROGRAMS_TYPE_VEC12_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_TYPE_VEC12_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_COMP_COMPUTE,

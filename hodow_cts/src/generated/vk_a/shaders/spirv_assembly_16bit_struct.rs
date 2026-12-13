@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::struct16_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_16bit_struct.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_16bit_struct.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_16bit_struct.glsl")
+} else {
+    ""
+};
 
 static SPV_S16S_UNIFORM_16STRUCT_TO_32STRUCT_UNIFORM_BUFFER_BLOCK_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 902);
 static PROGRAMS_S16S_UNIFORM_16STRUCT_TO_32STRUCT_UNIFORM_BUFFER_BLOCK: [ProgramBinary; 1] = [ProgramBinary {

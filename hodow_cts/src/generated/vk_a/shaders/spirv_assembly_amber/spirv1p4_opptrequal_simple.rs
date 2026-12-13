@@ -7,9 +7,14 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv1p4_opptrequal_simple.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv1p4_opptrequal_simple.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv1p4_opptrequal_simple.glsl")
+} else {
+    ""
+};
 
-static SPV_AMBER_SPIRV1P4_OPPTREQUAL_SIMPLE_VARIABLE_POINTERS_PTR_EQUAL_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 419);
+static SPV_AMBER_SPIRV1P4_OPPTREQUAL_SIMPLE_VARIABLE_POINTERS_PTR_EQUAL_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 419);
 static PROGRAMS_AMBER_SPIRV1P4_OPPTREQUAL_SIMPLE_VARIABLE_POINTERS_PTR_EQUAL: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_AMBER_SPIRV1P4_OPPTREQUAL_SIMPLE_VARIABLE_POINTERS_PTR_EQUAL_COMPUTE,

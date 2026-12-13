@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::amber_graphics_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("glsl_amber_graphics.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("glsl_amber_graphics.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("glsl_amber_graphics.glsl")
+} else {
+    ""
+};
 
 static SPV_GLSL_AMBER_GRAPHICS_CRASH_TEST_DIVBYZERO_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 1138);
 static SPV_GLSL_AMBER_GRAPHICS_CRASH_TEST_DIVBYZERO_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 1138, 88);

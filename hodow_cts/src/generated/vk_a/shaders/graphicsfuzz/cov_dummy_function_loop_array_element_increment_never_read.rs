@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_dummy_function_loop_array_element_increment_never_read.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_dummy_function_loop_array_element_increment_never_read.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_dummy_function_loop_array_element_increment_never_read.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_DUMMY_FUNCTION_LOOP_ARRAY_ELEMENT_INCREMENT_NEVER_READ_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_DUMMY_FUNCTION_LOOP_ARRAY_ELEMENT_INCREMENT_NEVER_READ_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 987);
+static SPV_GFZ_COV_DUMMY_FUNCTION_LOOP_ARRAY_ELEMENT_INCREMENT_NEVER_READ_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_DUMMY_FUNCTION_LOOP_ARRAY_ELEMENT_INCREMENT_NEVER_READ_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 987);
 static PROGRAMS_GFZ_COV_DUMMY_FUNCTION_LOOP_ARRAY_ELEMENT_INCREMENT_NEVER_READ: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

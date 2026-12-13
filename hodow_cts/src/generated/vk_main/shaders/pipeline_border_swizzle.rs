@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::sampler_border_swizzle_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_border_swizzle.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_border_swizzle.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_border_swizzle.glsl")
+} else {
+    ""
+};
 
 static SPV_BS_GFX_F_0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 288);
 static SPV_BS_GFX_F_0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 288, 209);

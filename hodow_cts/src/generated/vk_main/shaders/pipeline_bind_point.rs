@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::bind_point_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_bind_point.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_bind_point.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_bind_point.glsl")
+} else {
+    ""
+};
 
 static SPV_BIND_POINT_GRAPHICS_COMPUTE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 288);
 static SPV_BIND_POINT_GRAPHICS_COMPUTE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 288, 270);

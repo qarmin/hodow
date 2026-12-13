@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opline_opline.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opline_opline.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opline_opline.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_OPLINE_OPLINE_EMPTY_NAME_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 559);
 static SPV_GFX_OPLINE_OPLINE_EMPTY_NAME_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 559, 408);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::multisample_load_store_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_multisample_load_store.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_multisample_load_store.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_multisample_load_store.glsl")
+} else {
+    ""
+};
 
 static SPV_MS_K2D_R32G32B32A32_SFLOAT_S2_COMP_STORE: &[u32] = spirv_words(SPIRV_BLOB, 0, 493);
 static SPV_MS_K2D_R32G32B32A32_SFLOAT_S2_COMP_LOAD: &[u32] = spirv_words(SPIRV_BLOB, 493, 682);

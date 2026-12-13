@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec1_i16_shift.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec1_i16_shift.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec1_i16_shift.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 618);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_COMP: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,12 +26,14 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_COMP: TypeCompCase = TypeCom
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 618, 631);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 5736, 5901),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 618, 631);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 5736, 5901),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_right_logical_shift8_test_high_part_zero_comp",
@@ -48,12 +54,14 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_COMP: TypeCompCase = TypeCo
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 1853, 617);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 17261, 5789),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1853, 617);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 17261, 5789),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_right_logical_shift16_test_high_part_zero_comp",
@@ -74,12 +82,14 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_COMP: TypeCompCase = TypeCo
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3078, 621);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 28724, 5839),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3078, 621);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 28724, 5839),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_right_logical_shift32_test_high_part_zero_comp",
@@ -100,12 +110,14 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_COMP: TypeCompCase = TypeCo
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 4317, 631);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 40307, 5909),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4317, 631);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 40307, 5909),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_right_logical_shift64_test_high_part_zero_comp",
@@ -126,12 +138,14 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_COMP: TypeCompCase = Type
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 5566, 631);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 51955, 5904),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 5566, 631);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 51955, 5904),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_right_arithmetic_shift8_test_high_part_zero_comp",
@@ -152,12 +166,14 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_COMP: TypeCompCase = Typ
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 6801, 617);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 63486, 5792),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 6801, 617);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 63486, 5792),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_right_arithmetic_shift16_test_high_part_zero_comp",
@@ -178,12 +194,14 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_COMP: TypeCompCase = Typ
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 8026, 621);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 74955, 5842),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 8026, 621);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 74955, 5842),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_right_arithmetic_shift32_test_high_part_zero_comp",
@@ -204,12 +222,14 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_COMP: TypeCompCase = Typ
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 9265, 631);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 86544, 5912),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 9265, 631);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 86544, 5912),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_right_arithmetic_shift64_test_high_part_zero_comp",
@@ -230,12 +250,14 @@ pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_COMP: TypeCompCase = TypeComp
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 10514, 631);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 98191, 5900),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 10514, 631);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 98191, 5900),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_left_logical_shift8_test_high_part_zero_comp",
@@ -256,12 +278,14 @@ pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_COMP: TypeCompCase = TypeCom
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 11749, 617);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 109714, 5788),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11749, 617);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 109714, 5788),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_left_logical_shift16_test_high_part_zero_comp",
@@ -282,12 +306,14 @@ pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_COMP: TypeCompCase = TypeCom
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 12974, 621);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 121175, 5838),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 12974, 621);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 121175, 5838),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_left_logical_shift32_test_high_part_zero_comp",
@@ -308,12 +334,14 @@ pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_COMP: TypeCompCase = TypeCom
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_COMP),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 14213, 631);
-static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 132756, 5908),
-}];
+static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 14213, 631);
+static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 132756, 5908),
+    }];
 
 pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "vec1/i16/shift_left_logical_shift64_test_high_part_zero_comp",

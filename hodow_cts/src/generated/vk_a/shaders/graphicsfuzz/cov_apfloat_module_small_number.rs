@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_apfloat_module_small_number.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_apfloat_module_small_number.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_apfloat_module_small_number.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_APFLOAT_MODULE_SMALL_NUMBER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_APFLOAT_MODULE_SMALL_NUMBER_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 489);

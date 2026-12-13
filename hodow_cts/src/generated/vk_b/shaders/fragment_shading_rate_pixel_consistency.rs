@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::fragment_shading_rate::pixel_consistency_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fragment_shading_rate_pixel_consistency.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fragment_shading_rate_pixel_consistency.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fragment_shading_rate_pixel_consistency.glsl")
+} else {
+    ""
+};
 
 static SPV_PC_SINGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 155);
 static SPV_PC_SINGLE_FRAG_PASS0: &[u32] = spirv_words(SPIRV_BLOB, 155, 345);

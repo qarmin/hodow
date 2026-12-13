@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opmemoryaccess_none.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opmemoryaccess_none.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opmemoryaccess_none.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_OPMEMORYACCESS_NONE_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 565);
 static SPV_GFX_OPMEMORYACCESS_NONE_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 565, 408);

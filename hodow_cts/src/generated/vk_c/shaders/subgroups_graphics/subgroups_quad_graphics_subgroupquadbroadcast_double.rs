@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_quad_graphics_subgroupquadbroadcast_double.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_quad_graphics_subgroupquadbroadcast_double.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_quad_graphics_subgroupquadbroadcast_double.glsl")
 } else {
@@ -20,8 +22,10 @@ static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_GEOMETRY_LINES: &[u32] 
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 4593, 1093);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 5686, 1227);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 6913, 1243);
-static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 8156, 1125);
-static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 9281, 1125);
+static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8156, 1125);
+static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9281, 1125);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 10406, 830);
 static PROGRAMS_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_DOUBLE: [ProgramBinary; 10] = [
     ProgramBinary {

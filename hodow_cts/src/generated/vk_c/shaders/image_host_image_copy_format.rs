@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::host_image_copy_format_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_host_image_copy_format.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_host_image_copy_format.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_host_image_copy_format.glsl")
+} else {
+    ""
+};
 
 static SPV_HIC_DRAW_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 291);
 static SPV_HIC_DRAW_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 291, 142);
@@ -74,4 +78,9 @@ pub static HIC_DISPATCH_UINT: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_HIC_DISPATCH_UINT),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&HIC_DRAW_COLOR, &HIC_DRAW_DEPTH, &HIC_DISPATCH_FLOAT, &HIC_DISPATCH_UINT];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [
+    &HIC_DRAW_COLOR,
+    &HIC_DRAW_DEPTH,
+    &HIC_DISPATCH_FLOAT,
+    &HIC_DISPATCH_UINT,
+];

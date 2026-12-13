@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::float_controls_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_float_controls_settings.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_float_controls_settings.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_float_controls_settings.glsl")
+} else {
+    ""
+};
 
 static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 298);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ: [ProgramBinary; 1] = [ProgramBinary {
@@ -18,11 +22,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ: [Pro
     glsl: glsl_text(GLSL_BLOB, 0, 3450),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=none;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=none;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ),
+    };
 
 static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 298, 298);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE: [ProgramBinary; 1] = [ProgramBinary {
@@ -31,11 +36,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE: [Pro
     glsl: glsl_text(GLSL_BLOB, 3450, 3450),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=none;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=none;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE),
+    };
 
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -43,11 +49,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ: [Prog
     glsl: glsl_text(GLSL_BLOB, 0, 3450),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp16_rte_fp32_rtz",
-    spec: "mode=rounding;ind=32;fp16=rte;fp32=rtz;fp64=none;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp16_rte_fp32_rtz",
+        spec: "mode=rounding;ind=32;fp16=rte;fp32=rtz;fp64=none;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ),
+    };
 
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -55,11 +62,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE: [Prog
     glsl: glsl_text(GLSL_BLOB, 3450, 3450),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp16_rtz_fp32_rte",
-    spec: "mode=rounding;ind=32;fp16=rtz;fp32=rte;fp64=none;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp16_rtz_fp32_rte",
+        spec: "mode=rounding;ind=32;fp16=rtz;fp32=rte;fp64=none;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE),
+    };
 
 static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_COMP: &[u32] = spirv_words(SPIRV_BLOB, 596, 300);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ: [ProgramBinary; 1] = [ProgramBinary {
@@ -68,11 +76,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ: [Pro
     glsl: glsl_text(GLSL_BLOB, 6900, 3472),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp64_rtz",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=none;fp64=rtz;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp64_rtz",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=none;fp64=rtz;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ),
+    };
 
 static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 896, 300);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE: [ProgramBinary; 1] = [ProgramBinary {
@@ -81,11 +90,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE: [Pro
     glsl: glsl_text(GLSL_BLOB, 10372, 3472),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp64_rte",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=none;fp64=rte;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp64_rte",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=none;fp64=rte;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE),
+    };
 
 static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTE_FP64_RTZ_COMP: &[u32] = spirv_words(SPIRV_BLOB, 1196, 289);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTE_FP64_RTZ: [ProgramBinary; 1] = [ProgramBinary {
@@ -94,11 +104,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTE_FP64_RTZ: [Pro
     glsl: glsl_text(GLSL_BLOB, 13844, 3385),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp32_rte_fp64_rtz",
-    spec: "mode=rounding;ind=all;fp16=none;fp32=rte;fp64=rtz;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTE_FP64_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp32_rte_fp64_rtz",
+        spec: "mode=rounding;ind=all;fp16=none;fp32=rte;fp64=rtz;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTE_FP64_RTZ),
+    };
 
 static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTZ_FP64_RTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 1485, 289);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTZ_FP64_RTE: [ProgramBinary; 1] = [ProgramBinary {
@@ -107,11 +118,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTZ_FP64_RTE: [Pro
     glsl: glsl_text(GLSL_BLOB, 17229, 3385),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp32_rtz_fp64_rte",
-    spec: "mode=rounding;ind=all;fp16=none;fp32=rtz;fp64=rte;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTZ_FP64_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp32_rtz_fp64_rte",
+        spec: "mode=rounding;ind=all;fp16=none;fp32=rtz;fp64=rte;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP32_RTZ_FP64_RTE),
+    };
 
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTE_FP64_RTZ: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -119,11 +131,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTE_FP64_RTZ: [Prog
     glsl: glsl_text(GLSL_BLOB, 13844, 3385),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp32_rte_fp64_rtz",
-    spec: "mode=rounding;ind=32;fp16=none;fp32=rte;fp64=rtz;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTE_FP64_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp32_rte_fp64_rtz",
+        spec: "mode=rounding;ind=32;fp16=none;fp32=rte;fp64=rtz;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTE_FP64_RTZ),
+    };
 
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTZ_FP64_RTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -131,139 +144,166 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTZ_FP64_RTE: [Prog
     glsl: glsl_text(GLSL_BLOB, 17229, 3385),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp32_rtz_fp64_rte",
-    spec: "mode=rounding;ind=32;fp16=none;fp32=rtz;fp64=rte;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTZ_FP64_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp32_rtz_fp64_rte",
+        spec: "mode=rounding;ind=32;fp16=none;fp32=rtz;fp64=rte;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP32_RTZ_FP64_RTE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_COMP: &[u32] = spirv_words(SPIRV_BLOB, 1774, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_COMP,
-    glsl: glsl_text(GLSL_BLOB, 20614, 4539),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 1774, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_COMP,
+        glsl: glsl_text(GLSL_BLOB, 20614, 4539),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_fp64_rtz",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=rtz;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_fp64_rtz",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=rtz;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_COMP,
-    glsl: glsl_text(GLSL_BLOB, 20614, 4539),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_COMP,
+        glsl: glsl_text(GLSL_BLOB, 20614, 4539),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp16_rtz_fp32_rte_fp64_rtz",
-    spec: "mode=rounding;ind=32;fp16=rtz;fp32=rte;fp64=rtz;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp16_rtz_fp32_rte_fp64_rtz",
+        spec: "mode=rounding;ind=32;fp16=rtz;fp32=rte;fp64=rtz;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 2159, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 25153, 4539),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 2159, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 25153, 4539),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_fp64_rte",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=rte;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_fp64_rte",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=rte;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 25153, 4539),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 25153, 4539),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp16_rte_fp32_rtz_fp64_rte",
-    spec: "mode=rounding;ind=32;fp16=rte;fp32=rtz;fp64=rte;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp16_rte_fp32_rtz_fp64_rte",
+        spec: "mode=rounding;ind=32;fp16=rte;fp32=rtz;fp64=rte;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 2544, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 29692, 4539),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 2544, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 29692, 4539),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rtz_fp64_rte",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=rtz;fp64=rte;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rtz_fp64_rte",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=rtz;fp64=rte;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 2929, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 34231, 4539),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 2929, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 34231, 4539),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_fp64_rte",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=rte;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_fp64_rte",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=rte;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_COMP: &[u32] = spirv_words(SPIRV_BLOB, 3314, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_COMP,
-    glsl: glsl_text(GLSL_BLOB, 38770, 4539),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 3314, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_COMP,
+        glsl: glsl_text(GLSL_BLOB, 38770, 4539),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rte_fp64_rtz",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=rte;fp64=rtz;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rte_fp64_rtz",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=rte;fp64=rtz;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_COMP: &[u32] = spirv_words(SPIRV_BLOB, 3699, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_COMP,
-    glsl: glsl_text(GLSL_BLOB, 43309, 4539),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 3699, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_COMP,
+        glsl: glsl_text(GLSL_BLOB, 43309, 4539),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_fp64_rtz",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=rtz;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_fp64_rtz",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=rtz;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 4084, 298);
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 4084, 298);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_COMP,
     glsl: glsl_text(GLSL_BLOB, 47848, 3452),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve",
-    spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=none;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve",
+        spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=none;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_COMP: &[u32] = spirv_words(SPIRV_BLOB, 4382, 298);
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 4382, 298);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_COMP,
     glsl: glsl_text(GLSL_BLOB, 51300, 3452),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush",
-    spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=none;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush",
+        spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=none;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH),
+    };
 
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -271,11 +311,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE: 
     glsl: glsl_text(GLSL_BLOB, 47848, 3452),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_32_fp16_flush_fp32_preserve",
-    spec: "mode=denorm;ind=32;fp16=flush;fp32=preserve;fp64=none;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_32_fp16_flush_fp32_preserve",
+        spec: "mode=denorm;ind=32;fp16=flush;fp32=preserve;fp64=none;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE),
+    };
 
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -283,63 +324,72 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH: 
     glsl: glsl_text(GLSL_BLOB, 51300, 3452),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_32_fp16_preserve_fp32_flush",
-    spec: "mode=denorm;ind=32;fp16=preserve;fp32=flush;fp64=none;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_32_fp16_preserve_fp32_flush",
+        spec: "mode=denorm;ind=32;fp16=preserve;fp32=flush;fp64=none;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 4680, 300);
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 4680, 300);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_COMP,
     glsl: glsl_text(GLSL_BLOB, 54752, 3474),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp64_preserve",
-    spec: "mode=denorm;ind=all;fp16=flush;fp32=none;fp64=preserve;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp64_preserve",
+        spec: "mode=denorm;ind=all;fp16=flush;fp32=none;fp64=preserve;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_COMP: &[u32] = spirv_words(SPIRV_BLOB, 4980, 300);
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 4980, 300);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_COMP,
     glsl: glsl_text(GLSL_BLOB, 58226, 3474),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp64_flush",
-    spec: "mode=denorm;ind=all;fp16=preserve;fp32=none;fp64=flush;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp64_flush",
+        spec: "mode=denorm;ind=all;fp16=preserve;fp32=none;fp64=flush;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_FLUSH_FP64_PRESERVE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 5280, 289);
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_FLUSH_FP64_PRESERVE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 5280, 289);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_FLUSH_FP64_PRESERVE_COMP,
     glsl: glsl_text(GLSL_BLOB, 61700, 3387),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp32_flush_fp64_preserve",
-    spec: "mode=denorm;ind=all;fp16=none;fp32=flush;fp64=preserve;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_FLUSH_FP64_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp32_flush_fp64_preserve",
+        spec: "mode=denorm;ind=all;fp16=none;fp32=flush;fp64=preserve;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_FLUSH_FP64_PRESERVE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_PRESERVE_FP64_FLUSH_COMP: &[u32] = spirv_words(SPIRV_BLOB, 5569, 289);
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_PRESERVE_FP64_FLUSH_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 5569, 289);
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_PRESERVE_FP64_FLUSH_COMP,
     glsl: glsl_text(GLSL_BLOB, 65087, 3387),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp32_preserve_fp64_flush",
-    spec: "mode=denorm;ind=all;fp16=none;fp32=preserve;fp64=flush;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_PRESERVE_FP64_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp32_preserve_fp64_flush",
+        spec: "mode=denorm;ind=all;fp16=none;fp32=preserve;fp64=flush;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP32_PRESERVE_FP64_FLUSH),
+    };
 
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -347,11 +397,12 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_FLUSH_FP64_PRESERVE: 
     glsl: glsl_text(GLSL_BLOB, 61700, 3387),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_32_fp32_flush_fp64_preserve",
-    spec: "mode=denorm;ind=32;fp16=none;fp32=flush;fp64=preserve;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_FLUSH_FP64_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_32_fp32_flush_fp64_preserve",
+        spec: "mode=denorm;ind=32;fp16=none;fp32=flush;fp64=preserve;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_FLUSH_FP64_PRESERVE),
+    };
 
 static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
@@ -359,468 +410,627 @@ static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_PRESERVE_FP64_FLUSH: 
     glsl: glsl_text(GLSL_BLOB, 65087, 3387),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_32_fp32_preserve_fp64_flush",
-    spec: "mode=denorm;ind=32;fp16=none;fp32=preserve;fp64=flush;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_PRESERVE_FP64_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_32_fp32_preserve_fp64_flush",
+        spec: "mode=denorm;ind=32;fp16=none;fp32=preserve;fp64=flush;nostorage=0",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP32_PRESERVE_FP64_FLUSH),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 5858, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 68474, 4540),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 5858, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 68474, 4540),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush_fp64_preserve",
-    spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=preserve;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush_fp64_preserve",
+        spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=preserve;nostorage=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE,
+        ),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 68474, 4540),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 68474, 4540),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_32_fp16_preserve_fp32_flush_fp64_preserve",
-    spec: "mode=denorm;ind=32;fp16=preserve;fp32=flush;fp64=preserve;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_32_fp16_preserve_fp32_flush_fp64_preserve",
+        spec: "mode=denorm;ind=32;fp16=preserve;fp32=flush;fp64=preserve;nostorage=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_COMP: &[u32] = spirv_words(SPIRV_BLOB, 6243, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_COMP,
-    glsl: glsl_text(GLSL_BLOB, 73014, 4543),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 6243, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_COMP,
+        glsl: glsl_text(GLSL_BLOB, 73014, 4543),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve_fp64_flush",
-    spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=flush;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve_fp64_flush",
+        spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=flush;nostorage=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH,
+        ),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_COMP,
-    glsl: glsl_text(GLSL_BLOB, 73014, 4543),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_COMP,
+        glsl: glsl_text(GLSL_BLOB, 73014, 4543),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_32_fp16_flush_fp32_preserve_fp64_flush",
-    spec: "mode=denorm;ind=32;fp16=flush;fp32=preserve;fp64=flush;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_32_fp16_flush_fp32_preserve_fp64_flush",
+        spec: "mode=denorm;ind=32;fp16=flush;fp32=preserve;fp64=flush;nostorage=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_COMP: &[u32] = spirv_words(SPIRV_BLOB, 6628, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_COMP,
-    glsl: glsl_text(GLSL_BLOB, 77557, 4540),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 6628, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_COMP,
+        glsl: glsl_text(GLSL_BLOB, 77557, 4540),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_preserve_fp64_flush",
-    spec: "mode=denorm;ind=all;fp16=preserve;fp32=preserve;fp64=flush;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_preserve_fp64_flush",
+        spec: "mode=denorm;ind=all;fp16=preserve;fp32=preserve;fp64=flush;nostorage=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_COMP: &[u32] = spirv_words(SPIRV_BLOB, 7013, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_COMP,
-    glsl: glsl_text(GLSL_BLOB, 82097, 4543),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 7013, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_COMP,
+        glsl: glsl_text(GLSL_BLOB, 82097, 4543),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush_fp64_flush",
-    spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=flush;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush_fp64_flush",
+        spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=flush;nostorage=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 7398, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 86640, 4543),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 7398, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 86640, 4543),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_flush_fp64_preserve",
-    spec: "mode=denorm;ind=all;fp16=flush;fp32=flush;fp64=preserve;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_flush_fp64_preserve",
+        spec: "mode=denorm;ind=all;fp16=flush;fp32=flush;fp64=preserve;nostorage=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 7783, 385);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 91183, 4540),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 7783, 385);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 91183, 4540),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve_fp64_preserve",
-    spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=preserve;nostorage=0",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve_fp64_preserve",
+        spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=preserve;nostorage=0",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 8168, 318);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 95723, 3783),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 8168, 318);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 95723, 3783),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=none;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=none;nostorage=1",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 8486, 318);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 99506, 3783),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 8486, 318);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 99506, 3783),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=none;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=none;nostorage=1",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 95723, 3783),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 95723, 3783),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp16_rte_fp32_rtz_nostorage",
-    spec: "mode=rounding;ind=32;fp16=rte;fp32=rtz;fp64=none;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp16_rte_fp32_rtz_nostorage",
+        spec: "mode=rounding;ind=32;fp16=rte;fp32=rtz;fp64=none;nostorage=1",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_NOSTORAGE),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 99506, 3783),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 99506, 3783),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp16_rtz_fp32_rte_nostorage",
-    spec: "mode=rounding;ind=32;fp16=rtz;fp32=rte;fp64=none;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp16_rtz_fp32_rte_nostorage",
+        spec: "mode=rounding;ind=32;fp16=rtz;fp32=rte;fp64=none;nostorage=1",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_NOSTORAGE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 8804, 320);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 103289, 3805),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 8804, 320);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 103289, 3805),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp64_rtz_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=none;fp64=rtz;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp64_rtz_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=none;fp64=rtz;nostorage=1",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP64_RTZ_NOSTORAGE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 9124, 320);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 107094, 3805),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 9124, 320);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 107094, 3805),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp64_rte_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=none;fp64=rte;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp64_rte_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=none;fp64=rte;nostorage=1",
+        programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP64_RTE_NOSTORAGE),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 9444, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 110899, 4872),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 9444, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 110899, 4872),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_fp64_rtz_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=rtz;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_fp64_rtz_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=rtz;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE,
+        ),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 110899, 4872),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 110899, 4872),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp16_rtz_fp32_rte_fp64_rtz_nostorage",
-    spec: "mode=rounding;ind=32;fp16=rtz;fp32=rte;fp64=rtz;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp16_rtz_fp32_rte_fp64_rtz_nostorage",
+        spec: "mode=rounding;ind=32;fp16=rtz;fp32=rte;fp64=rtz;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTZ_FP32_RTE_FP64_RTZ_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 9849, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 115771, 4872),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 9849, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 115771, 4872),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_fp64_rte_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=rte;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_fp64_rte_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=rte;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE,
+        ),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 115771, 4872),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 115771, 4872),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_32_fp16_rte_fp32_rtz_fp64_rte_nostorage",
-    spec: "mode=rounding;ind=32;fp16=rte;fp32=rtz;fp64=rte;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_32_fp16_rte_fp32_rtz_fp64_rte_nostorage",
+        spec: "mode=rounding;ind=32;fp16=rte;fp32=rtz;fp64=rte;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_32_FP16_RTE_FP32_RTZ_FP64_RTE_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 10254, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 120643, 4872),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 10254, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 120643, 4872),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rtz_fp64_rte_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=rtz;fp64=rte;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rtz_fp64_rte_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=rtz;fp64=rte;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTZ_FP64_RTE_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 10659, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 125515, 4872),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 10659, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 125515, 4872),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_fp64_rte_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=rte;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rtz_fp32_rte_fp64_rte_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rtz;fp32=rte;fp64=rte;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTZ_FP32_RTE_FP64_RTE_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 11064, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 130387, 4872),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 11064, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 130387, 4872),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rte_fp64_rtz_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=rte;fp64=rtz;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rte_fp64_rtz_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=rte;fp64=rtz;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTE_FP64_RTZ_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 11469, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 135259, 4872),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 11469, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 135259, 4872),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_fp64_rtz_nostorage",
-    spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=rtz;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/rounding_ind_all_fp16_rte_fp32_rtz_fp64_rtz_nostorage",
+        spec: "mode=rounding;ind=all;fp16=rte;fp32=rtz;fp64=rtz;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_ROUNDING_IND_ALL_FP16_RTE_FP32_RTZ_FP64_RTZ_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 11874, 318);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 140131, 3785),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 11874, 318);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 140131, 3785),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve_nostorage",
-    spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=none;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve_nostorage",
+        spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=none;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 12192, 318);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 143916, 3785),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 12192, 318);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 143916, 3785),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush_nostorage",
-    spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=none;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush_nostorage",
+        spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=none;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE,
+        ),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 140131, 3785),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 140131, 3785),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_32_fp16_flush_fp32_preserve_nostorage",
-    spec: "mode=denorm;ind=32;fp16=flush;fp32=preserve;fp64=none;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_32_fp16_flush_fp32_preserve_nostorage",
+        spec: "mode=denorm;ind=32;fp16=flush;fp32=preserve;fp64=none;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_NOSTORAGE,
+        ),
+    };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 143916, 3785),
-}];
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 143916, 3785),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_32_fp16_preserve_fp32_flush_nostorage",
-    spec: "mode=denorm;ind=32;fp16=preserve;fp32=flush;fp64=none;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_32_fp16_preserve_fp32_flush_nostorage",
+        spec: "mode=denorm;ind=32;fp16=preserve;fp32=flush;fp64=none;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 12510, 320);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 147701, 3807),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 12510, 320);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 147701, 3807),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp64_preserve_nostorage",
-    spec: "mode=denorm;ind=all;fp16=flush;fp32=none;fp64=preserve;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp64_preserve_nostorage",
+        spec: "mode=denorm;ind=all;fp16=flush;fp32=none;fp64=preserve;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP64_PRESERVE_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 12830, 320);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 151508, 3807),
-}];
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 12830, 320);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 151508, 3807),
+    }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
-    name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp64_flush_nostorage",
-    spec: "mode=denorm;ind=all;fp16=preserve;fp32=none;fp64=flush;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE),
-};
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE: FloatControlsSettingsCase =
+    FloatControlsSettingsCase {
+        name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp64_flush_nostorage",
+        spec: "mode=denorm;ind=all;fp16=preserve;fp32=none;fp64=flush;nostorage=1",
+        programs: BinaryCollection::new(
+            &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP64_FLUSH_NOSTORAGE,
+        ),
+    };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 13150, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 13150, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP,
     glsl: glsl_text(GLSL_BLOB, 155315, 4873),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE:
+    FloatControlsSettingsCase = FloatControlsSettingsCase {
     name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush_fp64_preserve_nostorage",
     spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=preserve;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE,
+    ),
 };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP,
     glsl: glsl_text(GLSL_BLOB, 155315, 4873),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE:
+    FloatControlsSettingsCase = FloatControlsSettingsCase {
     name: "float_controls/independence_settings/denorm_ind_32_fp16_preserve_fp32_flush_fp64_preserve_nostorage",
     spec: "mode=denorm;ind=32;fp16=preserve;fp32=flush;fp64=preserve;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_PRESERVE_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE,
+    ),
 };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 13555, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 13555, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE: [ProgramBinary;
+    1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP,
     glsl: glsl_text(GLSL_BLOB, 160188, 4876),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE:
+    FloatControlsSettingsCase = FloatControlsSettingsCase {
     name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve_fp64_flush_nostorage",
     spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=flush;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE,
+    ),
 };
 
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE: [ProgramBinary;
+    1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP,
     glsl: glsl_text(GLSL_BLOB, 160188, 4876),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE:
+    FloatControlsSettingsCase = FloatControlsSettingsCase {
     name: "float_controls/independence_settings/denorm_ind_32_fp16_flush_fp32_preserve_fp64_flush_nostorage",
     spec: "mode=denorm;ind=32;fp16=flush;fp32=preserve;fp64=flush;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_32_FP16_FLUSH_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE,
+    ),
 };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 13960, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 13960, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE_COMP,
     glsl: glsl_text(GLSL_BLOB, 165064, 4873),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE:
+    FloatControlsSettingsCase = FloatControlsSettingsCase {
     name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_preserve_fp64_flush_nostorage",
     spec: "mode=denorm;ind=all;fp16=preserve;fp32=preserve;fp64=flush;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_PRESERVE_FP64_FLUSH_NOSTORAGE,
+    ),
 };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 14365, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 14365, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE: [ProgramBinary;
+    1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE_COMP,
     glsl: glsl_text(GLSL_BLOB, 169937, 4876),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE:
+    FloatControlsSettingsCase = FloatControlsSettingsCase {
     name: "float_controls/independence_settings/denorm_ind_all_fp16_preserve_fp32_flush_fp64_flush_nostorage",
     spec: "mode=denorm;ind=all;fp16=preserve;fp32=flush;fp64=flush;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_PRESERVE_FP32_FLUSH_FP64_FLUSH_NOSTORAGE,
+    ),
 };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 14770, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 14770, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE: [ProgramBinary;
+    1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE_COMP,
     glsl: glsl_text(GLSL_BLOB, 174813, 4876),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE:
+    FloatControlsSettingsCase = FloatControlsSettingsCase {
     name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_flush_fp64_preserve_nostorage",
     spec: "mode=denorm;ind=all;fp16=flush;fp32=flush;fp64=preserve;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_FLUSH_FP64_PRESERVE_NOSTORAGE,
+    ),
 };
 
-static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 15175, 405);
-static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE: [ProgramBinary; 1] = [ProgramBinary {
+static SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 15175, 405);
+static PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE_COMP,
     glsl: glsl_text(GLSL_BLOB, 179689, 4873),
 }];
 
-pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE: FloatControlsSettingsCase = FloatControlsSettingsCase {
+pub static FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE:
+    FloatControlsSettingsCase = FloatControlsSettingsCase {
     name: "float_controls/independence_settings/denorm_ind_all_fp16_flush_fp32_preserve_fp64_preserve_nostorage",
     spec: "mode=denorm;ind=all;fp16=flush;fp32=preserve;fp64=preserve;nostorage=1",
-    programs: BinaryCollection::new(&PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_FLOAT_CONTROLS_SETTINGS_DENORM_IND_ALL_FP16_FLUSH_FP32_PRESERVE_FP64_PRESERVE_NOSTORAGE,
+    ),
 };
 
 pub static ALL_FLOAT_CONTROLS_SETTINGS_CASE: [&FloatControlsSettingsCase; 64] = [

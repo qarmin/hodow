@@ -8,8 +8,8 @@
 
 #![allow(unused_imports)]
 
-use crate::glu::shader_util::DataType;
 use crate::glu::GlslVersion;
+use crate::glu::shader_util::DataType;
 use crate::khr_gl::shader_library::{Case, CaseSpec, Element, ExpectResult, Group, Node, Storage, Value, ValueBlock};
 
 const S0: &[u8] = b"#version 440\nprecision mediump float;\n${DECLARATIONS}\n# define GL_VALUE    1.0\n\nvoid main()\n{\n    ${POSITION_FRAG_COLOR} = vec4(GL_VALUE);\n}\n";
@@ -19,21 +19,228 @@ const S3: &[u8] = b"#version 440\nprecision mediump float;\n${DECLARATIONS}\n#de
 const S4: &[u8] = b"#version 440\nprecision mediump float;\n${DECLARATIONS}\n\nvoid main ()\n{\n    float f\\\noo = 1.0;\n    out0 = foo;\n    ${OUTPUT}\n}\n";
 const S5: &[u8] = b"#version 440\nprecision mediump float;\n${DECLARATIONS}\n#define A a \\ b\n#define B 1.0\n\nvoid main ()\n{\n    out0 = B;\n    ${OUTPUT}\n}\n";
 
-pub static ROOT: Group = Group { name: "", children: &[
-        Node::Group(&Group { name: r#"invalid_redefinitions"#, children: &[
-            Node::Case(&Case { name: r#"invalid_identifier_2_vertex"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl440, value_blocks: &[], vertex_source: Some(S0), fragment_source: None } }),
-            Node::Case(&Case { name: r#"invalid_identifier_2_fragment"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl440, value_blocks: &[], vertex_source: None, fragment_source: Some(S0) } }),
-        ] }),
-        Node::Group(&Group { name: r#"line_continuation"#, children: &[
-            Node::Case(&Case { name: r#"comment_vertex"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: Some(S1), fragment_source: None } }),
-            Node::Case(&Case { name: r#"comment_fragment"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: None, fragment_source: Some(S1) } }),
-            Node::Case(&Case { name: r#"define_vertex"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: Some(S2), fragment_source: None } }),
-            Node::Case(&Case { name: r#"define_fragment"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: None, fragment_source: Some(S2) } }),
-            Node::Case(&Case { name: r#"preprocessing_token_vertex"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: Some(S3), fragment_source: None } }),
-            Node::Case(&Case { name: r#"preprocessing_token_fragment"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: None, fragment_source: Some(S3) } }),
-            Node::Case(&Case { name: r#"token_vertex"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: Some(S4), fragment_source: None } }),
-            Node::Case(&Case { name: r#"token_fragment"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: None, fragment_source: Some(S4) } }),
-            Node::Case(&Case { name: r#"middle_of_line_vertex"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: Some(S5), fragment_source: None } }),
-            Node::Case(&Case { name: r#"middle_of_line_fragment"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl440, value_blocks: &[ValueBlock { array_length: 1, values: &[Value { storage: Storage::Output, name: r#"out0"#, data_type: DataType::Float, array_length: 1, elements: &[Element::Float(1.0)] }] }], vertex_source: None, fragment_source: Some(S5) } }),
-        ] }),
-] };
+pub static ROOT: Group = Group {
+    name: "",
+    children: &[
+        Node::Group(&Group {
+            name: r#"invalid_redefinitions"#,
+            children: &[
+                Node::Case(&Case {
+                    name: r#"invalid_identifier_2_vertex"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::CompileFail,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[],
+                        vertex_source: Some(S0),
+                        fragment_source: None,
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"invalid_identifier_2_fragment"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::CompileFail,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[],
+                        vertex_source: None,
+                        fragment_source: Some(S0),
+                    },
+                }),
+            ],
+        }),
+        Node::Group(&Group {
+            name: r#"line_continuation"#,
+            children: &[
+                Node::Case(&Case {
+                    name: r#"comment_vertex"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: Some(S1),
+                        fragment_source: None,
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"comment_fragment"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: None,
+                        fragment_source: Some(S1),
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"define_vertex"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: Some(S2),
+                        fragment_source: None,
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"define_fragment"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: None,
+                        fragment_source: Some(S2),
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"preprocessing_token_vertex"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: Some(S3),
+                        fragment_source: None,
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"preprocessing_token_fragment"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: None,
+                        fragment_source: Some(S3),
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"token_vertex"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: Some(S4),
+                        fragment_source: None,
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"token_fragment"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: None,
+                        fragment_source: Some(S4),
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"middle_of_line_vertex"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: Some(S5),
+                        fragment_source: None,
+                    },
+                }),
+                Node::Case(&Case {
+                    name: r#"middle_of_line_fragment"#,
+                    spec: CaseSpec {
+                        expect_result: ExpectResult::Pass,
+                        target_version: GlslVersion::Glsl440,
+                        value_blocks: &[ValueBlock {
+                            array_length: 1,
+                            values: &[Value {
+                                storage: Storage::Output,
+                                name: r#"out0"#,
+                                data_type: DataType::Float,
+                                array_length: 1,
+                                elements: &[Element::Float(1.0)],
+                            }],
+                        }],
+                        vertex_source: None,
+                        fragment_source: Some(S5),
+                    },
+                }),
+            ],
+        }),
+    ],
+};

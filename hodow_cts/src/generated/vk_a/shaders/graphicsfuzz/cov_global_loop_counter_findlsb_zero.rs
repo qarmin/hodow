@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_global_loop_counter_findlsb_zero.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_global_loop_counter_findlsb_zero.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_global_loop_counter_findlsb_zero.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_GLOBAL_LOOP_COUNTER_FINDLSB_ZERO_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_GLOBAL_LOOP_COUNTER_FINDLSB_ZERO_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 536);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::synchronization::smoke_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("synchronization_smoke.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("synchronization_smoke.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("synchronization_smoke.glsl")
+} else {
+    ""
+};
 
 static SPV_QUEUE_TYPE_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 282);
 static SPV_QUEUE_TYPE_PROGRAMS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 282, 88);

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("indexing_input_non16basealignment_opptraccesschain.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "indexing_input_non16basealignment_opptraccesschain.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("indexing_input_non16basealignment_opptraccesschain.glsl")
 } else {

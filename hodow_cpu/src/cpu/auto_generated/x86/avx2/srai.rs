@@ -4,17 +4,24 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi16::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi16::<0>(create_random__m256i());
@@ -30,7 +37,9 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16() -> Result<Verdict, String> {
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7])));
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([
+            0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7,
+        ])));
         check_array_equality(&result, &[0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(create__m256i_from_i16_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -47,7 +56,9 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_normal2() -> Result<Verdict, String
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600])));
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([
+            100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600,
+        ])));
         check_array_equality(&result, &[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(create__m256i_from_i16_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -64,7 +75,24 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_normal3() -> Result<Verdict, String
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+        ])));
         check_array_equality(&result, &[-32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(create__m256i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +109,24 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_boundary_min() -> Result<Verdict, S
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+        ])));
         check_array_equality(&result, &[32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(create__m256i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -98,7 +143,9 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_boundary_max() -> Result<Verdict, S
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])));
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ])));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(create__m256i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -115,7 +162,9 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_boundary_zero() -> Result<Verdict, 
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1])));
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([
+            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+        ])));
         check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(create__m256i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,7 +181,24 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_boundary_allones() -> Result<Verdic
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1])));
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(create__m256i_from_i16_array([
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+        ])));
         check_array_equality(&result, &[-32768, 32767, 0, -1, -32768, 32767, 0, -1, -32768, 32767, 0, -1, -32768, 32767, 0, -1]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(create__m256i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -149,8 +215,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_boundary_mixed() -> Result<Verdict,
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_imm_1_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 1, 0, 1, 0, 2, 0, 2, 0, 3, 0, 3, 0, 4, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<1>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 1, 0, 1, 0, 2, 0, 2, 0, 3, 0, 3, 0, 4, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi16::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi16::<1>(create_random__m256i());
@@ -166,8 +239,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_imm_1() -> Result<Verdict, String> 
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_imm_255_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<255>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi16::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi16::<255>(create_random__m256i());
@@ -183,8 +263,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_imm_255() -> Result<Verdict, String
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_imm_15_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<15>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<15>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<15>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi16::<15>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi16::<15>(create_random__m256i());
@@ -200,8 +287,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_imm_15() -> Result<Verdict, String>
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi16_imm_16_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<16>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<16>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i16_array(_mm256_srai_epi16::<16>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi16::<16>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi16::<16>(create_random__m256i());
@@ -216,15 +310,18 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_imm_16() -> Result<Verdict, String>
 
 #[target_feature(enable = "avx2,sse2")]
 fn test_x86_avx2_mm256_srai_epi16_vs_narrow_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("sse2")) {
-            return Ok(Verdict::Skipped("sse2 not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("sse2")) {
+        return Ok(Verdict::Skipped("sse2 not present"));
+    }
     unsafe {
-        let a_wide = create__m256i_from_i16_array([1i16, 2i16, 3i16, 4i16, 5i16, 6i16, 7i16, 8i16, 9i16, 10i16, 11i16, 12i16, 13i16, 14i16, 15i16, 16i16]);
+        let a_wide = create__m256i_from_i16_array([
+            1i16, 2i16, 3i16, 4i16, 5i16, 6i16, 7i16, 8i16, 9i16, 10i16, 11i16, 12i16, 13i16, 14i16, 15i16, 16i16,
+        ]);
         let a_narrow = create__m128i_from_i16_array([1i16, 2i16, 3i16, 4i16, 5i16, 6i16, 7i16, 8i16]);
         let wide = unpack__m256i_to_i16_array(_mm256_srai_epi16::<0>(a_wide));
         let narrow = unpack__m128i_to_i16_array(_mm_srai_epi16::<0>(a_narrow));
-        check_array_equality(&wide[..8], &narrow).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(a_wide) vs _mm_srai_epi16::<0>(a_narrow)"))?;
+        check_array_equality(&wide[..8], &narrow)
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi16::<0>(a_wide) vs _mm_srai_epi16::<0>(a_narrow)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -236,8 +333,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi16_vs_narrow() -> Result<Verdict, Stri
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[1, 2, 3, 4, 5, 6, 7, 8]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[1, 2, 3, 4, 5, 6, 7, 8]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<0>(create_random__m256i());
@@ -253,8 +357,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32() -> Result<Verdict, String> {
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7])));
-        check_array_equality(&result, &[0, -1, 2, -3, 4, -5, 6, -7]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([
+            0, -1, 2, -3, 4, -5, 6, -7,
+        ])));
+        check_array_equality(&result, &[0, -1, 2, -3, 4, -5, 6, -7]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<0>(create_random__m256i());
@@ -270,8 +381,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_normal2() -> Result<Verdict, String
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800])));
-        check_array_equality(&result, &[100, 200, 300, 400, 500, 600, 700, 800]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([
+            100, 200, 300, 400, 500, 600, 700, 800,
+        ])));
+        check_array_equality(&result, &[100, 200, 300, 400, 500, 600, 700, 800]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<0>(create_random__m256i());
@@ -287,7 +405,16 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_normal3() -> Result<Verdict, String
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN])));
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+            i32::MIN,
+        ])));
         check_array_equality(&result, &[-2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648, -2147483648]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -304,7 +431,16 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_boundary_min() -> Result<Verdict, S
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX])));
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+            i32::MAX,
+        ])));
         check_array_equality(&result, &[2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2147483647]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -321,8 +457,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_boundary_max() -> Result<Verdict, S
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([
+            0, 0, 0, 0, 0, 0, 0, 0,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<0>(create_random__m256i());
@@ -338,8 +481,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_boundary_zero() -> Result<Verdict, 
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1])));
-        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([
+            -1, -1, -1, -1, -1, -1, -1, -1,
+        ])));
+        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<0>(create_random__m256i());
@@ -355,7 +505,16 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_boundary_allones() -> Result<Verdic
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1])));
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(create__m256i_from_i32_array([
+            i32::MIN,
+            i32::MAX,
+            0,
+            -1,
+            i32::MIN,
+            i32::MAX,
+            0,
+            -1,
+        ])));
         check_array_equality(&result, &[-2147483648, 2147483647, 0, -1, -2147483648, 2147483647, 0, -1]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -372,8 +531,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_boundary_mixed() -> Result<Verdict,
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_imm_1_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 1, 1, 2, 2, 3, 3, 4]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<1>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 1, 1, 2, 2, 3, 3, 4]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<1>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<1>(create_random__m256i());
@@ -389,8 +555,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_imm_1() -> Result<Verdict, String> 
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_imm_255_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<255>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<255>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<255>(create_random__m256i());
@@ -406,8 +579,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_imm_255() -> Result<Verdict, String
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_imm_31_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<31>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<31>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<31>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<31>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<31>(create_random__m256i());
@@ -423,8 +603,15 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_imm_31() -> Result<Verdict, String>
 #[target_feature(enable = "avx2")]
 fn test_x86_avx2_mm256_srai_epi32_imm_32_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<32>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8])));
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<32>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))"))?;
+        let result = unpack__m256i_to_i32_array(_mm256_srai_epi32::<32>(create__m256i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8,
+        ])));
+        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_srai_epi32::<32>(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_srai_epi32::<32>(create_random__m256i());
@@ -439,15 +626,16 @@ pub(super) fn test_x86_avx2_mm256_srai_epi32_imm_32() -> Result<Verdict, String>
 
 #[target_feature(enable = "avx2,sse2")]
 fn test_x86_avx2_mm256_srai_epi32_vs_narrow_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("sse2")) {
-            return Ok(Verdict::Skipped("sse2 not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("sse2")) {
+        return Ok(Verdict::Skipped("sse2 not present"));
+    }
     unsafe {
         let a_wide = create__m256i_from_i32_array([1i32, 2i32, 3i32, 4i32, 5i32, 6i32, 7i32, 8i32]);
         let a_narrow = create__m128i_from_i32_array([1i32, 2i32, 3i32, 4i32]);
         let wide = unpack__m256i_to_i32_array(_mm256_srai_epi32::<0>(a_wide));
         let narrow = unpack__m128i_to_i32_array(_mm_srai_epi32::<0>(a_narrow));
-        check_array_equality(&wide[..4], &narrow).map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(a_wide) vs _mm_srai_epi32::<0>(a_narrow)"))?;
+        check_array_equality(&wide[..4], &narrow)
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_srai_epi32::<0>(a_wide) vs _mm_srai_epi32::<0>(a_narrow)"))?;
         Ok(Verdict::Checked)
     }
 }

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::dithering_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_dithering.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_dithering.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_dithering.glsl")
+} else {
+    ""
+};
 
 static SPV_DITHERING_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 211);
 static SPV_DITHERING_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 211, 137);

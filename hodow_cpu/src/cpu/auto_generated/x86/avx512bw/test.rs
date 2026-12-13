@@ -4,16 +4,19 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+            create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]),
+        );
         check_int_equality(result, 357913941).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -30,7 +33,10 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask() -> Result<Verdict, Strin
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]), create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]),
+        );
         check_int_equality(result, 1162102084).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]), create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -47,7 +53,14 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_normal2() -> Result<Verdic
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]), create__m512i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([
+                100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600,
+            ]),
+            create__m512i_from_i32_array([
+                110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610,
+            ]),
+        );
         check_int_equality(result, 1431655765).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]), create__m512i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -64,7 +77,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_normal3() -> Result<Verdic
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 2863311530).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +131,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_min() -> Result<V
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 4294967295).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -98,7 +185,10 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_max() -> Result<V
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -115,7 +205,10 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_zero() -> Result<
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]),
+        );
         check_int_equality(result, 4294967295).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,7 +225,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_allones() -> Resu
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+            ]),
+        );
         check_int_equality(result, 3469659854).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -149,7 +279,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_boundary_mixed() -> Result
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -166,7 +333,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_asym_min_max() -> Result<V
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi16_mask_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm512_test_epi16_mask(
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi16_mask(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -183,11 +387,16 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi16_mask_asym_max_min() -> Result<V
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+            create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]),
+        );
         check_int_equality(result, 357913941).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -200,11 +409,16 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask() -> Result<Verdict, 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]), create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]),
+        );
         check_int_equality(result, 1162102084).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]), create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -217,11 +431,20 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_normal2() -> Result<V
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]), create__m512i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([
+                100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600,
+            ]),
+            create__m512i_from_i32_array([
+                110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610,
+            ]),
+        );
         check_int_equality(result, 1431655765).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]), create__m512i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -234,11 +457,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_normal3() -> Result<V
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -251,11 +513,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_min() -> Res
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 1431655765).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -268,11 +569,16 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_max() -> Res
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -285,11 +591,16 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_zero() -> Re
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]),
+        );
         check_int_equality(result, 1431655765).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -302,11 +613,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_allones() ->
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+            ]),
+        );
         check_int_equality(result, 1145324612).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -319,11 +669,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_boundary_mixed() -> R
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -336,11 +725,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_asym_min_max() -> Res
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi16_mask_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm512_mask_test_epi16_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(create__mmask32_from(0x55555555u32), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi16_mask(create_random__mmask32(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -358,7 +786,12 @@ fn test_x86_avx512bw_mm512_mask_test_epi16_mask_vs_unmasked_impl() -> Result<Ver
         let k = create__mmask32_from(0x55555555u32);
         let masked = _mm512_mask_test_epi16_mask(k, a, b);
         let plain = _mm512_test_epi16_mask(a, b);
-        check_int_equality(masked, k & plain).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi16_mask(k, a, b) vs _mm512_test_epi16_mask(a, b)"))?;
+        check_int_equality(masked, k & plain).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_test_epi16_mask(k, a, b) vs _mm512_test_epi16_mask(a, b)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -369,11 +802,14 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi16_mask_vs_unmasked() -> Resu
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]), create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]),
+            create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]),
+        );
         check_int_equality(result, 5461).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]), create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -389,11 +825,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask() -> Result<Verdict, Strin
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]),
+        );
         check_int_equality(result, 17732).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -409,11 +848,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_normal2() -> Result<Verdic
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]),
+            create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]),
+        );
         check_int_equality(result, 21845).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -429,11 +871,32 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_normal3() -> Result<Verdic
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 43690).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -449,11 +912,32 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_min() -> Result<V
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 65535).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -469,11 +953,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_max() -> Result<V
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -489,11 +976,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_zero() -> Result<
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+        );
         check_int_equality(result, 65535).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -509,11 +999,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_allones() -> Resu
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]),
+            create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]),
+        );
         check_int_equality(result, 52942).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -529,11 +1022,32 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_boundary_mixed() -> Result
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -549,11 +1063,32 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_asym_min_max() -> Result<V
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi16_mask_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm256_test_epi16_mask(
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi16_mask(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -569,15 +1104,20 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi16_mask_asym_max_min() -> Result<V
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]), create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]),
+            create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]),
+        );
         check_int_equality(result, 5461).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]), create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -589,15 +1129,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask() -> Result<Verdict, 
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]),
+        );
         check_int_equality(result, 17732).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -609,15 +1154,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_normal2() -> Result<V
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]),
+            create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]),
+        );
         check_int_equality(result, 21845).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -629,15 +1179,38 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_normal3() -> Result<V
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -649,15 +1222,38 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_min() -> Res
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 21845).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -669,15 +1265,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_max() -> Res
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -689,15 +1290,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_zero() -> Re
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+        );
         check_int_equality(result, 21845).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -709,15 +1315,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_allones() ->
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]),
+            create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]),
+        );
         check_int_equality(result, 17476).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -729,15 +1340,38 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_boundary_mixed() -> R
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -749,15 +1383,38 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_asym_min_max() -> Res
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi16_mask_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm256_mask_test_epi16_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(create__mmask16_from(0b0101010101010101), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi16_mask(create_random__mmask16(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -775,7 +1432,12 @@ fn test_x86_avx512bw_mm256_mask_test_epi16_mask_vs_unmasked_impl() -> Result<Ver
         let k = create__mmask16_from(0b0101010101010101);
         let masked = _mm256_mask_test_epi16_mask(k, a, b);
         let plain = _mm256_test_epi16_mask(a, b);
-        check_int_equality(masked, k & plain).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi16_mask(k, a, b) vs _mm256_test_epi16_mask(a, b)"))?;
+        check_int_equality(masked, k & plain).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_test_epi16_mask(k, a, b) vs _mm256_test_epi16_mask(a, b)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -786,11 +1448,14 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi16_mask_vs_unmasked() -> Resu
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([1, 2, 3, 4]),
+            create__m128i_from_i32_array([5, 6, 7, 8]),
+        );
         check_int_equality(result, 21).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -806,11 +1471,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask() -> Result<Verdict, String> 
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([0, -1, 2, -3]), create__m128i_from_i32_array([10, 9, 12, 7]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([0, -1, 2, -3]),
+            create__m128i_from_i32_array([10, 9, 12, 7]),
+        );
         check_int_equality(result, 68).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([0, -1, 2, -3]), create__m128i_from_i32_array([10, 9, 12, 7]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -826,11 +1494,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_normal2() -> Result<Verdict, 
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([100, 200, 300, 400]), create__m128i_from_i32_array([110, 210, 310, 410]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([100, 200, 300, 400]),
+            create__m128i_from_i32_array([110, 210, 310, 410]),
+        );
         check_int_equality(result, 85).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([100, 200, 300, 400]), create__m128i_from_i32_array([110, 210, 310, 410]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -846,11 +1517,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_normal3() -> Result<Verdict, 
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        );
         check_int_equality(result, 170).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -866,11 +1540,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_boundary_min() -> Result<Verd
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        );
         check_int_equality(result, 255).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -886,11 +1563,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_boundary_max() -> Result<Verd
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([0, 0, 0, 0]), create__m128i_from_i32_array([0, 0, 0, 0]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([0, 0, 0, 0]),
+            create__m128i_from_i32_array([0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([0, 0, 0, 0]), create__m128i_from_i32_array([0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -906,11 +1586,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_boundary_zero() -> Result<Ver
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([-1, -1, -1, -1]), create__m128i_from_i32_array([-1, -1, -1, -1]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([-1, -1, -1, -1]),
+            create__m128i_from_i32_array([-1, -1, -1, -1]),
+        );
         check_int_equality(result, 255).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([-1, -1, -1, -1]), create__m128i_from_i32_array([-1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -926,11 +1609,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_boundary_allones() -> Result<
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]),
+            create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]),
+        );
         check_int_equality(result, 206).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -946,11 +1632,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_boundary_mixed() -> Result<Ve
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -966,11 +1655,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_asym_min_max() -> Result<Verd
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi16_mask_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi16_mask(create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm_test_epi16_mask(
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi16_mask(create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -986,11 +1678,15 @@ pub(super) fn test_x86_avx512bw_mm_test_epi16_mask_asym_max_min() -> Result<Verd
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([1, 2, 3, 4]),
+            create__m128i_from_i32_array([5, 6, 7, 8]),
+        );
         check_int_equality(result, 21).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1006,11 +1702,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask() -> Result<Verdict, Str
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([0, -1, 2, -3]), create__m128i_from_i32_array([10, 9, 12, 7]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([0, -1, 2, -3]),
+            create__m128i_from_i32_array([10, 9, 12, 7]),
+        );
         check_int_equality(result, 68).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([0, -1, 2, -3]), create__m128i_from_i32_array([10, 9, 12, 7]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1026,11 +1726,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_normal2() -> Result<Verd
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([100, 200, 300, 400]), create__m128i_from_i32_array([110, 210, 310, 410]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([100, 200, 300, 400]),
+            create__m128i_from_i32_array([110, 210, 310, 410]),
+        );
         check_int_equality(result, 85).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([100, 200, 300, 400]), create__m128i_from_i32_array([110, 210, 310, 410]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1046,11 +1750,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_normal3() -> Result<Verd
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1066,11 +1774,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_min() -> Result
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        );
         check_int_equality(result, 85).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1086,11 +1798,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_max() -> Result
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([0, 0, 0, 0]), create__m128i_from_i32_array([0, 0, 0, 0]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([0, 0, 0, 0]),
+            create__m128i_from_i32_array([0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([0, 0, 0, 0]), create__m128i_from_i32_array([0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1106,11 +1822,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_zero() -> Resul
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([-1, -1, -1, -1]), create__m128i_from_i32_array([-1, -1, -1, -1]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([-1, -1, -1, -1]),
+            create__m128i_from_i32_array([-1, -1, -1, -1]),
+        );
         check_int_equality(result, 85).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([-1, -1, -1, -1]), create__m128i_from_i32_array([-1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1126,11 +1846,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_allones() -> Re
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]),
+            create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]),
+        );
         check_int_equality(result, 68).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1146,11 +1870,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_boundary_mixed() -> Resu
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1166,11 +1894,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_asym_min_max() -> Result
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi16_mask_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm_mask_test_epi16_mask(
+            create__mmask8_from(0b01010101),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(create__mmask8_from(0b01010101), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1192,7 +1924,8 @@ fn test_x86_avx512bw_mm_mask_test_epi16_mask_vs_unmasked_impl() -> Result<Verdic
         let k = create__mmask8_from(0b01010101);
         let masked = _mm_mask_test_epi16_mask(k, a, b);
         let plain = _mm_test_epi16_mask(a, b);
-        check_int_equality(masked, k & plain).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(k, a, b) vs _mm_test_epi16_mask(a, b)"))?;
+        check_int_equality(masked, k & plain)
+            .map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi16_mask(k, a, b) vs _mm_test_epi16_mask(a, b)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -1204,7 +1937,10 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi16_mask_vs_unmasked() -> Result<
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+            create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]),
+        );
         check_int_equality(result, 76861433640456465).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1221,7 +1957,10 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask() -> Result<Verdict, String
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]), create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]),
+        );
         check_int_equality(result, 1157724240386002960).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]), create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1238,7 +1977,14 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_normal2() -> Result<Verdict
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]), create__m512i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([
+                100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600,
+            ]),
+            create__m512i_from_i32_array([
+                110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610,
+            ]),
+        );
         check_int_equality(result, 3684845215114539793).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]), create__m512i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1255,7 +2001,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_normal3() -> Result<Verdict
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 9838263505978427528).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1272,7 +2055,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_min() -> Result<Ve
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 18446744073709551615).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1289,7 +2109,10 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_max() -> Result<Ve
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1306,7 +2129,10 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_zero() -> Result<V
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]),
+        );
         check_int_equality(result, 18446744073709551615).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1323,7 +2149,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_allones() -> Resul
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+            ]),
+        );
         check_int_equality(result, 17363893315312349432).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1340,7 +2203,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_boundary_mixed() -> Result<
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1357,7 +2257,44 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_asym_min_max() -> Result<Ve
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_test_epi8_mask_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm512_test_epi8_mask(
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_test_epi8_mask(create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1374,11 +2311,16 @@ pub(super) fn test_x86_avx512bw_mm512_test_epi8_mask_asym_max_min() -> Result<Ve
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+            create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]),
+        );
         check_int_equality(result, 76861433640456465).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), create__m512i_from_i32_array([17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1391,11 +2333,16 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask() -> Result<Verdict, S
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]), create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]),
+        );
         check_int_equality(result, 1157724240386002960).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]), create__m512i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3, 10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1408,11 +2355,20 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_normal2() -> Result<Ve
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]), create__m512i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([
+                100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600,
+            ]),
+            create__m512i_from_i32_array([
+                110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610,
+            ]),
+        );
         check_int_equality(result, 1225279338619932945).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]), create__m512i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810, 910, 1010, 1110, 1210, 1310, 1410, 1510, 1610]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1425,11 +2381,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_normal3() -> Result<Ve
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1442,11 +2437,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_min() -> Resu
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 6148914691236517205).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1459,11 +2493,16 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_max() -> Resu
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), create__m512i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1476,11 +2515,16 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_zero() -> Res
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]),
+        );
         check_int_equality(result, 6148914691236517205).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]), create__m512i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1493,11 +2537,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_allones() -> 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+                i32::MIN,
+                i32::MAX,
+                0,
+                -1,
+            ]),
+        );
         check_int_equality(result, 5787213827046133840).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m512i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1510,11 +2593,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_boundary_mixed() -> Re
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1527,11 +2649,50 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_asym_min_max() -> Resu
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm512_mask_test_epi8_mask_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm512_mask_test_epi8_mask(
+            create__mmask64_from(0x5555555555555555u64),
+            create__m512i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m512i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(create__mmask64_from(0x5555555555555555u64), create__m512i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m512i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
+            let _ =
+                _mm512_mask_test_epi8_mask(create_random__mmask64(), create_random__m512i(), create_random__m512i());
         });
         Ok(Verdict::Checked)
     }
@@ -1549,7 +2710,9 @@ fn test_x86_avx512bw_mm512_mask_test_epi8_mask_vs_unmasked_impl() -> Result<Verd
         let k = create__mmask64_from(0x5555555555555555u64);
         let masked = _mm512_mask_test_epi8_mask(k, a, b);
         let plain = _mm512_test_epi8_mask(a, b);
-        check_int_equality(masked, k & plain).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(k, a, b) vs _mm512_test_epi8_mask(a, b)"))?;
+        check_int_equality(masked, k & plain).map_err(|e| {
+            crate::cpu::with_call(e, "_mm512_mask_test_epi8_mask(k, a, b) vs _mm512_test_epi8_mask(a, b)")
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -1560,11 +2723,14 @@ pub(super) fn test_x86_avx512bw_mm512_mask_test_epi8_mask_vs_unmasked() -> Resul
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]), create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]),
+            create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]),
+        );
         check_int_equality(result, 17895697).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]), create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1580,11 +2746,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask() -> Result<Verdict, String
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]),
+        );
         check_int_equality(result, 269553680).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1600,11 +2769,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_normal2() -> Result<Verdict
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]),
+            create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]),
+        );
         check_int_equality(result, 858993425).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1620,11 +2792,32 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_normal3() -> Result<Verdict
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 2290649224).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1640,11 +2833,32 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_min() -> Result<Ve
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 4294967295).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1660,11 +2874,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_max() -> Result<Ve
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1680,11 +2897,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_zero() -> Result<V
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+        );
         check_int_equality(result, 4294967295).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1700,11 +2920,14 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_allones() -> Resul
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]),
+            create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]),
+        );
         check_int_equality(result, 4042846456).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1720,11 +2943,32 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_boundary_mixed() -> Result<
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1740,11 +2984,32 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_asym_min_max() -> Result<Ve
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_test_epi8_mask_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm256_test_epi8_mask(
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_test_epi8_mask(create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1760,15 +3025,20 @@ pub(super) fn test_x86_avx512bw_mm256_test_epi8_mask_asym_max_min() -> Result<Ve
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]), create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]),
+            create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]),
+        );
         check_int_equality(result, 17895697).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8]), create__m256i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1780,15 +3050,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask() -> Result<Verdict, S
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]),
+        );
         check_int_equality(result, 269553680).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m256i_from_i32_array([10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1800,15 +3075,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_normal2() -> Result<Ve
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]),
+            create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]),
+        );
         check_int_equality(result, 286331153).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m256i_from_i32_array([110, 210, 310, 410, 510, 610, 710, 810]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1820,15 +3100,38 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_normal3() -> Result<Ve
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1840,15 +3143,38 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_min() -> Resu
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 1431655765).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1860,15 +3186,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_max() -> Resu
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m256i_from_i32_array([0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1880,15 +3211,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_zero() -> Res
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+        );
         check_int_equality(result, 1431655765).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m256i_from_i32_array([-1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1900,15 +3236,20 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_allones() -> 
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]),
+            create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]),
+        );
         check_int_equality(result, 1347440720).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]), create__m256i_from_i32_array([i32::MIN, i32::MAX, 0, -1, i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1920,15 +3261,38 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_boundary_mixed() -> Re
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1940,15 +3304,38 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_asym_min_max() -> Resu
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm256_mask_test_epi8_mask_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm256_mask_test_epi8_mask(
+            create__mmask32_from(0x55555555u32),
+            create__m256i_from_i32_array([
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+                i32::MAX,
+            ]),
+            create__m256i_from_i32_array([
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+                i32::MIN,
+            ]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(create__mmask32_from(0x55555555u32), create__m256i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m256i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
+            let _ =
+                _mm256_mask_test_epi8_mask(create_random__mmask32(), create_random__m256i(), create_random__m256i());
         });
         Ok(Verdict::Checked)
     }
@@ -1966,7 +3353,9 @@ fn test_x86_avx512bw_mm256_mask_test_epi8_mask_vs_unmasked_impl() -> Result<Verd
         let k = create__mmask32_from(0x55555555u32);
         let masked = _mm256_mask_test_epi8_mask(k, a, b);
         let plain = _mm256_test_epi8_mask(a, b);
-        check_int_equality(masked, k & plain).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(k, a, b) vs _mm256_test_epi8_mask(a, b)"))?;
+        check_int_equality(masked, k & plain).map_err(|e| {
+            crate::cpu::with_call(e, "_mm256_mask_test_epi8_mask(k, a, b) vs _mm256_test_epi8_mask(a, b)")
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -1977,11 +3366,14 @@ pub(super) fn test_x86_avx512bw_mm256_mask_test_epi8_mask_vs_unmasked() -> Resul
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([1, 2, 3, 4]),
+            create__m128i_from_i32_array([5, 6, 7, 8]),
+        );
         check_int_equality(result, 273).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1997,11 +3389,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask() -> Result<Verdict, String> {
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([0, -1, 2, -3]), create__m128i_from_i32_array([10, 9, 12, 7]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([0, -1, 2, -3]),
+            create__m128i_from_i32_array([10, 9, 12, 7]),
+        );
         check_int_equality(result, 4112).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([0, -1, 2, -3]), create__m128i_from_i32_array([10, 9, 12, 7]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2017,11 +3412,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_normal2() -> Result<Verdict, S
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([100, 200, 300, 400]), create__m128i_from_i32_array([110, 210, 310, 410]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([100, 200, 300, 400]),
+            create__m128i_from_i32_array([110, 210, 310, 410]),
+        );
         check_int_equality(result, 13073).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([100, 200, 300, 400]), create__m128i_from_i32_array([110, 210, 310, 410]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2037,11 +3435,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_normal3() -> Result<Verdict, S
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        );
         check_int_equality(result, 34952).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2057,11 +3458,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_boundary_min() -> Result<Verdi
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        );
         check_int_equality(result, 65535).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2077,11 +3481,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_boundary_max() -> Result<Verdi
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([0, 0, 0, 0]), create__m128i_from_i32_array([0, 0, 0, 0]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([0, 0, 0, 0]),
+            create__m128i_from_i32_array([0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([0, 0, 0, 0]), create__m128i_from_i32_array([0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2097,11 +3504,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_boundary_zero() -> Result<Verd
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([-1, -1, -1, -1]), create__m128i_from_i32_array([-1, -1, -1, -1]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([-1, -1, -1, -1]),
+            create__m128i_from_i32_array([-1, -1, -1, -1]),
+        );
         check_int_equality(result, 65535).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([-1, -1, -1, -1]), create__m128i_from_i32_array([-1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2117,11 +3527,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_boundary_allones() -> Result<V
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]),
+            create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]),
+        );
         check_int_equality(result, 61688).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2137,11 +3550,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_boundary_mixed() -> Result<Ver
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2157,11 +3573,14 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_asym_min_max() -> Result<Verdi
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_test_epi8_mask_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_test_epi8_mask(create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm_test_epi8_mask(
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_test_epi8_mask(create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2177,11 +3596,15 @@ pub(super) fn test_x86_avx512bw_mm_test_epi8_mask_asym_max_min() -> Result<Verdi
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([1, 2, 3, 4]),
+            create__m128i_from_i32_array([5, 6, 7, 8]),
+        );
         check_int_equality(result, 273).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2197,11 +3620,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask() -> Result<Verdict, Stri
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([0, -1, 2, -3]), create__m128i_from_i32_array([10, 9, 12, 7]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([0, -1, 2, -3]),
+            create__m128i_from_i32_array([10, 9, 12, 7]),
+        );
         check_int_equality(result, 4112).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([0, -1, 2, -3]), create__m128i_from_i32_array([10, 9, 12, 7]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2217,11 +3644,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask_normal2() -> Result<Verdi
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([100, 200, 300, 400]), create__m128i_from_i32_array([110, 210, 310, 410]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([100, 200, 300, 400]),
+            create__m128i_from_i32_array([110, 210, 310, 410]),
+        );
         check_int_equality(result, 4369).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([100, 200, 300, 400]), create__m128i_from_i32_array([110, 210, 310, 410]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2237,11 +3668,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask_normal3() -> Result<Verdi
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2257,11 +3692,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_min() -> Result<
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        );
         check_int_equality(result, 21845).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2277,11 +3716,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_max() -> Result<
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([0, 0, 0, 0]), create__m128i_from_i32_array([0, 0, 0, 0]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([0, 0, 0, 0]),
+            create__m128i_from_i32_array([0, 0, 0, 0]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([0, 0, 0, 0]), create__m128i_from_i32_array([0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2297,11 +3740,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_zero() -> Result
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([-1, -1, -1, -1]), create__m128i_from_i32_array([-1, -1, -1, -1]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([-1, -1, -1, -1]),
+            create__m128i_from_i32_array([-1, -1, -1, -1]),
+        );
         check_int_equality(result, 21845).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([-1, -1, -1, -1]), create__m128i_from_i32_array([-1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2317,11 +3764,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_allones() -> Res
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]),
+            create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]),
+        );
         check_int_equality(result, 20560).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]), create__m128i_from_i32_array([i32::MIN, i32::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2337,11 +3788,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask_boundary_mixed() -> Resul
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2357,11 +3812,15 @@ pub(super) fn test_x86_avx512bw_mm_mask_test_epi8_mask_asym_min_max() -> Result<
 
 #[target_feature(enable = "avx512bw")]
 fn test_x86_avx512bw_mm_mask_test_epi8_mask_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = _mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
+        let result = _mm_mask_test_epi8_mask(
+            create__mmask16_from(0b0101010101010101),
+            create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]),
+            create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]),
+        );
         check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(create__mmask16_from(0b0101010101010101), create__m128i_from_i32_array([i32::MAX, i32::MAX, i32::MAX, i32::MAX]), create__m128i_from_i32_array([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -2383,7 +3842,8 @@ fn test_x86_avx512bw_mm_mask_test_epi8_mask_vs_unmasked_impl() -> Result<Verdict
         let k = create__mmask16_from(0b0101010101010101);
         let masked = _mm_mask_test_epi8_mask(k, a, b);
         let plain = _mm_test_epi8_mask(a, b);
-        check_int_equality(masked, k & plain).map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(k, a, b) vs _mm_test_epi8_mask(a, b)"))?;
+        check_int_equality(masked, k & plain)
+            .map_err(|e| crate::cpu::with_call(e, "_mm_mask_test_epi8_mask(k, a, b) vs _mm_test_epi8_mask(a, b)"))?;
         Ok(Verdict::Checked)
     }
 }

@@ -6,16 +6,21 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_loops_decrease_vector_component_by_matrix_element_global_loop_counter.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_loops_decrease_vector_component_by_matrix_element_global_loop_counter.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_loops_decrease_vector_component_by_matrix_element_global_loop_counter.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 745);
-static PROGRAMS_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER: [ProgramBinary; 2] = [
+static SPV_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 745);
+static PROGRAMS_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER: [ProgramBinary;
+    2] = [
     ProgramBinary {
         name: "vert",
         spirv: SPV_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER_VERT,
@@ -28,11 +33,14 @@ static PROGRAMS_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT
     },
 ];
 
-pub static GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-nested-loops-decrease-vector-component-by-matrix-element-global-loop-counter",
-    passes: "256,256,0,0,0,255/0:u:0000803f000000000000000000000000;1:u:0000000000000000000000000000000001000000000000000000000000000000/",
-    expects: "0,0,0,256,256,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER),
-};
+pub static GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-nested-loops-decrease-vector-component-by-matrix-element-global-loop-counter",
+        passes: "256,256,0,0,0,255/0:u:0000803f000000000000000000000000;1:u:0000000000000000000000000000000001000000000000000000000000000000/",
+        expects: "0,0,0,256,256,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_NESTED_LOOPS_DECREASE_VECTOR_COMPONENT_BY_MATRIX_ELEMENT_GLOBAL_LOOP_COUNTER,
+        ),
+    };

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::matched_attachments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_matched_attachments.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_matched_attachments.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_matched_attachments.glsl")
+} else {
+    ""
+};
 
 static SPV_MATCHED_ATTACHMENTS_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 166);
 static SPV_MATCHED_ATTACHMENTS_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 166, 132);

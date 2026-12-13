@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::compute_get_info_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_compute_get_info.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_compute_get_info.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_compute_get_info.glsl")
+} else {
+    ""
+};
 
 static SPV_GET_INFO_BASIC_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 370);
 static PROGRAMS_GET_INFO_BASIC: [ProgramBinary; 1] = [ProgramBinary {

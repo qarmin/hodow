@@ -1,9 +1,9 @@
 use std::arch::s390x::*;
 
 #[allow(unused_imports)]
-use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
 use crate::cpu::Verdict;
+#[allow(unused_imports)]
+use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
 
 pub(super) fn test_s390x_vector_vec_convert_to_fp16() -> Result<Verdict, String> {
     unsafe {

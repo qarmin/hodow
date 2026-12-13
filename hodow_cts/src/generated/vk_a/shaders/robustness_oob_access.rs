@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::robustness::oob_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("robustness_oob_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("robustness_oob_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("robustness_oob_access.glsl")
+} else {
+    ""
+};
 
 static SPV_OOB_BUF_UNIFORM_READ_32_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 253);
 static PROGRAMS_OOB_BUF_UNIFORM_READ_32: [ProgramBinary; 1] = [ProgramBinary {

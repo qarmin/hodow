@@ -8,7 +8,10 @@
 
 #![allow(unused_imports)]
 
-use crate::gls::shader_library::{Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension, Value, ValueBlock};
+use crate::gls::shader_library::{
+    Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension,
+    Value, ValueBlock,
+};
 use crate::glu::shader_util::DataType;
 use crate::glu::{GlslVersion, ShaderType};
 use crate::glw;
@@ -2070,7 +2073,12 @@ static C1: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2086,7 +2094,12 @@ static C2: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2), (ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2), (ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2102,7 +2115,12 @@ static C3: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4), (ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4), (ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2118,7 +2136,12 @@ static C4: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6), (ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6), (ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2134,7 +2157,12 @@ static C5: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8), (ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8), (ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2150,7 +2178,12 @@ static C6: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10), (ShaderType::Fragment, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10), (ShaderType::Fragment, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2166,7 +2199,12 @@ static C7: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S12), (ShaderType::Fragment, S13)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S12), (ShaderType::Fragment, S13)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2180,7 +2218,10 @@ static G8_CHILDREN: [Node; 7] = [
     Node::Case(&C7),
 ];
 
-static G8: Group = Group { name: r#"valid"#, children: &G8_CHILDREN };
+static G8: Group = Group {
+    name: r#"valid"#,
+    children: &G8_CHILDREN,
+};
 
 static C9: Case = Case {
     name: r#"invariant_interp_precision_storage"#,
@@ -2194,7 +2235,12 @@ static C9: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S14), (ShaderType::Fragment, S15)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S14), (ShaderType::Fragment, S15)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2210,7 +2256,12 @@ static C10: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S16), (ShaderType::Fragment, S17)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S16), (ShaderType::Fragment, S17)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2226,7 +2277,12 @@ static C11: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S18), (ShaderType::Fragment, S19)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S18), (ShaderType::Fragment, S19)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2242,7 +2298,12 @@ static C12: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S20), (ShaderType::Fragment, S21)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S20), (ShaderType::Fragment, S21)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2258,7 +2319,12 @@ static C13: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S22), (ShaderType::Fragment, S23)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S22), (ShaderType::Fragment, S23)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2274,7 +2340,12 @@ static C14: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S24), (ShaderType::Fragment, S25)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S24), (ShaderType::Fragment, S25)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2290,7 +2361,12 @@ static C15: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S26), (ShaderType::Fragment, S27)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S26), (ShaderType::Fragment, S27)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2306,7 +2382,12 @@ static C16: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S28), (ShaderType::Fragment, S29)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S28), (ShaderType::Fragment, S29)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2322,7 +2403,12 @@ static C17: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S30), (ShaderType::Fragment, S31)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S30), (ShaderType::Fragment, S31)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2338,7 +2424,12 @@ static C18: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S32), (ShaderType::Fragment, S33)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S32), (ShaderType::Fragment, S33)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2354,7 +2445,12 @@ static C19: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S34), (ShaderType::Fragment, S35)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S34), (ShaderType::Fragment, S35)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2370,7 +2466,12 @@ static C20: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S36), (ShaderType::Fragment, S37)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S36), (ShaderType::Fragment, S37)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2386,7 +2487,12 @@ static C21: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S38), (ShaderType::Fragment, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S38), (ShaderType::Fragment, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2402,7 +2508,12 @@ static C22: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S40), (ShaderType::Fragment, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S40), (ShaderType::Fragment, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2418,7 +2529,12 @@ static C23: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S42), (ShaderType::Fragment, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S42), (ShaderType::Fragment, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2434,7 +2550,12 @@ static C24: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S44), (ShaderType::Fragment, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S44), (ShaderType::Fragment, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2450,7 +2571,12 @@ static C25: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S46), (ShaderType::Fragment, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S46), (ShaderType::Fragment, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2466,7 +2592,12 @@ static C26: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S48), (ShaderType::Fragment, S49)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S48), (ShaderType::Fragment, S49)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2482,7 +2613,12 @@ static C27: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S50), (ShaderType::Fragment, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S50), (ShaderType::Fragment, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2498,7 +2634,12 @@ static C28: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S52), (ShaderType::Fragment, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S52), (ShaderType::Fragment, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2514,7 +2655,12 @@ static C29: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S54), (ShaderType::Fragment, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S54), (ShaderType::Fragment, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2530,7 +2676,12 @@ static C30: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S56), (ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S56), (ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2546,7 +2697,12 @@ static C31: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58), (ShaderType::Fragment, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S58), (ShaderType::Fragment, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2562,7 +2718,12 @@ static C32: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S60), (ShaderType::Fragment, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S60), (ShaderType::Fragment, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2578,7 +2739,12 @@ static C33: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S62), (ShaderType::Fragment, S63)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S62), (ShaderType::Fragment, S63)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2594,7 +2760,12 @@ static C34: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S64), (ShaderType::Fragment, S65)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S64), (ShaderType::Fragment, S65)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2610,7 +2781,12 @@ static C35: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S66), (ShaderType::Fragment, S67)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S66), (ShaderType::Fragment, S67)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2626,7 +2802,12 @@ static C36: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S68), (ShaderType::Fragment, S69)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S68), (ShaderType::Fragment, S69)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2642,7 +2823,12 @@ static C37: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S70), (ShaderType::Fragment, S71)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S70), (ShaderType::Fragment, S71)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2658,7 +2844,12 @@ static C38: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S72), (ShaderType::Fragment, S73)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S72), (ShaderType::Fragment, S73)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2674,7 +2865,12 @@ static C39: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S74), (ShaderType::Fragment, S75)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S74), (ShaderType::Fragment, S75)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2690,7 +2886,12 @@ static C40: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S76), (ShaderType::Fragment, S77)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S76), (ShaderType::Fragment, S77)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2706,7 +2907,12 @@ static C41: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S78), (ShaderType::Fragment, S79)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S78), (ShaderType::Fragment, S79)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2722,7 +2928,12 @@ static C42: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S80), (ShaderType::Fragment, S81)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S80), (ShaderType::Fragment, S81)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2738,7 +2949,12 @@ static C43: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S82), (ShaderType::Fragment, S83)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S82), (ShaderType::Fragment, S83)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2754,7 +2970,12 @@ static C44: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S84), (ShaderType::Fragment, S85)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S84), (ShaderType::Fragment, S85)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2770,7 +2991,12 @@ static C45: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S86), (ShaderType::Fragment, S87)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S86), (ShaderType::Fragment, S87)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2786,7 +3012,12 @@ static C46: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S88), (ShaderType::Fragment, S89)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S88), (ShaderType::Fragment, S89)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2802,7 +3033,12 @@ static C47: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S90), (ShaderType::Fragment, S91)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S90), (ShaderType::Fragment, S91)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2818,7 +3054,12 @@ static C48: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S92), (ShaderType::Fragment, S93)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S92), (ShaderType::Fragment, S93)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2834,7 +3075,12 @@ static C49: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S94), (ShaderType::Fragment, S95)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S94), (ShaderType::Fragment, S95)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2850,7 +3096,12 @@ static C50: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S96)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S96)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2866,7 +3117,12 @@ static C51: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2), (ShaderType::Fragment, S97)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2), (ShaderType::Fragment, S97)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2882,7 +3138,12 @@ static C52: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4), (ShaderType::Fragment, S98)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4), (ShaderType::Fragment, S98)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2898,7 +3159,12 @@ static C53: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6), (ShaderType::Fragment, S99)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6), (ShaderType::Fragment, S99)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2914,7 +3180,12 @@ static C54: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8), (ShaderType::Fragment, S100)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8), (ShaderType::Fragment, S100)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2930,7 +3201,12 @@ static C55: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10), (ShaderType::Fragment, S101)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10), (ShaderType::Fragment, S101)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2946,7 +3222,12 @@ static C56: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S12), (ShaderType::Fragment, S102)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S12), (ShaderType::Fragment, S102)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3001,14 +3282,17 @@ static G57_CHILDREN: [Node; 48] = [
     Node::Case(&C56),
 ];
 
-static G57: Group = Group { name: r#"invalid"#, children: &G57_CHILDREN };
+static G57: Group = Group {
+    name: r#"invalid"#,
+    children: &G57_CHILDREN,
+};
 
-static G58_CHILDREN: [Node; 2] = [
-    Node::Group(&G8),
-    Node::Group(&G57),
-];
+static G58_CHILDREN: [Node; 2] = [Node::Group(&G8), Node::Group(&G57)];
 
-static G58: Group = Group { name: r#"variables"#, children: &G58_CHILDREN };
+static G58: Group = Group {
+    name: r#"variables"#,
+    children: &G58_CHILDREN,
+};
 
 static C59: Case = Case {
     name: r#"storage_parameter_precision_vertex"#,
@@ -3022,7 +3306,12 @@ static C59: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S103)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S103)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3038,7 +3327,12 @@ static C60: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S103)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S103)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3054,7 +3348,12 @@ static C61: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S104)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S104)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3070,7 +3369,12 @@ static C62: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S104)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S104)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3086,7 +3390,12 @@ static C63: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S105)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S105)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3102,7 +3411,12 @@ static C64: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S105)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S105)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3118,7 +3432,12 @@ static C65: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S106)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S106)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3134,7 +3453,12 @@ static C66: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S106)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S106)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3149,7 +3473,10 @@ static G67_CHILDREN: [Node; 8] = [
     Node::Case(&C66),
 ];
 
-static G67: Group = Group { name: r#"valid"#, children: &G67_CHILDREN };
+static G67: Group = Group {
+    name: r#"valid"#,
+    children: &G67_CHILDREN,
+};
 
 static C68: Case = Case {
     name: r#"storage_precision_parameter_vertex"#,
@@ -3163,7 +3490,12 @@ static C68: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S107)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S107)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3179,7 +3511,12 @@ static C69: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S107)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S107)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3195,7 +3532,12 @@ static C70: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S108)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S108)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3211,7 +3553,12 @@ static C71: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S108)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S108)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3227,7 +3574,12 @@ static C72: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S109)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S109)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3243,7 +3595,12 @@ static C73: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S109)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S109)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3259,7 +3616,12 @@ static C74: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S110)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S110)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3275,7 +3637,12 @@ static C75: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S110)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S110)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3291,7 +3658,12 @@ static C76: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S111)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S111)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3307,7 +3679,12 @@ static C77: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S111)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S111)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3323,7 +3700,12 @@ static C78: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S112)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S112)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3339,7 +3721,12 @@ static C79: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S112)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S112)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3355,7 +3742,12 @@ static C80: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S113)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S113)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3371,7 +3763,12 @@ static C81: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S113)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S113)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3387,7 +3784,12 @@ static C82: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S114)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S114)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3403,7 +3805,12 @@ static C83: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S114)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S114)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3426,18 +3833,21 @@ static G84_CHILDREN: [Node; 16] = [
     Node::Case(&C83),
 ];
 
-static G84: Group = Group { name: r#"invalid"#, children: &G84_CHILDREN };
+static G84: Group = Group {
+    name: r#"invalid"#,
+    children: &G84_CHILDREN,
+};
 
-static G85_CHILDREN: [Node; 2] = [
-    Node::Group(&G67),
-    Node::Group(&G84),
-];
+static G85_CHILDREN: [Node; 2] = [Node::Group(&G67), Node::Group(&G84)];
 
-static G85: Group = Group { name: r#"parameters"#, children: &G85_CHILDREN };
+static G85: Group = Group {
+    name: r#"parameters"#,
+    children: &G85_CHILDREN,
+};
 
-static ROOT_CHILDREN: [Node; 2] = [
-    Node::Group(&G58),
-    Node::Group(&G85),
-];
+static ROOT_CHILDREN: [Node; 2] = [Node::Group(&G58), Node::Group(&G85)];
 
-pub static ROOT: Group = Group { name: r#"gles3"#, children: &ROOT_CHILDREN };
+pub static ROOT: Group = Group {
+    name: r#"gles3"#,
+    children: &ROOT_CHILDREN,
+};

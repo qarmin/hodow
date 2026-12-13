@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::sparse_resources::multisampled_image_sparse_binding_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("sparse_resources_multisampled_binding.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("sparse_resources_multisampled_binding.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("sparse_resources_multisampled_binding.glsl")
+} else {
+    ""
+};
 
 static SPV_MS_BINDING_RGBA32F_S2_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 367);
 static PROGRAMS_MS_BINDING_RGBA32F_S2: [ProgramBinary; 1] = [ProgramBinary {

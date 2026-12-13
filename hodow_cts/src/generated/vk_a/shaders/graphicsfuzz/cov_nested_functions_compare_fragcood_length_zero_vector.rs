@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_functions_compare_fragcood_length_zero_vector.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_functions_compare_fragcood_length_zero_vector.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_functions_compare_fragcood_length_zero_vector.glsl")
 } else {
@@ -14,7 +16,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 };
 
 static SPV_GFZ_COV_NESTED_FUNCTIONS_COMPARE_FRAGCOOD_LENGTH_ZERO_VECTOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_NESTED_FUNCTIONS_COMPARE_FRAGCOOD_LENGTH_ZERO_VECTOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 781);
+static SPV_GFZ_COV_NESTED_FUNCTIONS_COMPARE_FRAGCOOD_LENGTH_ZERO_VECTOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 781);
 static PROGRAMS_GFZ_COV_NESTED_FUNCTIONS_COMPARE_FRAGCOOD_LENGTH_ZERO_VECTOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

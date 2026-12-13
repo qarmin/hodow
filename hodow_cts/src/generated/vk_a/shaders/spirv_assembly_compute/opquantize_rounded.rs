@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opquantize_rounded.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opquantize_rounded.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opquantize_rounded.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPQUANTIZE_ROUNDED_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static PROGRAMS_SPVASM_OPQUANTIZE_ROUNDED: [ProgramBinary; 1] = [ProgramBinary {

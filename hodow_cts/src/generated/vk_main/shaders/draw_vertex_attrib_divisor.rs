@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::vertex_attrib_divisor_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_vertex_attrib_divisor.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_vertex_attrib_divisor.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_vertex_attrib_divisor.glsl")
+} else {
+    ""
+};
 
 static SPV_VERTEX_ATTRIB_DIVISOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 384);
 static SPV_VERTEX_ATTRIB_DIVISOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 384, 95);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::descriptor_update_as_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_descriptor_update_as.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_descriptor_update_as.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_descriptor_update_as.glsl")
+} else {
+    ""
+};
 
 static SPV_RQ_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 728);
 static SPV_RQ_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 728, 45);
@@ -440,5 +444,6 @@ pub static RT_MISS: SharedProgram = SharedProgram {
 };
 
 pub static ALL_SHARED_PROGRAM: [&SharedProgram; 15] = [
-    &RQ_VERT, &RQ_TESC, &RQ_TESE, &RQ_GEOM, &RQ_FRAG, &RQ_COMP, &RQ_RGEN, &RQ_AHIT, &RQ_CHIT, &RQ_SECT, &RQ_MISS, &RQ_CALL, &RT_RGEN, &RT_CHIT, &RT_MISS,
+    &RQ_VERT, &RQ_TESC, &RQ_TESE, &RQ_GEOM, &RQ_FRAG, &RQ_COMP, &RQ_RGEN, &RQ_AHIT, &RQ_CHIT, &RQ_SECT, &RQ_MISS,
+    &RQ_CALL, &RT_RGEN, &RT_CHIT, &RT_MISS,
 ];

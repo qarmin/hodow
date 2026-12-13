@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_fragcoord_conditions_never_return_index_array_using_uniform.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_fragcoord_conditions_never_return_index_array_using_uniform.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_fragcoord_conditions_never_return_index_array_using_uniform.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FRAGCOORD_CONDITIONS_NEVER_RETURN_INDEX_ARRAY_USING_UNIFORM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FRAGCOORD_CONDITIONS_NEVER_RETURN_INDEX_ARRAY_USING_UNIFORM_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 541);
+static SPV_GFZ_COV_FRAGCOORD_CONDITIONS_NEVER_RETURN_INDEX_ARRAY_USING_UNIFORM_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FRAGCOORD_CONDITIONS_NEVER_RETURN_INDEX_ARRAY_USING_UNIFORM_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 541);
 static PROGRAMS_GFZ_COV_FRAGCOORD_CONDITIONS_NEVER_RETURN_INDEX_ARRAY_USING_UNIFORM: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

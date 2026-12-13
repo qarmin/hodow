@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::fma_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_fma.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_fma.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_fma.glsl")
+} else {
+    ""
+};
 
 static SPV_FMA_OPFMA_FP16_SCALAR_RTZ_DENORM_PRESERVE_RANDOM_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 286);
 static PROGRAMS_FMA_OPFMA_FP16_SCALAR_RTZ_DENORM_PRESERVE_RANDOM: [ProgramBinary; 1] = [ProgramBinary {
@@ -1632,7 +1636,8 @@ pub static FMA_OPFMA_FP32_SCALAR_UNDEF_DENORM_PRESERVE_DIRECTED: FmaCase = FmaCa
     programs: BinaryCollection::new(&PROGRAMS_FMA_OPFMA_FP32_SCALAR_UNDEF_DENORM_PRESERVE_DIRECTED),
 };
 
-static SPV_FMA_OPFMA_FP32_SCALAR_UNDEF_DENORM_PRESERVE_FLOAT_CONTROLS_COMP: &[u32] = spirv_words(SPIRV_BLOB, 30994, 284);
+static SPV_FMA_OPFMA_FP32_SCALAR_UNDEF_DENORM_PRESERVE_FLOAT_CONTROLS_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 30994, 284);
 static PROGRAMS_FMA_OPFMA_FP32_SCALAR_UNDEF_DENORM_PRESERVE_FLOAT_CONTROLS: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FMA_OPFMA_FP32_SCALAR_UNDEF_DENORM_PRESERVE_FLOAT_CONTROLS_COMP,
@@ -3000,7 +3005,8 @@ pub static FMA_OPFMA_FP64_SCALAR_UNDEF_DENORM_PRESERVE_DIRECTED: FmaCase = FmaCa
     programs: BinaryCollection::new(&PROGRAMS_FMA_OPFMA_FP64_SCALAR_UNDEF_DENORM_PRESERVE_DIRECTED),
 };
 
-static SPV_FMA_OPFMA_FP64_SCALAR_UNDEF_DENORM_PRESERVE_FLOAT_CONTROLS_COMP: &[u32] = spirv_words(SPIRV_BLOB, 58172, 286);
+static SPV_FMA_OPFMA_FP64_SCALAR_UNDEF_DENORM_PRESERVE_FLOAT_CONTROLS_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 58172, 286);
 static PROGRAMS_FMA_OPFMA_FP64_SCALAR_UNDEF_DENORM_PRESERVE_FLOAT_CONTROLS: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_FMA_OPFMA_FP64_SCALAR_UNDEF_DENORM_PRESERVE_FLOAT_CONTROLS_COMP,

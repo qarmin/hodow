@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opinboundsaccesschain_float_struct.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opinboundsaccesschain_float_struct.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opinboundsaccesschain_float_struct.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPINBOUNDSACCESSCHAIN_FLOAT_STRUCT_2_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 234);
 static PROGRAMS_SPVASM_OPINBOUNDSACCESSCHAIN_FLOAT_STRUCT_2: [ProgramBinary; 1] = [ProgramBinary {

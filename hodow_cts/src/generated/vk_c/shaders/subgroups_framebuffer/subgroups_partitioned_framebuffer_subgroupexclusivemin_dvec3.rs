@@ -6,28 +6,34 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_partitioned_framebuffer_subgroupexclusivemin_dvec3.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_partitioned_framebuffer_subgroupexclusivemin_dvec3.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_partitioned_framebuffer_subgroupexclusivemin_dvec3.glsl")
 } else {
     ""
 };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 1871);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 1871);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 0, 2720),
 }];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemin_dvec3_vertex",
-    spec: "feature=partitioned;type=f64;comps=3;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_VERTEX),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemin_dvec3_vertex",
+        spec: "feature=partitioned;type=f64;comps=3;rss=0;check=0xffffff;req=;stage=vert;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_VERTEX),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 1871, 2005);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 3876, 2025);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1871, 2005);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 3876, 2025);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +47,17 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL:
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemin_dvec3_tess_eval",
-    spec: "feature=partitioned;type=f64;comps=3;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemin_dvec3_tess_eval",
+        spec: "feature=partitioned;type=f64;comps=3;rss=0;check=0xffffff;req=;stage=tese;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 5901, 2058);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 7959, 2091);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 5901, 2058);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7959, 2091);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +71,17 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTR
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemin_dvec3_tess_control",
-    spec: "feature=partitioned;type=f64;comps=3;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemin_dvec3_tess_control",
+        spec: "feature=partitioned;type=f64;comps=3;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 10050, 1947);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 11997, 1971);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 10050, 1947);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 11997, 1971);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,8 +95,9 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY: 
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupexclusivemin_dvec3_geometry",
-    spec: "feature=partitioned;type=f64;comps=3;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupexclusivemin_dvec3_geometry",
+        spec: "feature=partitioned;type=f64;comps=3;rss=0;check=0xffffff;req=;stage=geom;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPEXCLUSIVEMIN_DVEC3_GEOMETRY),
+    };

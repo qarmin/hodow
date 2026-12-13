@@ -4,11 +4,11 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_maskstore_pd_impl() -> Result<Verdict, String> {
@@ -19,7 +19,8 @@ fn test_x86_avx_mm256_maskstore_pd_impl() -> Result<Verdict, String> {
         _mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -37,7 +38,8 @@ fn test_x86_avx_mm256_maskstore_pd_normal2_impl() -> Result<Verdict, String> {
         _mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -55,7 +57,8 @@ fn test_x86_avx_mm256_maskstore_pd_normal3_impl() -> Result<Verdict, String> {
         _mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -73,7 +76,8 @@ fn test_x86_avx_mm256_maskstore_pd_boundary_min_impl() -> Result<Verdict, String
         _mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -91,7 +95,8 @@ fn test_x86_avx_mm256_maskstore_pd_boundary_max_impl() -> Result<Verdict, String
         _mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -109,7 +114,8 @@ fn test_x86_avx_mm256_maskstore_pd_boundary_zero_impl() -> Result<Verdict, Strin
         _mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -127,7 +133,8 @@ fn test_x86_avx_mm256_maskstore_pd_boundary_allones_impl() -> Result<Verdict, St
         _mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -145,7 +152,8 @@ fn test_x86_avx_mm256_maskstore_pd_boundary_mixed_impl() -> Result<Verdict, Stri
         _mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -163,7 +171,8 @@ fn test_x86_avx_mm_maskstore_pd_impl() -> Result<Verdict, String> {
         _mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -181,7 +190,8 @@ fn test_x86_avx_mm_maskstore_pd_normal2_impl() -> Result<Verdict, String> {
         _mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -199,7 +209,8 @@ fn test_x86_avx_mm_maskstore_pd_normal3_impl() -> Result<Verdict, String> {
         _mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -217,7 +228,8 @@ fn test_x86_avx_mm_maskstore_pd_boundary_min_impl() -> Result<Verdict, String> {
         _mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -235,7 +247,8 @@ fn test_x86_avx_mm_maskstore_pd_boundary_max_impl() -> Result<Verdict, String> {
         _mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -253,7 +266,8 @@ fn test_x86_avx_mm_maskstore_pd_boundary_zero_impl() -> Result<Verdict, String> 
         _mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -271,7 +285,8 @@ fn test_x86_avx_mm_maskstore_pd_boundary_allones_impl() -> Result<Verdict, Strin
         _mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -289,7 +304,8 @@ fn test_x86_avx_mm_maskstore_pd_boundary_mixed_impl() -> Result<Verdict, String>
         _mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_pd(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -307,7 +323,13 @@ fn test_x86_avx_mm256_maskstore_ps_impl() -> Result<Verdict, String> {
         _mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -325,7 +347,13 @@ fn test_x86_avx_mm256_maskstore_ps_normal2_impl() -> Result<Verdict, String> {
         _mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -339,11 +367,19 @@ fn test_x86_avx_mm256_maskstore_ps_normal3_impl() -> Result<Verdict, String> {
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1.0f32; 16]);
         let mask = create__m256i_from_i32_array([2, 3, 4, 5, 6, 7, 8, 9]);
-        let a = create__m256_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32]);
+        let a = create__m256_from([
+            100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32,
+        ]);
         _mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -357,11 +393,26 @@ fn test_x86_avx_mm256_maskstore_ps_boundary_min_impl() -> Result<Verdict, String
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1.0f32; 16]);
         let mask = create__m256i_from_i32_array([2, 3, 4, 5, 6, 7, 8, 9]);
-        let a = create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]);
+        let a = create__m256_from([
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+        ]);
         _mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -375,11 +426,26 @@ fn test_x86_avx_mm256_maskstore_ps_boundary_max_impl() -> Result<Verdict, String
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1.0f32; 16]);
         let mask = create__m256i_from_i32_array([2, 3, 4, 5, 6, 7, 8, 9]);
-        let a = create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]);
+        let a = create__m256_from([
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+        ]);
         _mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -397,7 +463,13 @@ fn test_x86_avx_mm256_maskstore_ps_boundary_zero_impl() -> Result<Verdict, Strin
         _mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -411,11 +483,26 @@ fn test_x86_avx_mm256_maskstore_ps_boundary_allones_impl() -> Result<Verdict, St
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1.0f32; 16]);
         let mask = create__m256i_from_i32_array([2, 3, 4, 5, 6, 7, 8, 9]);
-        let a = create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]);
+        let a = create__m256_from([
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+        ]);
         _mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -429,11 +516,26 @@ fn test_x86_avx_mm256_maskstore_ps_boundary_mixed_impl() -> Result<Verdict, Stri
     unsafe {
         let mut ptr_mem_addr = crate::cpu::common::Aligned64([1.0f32; 16]);
         let mask = create__m256i_from_i32_array([2, 3, 4, 5, 6, 7, 8, 9]);
-        let a = create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]);
+        let a = create__m256_from([
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+        ]);
         _mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -451,7 +553,13 @@ fn test_x86_avx_mm_maskstore_ps_impl() -> Result<Verdict, String> {
         _mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -469,7 +577,13 @@ fn test_x86_avx_mm_maskstore_ps_normal2_impl() -> Result<Verdict, String> {
         _mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -487,7 +601,13 @@ fn test_x86_avx_mm_maskstore_ps_normal3_impl() -> Result<Verdict, String> {
         _mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -505,7 +625,13 @@ fn test_x86_avx_mm_maskstore_ps_boundary_min_impl() -> Result<Verdict, String> {
         _mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -523,7 +649,13 @@ fn test_x86_avx_mm_maskstore_ps_boundary_max_impl() -> Result<Verdict, String> {
         _mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -541,7 +673,13 @@ fn test_x86_avx_mm_maskstore_ps_boundary_zero_impl() -> Result<Verdict, String> 
         _mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -559,7 +697,13 @@ fn test_x86_avx_mm_maskstore_ps_boundary_allones_impl() -> Result<Verdict, Strin
         _mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -577,7 +721,13 @@ fn test_x86_avx_mm_maskstore_ps_boundary_mixed_impl() -> Result<Verdict, String>
         _mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f32; 16]>());
-        check_float_array_equality(&result, &[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
+        check_float_array_equality(
+            &result,
+            &[
+                1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_maskstore_ps(ptr_mem_addr.0.as_mut_ptr(), mask, a)"))?;
         Ok(Verdict::Checked)
     }
 }

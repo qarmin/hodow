@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec4_i64_shift.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec4_i64_shift.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec4_i64_shift.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC4_I64_SHIFT_RIGHT_LOGICAL_SHIFT8_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 594);
 static PROGRAMS_TYPE_VEC4_I64_SHIFT_RIGHT_LOGICAL_SHIFT8_COMP: [ProgramBinary; 1] = [ProgramBinary {

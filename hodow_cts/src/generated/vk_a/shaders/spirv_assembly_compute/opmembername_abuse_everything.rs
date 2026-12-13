@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opmembername_abuse_everything.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opmembername_abuse_everything.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opmembername_abuse_everything.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPMEMBERNAME_ABUSE_EVERYTHING_NAMED_THE_SAME_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 196);
 static PROGRAMS_SPVASM_OPMEMBERNAME_ABUSE_EVERYTHING_NAMED_THE_SAME: [ProgramBinary; 1] = [ProgramBinary {

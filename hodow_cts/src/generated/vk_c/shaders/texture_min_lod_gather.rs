@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::texture::min_lod_gather_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("texture_min_lod_gather.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("texture_min_lod_gather.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("texture_min_lod_gather.glsl")
+} else {
+    ""
+};
 
 static SPV_MIN_LOD_GATHER_COMPONENT_0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 273);
 static SPV_MIN_LOD_GATHER_COMPONENT_0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 273, 195);

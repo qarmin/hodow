@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_uninitialized_values_passed_to_function_never_executed.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_uninitialized_values_passed_to_function_never_executed.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_uninitialized_values_passed_to_function_never_executed.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_UNINITIALIZED_VALUES_PASSED_TO_FUNCTION_NEVER_EXECUTED_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_UNINITIALIZED_VALUES_PASSED_TO_FUNCTION_NEVER_EXECUTED_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 660);
+static SPV_GFZ_COV_UNINITIALIZED_VALUES_PASSED_TO_FUNCTION_NEVER_EXECUTED_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_UNINITIALIZED_VALUES_PASSED_TO_FUNCTION_NEVER_EXECUTED_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 660);
 static PROGRAMS_GFZ_COV_UNINITIALIZED_VALUES_PASSED_TO_FUNCTION_NEVER_EXECUTED: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

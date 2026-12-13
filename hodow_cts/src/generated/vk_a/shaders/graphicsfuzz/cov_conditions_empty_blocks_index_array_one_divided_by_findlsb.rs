@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_conditions_empty_blocks_index_array_one_divided_by_findlsb.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_conditions_empty_blocks_index_array_one_divided_by_findlsb.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_conditions_empty_blocks_index_array_one_divided_by_findlsb.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_CONDITIONS_EMPTY_BLOCKS_INDEX_ARRAY_ONE_DIVIDED_BY_FINDLSB_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_CONDITIONS_EMPTY_BLOCKS_INDEX_ARRAY_ONE_DIVIDED_BY_FINDLSB_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 620);
+static SPV_GFZ_COV_CONDITIONS_EMPTY_BLOCKS_INDEX_ARRAY_ONE_DIVIDED_BY_FINDLSB_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_CONDITIONS_EMPTY_BLOCKS_INDEX_ARRAY_ONE_DIVIDED_BY_FINDLSB_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 620);
 static PROGRAMS_GFZ_COV_CONDITIONS_EMPTY_BLOCKS_INDEX_ARRAY_ONE_DIVIDED_BY_FINDLSB: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_mix_uninitialized_vector_select_only_defined_data.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_mix_uninitialized_vector_select_only_defined_data.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_mix_uninitialized_vector_select_only_defined_data.glsl")
 } else {

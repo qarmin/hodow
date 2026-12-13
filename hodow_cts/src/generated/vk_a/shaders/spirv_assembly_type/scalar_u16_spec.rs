@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("scalar_u16_spec.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("scalar_u16_spec.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("scalar_u16_spec.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 646);
 static PROGRAMS_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_COMP: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,12 +26,14 @@ pub static TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_COMP: TypeCompCase = TypeCo
     programs: BinaryCollection::new(&PROGRAMS_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_COMP),
 };
 
-static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 646, 659);
-static PROGRAMS_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 6010, 6170),
-}];
+static SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 646, 659);
+static PROGRAMS_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_COMP_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 6010, 6170),
+    }];
 
 pub static TYPE_SCALAR_U16_SPEC_CONSTANT_INITIALIZER_TEST_HIGH_PART_ZERO_COMP: TypeCompCase = TypeCompCase {
     name: "scalar/u16/spec_constant_initializer_test_high_part_zero_comp",

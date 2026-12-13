@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::descriptor_indexing::misc_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("descriptor_indexing_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("descriptor_indexing_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("descriptor_indexing_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_NON_UNIFORM_8_AT_0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 516);
 static PROGRAMS_NON_UNIFORM_8_AT_0: [ProgramBinary; 1] = [ProgramBinary {
@@ -99,6 +103,11 @@ pub static NON_UNIFORM_ATOMICS: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_NON_UNIFORM_ATOMICS),
 };
 
-pub static ALL_NON_UNIFORM_PROGRAMS: [&NonUniformPrograms; 4] = [&NON_UNIFORM_8_AT_0, &NON_UNIFORM_8_AT_MID, &NON_UNIFORM_64_AT_0, &NON_UNIFORM_64_AT_MID];
+pub static ALL_NON_UNIFORM_PROGRAMS: [&NonUniformPrograms; 4] = [
+    &NON_UNIFORM_8_AT_0,
+    &NON_UNIFORM_8_AT_MID,
+    &NON_UNIFORM_64_AT_0,
+    &NON_UNIFORM_64_AT_MID,
+];
 
 pub static ALL_SHARED_PROGRAM: [&SharedProgram; 2] = [&VARIABLE_COUNT, &NON_UNIFORM_ATOMICS];

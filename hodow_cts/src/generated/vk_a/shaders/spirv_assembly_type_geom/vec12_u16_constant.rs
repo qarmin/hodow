@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec12_u16_constant.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec12_u16_constant.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec12_u16_constant.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC12_U16_CONSTANT_COMPOSITE_GEOM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC12_U16_CONSTANT_COMPOSITE_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 449, 1110);
@@ -36,7 +40,8 @@ pub static TYPE_VEC12_U16_CONSTANT_COMPOSITE_GEOM: TypeGraphicsCase = TypeGraphi
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_CONSTANT_COMPOSITE_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 1967, 1123);
+static SPV_TYPE_VEC12_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 1967, 1123);
 static PROGRAMS_TYPE_VEC12_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_two_nested_loops_switch_case_matrix_array_increment.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_two_nested_loops_switch_case_matrix_array_increment.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_two_nested_loops_switch_case_matrix_array_increment.glsl")
 } else {
@@ -14,7 +16,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 };
 
 static SPV_GFZ_COV_TWO_NESTED_LOOPS_SWITCH_CASE_MATRIX_ARRAY_INCREMENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_TWO_NESTED_LOOPS_SWITCH_CASE_MATRIX_ARRAY_INCREMENT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 1472);
+static SPV_GFZ_COV_TWO_NESTED_LOOPS_SWITCH_CASE_MATRIX_ARRAY_INCREMENT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 1472);
 static PROGRAMS_GFZ_COV_TWO_NESTED_LOOPS_SWITCH_CASE_MATRIX_ARRAY_INCREMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

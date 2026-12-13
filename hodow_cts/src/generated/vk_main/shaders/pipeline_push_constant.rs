@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::push_constant_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_push_constant.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_push_constant.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_push_constant.glsl")
+} else {
+    ""
+};
 
 static SPV_PC_COMPUTE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 237);
 static PROGRAMS_PC_COMPUTE: [ProgramBinary; 1] = [ProgramBinary {

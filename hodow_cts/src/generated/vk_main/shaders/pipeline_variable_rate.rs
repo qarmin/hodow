@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::variable_rate_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_variable_rate.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_variable_rate.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_variable_rate.glsl")
+} else {
+    ""
+};
 
 static SPV_VARIABLE_RATE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 205);
 static SPV_VARIABLE_RATE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 205, 369);

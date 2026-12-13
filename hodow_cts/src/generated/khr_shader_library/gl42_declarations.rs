@@ -8,15 +8,37 @@
 
 #![allow(unused_imports)]
 
-use crate::glu::shader_util::DataType;
 use crate::glu::GlslVersion;
+use crate::glu::shader_util::DataType;
 use crate::khr_gl::shader_library::{Case, CaseSpec, Element, ExpectResult, Group, Node, Storage, Value, ValueBlock};
 
 const S0: &[u8] = b"#version 420\n${DECLARATIONS}\nlayout( r32i ) uniform iimage2D img;\nvoid bad(layout( r32i ) iimage2D img)\n{\n    imageStore(img, ivec2( 0, 0 ), ivec4( 1, 0, 0, 0 ));\n}\nvoid main()\n{\n    bad(img);\n    ${OUTPUT}\n}\n";
 
-pub static ROOT: Group = Group { name: "", children: &[
-        Node::Group(&Group { name: r#"declarations"#, children: &[
-            Node::Case(&Case { name: r#"layout_qualifier_on_image_function_parameter_vertex"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl420, value_blocks: &[], vertex_source: Some(S0), fragment_source: None } }),
-            Node::Case(&Case { name: r#"layout_qualifier_on_image_function_parameter_fragment"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl420, value_blocks: &[], vertex_source: None, fragment_source: Some(S0) } }),
-        ] }),
-] };
+pub static ROOT: Group = Group {
+    name: "",
+    children: &[Node::Group(&Group {
+        name: r#"declarations"#,
+        children: &[
+            Node::Case(&Case {
+                name: r#"layout_qualifier_on_image_function_parameter_vertex"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl420,
+                    value_blocks: &[],
+                    vertex_source: Some(S0),
+                    fragment_source: None,
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"layout_qualifier_on_image_function_parameter_fragment"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl420,
+                    value_blocks: &[],
+                    vertex_source: None,
+                    fragment_source: Some(S0),
+                },
+            }),
+        ],
+    })],
+};

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::depth_only_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_depth_only.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_depth_only.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_depth_only.glsl")
+} else {
+    ""
+};
 
 static SPV_DEPTH_ONLY_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 348);
 static SPV_DEPTH_ONLY_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 348, 88);

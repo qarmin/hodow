@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::hlsl_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_hlsl.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_hlsl.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_hlsl.glsl")
+} else {
+    ""
+};
 
 static SPV_HLSL_CBUFFER_PACKING_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 197);
 static PROGRAMS_HLSL_CBUFFER_PACKING: [ProgramBinary; 1] = [ProgramBinary {

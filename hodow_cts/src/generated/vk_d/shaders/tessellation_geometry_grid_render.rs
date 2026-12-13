@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::geometry_grid_render_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_geometry_grid_render.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_geometry_grid_render.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_geometry_grid_render.glsl")
+} else {
+    ""
+};
 
 static SPV_GRID_RENDER_MAX_TESSELLATION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 132);
 static SPV_GRID_RENDER_MAX_TESSELLATION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 132, 100);

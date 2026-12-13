@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_not_clamp_matrix_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_not_clamp_matrix_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_not_clamp_matrix_access.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_NOT_CLAMP_MATRIX_ACCESS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_NOT_CLAMP_MATRIX_ACCESS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 583);

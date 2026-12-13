@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::smoke_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_smoke_shared_frag.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_smoke_shared_frag.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_smoke_shared_frag.glsl")
+} else {
+    ""
+};
 
 static SPV_SHARED_FRAG_LAYER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 331);
 static SPV_SHARED_FRAG_LAYER_VERT_1_2: &[u32] = spirv_words(SPIRV_BLOB, 331, 322);
@@ -139,4 +143,9 @@ pub static SHARED_FRAG_PRIMID_EXTRA: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SHARED_FRAG_PRIMID_EXTRA),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&SHARED_FRAG_LAYER, &SHARED_FRAG_LAYER_EXTRA, &SHARED_FRAG_PRIMID, &SHARED_FRAG_PRIMID_EXTRA];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [
+    &SHARED_FRAG_LAYER,
+    &SHARED_FRAG_LAYER_EXTRA,
+    &SHARED_FRAG_PRIMID,
+    &SHARED_FRAG_PRIMID_EXTRA,
+];

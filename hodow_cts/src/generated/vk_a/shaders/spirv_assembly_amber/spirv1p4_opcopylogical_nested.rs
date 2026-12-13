@@ -7,14 +7,20 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv1p4_opcopylogical_nested.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv1p4_opcopylogical_nested.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv1p4_opcopylogical_nested.glsl")
+} else {
+    ""
+};
 
-static SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 171);
-static PROGRAMS_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 0, 1980),
-}];
+static SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 171);
+static PROGRAMS_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 0, 1980),
+    }];
 
 pub static AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE: AmberCase = AmberCase {
     name: "spirv1p4/opcopylogical/nested_arrays_different_inner_stride",
@@ -30,12 +36,14 @@ pub static AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE: Am
     programs: BinaryCollection::new(&PROGRAMS_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_INNER_STRIDE),
 };
 
-static SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 171, 171);
-static PROGRAMS_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 1980, 2003),
-}];
+static SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 171, 171);
+static PROGRAMS_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 1980, 2003),
+    }];
 
 pub static AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE: AmberCase = AmberCase {
     name: "spirv1p4/opcopylogical/nested_arrays_different_outer_stride",
@@ -51,7 +59,8 @@ pub static AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE: Am
     programs: BinaryCollection::new(&PROGRAMS_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_OUTER_STRIDE),
 };
 
-static SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_STRIDES_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 342, 171);
+static SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_STRIDES_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 342, 171);
 static PROGRAMS_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_STRIDES: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_AMBER_SPIRV1P4_OPCOPYLOGICAL_NESTED_ARRAYS_DIFFERENT_STRIDES_COMPUTE,

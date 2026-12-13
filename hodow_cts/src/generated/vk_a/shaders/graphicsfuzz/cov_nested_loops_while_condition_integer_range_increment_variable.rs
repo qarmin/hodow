@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_loops_while_condition_integer_range_increment_variable.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_loops_while_condition_integer_range_increment_variable.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_loops_while_condition_integer_range_increment_variable.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_NESTED_LOOPS_WHILE_CONDITION_INTEGER_RANGE_INCREMENT_VARIABLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_NESTED_LOOPS_WHILE_CONDITION_INTEGER_RANGE_INCREMENT_VARIABLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 655);
+static SPV_GFZ_COV_NESTED_LOOPS_WHILE_CONDITION_INTEGER_RANGE_INCREMENT_VARIABLE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_NESTED_LOOPS_WHILE_CONDITION_INTEGER_RANGE_INCREMENT_VARIABLE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 655);
 static PROGRAMS_GFZ_COV_NESTED_LOOPS_WHILE_CONDITION_INTEGER_RANGE_INCREMENT_VARIABLE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

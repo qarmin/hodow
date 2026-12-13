@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::depth_stencil_separate_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_depth_stencil_separate.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_depth_stencil_separate.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_depth_stencil_separate.glsl")
+} else {
+    ""
+};
 
 static SPV_DSS_READ_DEPTH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 279);
 static SPV_DSS_READ_DEPTH_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 279, 275);

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opmembername.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opmembername.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opmembername.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 16873);
 static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 16873, 408);
@@ -31,7 +35,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_VERT: GraphicsFragm
 };
 
 static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 17281, 449);
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 17730, 17023);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 17730, 17023);
 static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSC_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 34753, 695);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
@@ -63,7 +68,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSC: GraphicsFrag
 };
 
 static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 35448, 599);
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 36047, 17119);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 36047, 17119);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_HAS_VERY_LONG_NAME_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1908,7 +1914,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_VERT: GraphicsFrag
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_VERT),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 129835, 644);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 129835, 644);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -1938,7 +1945,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_TESSC: GraphicsFra
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_TESSC),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 130479, 740);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 130479, 740);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_NUMWORKGROUPS_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2138,7 +2146,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_WORKGROUPID_FRAG: GraphicsFragme
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_WORKGROUPID_FRAG),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 135242, 495);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 135242, 495);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2158,7 +2167,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_VERT: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_VERT),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 135737, 645);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 135737, 645);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2182,13 +2192,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSC: [P
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_LocalInvocationID_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSC),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_LocalInvocationID_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSC),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 136382, 741);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 136382, 741);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2212,13 +2224,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSE: [P
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_LocalInvocationID_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSE),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_LocalInvocationID_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_TESSE),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 137123, 623);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 137123, 623);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2243,7 +2257,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_GEOM: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_GEOM),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 137746, 454);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 137746, 454);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2263,7 +2278,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_FRAG: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_LOCALINVOCATIONID_FRAG),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 138200, 495);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 138200, 495);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2277,13 +2293,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_VERT: [P
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_VERT),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_VERT),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 138695, 645);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 138695, 645);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2307,13 +2325,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSC: [
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSC),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSC),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 139340, 741);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 139340, 741);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2337,13 +2357,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSE: [
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSE),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_TESSE),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 140081, 623);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 140081, 623);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2362,13 +2384,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_GEOM: [P
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_GEOM),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_GEOM),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 140704, 454);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 140704, 454);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2382,13 +2406,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_FRAG: [P
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_FRAG),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_GlobalInvocationID_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_GLOBALINVOCATIONID_FRAG),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 141158, 494);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 141158, 494);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2408,7 +2434,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_VERT: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_VERT),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 141652, 644);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 141652, 644);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2438,7 +2465,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSC: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSC),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 142296, 740);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 142296, 740);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2468,7 +2496,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSE: Graphics
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_TESSE),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 143036, 622);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 143036, 622);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2493,7 +2522,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_GEOM: GraphicsF
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_GEOM),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 143658, 453);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 143658, 453);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVERTEXATTRIBS_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2638,7 +2668,8 @@ pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVIEWPORTS_FRAG: GraphicsFragm
     programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXVIEWPORTS_FRAG),
 };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 147059, 496);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 147059, 496);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2652,13 +2683,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_VE
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_VERT),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_VERT),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 147555, 646);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 147555, 646);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2682,13 +2715,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TE
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSC),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSC),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 148201, 742);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 148201, 742);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -2712,13 +2747,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TE
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSE),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_TESSE),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 148943, 624);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 148943, 624);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -2737,13 +2774,15 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_GE
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_GEOM),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_GEOM),
+    };
 
-static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 149567, 455);
+static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 149567, 455);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -2757,11 +2796,12 @@ static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_FR
     },
 ];
 
-pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_FRAG),
-};
+pub static GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "opmembername_abuse/f3str_x_is_gl_MaxComputeWorkGroupCount_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=;mask=",
+        programs: BinaryCollection::new(&PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_GL_MAXCOMPUTEWORKGROUPCOUNT_FRAG),
+    };
 
 static SPV_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_MAT3_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 150022, 491);
 static PROGRAMS_GFX_OPMEMBERNAME_ABUSE_F3STR_X_IS_MAT3_VERT: [ProgramBinary; 2] = [

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("discard_in_loop_in_function.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("discard_in_loop_in_function.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("discard_in_loop_in_function.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_DISCARD_IN_LOOP_IN_FUNCTION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_DISCARD_IN_LOOP_IN_FUNCTION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 282);

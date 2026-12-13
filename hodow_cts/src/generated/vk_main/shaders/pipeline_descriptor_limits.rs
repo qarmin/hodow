@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::descriptor_limits_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_descriptor_limits.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_descriptor_limits.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_descriptor_limits.glsl")
+} else {
+    ""
+};
 
 static SPV_DESCRIPTOR_LIMITS_COMP_SAMPLERS_3_TEST: &[u32] = spirv_words(SPIRV_BLOB, 0, 175);
 static PROGRAMS_DESCRIPTOR_LIMITS_COMP_SAMPLERS_3: [ProgramBinary; 1] = [ProgramBinary {

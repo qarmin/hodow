@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec8_i16_spec.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec8_i16_spec.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec8_i16_spec.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_GEOM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 449, 1053);
@@ -36,7 +40,8 @@ pub static TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_GEOM: TypeGraphicsC
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_GEOM),
 };
 
-static SPV_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 1910, 1066);
+static SPV_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 1910, 1066);
 static PROGRAMS_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -55,8 +60,11 @@ static PROGRAMS_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART
     },
 ];
 
-pub static TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM: TypeGraphicsCase = TypeGraphicsCase {
-    name: "vec8/i16/spec_constant_composite_initializer_test_high_part_zero_geom",
-    spec: "vec=8;ty=i16;op=const;seed=193493013;skip=3808;w1=0;w2=0;vg=1;hp=1;rng=full;filt=none;n=10;bool=0;spv=OpSpecConstantComposite",
-    programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM),
-};
+pub static TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM: TypeGraphicsCase =
+    TypeGraphicsCase {
+        name: "vec8/i16/spec_constant_composite_initializer_test_high_part_zero_geom",
+        spec: "vec=8;ty=i16;op=const;seed=193493013;skip=3808;w1=0;w2=0;vg=1;hp=1;rng=full;filt=none;n=10;bool=0;spv=OpSpecConstantComposite",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TYPE_VEC8_I16_SPEC_CONSTANT_COMPOSITE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM,
+        ),
+    };

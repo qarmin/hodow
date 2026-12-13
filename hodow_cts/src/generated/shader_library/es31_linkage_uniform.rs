@@ -8,7 +8,10 @@
 
 #![allow(unused_imports)]
 
-use crate::gls::shader_library::{Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension, Value, ValueBlock};
+use crate::gls::shader_library::{
+    Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension,
+    Value, ValueBlock,
+};
 use crate::glu::shader_util::DataType;
 use crate::glu::{GlslVersion, ShaderType};
 use crate::glw;
@@ -1031,10 +1034,19 @@ static C1: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1047,10 +1059,19 @@ static C2: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0), (ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1063,10 +1084,19 @@ static C3: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3), (ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3), (ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1079,21 +1109,28 @@ static C4: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S5), (ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S5), (ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
-static G5_CHILDREN: [Node; 4] = [
-    Node::Case(&C1),
-    Node::Case(&C2),
-    Node::Case(&C3),
-    Node::Case(&C4),
-];
+static G5_CHILDREN: [Node; 4] = [Node::Case(&C1), Node::Case(&C2), Node::Case(&C3), Node::Case(&C4)];
 
-static G5: Group = Group { name: r#"basic"#, children: &G5_CHILDREN };
+static G5: Group = Group {
+    name: r#"basic"#,
+    children: &G5_CHILDREN,
+};
 
 static C6: Case = Case {
     name: r#"basic"#,
@@ -1104,10 +1141,30 @@ static C6: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.a"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Float, name: r#"val.b"#, elements: Elements::Float(&[2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7), (ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7), (ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1120,10 +1177,30 @@ static C7: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.a"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Float, name: r#"val.b"#, elements: Elements::Float(&[2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9), (ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9), (ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1136,10 +1213,30 @@ static C8: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.a"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Float, name: r#"val.b"#, elements: Elements::Float(&[2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11), (ShaderType::Fragment, S12)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11), (ShaderType::Fragment, S12)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1152,10 +1249,30 @@ static C9: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.a"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Float, name: r#"val.b"#, elements: Elements::Float(&[2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::Fragment, S14)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S13), (ShaderType::Fragment, S14)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1168,10 +1285,30 @@ static C10: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec4, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S15), (ShaderType::Fragment, S16)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S15), (ShaderType::Fragment, S16)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1184,10 +1321,30 @@ static C11: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec4, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S17), (ShaderType::Fragment, S18)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S17), (ShaderType::Fragment, S18)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1200,10 +1357,30 @@ static C12: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec4, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S19), (ShaderType::Fragment, S20)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S19), (ShaderType::Fragment, S20)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1216,10 +1393,30 @@ static C13: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec4, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S21), (ShaderType::Fragment, S22)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S21), (ShaderType::Fragment, S22)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1232,10 +1429,30 @@ static C14: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec3, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S23), (ShaderType::Fragment, S24)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S23), (ShaderType::Fragment, S24)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1248,10 +1465,30 @@ static C15: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec3, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S25), (ShaderType::Fragment, S26)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S25), (ShaderType::Fragment, S26)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1264,10 +1501,30 @@ static C16: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec3, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S27), (ShaderType::Fragment, S28)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S27), (ShaderType::Fragment, S28)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1280,10 +1537,30 @@ static C17: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec3, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S29), (ShaderType::Fragment, S30)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S29), (ShaderType::Fragment, S30)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1296,10 +1573,30 @@ static C18: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::Float, name: r#"val.b"#, elements: Elements::Float(&[2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S31), (ShaderType::Fragment, S32)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S31), (ShaderType::Fragment, S32)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1312,10 +1609,30 @@ static C19: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::Float, name: r#"val.b"#, elements: Elements::Float(&[2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S33), (ShaderType::Fragment, S34)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S33), (ShaderType::Fragment, S34)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1328,10 +1645,30 @@ static C20: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::Float, name: r#"val.b"#, elements: Elements::Float(&[2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S35), (ShaderType::Fragment, S36)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S35), (ShaderType::Fragment, S36)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1344,10 +1681,30 @@ static C21: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::Float, name: r#"val.b"#, elements: Elements::Float(&[2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S37), (ShaderType::Fragment, S38)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S37), (ShaderType::Fragment, S38)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1360,10 +1717,30 @@ static C22: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec4, name: r#"val.b.c"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.b.c"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S39), (ShaderType::Fragment, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S39), (ShaderType::Fragment, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1376,10 +1753,30 @@ static C23: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec4, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]) }, Value { data_type: DataType::FloatVec3, name: r#"val.b.c"#, elements: Elements::Float(&[1.0, 2.0, 3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0, 4.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"val.b.c"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S41), (ShaderType::Fragment, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S41), (ShaderType::Fragment, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1392,10 +1789,30 @@ static C24: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec2, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0]) }, Value { data_type: DataType::FloatVec3, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0, 3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0, 3.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43), (ShaderType::Fragment, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S43), (ShaderType::Fragment, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1408,10 +1825,30 @@ static C25: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::FloatVec2, name: r#"val.a"#, elements: Elements::Float(&[1.0, 2.0]) }, Value { data_type: DataType::Int, name: r#"val.b"#, elements: Elements::Int(&[2]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0, 2.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"val.b"#,
+                    elements: Elements::Int(&[2]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S45), (ShaderType::Fragment, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S45), (ShaderType::Fragment, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1424,10 +1861,30 @@ static C26: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.a"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Int, name: r#"val.b"#, elements: Elements::Int(&[2]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.a"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"val.b"#,
+                    elements: Elements::Int(&[2]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S47), (ShaderType::Fragment, S48)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S47), (ShaderType::Fragment, S48)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1440,10 +1897,30 @@ static C27: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::BoolVec2, name: r#"val.a"#, elements: Elements::Int(&[1, 1]) }, Value { data_type: DataType::FloatVec2, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"val.a"#,
+                    elements: Elements::Int(&[1, 1]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S49), (ShaderType::Fragment, S50)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S49), (ShaderType::Fragment, S50)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1456,10 +1933,30 @@ static C28: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::IntVec2, name: r#"val.a"#, elements: Elements::Int(&[1, 2]) }, Value { data_type: DataType::FloatVec2, name: r#"val.b"#, elements: Elements::Float(&[1.0, 2.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"val.a"#,
+                    elements: Elements::Int(&[1, 2]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"val.b"#,
+                    elements: Elements::Float(&[1.0, 2.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S51), (ShaderType::Fragment, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S51), (ShaderType::Fragment, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1472,10 +1969,30 @@ static C29: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
-            uniforms: &[Value { data_type: DataType::IntVec2, name: r#"val.a"#, elements: Elements::Int(&[1, 2]) }, Value { data_type: DataType::IntVec2, name: r#"val.b"#, elements: Elements::Int(&[1, 2]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"val.a"#,
+                    elements: Elements::Int(&[1, 2]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"val.b"#,
+                    elements: Elements::Int(&[1, 2]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S53), (ShaderType::Fragment, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S53), (ShaderType::Fragment, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1488,10 +2005,19 @@ static C30: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13), (ShaderType::Fragment, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S13), (ShaderType::Fragment, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1504,10 +2030,19 @@ static C31: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S56), (ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S56), (ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1520,10 +2055,19 @@ static C32: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58), (ShaderType::Fragment, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S58), (ShaderType::Fragment, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1536,10 +2080,19 @@ static C33: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S60), (ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S60), (ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1552,10 +2105,19 @@ static C34: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S61), (ShaderType::Fragment, S62)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S61), (ShaderType::Fragment, S62)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1568,10 +2130,19 @@ static C35: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S63), (ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S63), (ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1584,10 +2155,19 @@ static C36: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[3.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[3.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S63), (ShaderType::Fragment, S64)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S63), (ShaderType::Fragment, S64)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1600,10 +2180,30 @@ static C37: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[2.0]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.constantAttenuation"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Float, name: r#"val.quadraticAttenuation"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[2.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.constantAttenuation"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.quadraticAttenuation"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S65), (ShaderType::Fragment, S66)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S65), (ShaderType::Fragment, S66)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1616,10 +2216,30 @@ static C38: Case = Case {
         required_caps: &[],
         values: ValueBlock {
             inputs: &[],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[2.0]) }],
-            uniforms: &[Value { data_type: DataType::Float, name: r#"val.constantAttenuation"#, elements: Elements::Float(&[1.0]) }, Value { data_type: DataType::Float, name: r#"val.quadraticAttenuation"#, elements: Elements::Float(&[1.0]) }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[2.0]),
+            }],
+            uniforms: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.constantAttenuation"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"val.quadraticAttenuation"#,
+                    elements: Elements::Float(&[1.0]),
+                },
+            ],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S67), (ShaderType::Fragment, S68)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S67), (ShaderType::Fragment, S68)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1659,7 +2279,10 @@ static G39_CHILDREN: [Node; 33] = [
     Node::Case(&C38),
 ];
 
-static G39: Group = Group { name: r#"struct"#, children: &G39_CHILDREN };
+static G39: Group = Group {
+    name: r#"struct"#,
+    children: &G39_CHILDREN,
+};
 
 static C40: Case = Case {
     name: r#"differing_precision"#,
@@ -1673,7 +2296,12 @@ static C40: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S69), (ShaderType::Fragment, S70)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S69), (ShaderType::Fragment, S70)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1689,7 +2317,12 @@ static C41: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S69), (ShaderType::Fragment, S71)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S69), (ShaderType::Fragment, S71)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1705,7 +2338,12 @@ static C42: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S69), (ShaderType::Fragment, S72)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S69), (ShaderType::Fragment, S72)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1721,7 +2359,12 @@ static C43: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S73), (ShaderType::Fragment, S74)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S73), (ShaderType::Fragment, S74)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1737,7 +2380,12 @@ static C44: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S75), (ShaderType::Fragment, S76)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S75), (ShaderType::Fragment, S76)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1753,7 +2401,12 @@ static C45: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S77), (ShaderType::Fragment, S78)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S77), (ShaderType::Fragment, S78)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1769,7 +2422,12 @@ static C46: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S79), (ShaderType::Fragment, S80)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S79), (ShaderType::Fragment, S80)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1785,7 +2443,12 @@ static C47: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S81), (ShaderType::Fragment, S82)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S81), (ShaderType::Fragment, S82)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1800,12 +2463,14 @@ static G48_CHILDREN: [Node; 8] = [
     Node::Case(&C47),
 ];
 
-static G48: Group = Group { name: r#"block"#, children: &G48_CHILDREN };
+static G48: Group = Group {
+    name: r#"block"#,
+    children: &G48_CHILDREN,
+};
 
-static ROOT_CHILDREN: [Node; 3] = [
-    Node::Group(&G5),
-    Node::Group(&G39),
-    Node::Group(&G48),
-];
+static ROOT_CHILDREN: [Node; 3] = [Node::Group(&G5), Node::Group(&G39), Node::Group(&G48)];
 
-pub static ROOT: Group = Group { name: r#"es31"#, children: &ROOT_CHILDREN };
+pub static ROOT: Group = Group {
+    name: r#"es31"#,
+    children: &ROOT_CHILDREN,
+};

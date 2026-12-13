@@ -1,22 +1,31 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u8_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint8_t_to_u8_array(svsqadd_u8_m(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u8_m(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8))"))?;
+        let result = unpack_svuint8_t_to_u8_array(svsqadd_u8_m(
+            create_svbool_t(),
+            create_svuint8_t_from(2u8),
+            create_svint8_t_from(3i8),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u8_m(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u8_m(create_svbool_t(), create_random_svuint8_t(), create_random_svint8_t());
@@ -31,12 +40,14 @@ pub(super) fn test_aarch64_sve2_svsqadd_u8_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u8_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint8_t_to_u8_array(svsqadd_n_u8_m(create_svbool_t(), create_svuint8_t_from(2u8), 3i8));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u8_m(create_svbool_t(), create_svuint8_t_from(2u8), 3i8)"))?;
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(e, "svsqadd_n_u8_m(create_svbool_t(), create_svuint8_t_from(2u8), 3i8)")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u8_m(create_svbool_t(), create_random_svuint8_t(), rand::random::<i8>());
@@ -51,12 +62,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u8_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u8_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint8_t_to_u8_array(svsqadd_u8_x(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u8_x(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8))"))?;
+        let result = unpack_svuint8_t_to_u8_array(svsqadd_u8_x(
+            create_svbool_t(),
+            create_svuint8_t_from(2u8),
+            create_svint8_t_from(3i8),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u8_x(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u8_x(create_svbool_t(), create_random_svuint8_t(), create_random_svint8_t());
@@ -71,12 +91,14 @@ pub(super) fn test_aarch64_sve2_svsqadd_u8_x() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u8_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint8_t_to_u8_array(svsqadd_n_u8_x(create_svbool_t(), create_svuint8_t_from(2u8), 3i8));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u8_x(create_svbool_t(), create_svuint8_t_from(2u8), 3i8)"))?;
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(e, "svsqadd_n_u8_x(create_svbool_t(), create_svuint8_t_from(2u8), 3i8)")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u8_x(create_svbool_t(), create_random_svuint8_t(), rand::random::<i8>());
@@ -91,12 +113,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u8_x() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u8_z_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint8_t_to_u8_array(svsqadd_u8_z(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u8_z(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8))"))?;
+        let result = unpack_svuint8_t_to_u8_array(svsqadd_u8_z(
+            create_svbool_t(),
+            create_svuint8_t_from(2u8),
+            create_svint8_t_from(3i8),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u8_z(create_svbool_t(), create_svuint8_t_from(2u8), create_svint8_t_from(3i8))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u8_z(create_svbool_t(), create_random_svuint8_t(), create_random_svint8_t());
@@ -111,12 +142,14 @@ pub(super) fn test_aarch64_sve2_svsqadd_u8_z() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u8_z_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint8_t_to_u8_array(svsqadd_n_u8_z(create_svbool_t(), create_svuint8_t_from(2u8), 3i8));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u8_z(create_svbool_t(), create_svuint8_t_from(2u8), 3i8)"))?;
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(e, "svsqadd_n_u8_z(create_svbool_t(), create_svuint8_t_from(2u8), 3i8)")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u8_z(create_svbool_t(), create_random_svuint8_t(), rand::random::<i8>());
@@ -131,12 +164,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u8_z() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u16_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint16_t_to_u16_array(svsqadd_u16_m(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u16_m(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16))"))?;
+        let result = unpack_svuint16_t_to_u16_array(svsqadd_u16_m(
+            create_svbool_t(),
+            create_svuint16_t_from(2u16),
+            create_svint16_t_from(3i16),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u16_m(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u16_m(create_svbool_t(), create_random_svuint16_t(), create_random_svint16_t());
@@ -151,12 +193,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u16_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u16_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint16_t_to_u16_array(svsqadd_n_u16_m(create_svbool_t(), create_svuint16_t_from(2u16), 3i16));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u16_m(create_svbool_t(), create_svuint16_t_from(2u16), 3i16)"))?;
+        let result =
+            unpack_svuint16_t_to_u16_array(svsqadd_n_u16_m(create_svbool_t(), create_svuint16_t_from(2u16), 3i16));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u16_m(create_svbool_t(), create_svuint16_t_from(2u16), 3i16)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u16_m(create_svbool_t(), create_random_svuint16_t(), rand::random::<i16>());
@@ -171,12 +219,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u16_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u16_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint16_t_to_u16_array(svsqadd_u16_x(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u16_x(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16))"))?;
+        let result = unpack_svuint16_t_to_u16_array(svsqadd_u16_x(
+            create_svbool_t(),
+            create_svuint16_t_from(2u16),
+            create_svint16_t_from(3i16),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u16_x(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u16_x(create_svbool_t(), create_random_svuint16_t(), create_random_svint16_t());
@@ -191,12 +248,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u16_x() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u16_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint16_t_to_u16_array(svsqadd_n_u16_x(create_svbool_t(), create_svuint16_t_from(2u16), 3i16));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u16_x(create_svbool_t(), create_svuint16_t_from(2u16), 3i16)"))?;
+        let result =
+            unpack_svuint16_t_to_u16_array(svsqadd_n_u16_x(create_svbool_t(), create_svuint16_t_from(2u16), 3i16));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u16_x(create_svbool_t(), create_svuint16_t_from(2u16), 3i16)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u16_x(create_svbool_t(), create_random_svuint16_t(), rand::random::<i16>());
@@ -211,12 +274,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u16_x() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u16_z_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint16_t_to_u16_array(svsqadd_u16_z(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u16_z(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16))"))?;
+        let result = unpack_svuint16_t_to_u16_array(svsqadd_u16_z(
+            create_svbool_t(),
+            create_svuint16_t_from(2u16),
+            create_svint16_t_from(3i16),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u16_z(create_svbool_t(), create_svuint16_t_from(2u16), create_svint16_t_from(3i16))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u16_z(create_svbool_t(), create_random_svuint16_t(), create_random_svint16_t());
@@ -231,12 +303,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u16_z() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u16_z_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint16_t_to_u16_array(svsqadd_n_u16_z(create_svbool_t(), create_svuint16_t_from(2u16), 3i16));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u16_z(create_svbool_t(), create_svuint16_t_from(2u16), 3i16)"))?;
+        let result =
+            unpack_svuint16_t_to_u16_array(svsqadd_n_u16_z(create_svbool_t(), create_svuint16_t_from(2u16), 3i16));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u16_z(create_svbool_t(), create_svuint16_t_from(2u16), 3i16)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u16_z(create_svbool_t(), create_random_svuint16_t(), rand::random::<i16>());
@@ -251,12 +329,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u16_z() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u32_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint32_t_to_u32_array(svsqadd_u32_m(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u32_m(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32))"))?;
+        let result = unpack_svuint32_t_to_u32_array(svsqadd_u32_m(
+            create_svbool_t(),
+            create_svuint32_t_from(2u32),
+            create_svint32_t_from(3i32),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u32_m(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u32_m(create_svbool_t(), create_random_svuint32_t(), create_random_svint32_t());
@@ -271,12 +358,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u32_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u32_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint32_t_to_u32_array(svsqadd_n_u32_m(create_svbool_t(), create_svuint32_t_from(2u32), 3i32));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u32_m(create_svbool_t(), create_svuint32_t_from(2u32), 3i32)"))?;
+        let result =
+            unpack_svuint32_t_to_u32_array(svsqadd_n_u32_m(create_svbool_t(), create_svuint32_t_from(2u32), 3i32));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u32_m(create_svbool_t(), create_svuint32_t_from(2u32), 3i32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u32_m(create_svbool_t(), create_random_svuint32_t(), rand::random::<i32>());
@@ -291,12 +384,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u32_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u32_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint32_t_to_u32_array(svsqadd_u32_x(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u32_x(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32))"))?;
+        let result = unpack_svuint32_t_to_u32_array(svsqadd_u32_x(
+            create_svbool_t(),
+            create_svuint32_t_from(2u32),
+            create_svint32_t_from(3i32),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u32_x(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u32_x(create_svbool_t(), create_random_svuint32_t(), create_random_svint32_t());
@@ -311,12 +413,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u32_x() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u32_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint32_t_to_u32_array(svsqadd_n_u32_x(create_svbool_t(), create_svuint32_t_from(2u32), 3i32));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u32_x(create_svbool_t(), create_svuint32_t_from(2u32), 3i32)"))?;
+        let result =
+            unpack_svuint32_t_to_u32_array(svsqadd_n_u32_x(create_svbool_t(), create_svuint32_t_from(2u32), 3i32));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u32_x(create_svbool_t(), create_svuint32_t_from(2u32), 3i32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u32_x(create_svbool_t(), create_random_svuint32_t(), rand::random::<i32>());
@@ -331,12 +439,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u32_x() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u32_z_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint32_t_to_u32_array(svsqadd_u32_z(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u32_z(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32))"))?;
+        let result = unpack_svuint32_t_to_u32_array(svsqadd_u32_z(
+            create_svbool_t(),
+            create_svuint32_t_from(2u32),
+            create_svint32_t_from(3i32),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u32_z(create_svbool_t(), create_svuint32_t_from(2u32), create_svint32_t_from(3i32))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u32_z(create_svbool_t(), create_random_svuint32_t(), create_random_svint32_t());
@@ -351,12 +468,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u32_z() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u32_z_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint32_t_to_u32_array(svsqadd_n_u32_z(create_svbool_t(), create_svuint32_t_from(2u32), 3i32));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u32_z(create_svbool_t(), create_svuint32_t_from(2u32), 3i32)"))?;
+        let result =
+            unpack_svuint32_t_to_u32_array(svsqadd_n_u32_z(create_svbool_t(), create_svuint32_t_from(2u32), 3i32));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u32_z(create_svbool_t(), create_svuint32_t_from(2u32), 3i32)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u32_z(create_svbool_t(), create_random_svuint32_t(), rand::random::<i32>());
@@ -371,12 +494,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u32_z() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u64_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint64_t_to_u64_array(svsqadd_u64_m(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u64_m(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64))"))?;
+        let result = unpack_svuint64_t_to_u64_array(svsqadd_u64_m(
+            create_svbool_t(),
+            create_svuint64_t_from(2u64),
+            create_svint64_t_from(3i64),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u64_m(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u64_m(create_svbool_t(), create_random_svuint64_t(), create_random_svint64_t());
@@ -391,12 +523,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u64_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u64_m_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint64_t_to_u64_array(svsqadd_n_u64_m(create_svbool_t(), create_svuint64_t_from(2u64), 3i64));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u64_m(create_svbool_t(), create_svuint64_t_from(2u64), 3i64)"))?;
+        let result =
+            unpack_svuint64_t_to_u64_array(svsqadd_n_u64_m(create_svbool_t(), create_svuint64_t_from(2u64), 3i64));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u64_m(create_svbool_t(), create_svuint64_t_from(2u64), 3i64)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u64_m(create_svbool_t(), create_random_svuint64_t(), rand::random::<i64>());
@@ -411,12 +549,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u64_m() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u64_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint64_t_to_u64_array(svsqadd_u64_x(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u64_x(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64))"))?;
+        let result = unpack_svuint64_t_to_u64_array(svsqadd_u64_x(
+            create_svbool_t(),
+            create_svuint64_t_from(2u64),
+            create_svint64_t_from(3i64),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u64_x(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u64_x(create_svbool_t(), create_random_svuint64_t(), create_random_svint64_t());
@@ -431,12 +578,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u64_x() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u64_x_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint64_t_to_u64_array(svsqadd_n_u64_x(create_svbool_t(), create_svuint64_t_from(2u64), 3i64));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u64_x(create_svbool_t(), create_svuint64_t_from(2u64), 3i64)"))?;
+        let result =
+            unpack_svuint64_t_to_u64_array(svsqadd_n_u64_x(create_svbool_t(), create_svuint64_t_from(2u64), 3i64));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u64_x(create_svbool_t(), create_svuint64_t_from(2u64), 3i64)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u64_x(create_svbool_t(), create_random_svuint64_t(), rand::random::<i64>());
@@ -451,12 +604,21 @@ pub(super) fn test_aarch64_sve2_svsqadd_n_u64_x() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_u64_z_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint64_t_to_u64_array(svsqadd_u64_z(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64)));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_u64_z(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64))"))?;
+        let result = unpack_svuint64_t_to_u64_array(svsqadd_u64_z(
+            create_svbool_t(),
+            create_svuint64_t_from(2u64),
+            create_svint64_t_from(3i64),
+        ));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_u64_z(create_svbool_t(), create_svuint64_t_from(2u64), create_svint64_t_from(3i64))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_u64_z(create_svbool_t(), create_random_svuint64_t(), create_random_svint64_t());
@@ -471,12 +633,18 @@ pub(super) fn test_aarch64_sve2_svsqadd_u64_z() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svsqadd_n_u64_z_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
-        let result = unpack_svuint64_t_to_u64_array(svsqadd_n_u64_z(create_svbool_t(), create_svuint64_t_from(2u64), 3i64));
-        check_array_equality(&result, &[5]).map_err(|e| crate::cpu::with_call(e, "svsqadd_n_u64_z(create_svbool_t(), create_svuint64_t_from(2u64), 3i64)"))?;
+        let result =
+            unpack_svuint64_t_to_u64_array(svsqadd_n_u64_z(create_svbool_t(), create_svuint64_t_from(2u64), 3i64));
+        check_array_equality(&result, &[5]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "svsqadd_n_u64_z(create_svbool_t(), create_svuint64_t_from(2u64), 3i64)",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svsqadd_n_u64_z(create_svbool_t(), create_random_svuint64_t(), rand::random::<i64>());

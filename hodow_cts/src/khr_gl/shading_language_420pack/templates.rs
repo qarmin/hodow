@@ -3564,7 +3564,8 @@ pub(super) const BINDING_IMAGES_VERTEX_SHADER_TEMPLATE: &str = concat!(
     "\n",
 );
 
-pub(super) const BINDING_IMAGE_SINGLE_UNI_GOKU_WITH_BINDING: &str = "layout(binding = 2, rgba8) uniform image2D goku;\n";
+pub(super) const BINDING_IMAGE_SINGLE_UNI_GOKU_WITH_BINDING: &str =
+    "layout(binding = 2, rgba8) uniform image2D goku;\n";
 
 pub(super) const BINDING_IMAGE_SINGLE_UNI_GOKU_NO_BINDING: &str = "layout(rgba8) uniform image2D goku;\n";
 
@@ -4734,10 +4735,8 @@ pub(super) const LENGTH_OF_COMPUTE_RESULT_VERTEX_SHADER_TEMPLATE: &str = concat!
     "\n",
 );
 
-pub(super) const SCALAR_SWIZZLERS_UNIFORMS: &str = concat!(
-    "uniform float variable;\n",
-    "uniform vec3  expected_values;\n",
-);
+pub(super) const SCALAR_SWIZZLERS_UNIFORMS: &str =
+    concat!("uniform float variable;\n", "uniform vec3  expected_values;\n",);
 
 pub(super) const SCALAR_SWIZZLERS_LITERAL: &str = "#define LITERAL 0.375\n";
 
@@ -7274,10 +7273,8 @@ pub(super) const LINE_CONTINUATION_DRAW_SHADER_TEMPLATE_PART_1: &str = concat!(
     "NEXT_TO_TERMINATION_CASE\nTERMINATION_CASE",
 );
 
-pub(super) const LINE_CONTINUATION_DRAW_STORE_RESULTS_TEMPLATE: &str = concat!(
-    "    SET_RESULT(result);\n",
-    "    TEXTURE_COORDINATES = coordinates;\n",
-);
+pub(super) const LINE_CONTINUATION_DRAW_STORE_RESULTS_TEMPLATE: &str =
+    concat!("    SET_RESULT(result);\n", "    TEXTURE_COORDINATES = coordinates;\n",);
 
 pub(super) const LINE_CONTINUATION_DRAW_STORE_RESULTS_TCS_TEMPLATE: &str = concat!(
     "    SET_RESULT(result);\n",

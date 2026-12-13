@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::query_pool::concurrent_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("query_pool_concurrent.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("query_pool_concurrent.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("query_pool_concurrent.glsl")
+} else {
+    ""
+};
 
 static SPV_QUERY_POOL_CONCURRENT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 159);
 static SPV_QUERY_POOL_CONCURRENT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 159, 195);

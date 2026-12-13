@@ -1,11 +1,11 @@
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "adx")]
 fn test_x86_64_adx_addcarry_u64_impl() -> Result<Verdict, String> {
@@ -19,8 +19,10 @@ fn test_x86_64_adx_addcarry_u64_impl() -> Result<Verdict, String> {
         let out_out = ref_out;
         let result = (ret_value, out_out);
         let expected = (0, 6);
-        check_int_equality(result.0, expected.0).map_err(|e| crate::cpu::with_call(e, "_addcarry_u64(c_in, a, b, &mut ref_out)"))?;
-        check_int_equality(result.1, expected.1).map_err(|e| crate::cpu::with_call(e, "_addcarry_u64(c_in, a, b, &mut ref_out)"))?;
+        check_int_equality(result.0, expected.0)
+            .map_err(|e| crate::cpu::with_call(e, "_addcarry_u64(c_in, a, b, &mut ref_out)"))?;
+        check_int_equality(result.1, expected.1)
+            .map_err(|e| crate::cpu::with_call(e, "_addcarry_u64(c_in, a, b, &mut ref_out)"))?;
         Ok(Verdict::Checked)
     }
 }

@@ -1,22 +1,23 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s16_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint8_t_to_u8_array(svqshrunb_n_s16::<1>(create_svint16_t_from(1i16)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s16::<1>(create_svint16_t_from(1i16))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s16::<1>(create_svint16_t_from(1i16))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s16::<1>(create_random_svint16_t());
@@ -31,12 +32,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s16() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s16_imm_2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint8_t_to_u8_array(svqshrunb_n_s16::<2>(create_svint16_t_from(1i16)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s16::<2>(create_svint16_t_from(1i16))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s16::<2>(create_svint16_t_from(1i16))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s16::<2>(create_random_svint16_t());
@@ -51,12 +53,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s16_imm_2() -> Result<Verdict, Strin
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s16_imm_8_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint8_t_to_u8_array(svqshrunb_n_s16::<8>(create_svint16_t_from(1i16)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s16::<8>(create_svint16_t_from(1i16))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s16::<8>(create_svint16_t_from(1i16))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s16::<8>(create_random_svint16_t());
@@ -71,12 +74,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s16_imm_8() -> Result<Verdict, Strin
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s16_imm_4_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint8_t_to_u8_array(svqshrunb_n_s16::<4>(create_svint16_t_from(1i16)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s16::<4>(create_svint16_t_from(1i16))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s16::<4>(create_svint16_t_from(1i16))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s16::<4>(create_random_svint16_t());
@@ -91,12 +95,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s16_imm_4() -> Result<Verdict, Strin
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s32_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint16_t_to_u16_array(svqshrunb_n_s32::<1>(create_svint32_t_from(1i32)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s32::<1>(create_svint32_t_from(1i32))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s32::<1>(create_svint32_t_from(1i32))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s32::<1>(create_random_svint32_t());
@@ -111,12 +116,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s32() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s32_imm_2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint16_t_to_u16_array(svqshrunb_n_s32::<2>(create_svint32_t_from(1i32)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s32::<2>(create_svint32_t_from(1i32))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s32::<2>(create_svint32_t_from(1i32))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s32::<2>(create_random_svint32_t());
@@ -131,12 +137,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s32_imm_2() -> Result<Verdict, Strin
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s32_imm_16_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint16_t_to_u16_array(svqshrunb_n_s32::<16>(create_svint32_t_from(1i32)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s32::<16>(create_svint32_t_from(1i32))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s32::<16>(create_svint32_t_from(1i32))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s32::<16>(create_random_svint32_t());
@@ -151,12 +158,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s32_imm_16() -> Result<Verdict, Stri
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s32_imm_8_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint16_t_to_u16_array(svqshrunb_n_s32::<8>(create_svint32_t_from(1i32)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s32::<8>(create_svint32_t_from(1i32))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s32::<8>(create_svint32_t_from(1i32))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s32::<8>(create_random_svint32_t());
@@ -171,12 +179,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s32_imm_8() -> Result<Verdict, Strin
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s64_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint32_t_to_u32_array(svqshrunb_n_s64::<1>(create_svint64_t_from(1i64)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<1>(create_svint64_t_from(1i64))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<1>(create_svint64_t_from(1i64))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s64::<1>(create_random_svint64_t());
@@ -191,12 +200,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s64() -> Result<Verdict, String> {
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s64_imm_2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint32_t_to_u32_array(svqshrunb_n_s64::<2>(create_svint64_t_from(1i64)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<2>(create_svint64_t_from(1i64))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<2>(create_svint64_t_from(1i64))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s64::<2>(create_random_svint64_t());
@@ -211,12 +221,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s64_imm_2() -> Result<Verdict, Strin
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s64_imm_32_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint32_t_to_u32_array(svqshrunb_n_s64::<32>(create_svint64_t_from(1i64)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<32>(create_svint64_t_from(1i64))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<32>(create_svint64_t_from(1i64))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s64::<32>(create_random_svint64_t());
@@ -231,12 +242,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s64_imm_32() -> Result<Verdict, Stri
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s64_imm_31_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint32_t_to_u32_array(svqshrunb_n_s64::<31>(create_svint64_t_from(1i64)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<31>(create_svint64_t_from(1i64))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<31>(create_svint64_t_from(1i64))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s64::<31>(create_random_svint64_t());
@@ -251,12 +263,13 @@ pub(super) fn test_aarch64_sve2_svqshrunb_n_s64_imm_31() -> Result<Verdict, Stri
 
 #[target_feature(enable = "sve")]
 fn test_aarch64_sve2_svqshrunb_n_s64_imm_16_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_aarch64_feature_detected!("sve")) {
-            return Ok(Verdict::Skipped("sve not present"));
-        }
+    if !(std::arch::is_aarch64_feature_detected!("sve")) {
+        return Ok(Verdict::Skipped("sve not present"));
+    }
     unsafe {
         let result = unpack_svuint32_t_to_u32_array(svqshrunb_n_s64::<16>(create_svint64_t_from(1i64)));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<16>(create_svint64_t_from(1i64))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "svqshrunb_n_s64::<16>(create_svint64_t_from(1i64))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = svqshrunb_n_s64::<16>(create_random_svint64_t());

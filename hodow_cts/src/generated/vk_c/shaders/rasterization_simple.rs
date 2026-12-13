@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::rasterization::simple_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("rasterization_simple.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("rasterization_simple.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("rasterization_simple.glsl")
+} else {
+    ""
+};
 
 static SPV_STRIDE_ZERO_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 221);
 static SPV_STRIDE_ZERO_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 221, 84);

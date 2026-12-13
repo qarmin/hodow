@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::imageless_framebuffer::imageless_framebuffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("imageless_framebuffer.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("imageless_framebuffer.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("imageless_framebuffer.glsl")
+} else {
+    ""
+};
 
 static SPV_IMAGELESS_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 256);
 static SPV_IMAGELESS_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 256, 93);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::discard_rectangles_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_discard_rectangles.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_discard_rectangles.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_discard_rectangles.glsl")
+} else {
+    ""
+};
 
 static SPV_DISCARD_RECTANGLES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 157);
 static SPV_DISCARD_RECTANGLES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 157, 93);

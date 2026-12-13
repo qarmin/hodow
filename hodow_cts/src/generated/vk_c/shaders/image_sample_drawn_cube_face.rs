@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::sample_drawn_cube_face_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_sample_drawn_cube_face.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_sample_drawn_cube_face.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_sample_drawn_cube_face.glsl")
+} else {
+    ""
+};
 
 static SPV_SAMPLE_CUBEMAP_PROGRAMS_VERT1: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static SPV_SAMPLE_CUBEMAP_PROGRAMS_VERT2: &[u32] = spirv_words(SPIRV_BLOB, 177, 225);

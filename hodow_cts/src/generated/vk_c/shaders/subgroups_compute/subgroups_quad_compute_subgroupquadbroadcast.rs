@@ -26,11 +26,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT8_T: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT8_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 0, 1584),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 0, 1584),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_int8_t_requiredsubgroupsize",
@@ -51,16 +52,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 1584, 1665),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 1584, 1665),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_int8_t_requiredsubgroupsize",
     spec: "feature=quad;type=i8;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 2221, 1101);
@@ -76,11 +80,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC2: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 3249, 1584),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 3249, 1584),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i8vec2_requiredsubgroupsize",
@@ -101,16 +106,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 4833, 1665),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 4833, 1665),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i8vec2_requiredsubgroupsize",
     spec: "feature=quad;type=i8;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 4486, 1101);
@@ -126,11 +134,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC3: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 6498, 1584),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 6498, 1584),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i8vec3_requiredsubgroupsize",
@@ -151,16 +160,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 8082, 1665),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 8082, 1665),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i8vec3_requiredsubgroupsize",
     spec: "feature=quad;type=i8;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 6751, 1101);
@@ -176,11 +188,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC4: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 9747, 1584),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 9747, 1584),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I8VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i8vec4_requiredsubgroupsize",
@@ -201,16 +214,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 11331, 1665),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 11331, 1665),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i8vec4_requiredsubgroupsize",
     spec: "feature=quad;type=i8;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 9016, 1115);
@@ -226,11 +242,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 12996, 1678),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 12996, 1678),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_int8_t_requiredsubgroupsize",
@@ -238,7 +255,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T_REQUIREDSUBGROUPSIZ
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 10131, 1178);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 10131, 1178);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_COMP,
@@ -251,17 +269,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T: SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 14674, 1748),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 14674, 1748),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_int8_t_requiredsubgroupsize",
-    spec: "feature=quad;type=i8;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_int8_t_requiredsubgroupsize",
+        spec: "feature=quad;type=i8;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 11309, 1077);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T: [ProgramBinary; 1] = [ProgramBinary {
@@ -276,11 +298,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 16422, 1589),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 16422, 1589),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_uint8_t_requiredsubgroupsize",
@@ -301,16 +324,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 18011, 1669),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 18011, 1669),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_uint8_t_requiredsubgroupsize",
     spec: "feature=quad;type=u8;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 13530, 1101);
@@ -326,11 +352,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC2: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 19680, 1584),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 19680, 1584),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u8vec2_requiredsubgroupsize",
@@ -351,16 +378,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 21264, 1665),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 21264, 1665),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u8vec2_requiredsubgroupsize",
     spec: "feature=quad;type=u8;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 15795, 1101);
@@ -376,11 +406,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC3: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 22929, 1584),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 22929, 1584),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u8vec3_requiredsubgroupsize",
@@ -401,16 +432,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 24513, 1665),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 24513, 1665),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u8vec3_requiredsubgroupsize",
     spec: "feature=quad;type=u8;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 18060, 1101);
@@ -426,11 +460,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC4: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 26178, 1584),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 26178, 1584),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U8VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u8vec4_requiredsubgroupsize",
@@ -451,16 +486,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 27762, 1665),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 27762, 1665),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u8vec4_requiredsubgroupsize",
     spec: "feature=quad;type=u8;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 20325, 1115);
@@ -476,11 +514,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 29427, 1683),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 29427, 1683),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_uint8_t_requiredsubgroupsize",
@@ -488,7 +527,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T_REQUIREDSUBGROUPSI
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 21440, 1178);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 21440, 1178);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_COMP,
@@ -501,17 +541,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T: Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 31110, 1752),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 31110, 1752),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_uint8_t_requiredsubgroupsize",
-    spec: "feature=quad;type=u8;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_uint8_t_requiredsubgroupsize",
+        spec: "feature=quad;type=u8;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 22618, 1070);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T: [ProgramBinary; 1] = [ProgramBinary {
@@ -526,11 +570,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 32862, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 32862, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_int16_t_requiredsubgroupsize",
@@ -551,16 +596,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 34452, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 34452, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_int16_t_requiredsubgroupsize",
     spec: "feature=quad;type=i16;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 24832, 1094);
@@ -576,11 +624,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC2: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 36122, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 36122, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i16vec2_requiredsubgroupsize",
@@ -601,16 +650,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 37712, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 37712, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i16vec2_requiredsubgroupsize",
     spec: "feature=quad;type=i16;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 27090, 1094);
@@ -626,11 +678,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC3: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 39382, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 39382, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i16vec3_requiredsubgroupsize",
@@ -651,16 +704,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 40972, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 40972, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i16vec3_requiredsubgroupsize",
     spec: "feature=quad;type=i16;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 29348, 1094);
@@ -676,11 +732,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC4: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 42642, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 42642, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I16VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i16vec4_requiredsubgroupsize",
@@ -701,16 +758,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 44232, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 44232, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i16vec4_requiredsubgroupsize",
     spec: "feature=quad;type=i16;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 31606, 1108);
@@ -726,11 +786,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 45902, 1684),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 45902, 1684),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_int16_t_requiredsubgroupsize",
@@ -738,7 +799,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T_REQUIREDSUBGROUPSI
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 32714, 1178);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 32714, 1178);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_COMP,
@@ -751,17 +813,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T: Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 47586, 1753),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 47586, 1753),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_int16_t_requiredsubgroupsize",
-    spec: "feature=quad;type=i16;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_int16_t_requiredsubgroupsize",
+        spec: "feature=quad;type=i16;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 33892, 1070);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T: [ProgramBinary; 1] = [ProgramBinary {
@@ -776,11 +842,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 49339, 1595),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 49339, 1595),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_uint16_t_requiredsubgroupsize",
@@ -801,16 +868,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T: SubgroupCase
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 50934, 1674),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 50934, 1674),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_uint16_t_requiredsubgroupsize",
     spec: "feature=quad;type=u16;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 36106, 1094);
@@ -826,11 +896,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC2: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 52608, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 52608, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u16vec2_requiredsubgroupsize",
@@ -851,16 +922,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 54198, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 54198, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u16vec2_requiredsubgroupsize",
     spec: "feature=quad;type=u16;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 38364, 1094);
@@ -876,11 +950,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC3: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 55868, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 55868, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u16vec3_requiredsubgroupsize",
@@ -901,16 +976,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 57458, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 57458, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u16vec3_requiredsubgroupsize",
     spec: "feature=quad;type=u16;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 40622, 1094);
@@ -926,11 +1004,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC4: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 59128, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 59128, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U16VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u16vec4_requiredsubgroupsize",
@@ -951,16 +1030,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 60718, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 60718, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u16vec4_requiredsubgroupsize",
     spec: "feature=quad;type=u16;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 42880, 1108);
@@ -976,11 +1058,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 62388, 1689),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 62388, 1689),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_uint16_t_requiredsubgroupsize",
@@ -988,7 +1071,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T_REQUIREDSUBGROUPS
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 43988, 1178);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 43988, 1178);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_COMP,
@@ -1001,17 +1085,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T: Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 64077, 1757),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 64077, 1757),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_uint16_t_requiredsubgroupsize",
-    spec: "feature=quad;type=u16;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_uint16_t_requiredsubgroupsize",
+        spec: "feature=quad;type=u16;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 45166, 1037);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT: [ProgramBinary; 1] = [ProgramBinary {
@@ -1051,11 +1139,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 67340, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 67340, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_int_requiredsubgroupsize",
@@ -1076,11 +1165,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC2: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 68930, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 68930, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_ivec2_requiredsubgroupsize",
@@ -1101,16 +1191,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 70446, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 70446, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_ivec2_requiredsubgroupsize",
     spec: "feature=quad;type=i32;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 49502, 1061);
@@ -1126,11 +1219,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC3: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 72044, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 72044, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_ivec3_requiredsubgroupsize",
@@ -1151,16 +1245,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 73560, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 73560, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_ivec3_requiredsubgroupsize",
     spec: "feature=quad;type=i32;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 51694, 1061);
@@ -1176,11 +1273,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC4: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 75158, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 75158, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_IVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_ivec4_requiredsubgroupsize",
@@ -1201,16 +1299,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 76674, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 76674, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_ivec4_requiredsubgroupsize",
     spec: "feature=quad;type=i32;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 53886, 1075);
@@ -1226,11 +1327,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 78272, 1600),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 78272, 1600),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_int_requiredsubgroupsize",
@@ -1251,16 +1353,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT: SubgroupCase
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 79872, 1673),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 79872, 1673),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_int_requiredsubgroupsize",
     spec: "feature=quad;type=i32;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 56106, 1029);
@@ -1301,11 +1406,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 83056, 1594),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 83056, 1594),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_uint_requiredsubgroupsize",
@@ -1326,11 +1432,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC2: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 84650, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 84650, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_uvec2_requiredsubgroupsize",
@@ -1351,16 +1458,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 86166, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 86166, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_uvec2_requiredsubgroupsize",
     spec: "feature=quad;type=u32;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 60430, 1053);
@@ -1376,11 +1486,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC3: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 87764, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 87764, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_uvec3_requiredsubgroupsize",
@@ -1401,16 +1512,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 89280, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 89280, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_uvec3_requiredsubgroupsize",
     spec: "feature=quad;type=u32;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 62606, 1053);
@@ -1426,11 +1540,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC4: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 90878, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 90878, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_uvec4_requiredsubgroupsize",
@@ -1451,16 +1566,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 92394, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 92394, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_uvec4_requiredsubgroupsize",
     spec: "feature=quad;type=u32;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 64782, 1075);
@@ -1476,11 +1594,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 93992, 1605),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 93992, 1605),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_uint_requiredsubgroupsize",
@@ -1501,16 +1620,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT: SubgroupCas
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 95597, 1677),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 95597, 1677),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_uint_requiredsubgroupsize",
     spec: "feature=quad;type=u32;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 67002, 1068);
@@ -1526,11 +1648,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT64_T: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT64_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 97274, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 97274, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_int64_t_requiredsubgroupsize",
@@ -1551,16 +1674,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 98864, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 98864, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_int64_t_requiredsubgroupsize",
     spec: "feature=quad;type=i64;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 69212, 1092);
@@ -1576,11 +1702,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC2: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 100534, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 100534, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i64vec2_requiredsubgroupsize",
@@ -1601,16 +1728,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 102124, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 102124, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i64vec2_requiredsubgroupsize",
     spec: "feature=quad;type=i64;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 71466, 1092);
@@ -1626,11 +1756,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC3: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 103794, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 103794, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i64vec3_requiredsubgroupsize",
@@ -1651,16 +1782,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 105384, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 105384, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i64vec3_requiredsubgroupsize",
     spec: "feature=quad;type=i64;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 73720, 1092);
@@ -1676,11 +1810,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC4: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 107054, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 107054, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_I64VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_i64vec4_requiredsubgroupsize",
@@ -1701,16 +1836,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 108644, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 108644, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_i64vec4_requiredsubgroupsize",
     spec: "feature=quad;type=i64;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 75974, 1106);
@@ -1726,11 +1864,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T: SubgroupCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 110314, 1684),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 110314, 1684),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_int64_t_requiredsubgroupsize",
@@ -1738,7 +1877,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T_REQUIREDSUBGROUPSI
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 77080, 1176);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 77080, 1176);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_COMP,
@@ -1751,17 +1891,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T: Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 111998, 1753),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 111998, 1753),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_int64_t_requiredsubgroupsize",
-    spec: "feature=quad;type=i64;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_int64_t_requiredsubgroupsize",
+        spec: "feature=quad;type=i64;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:i64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 78256, 1068);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T: [ProgramBinary; 1] = [ProgramBinary {
@@ -1776,11 +1920,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T: SubgroupCase = Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 113751, 1595),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 113751, 1595),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_uint64_t_requiredsubgroupsize",
@@ -1801,16 +1946,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T: SubgroupCase
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 115346, 1674),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 115346, 1674),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_uint64_t_requiredsubgroupsize",
     spec: "feature=quad;type=u64;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 80466, 1092);
@@ -1826,11 +1974,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC2: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 117020, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 117020, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u64vec2_requiredsubgroupsize",
@@ -1851,16 +2000,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 118610, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 118610, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u64vec2_requiredsubgroupsize",
     spec: "feature=quad;type=u64;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 82720, 1092);
@@ -1876,11 +2028,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC3: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 120280, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 120280, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u64vec3_requiredsubgroupsize",
@@ -1901,16 +2054,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 121870, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 121870, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u64vec3_requiredsubgroupsize",
     spec: "feature=quad;type=u64;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 84974, 1092);
@@ -1926,11 +2082,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC4: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 123540, 1590),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 123540, 1590),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_U64VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_u64vec4_requiredsubgroupsize",
@@ -1951,16 +2108,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 125130, 1670),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 125130, 1670),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_u64vec4_requiredsubgroupsize",
     spec: "feature=quad;type=u64;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 87228, 1106);
@@ -1976,11 +2136,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 126800, 1689),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 126800, 1689),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_uint64_t_requiredsubgroupsize",
@@ -1988,7 +2149,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T_REQUIREDSUBGROUPS
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 88334, 1176);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 88334, 1176);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_COMP,
@@ -2001,17 +2163,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T: Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 128489, 1757),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 128489, 1757),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_uint64_t_requiredsubgroupsize",
-    spec: "feature=quad;type=u64;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_uint64_t_requiredsubgroupsize",
+        spec: "feature=quad;type=u64;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:u64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 89510, 1070);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T: [ProgramBinary; 1] = [ProgramBinary {
@@ -2026,11 +2192,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 130246, 1602),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 130246, 1602),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_float16_t_requiredsubgroupsize",
@@ -2051,16 +2218,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T: SubgroupCas
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 131848, 1680),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 131848, 1680),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_float16_t_requiredsubgroupsize",
     spec: "feature=quad;type=f16;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 91724, 1094);
@@ -2076,11 +2246,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC2: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 133528, 1592),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 133528, 1592),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_f16vec2_requiredsubgroupsize",
@@ -2101,16 +2272,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 135120, 1672),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 135120, 1672),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_f16vec2_requiredsubgroupsize",
     spec: "feature=quad;type=f16;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 93982, 1094);
@@ -2126,11 +2300,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC3: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 136792, 1592),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 136792, 1592),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_f16vec3_requiredsubgroupsize",
@@ -2151,16 +2326,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 138384, 1672),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 138384, 1672),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_f16vec3_requiredsubgroupsize",
     spec: "feature=quad;type=f16;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 96240, 1094);
@@ -2176,11 +2354,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC4: SubgroupCase = Subgrou
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 140056, 1592),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 140056, 1592),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_F16VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_f16vec4_requiredsubgroupsize",
@@ -2201,16 +2380,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4: SubgroupCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 141648, 1672),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 141648, 1672),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_f16vec4_requiredsubgroupsize",
     spec: "feature=quad;type=f16;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 98498, 1108);
@@ -2226,19 +2408,23 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 143320, 1696),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 143320, 1696),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_float16_t_requiredsubgroupsize",
     spec: "feature=quad;type=f16;comps=8;rss=1;check=0x1;req=;inputs=nonzero:std430:f16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_COMP: &[u32] = spirv_words(SPIRV_BLOB, 99606, 1178);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 99606, 1178);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_COMP,
@@ -2251,17 +2437,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T: Subgro
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_COMP,
-    glsl: glsl_text(GLSL_BLOB, 145016, 1763),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_COMP,
+        glsl: glsl_text(GLSL_BLOB, 145016, 1763),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_float16_t_requiredsubgroupsize",
-    spec: "feature=quad;type=f16;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_float16_t_requiredsubgroupsize",
+        spec: "feature=quad;type=f16;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 100784, 1040);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
@@ -2276,11 +2466,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 146779, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 146779, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_FLOAT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_float_requiredsubgroupsize",
@@ -2301,16 +2492,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 148295, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 148295, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_float_requiredsubgroupsize",
     spec: "feature=quad;type=f32;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 102938, 1064);
@@ -2351,11 +2545,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC2: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 151404, 1594),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 151404, 1594),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec2_requiredsubgroupsize",
@@ -2401,11 +2596,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC3: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 154509, 1594),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 154509, 1594),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec3_requiredsubgroupsize",
@@ -2451,11 +2647,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC4: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 157614, 1594),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 157614, 1594),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec4_requiredsubgroupsize",
@@ -2476,11 +2673,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT: SubgroupCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 159208, 1610),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 159208, 1610),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_float_requiredsubgroupsize",
@@ -2488,7 +2686,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 110610, 1148);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 110610, 1148);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_COMP,
@@ -2501,17 +2700,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT: SubgroupCa
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 160818, 1681),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 160818, 1681),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_float_requiredsubgroupsize",
-    spec: "feature=quad;type=f32;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_float_requiredsubgroupsize",
+        spec: "feature=quad;type=f32;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 111758, 1042);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE: [ProgramBinary; 1] = [ProgramBinary {
@@ -2526,11 +2729,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE: SubgroupCase = Subgroup
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 162499, 1521),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 162499, 1521),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DOUBLE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_double_requiredsubgroupsize",
@@ -2551,16 +2755,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE: SubgroupCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 164020, 1602),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 164020, 1602),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_double_requiredsubgroupsize",
     spec: "feature=quad;type=f64;comps=1;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC2_COMP: &[u32] = spirv_words(SPIRV_BLOB, 113916, 1066);
@@ -2576,11 +2783,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC2: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 165622, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 165622, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_dvec2_requiredsubgroupsize",
@@ -2601,16 +2809,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 167138, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 167138, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_dvec2_requiredsubgroupsize",
     spec: "feature=quad;type=f64;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 116118, 1066);
@@ -2626,11 +2837,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC3: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 168736, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 168736, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_dvec3_requiredsubgroupsize",
@@ -2651,16 +2863,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 170252, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 170252, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_dvec3_requiredsubgroupsize",
     spec: "feature=quad;type=f64;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 118320, 1066);
@@ -2676,11 +2891,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC4: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 171850, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 171850, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_DVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_dvec4_requiredsubgroupsize",
@@ -2701,16 +2917,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 173366, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 173366, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_dvec4_requiredsubgroupsize",
     spec: "feature=quad;type=f64;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 120522, 1080);
@@ -2726,11 +2945,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE: SubgroupCase = Sub
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 174964, 1615),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 174964, 1615),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_double_requiredsubgroupsize",
@@ -2738,7 +2958,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZ
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 121602, 1150);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 121602, 1150);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_COMP,
@@ -2751,17 +2972,21 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE: SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_COMP,
-    glsl: glsl_text(GLSL_BLOB, 176579, 1685),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_COMP,
+        glsl: glsl_text(GLSL_BLOB, 176579, 1685),
+    }];
 
-pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_double_requiredsubgroupsize",
-    spec: "feature=quad;type=f64;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_double_requiredsubgroupsize",
+        spec: "feature=quad;type=f64;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:f64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BOOL_COMP: &[u32] = spirv_words(SPIRV_BLOB, 122752, 1073);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BOOL: [ProgramBinary; 1] = [ProgramBinary {
@@ -2801,11 +3026,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BOOL: SubgroupCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BOOL),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BOOL_COMP,
-    glsl: glsl_text(GLSL_BLOB, 179775, 1594),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BOOL_COMP,
+        glsl: glsl_text(GLSL_BLOB, 179775, 1594),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BOOL_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_bool_requiredsubgroupsize",
@@ -2826,11 +3052,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC2: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 181369, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 181369, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_bvec2_requiredsubgroupsize",
@@ -2851,16 +3078,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_COMP,
-    glsl: glsl_text(GLSL_BLOB, 182885, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_COMP,
+        glsl: glsl_text(GLSL_BLOB, 182885, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_bvec2_requiredsubgroupsize",
     spec: "feature=quad;type=b32;comps=2;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:b32:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC3_COMP: &[u32] = spirv_words(SPIRV_BLOB, 127234, 1103);
@@ -2876,11 +3106,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC3: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 184483, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 184483, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_bvec3_requiredsubgroupsize",
@@ -2901,16 +3132,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_COMP,
-    glsl: glsl_text(GLSL_BLOB, 185999, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_COMP,
+        glsl: glsl_text(GLSL_BLOB, 185999, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_bvec3_requiredsubgroupsize",
     spec: "feature=quad;type=b32;comps=3;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:b32:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC4_COMP: &[u32] = spirv_words(SPIRV_BLOB, 129500, 1104);
@@ -2926,11 +3160,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC4: SubgroupCase = SubgroupC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 187597, 1516),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 187597, 1516),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_BVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_bvec4_requiredsubgroupsize",
@@ -2951,16 +3186,19 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4: SubgroupCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_COMP,
-    glsl: glsl_text(GLSL_BLOB, 189113, 1598),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_COMP,
+        glsl: glsl_text(GLSL_BLOB, 189113, 1598),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_bvec4_requiredsubgroupsize",
     spec: "feature=quad;type=b32;comps=4;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:b32:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_REQUIREDSUBGROUPSIZE,
+    ),
 };
 
 static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL_COMP: &[u32] = spirv_words(SPIRV_BLOB, 131768, 1126);
@@ -2976,11 +3214,12 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL: SubgroupCase = Subgr
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL_COMP,
-    glsl: glsl_text(GLSL_BLOB, 190711, 1605),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL_COMP,
+        glsl: glsl_text(GLSL_BLOB, 190711, 1605),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_vec8_bool_requiredsubgroupsize",
@@ -2988,7 +3227,8 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL_REQUIREDSUBGROUPSIZE:
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_VEC8_BOOL_REQUIREDSUBGROUPSIZE),
 };
 
-static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_COMP: &[u32] = spirv_words(SPIRV_BLOB, 132894, 1186);
+static SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 132894, 1186);
 static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL: [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_COMP,
@@ -3001,14 +3241,17 @@ pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL: SubgroupCas
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL),
 };
 
-static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_COMP,
-    glsl: glsl_text(GLSL_BLOB, 192316, 1677),
-}];
+static PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_COMP,
+        glsl: glsl_text(GLSL_BLOB, 192316, 1677),
+    }];
 
 pub static SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/quad/compute/subgroupquadbroadcast_nonconst_vec8_bool_requiredsubgroupsize",
     spec: "feature=quad;type=b32;comps=8;rss=1;check=0x1;req=dynid;inputs=nonzero:std430:b32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_REQUIREDSUBGROUPSIZE),
+    programs: BinaryCollection::new(
+        &PROGRAMS_SG_QUAD_COMPUTE_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_REQUIREDSUBGROUPSIZE,
+    ),
 };

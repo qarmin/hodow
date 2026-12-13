@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_small_array_overwrite_most_uniform_value_check_data_break.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_small_array_overwrite_most_uniform_value_check_data_break.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_small_array_overwrite_most_uniform_value_check_data_break.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_SMALL_ARRAY_OVERWRITE_MOST_UNIFORM_VALUE_CHECK_DATA_BREAK_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_SMALL_ARRAY_OVERWRITE_MOST_UNIFORM_VALUE_CHECK_DATA_BREAK_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 716);
+static SPV_GFZ_COV_SMALL_ARRAY_OVERWRITE_MOST_UNIFORM_VALUE_CHECK_DATA_BREAK_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_SMALL_ARRAY_OVERWRITE_MOST_UNIFORM_VALUE_CHECK_DATA_BREAK_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 716);
 static PROGRAMS_GFZ_COV_SMALL_ARRAY_OVERWRITE_MOST_UNIFORM_VALUE_CHECK_DATA_BREAK: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

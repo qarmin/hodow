@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec12_i16_variable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec12_i16_variable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec12_i16_variable.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC12_I16_VARIABLE_INITIALIZER_GEOM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC12_I16_VARIABLE_INITIALIZER_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 449, 1187);
@@ -36,7 +40,8 @@ pub static TYPE_VEC12_I16_VARIABLE_INITIALIZER_GEOM: TypeGraphicsCase = TypeGrap
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_I16_VARIABLE_INITIALIZER_GEOM),
 };
 
-static SPV_TYPE_VEC12_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 2044, 1200);
+static SPV_TYPE_VEC12_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 2044, 1200);
 static PROGRAMS_TYPE_VEC12_I16_VARIABLE_INITIALIZER_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",

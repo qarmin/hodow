@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::stages_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_stages.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_stages.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_stages.glsl")
+} else {
+    ""
+};
 
 static SPV_STAGES_STORAGE_BUFFER_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 233);
 static SPV_STAGES_STORAGE_BUFFER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 233, 248);
@@ -90,4 +94,8 @@ pub static STAGES_COMBINED_IMAGE_SAMPLER: StagesCase = StagesCase {
     programs: BinaryCollection::new(&PROGRAMS_STAGES_COMBINED_IMAGE_SAMPLER),
 };
 
-pub static ALL_STAGES_CASE: [&StagesCase; 3] = [&STAGES_STORAGE_BUFFER, &STAGES_UNIFORM_BUFFER, &STAGES_COMBINED_IMAGE_SAMPLER];
+pub static ALL_STAGES_CASE: [&StagesCase; 3] = [
+    &STAGES_STORAGE_BUFFER,
+    &STAGES_UNIFORM_BUFFER,
+    &STAGES_COMBINED_IMAGE_SAMPLER,
+];

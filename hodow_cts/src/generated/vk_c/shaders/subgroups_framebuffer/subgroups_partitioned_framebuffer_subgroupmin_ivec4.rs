@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_partitioned_framebuffer_subgroupmin_ivec4.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_partitioned_framebuffer_subgroupmin_ivec4.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_partitioned_framebuffer_subgroupmin_ivec4.glsl")
 } else {
@@ -26,8 +28,10 @@ pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_VERTEX: SubgroupFramebuf
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_VERTEX),
 };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 1876, 2010);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 3886, 2030);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1876, 2010);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 3886, 2030);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -47,8 +51,10 @@ pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_EVAL: SubgroupFrame
     programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_EVAL),
 };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 5916, 2063);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 7979, 2096);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 5916, 2063);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7979, 2096);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +68,17 @@ static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL: [Prog
     },
 ];
 
-pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/partitioned/framebuffer/subgroupmin_ivec4_tess_control",
-    spec: "feature=partitioned;type=i32;comps=4;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL),
-};
+pub static SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/partitioned/framebuffer/subgroupmin_ivec4_tess_control",
+        spec: "feature=partitioned;type=i32;comps=4;rss=0;check=0xffffff;req=;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 10075, 1952);
-static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 12027, 1976);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 10075, 1952);
+static SPV_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 12027, 1976);
 static PROGRAMS_SG_PARTITIONED_FRAMEBUFFER_SUBGROUPMIN_IVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",

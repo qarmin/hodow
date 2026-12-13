@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::trinary_minmax_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_trinary_minmax.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_trinary_minmax.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_trinary_minmax.glsl")
+} else {
+    ""
+};
 
 static SPV_TMM_AMD_TRINARY_MINMAX_MIN3_I8_SCALAR_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 308);
 static PROGRAMS_TMM_AMD_TRINARY_MINMAX_MIN3_I8_SCALAR: [ProgramBinary; 1] = [ProgramBinary {

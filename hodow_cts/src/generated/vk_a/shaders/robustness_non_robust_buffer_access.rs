@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::robustness::non_robust_buffer_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("robustness_non_robust_buffer_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("robustness_non_robust_buffer_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("robustness_non_robust_buffer_access.glsl")
+} else {
+    ""
+};
 
 static SPV_NON_ROBUST_UNEXECUTED_OOB_UNDERFLOW_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 823);
 static PROGRAMS_NON_ROBUST_UNEXECUTED_OOB_UNDERFLOW: [ProgramBinary; 1] = [ProgramBinary {
@@ -35,4 +39,7 @@ pub static NON_ROBUST_UNEXECUTED_OOB_OVERFLOW: NonRobustBufferAccessProgram = No
     programs: BinaryCollection::new(&PROGRAMS_NON_ROBUST_UNEXECUTED_OOB_OVERFLOW),
 };
 
-pub static ALL_NON_ROBUST_BUFFER_ACCESS_PROGRAM: [&NonRobustBufferAccessProgram; 2] = [&NON_ROBUST_UNEXECUTED_OOB_UNDERFLOW, &NON_ROBUST_UNEXECUTED_OOB_OVERFLOW];
+pub static ALL_NON_ROBUST_BUFFER_ACCESS_PROGRAM: [&NonRobustBufferAccessProgram; 2] = [
+    &NON_ROBUST_UNEXECUTED_OOB_UNDERFLOW,
+    &NON_ROBUST_UNEXECUTED_OOB_OVERFLOW,
+];

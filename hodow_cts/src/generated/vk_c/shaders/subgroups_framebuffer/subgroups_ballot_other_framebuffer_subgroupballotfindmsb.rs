@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_framebuffer_subgroupballotfindmsb.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_other_framebuffer_subgroupballotfindmsb.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_framebuffer_subgroupballotfindmsb.glsl")
 } else {
@@ -20,14 +22,17 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_VERTEX: [Progr
     glsl: glsl_text(GLSL_BLOB, 0, 1320),
 }];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotfindmsb_vertex",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=vert;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_VERTEX),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotfindmsb_vertex",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=vert;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_VERTEX),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 954, 1084);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 2038, 1104);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 954, 1084);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 2038, 1104);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +46,17 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL: [Pr
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotfindmsb_tess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tese;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotfindmsb_tess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tese;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_EVAL),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 3142, 1141);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 4283, 1174);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 3142, 1141);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4283, 1174);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +70,17 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL: 
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotfindmsb_tess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tesc;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotfindmsb_tess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tesc;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_TESS_CONTROL),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 5457, 1030);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 6487, 1054);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 5457, 1030);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 6487, 1054);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,8 +94,9 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY: [Pro
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotfindmsb_geometry",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=geom;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotfindmsb_geometry",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=geom;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTFINDMSB_GEOMETRY),
+    };

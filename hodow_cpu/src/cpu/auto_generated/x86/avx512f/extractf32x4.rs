@@ -4,16 +4,18 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([
+            1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0,
+        ])));
         check_float_array_equality(&result, &[1.0, 2.0, 3.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<0>(create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -30,7 +32,10 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps() -> Result<Verdict, String
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32, 0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([
+            0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32, 0.0f32, -1.0f32, 2.0f32, -3.0f32,
+            4.0f32, -5.0f32, 6.0f32, -7.0f32,
+        ])));
         check_float_array_equality(&result, &[0.0, -1.0, 2.0, -3.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<0>(create__m512_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32, 0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -47,7 +52,10 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_normal2() -> Result<Verdict
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32, 900.0f32, 1000.0f32, 1100.0f32, 1200.0f32, 1300.0f32, 1400.0f32, 1500.0f32, 1600.0f32])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([
+            100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32, 900.0f32, 1000.0f32,
+            1100.0f32, 1200.0f32, 1300.0f32, 1400.0f32, 1500.0f32, 1600.0f32,
+        ])));
         check_float_array_equality(&result, &[100.0, 200.0, 300.0, 400.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<0>(create__m512_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32, 900.0f32, 1000.0f32, 1100.0f32, 1200.0f32, 1300.0f32, 1400.0f32, 1500.0f32, 1600.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -64,7 +72,24 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_normal3() -> Result<Verdict
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+        ])));
         check_float_array_equality(&result, &[-3.4028235e38, -3.4028235e38, -3.4028235e38, -3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<0>(create__m512_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +106,24 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_min() -> Result<Ve
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+        ])));
         check_float_array_equality(&result, &[3.4028235e38, 3.4028235e38, 3.4028235e38, 3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<0>(create__m512_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -98,7 +140,9 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_max() -> Result<Ve
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+        ])));
         check_float_array_equality(&result, &[0.0, 0.0, 0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<0>(create__m512_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -115,7 +159,24 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_zero() -> Result<V
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+        ])));
         check_float_array_equality(&result, &[f32::NAN, f32::NAN, f32::NAN, f32::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<0>(create__m512_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,7 +193,24 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_allones() -> Resul
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(create__m512_from([
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+        ])));
         check_float_array_equality(&result, &[f32::INFINITY, -f32::INFINITY, -0.0, 5.877472e-39]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<0>(create__m512_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -149,7 +227,9 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_boundary_mixed() -> Result<
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_imm_1_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<1>(create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<1>(create__m512_from([
+            1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0,
+        ])));
         check_float_array_equality(&result, &[5.0, 6.0, 7.0, 8.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<1>(create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -166,7 +246,9 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_imm_1() -> Result<Verdict, 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_extractf32x4_ps_imm_3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<3>(create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0])));
+        let result = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<3>(create__m512_from([
+            1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0,
+        ])));
         check_float_array_equality(&result, &[13.0, 14.0, 15.0, 16.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_extractf32x4_ps::<3>(create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -183,11 +265,18 @@ pub(super) fn test_x86_avx512f_mm512_extractf32x4_ps_imm_3() -> Result<Verdict, 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m512_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([1.0, 2.0, 3.0, 4.0]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[5.0, 2.0, 7.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m512_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -200,11 +289,19 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps() -> Result<Verdict, S
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]), create__mmask8_from(0b01010101), create__m512_from([10.0f32, 9.0f32, 12.0f32, 7.0f32, 14.0f32, 5.0f32, 16.0f32, 3.0f32, 10.0f32, 9.0f32, 12.0f32, 7.0f32, 14.0f32, 5.0f32, 16.0f32, 3.0f32])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                10.0f32, 9.0f32, 12.0f32, 7.0f32, 14.0f32, 5.0f32, 16.0f32, 3.0f32, 10.0f32, 9.0f32, 12.0f32, 7.0f32,
+                14.0f32, 5.0f32, 16.0f32, 3.0f32,
+            ]),
+        ));
         check_float_array_equality(&result, &[10.0, -1.0, 12.0, -3.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]), create__mmask8_from(0b01010101), create__m512_from([10.0f32, 9.0f32, 12.0f32, 7.0f32, 14.0f32, 5.0f32, 16.0f32, 3.0f32, 10.0f32, 9.0f32, 12.0f32, 7.0f32, 14.0f32, 5.0f32, 16.0f32, 3.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -217,11 +314,19 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_normal2() -> Result<Ve
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]), create__mmask8_from(0b01010101), create__m512_from([110.0f32, 210.0f32, 310.0f32, 410.0f32, 510.0f32, 610.0f32, 710.0f32, 810.0f32, 910.0f32, 1010.0f32, 1110.0f32, 1210.0f32, 1310.0f32, 1410.0f32, 1510.0f32, 1610.0f32])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                110.0f32, 210.0f32, 310.0f32, 410.0f32, 510.0f32, 610.0f32, 710.0f32, 810.0f32, 910.0f32, 1010.0f32,
+                1110.0f32, 1210.0f32, 1310.0f32, 1410.0f32, 1510.0f32, 1610.0f32,
+            ]),
+        ));
         check_float_array_equality(&result, &[110.0, 200.0, 310.0, 400.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]), create__mmask8_from(0b01010101), create__m512_from([110.0f32, 210.0f32, 310.0f32, 410.0f32, 510.0f32, 610.0f32, 710.0f32, 810.0f32, 910.0f32, 1010.0f32, 1110.0f32, 1210.0f32, 1310.0f32, 1410.0f32, 1510.0f32, 1610.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -234,11 +339,33 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_normal3() -> Result<Ve
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), create__mmask8_from(0b01010101), create__m512_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+            ]),
+        ));
         check_float_array_equality(&result, &[-3.4028235e38, -3.4028235e38, -3.4028235e38, -3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), create__mmask8_from(0b01010101), create__m512_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -251,11 +378,33 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_min() -> Resu
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), create__mmask8_from(0b01010101), create__m512_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+            ]),
+        ));
         check_float_array_equality(&result, &[3.4028235e38, 3.4028235e38, 3.4028235e38, 3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), create__mmask8_from(0b01010101), create__m512_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -268,11 +417,18 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_max() -> Resu
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([0.0, 0.0, 0.0, 0.0]), create__mmask8_from(0b01010101), create__m512_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([0.0, 0.0, 0.0, 0.0]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[0.0, 0.0, 0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([0.0, 0.0, 0.0, 0.0]), create__mmask8_from(0b01010101), create__m512_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -285,11 +441,33 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_zero() -> Res
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]), create__mmask8_from(0b01010101), create__m512_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+            ]),
+        ));
         check_float_array_equality(&result, &[f32::NAN, f32::NAN, f32::NAN, f32::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]), create__mmask8_from(0b01010101), create__m512_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -302,11 +480,33 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_allones() -> 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]), create__mmask8_from(0b01010101), create__m512_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[f32::INFINITY, -f32::INFINITY, -0.0, 5.877472e-39]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]), create__mmask8_from(0b01010101), create__m512_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -319,11 +519,33 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_boundary_mixed() -> Re
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), create__mmask8_from(0b01010101), create__m512_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+            ]),
+        ));
         check_float_array_equality(&result, &[3.4028235e38, -3.4028235e38, 3.4028235e38, -3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), create__mmask8_from(0b01010101), create__m512_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -336,11 +558,33 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_asym_min_max() -> Resu
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), create__mmask8_from(0b01010101), create__m512_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+            ]),
+        ));
         check_float_array_equality(&result, &[-3.4028235e38, 3.4028235e38, -3.4028235e38, 3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), create__mmask8_from(0b01010101), create__m512_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -353,11 +597,18 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_asym_max_min() -> Resu
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_imm_1_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<1>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m512_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<1>(
+            create__m128_from([1.0, 2.0, 3.0, 4.0]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[9.0, 2.0, 11.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<1>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m512_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<1>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<1>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -370,11 +621,18 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_imm_1() -> Result<Verd
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_imm_3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<3>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m512_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0])));
+        let result = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<3>(
+            create__m128_from([1.0, 2.0, 3.0, 4.0]),
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[17.0, 2.0, 19.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<3>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m512_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm512_mask_extractf32x4_ps::<3>(create_random__m128(), create_random__mmask8(), create_random__m512());
+            let _ =
+                _mm512_mask_extractf32x4_ps::<3>(create_random__m128(), create_random__mmask8(), create_random__m512());
         });
         Ok(Verdict::Checked)
     }
@@ -387,14 +645,21 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_imm_3() -> Result<Verd
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_extractf32x4_ps_vs_unmasked_impl() -> Result<Verdict, String> {
     unsafe {
-        let a = create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]);
+        let a = create__m512_from([
+            1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0,
+        ]);
         let src = create__m128_from([17.0, 18.0, 19.0, 20.0]);
         let k = create__mmask8_from(0b01010101);
         let masked = unpack__m128_to_f32_array(_mm512_mask_extractf32x4_ps::<0>(src, k, a));
         let plain = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(a));
         let src_lanes = unpack__m128_to_f32_array(src);
         let expected: [f32; 4] = core::array::from_fn(|i| if (k >> i) & 1 == 1 { plain[i] } else { src_lanes[i] });
-        check_float_array_equality(&masked, &expected).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_extractf32x4_ps::<0>(src, k, a) vs _mm512_extractf32x4_ps::<0>(a)"))?;
+        check_float_array_equality(&masked, &expected).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_extractf32x4_ps::<0>(src, k, a) vs _mm512_extractf32x4_ps::<0>(a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -406,7 +671,12 @@ pub(super) fn test_x86_avx512f_mm512_mask_extractf32x4_ps_vs_unmasked() -> Resul
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[1.0, 0.0, 3.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -423,7 +693,13 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps() -> Result<Verdict, 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32, 0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32, 0.0f32, -1.0f32, 2.0f32, -3.0f32,
+                4.0f32, -5.0f32, 6.0f32, -7.0f32,
+            ]),
+        ));
         check_float_array_equality(&result, &[0.0, 0.0, 2.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32, 0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -440,7 +716,13 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_normal2() -> Result<V
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32, 900.0f32, 1000.0f32, 1100.0f32, 1200.0f32, 1300.0f32, 1400.0f32, 1500.0f32, 1600.0f32])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32, 900.0f32, 1000.0f32,
+                1100.0f32, 1200.0f32, 1300.0f32, 1400.0f32, 1500.0f32, 1600.0f32,
+            ]),
+        ));
         check_float_array_equality(&result, &[100.0, 0.0, 300.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32, 900.0f32, 1000.0f32, 1100.0f32, 1200.0f32, 1300.0f32, 1400.0f32, 1500.0f32, 1600.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -457,7 +739,27 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_normal3() -> Result<V
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+            ]),
+        ));
         check_float_array_equality(&result, &[-3.4028235e38, 0.0, -3.4028235e38, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -474,7 +776,27 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_min() -> Res
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+            ]),
+        ));
         check_float_array_equality(&result, &[3.4028235e38, 0.0, 3.4028235e38, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -491,7 +813,12 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_max() -> Res
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[0.0, 0.0, 0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -508,7 +835,27 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_zero() -> Re
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+            ]),
+        ));
         check_float_array_equality(&result, &[f32::NAN, 0.0, f32::NAN, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -525,7 +872,27 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_allones() ->
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[f32::INFINITY, 0.0, -0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m512_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -542,7 +909,12 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_boundary_mixed() -> R
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_imm_1_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<1>(create__mmask8_from(0b01010101), create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<1>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[5.0, 0.0, 7.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<1>(create__mmask8_from(0b01010101), create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -559,7 +931,12 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_imm_1() -> Result<Ver
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_imm_3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<3>(create__mmask8_from(0b01010101), create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0])));
+        let result = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<3>(
+            create__mmask8_from(0b01010101),
+            create__m512_from([
+                1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[13.0, 0.0, 15.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<3>(create__mmask8_from(0b01010101), create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -576,12 +953,19 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_imm_3() -> Result<Ver
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_vs_unmasked_impl() -> Result<Verdict, String> {
     unsafe {
-        let a = create__m512_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]);
+        let a = create__m512_from([
+            1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0,
+        ]);
         let k = create__mmask8_from(0b01010101);
         let masked = unpack__m128_to_f32_array(_mm512_maskz_extractf32x4_ps::<0>(k, a));
         let plain = unpack__m128_to_f32_array(_mm512_extractf32x4_ps::<0>(a));
         let expected: [f32; 4] = core::array::from_fn(|i| if (k >> i) & 1 == 1 { plain[i] } else { 0.0 });
-        check_float_array_equality(&masked, &expected).map_err(|e| crate::cpu::with_call(e, "_mm512_maskz_extractf32x4_ps::<0>(k, a) vs _mm512_extractf32x4_ps::<0>(a)"))?;
+        check_float_array_equality(&masked, &expected).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_maskz_extractf32x4_ps::<0>(k, a) vs _mm512_extractf32x4_ps::<0>(a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -592,12 +976,19 @@ pub(super) fn test_x86_avx512f_mm512_maskz_extractf32x4_ps_vs_unmasked() -> Resu
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])));
-        check_float_array_equality(&result, &[1.0, 2.0, 3.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<0>(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]))"))?;
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([
+            1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0,
+        ])));
+        check_float_array_equality(&result, &[1.0, 2.0, 3.0, 4.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_extractf32x4_ps::<0>(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_extractf32x4_ps::<0>(create_random__m256());
@@ -612,11 +1003,13 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps() -> Result<Verdict, String
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32])));
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([
+            0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32,
+        ])));
         check_float_array_equality(&result, &[0.0, -1.0, 2.0, -3.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<0>(create__m256_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -632,11 +1025,13 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps_normal2() -> Result<Verdict
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32])));
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([
+            100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32,
+        ])));
         check_float_array_equality(&result, &[100.0, 200.0, 300.0, 400.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<0>(create__m256_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -652,11 +1047,20 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps_normal3() -> Result<Verdict
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN])));
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+        ])));
         check_float_array_equality(&result, &[-3.4028235e38, -3.4028235e38, -3.4028235e38, -3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<0>(create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -672,11 +1076,20 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_min() -> Result<Ve
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX])));
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+        ])));
         check_float_array_equality(&result, &[3.4028235e38, 3.4028235e38, 3.4028235e38, 3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<0>(create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -692,12 +1105,19 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_max() -> Result<Ve
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])));
-        check_float_array_equality(&result, &[0.0, 0.0, 0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<0>(create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))"))?;
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([
+            0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+        ])));
+        check_float_array_equality(&result, &[0.0, 0.0, 0.0, 0.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_extractf32x4_ps::<0>(create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_extractf32x4_ps::<0>(create_random__m256());
@@ -712,11 +1132,20 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_zero() -> Result<V
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN])));
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+        ])));
         check_float_array_equality(&result, &[f32::NAN, f32::NAN, f32::NAN, f32::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<0>(create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -732,11 +1161,20 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_allones() -> Resul
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0])));
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(create__m256_from([
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+        ])));
         check_float_array_equality(&result, &[f32::INFINITY, -f32::INFINITY, -0.0, 5.877472e-39]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<0>(create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -752,12 +1190,19 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps_boundary_mixed() -> Result<
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_extractf32x4_ps_imm_1_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<1>(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])));
-        check_float_array_equality(&result, &[5.0, 6.0, 7.0, 8.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_extractf32x4_ps::<1>(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]))"))?;
+        let result = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<1>(create__m256_from([
+            1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0,
+        ])));
+        check_float_array_equality(&result, &[5.0, 6.0, 7.0, 8.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_extractf32x4_ps::<1>(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_extractf32x4_ps::<1>(create_random__m256());
@@ -772,15 +1217,20 @@ pub(super) fn test_x86_avx512f_mm256_extractf32x4_ps_imm_1() -> Result<Verdict, 
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m256_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([1.0, 2.0, 3.0, 4.0]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]),
+        ));
         check_float_array_equality(&result, &[5.0, 2.0, 7.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m256_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -792,15 +1242,20 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps() -> Result<Verdict, S
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]), create__mmask8_from(0b01010101), create__m256_from([10.0f32, 9.0f32, 12.0f32, 7.0f32, 14.0f32, 5.0f32, 16.0f32, 3.0f32])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([10.0f32, 9.0f32, 12.0f32, 7.0f32, 14.0f32, 5.0f32, 16.0f32, 3.0f32]),
+        ));
         check_float_array_equality(&result, &[10.0, -1.0, 12.0, -3.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([0.0f32, -1.0f32, 2.0f32, -3.0f32]), create__mmask8_from(0b01010101), create__m256_from([10.0f32, 9.0f32, 12.0f32, 7.0f32, 14.0f32, 5.0f32, 16.0f32, 3.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -812,15 +1267,22 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_normal2() -> Result<Ve
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]), create__mmask8_from(0b01010101), create__m256_from([110.0f32, 210.0f32, 310.0f32, 410.0f32, 510.0f32, 610.0f32, 710.0f32, 810.0f32])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                110.0f32, 210.0f32, 310.0f32, 410.0f32, 510.0f32, 610.0f32, 710.0f32, 810.0f32,
+            ]),
+        ));
         check_float_array_equality(&result, &[110.0, 200.0, 310.0, 400.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([100.0f32, 200.0f32, 300.0f32, 400.0f32]), create__mmask8_from(0b01010101), create__m256_from([110.0f32, 210.0f32, 310.0f32, 410.0f32, 510.0f32, 610.0f32, 710.0f32, 810.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -832,15 +1294,29 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_normal3() -> Result<Ve
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), create__mmask8_from(0b01010101), create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+            ]),
+        ));
         check_float_array_equality(&result, &[-3.4028235e38, -3.4028235e38, -3.4028235e38, -3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), create__mmask8_from(0b01010101), create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -852,15 +1328,29 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_min() -> Resu
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), create__mmask8_from(0b01010101), create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+            ]),
+        ));
         check_float_array_equality(&result, &[3.4028235e38, 3.4028235e38, 3.4028235e38, 3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), create__mmask8_from(0b01010101), create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -872,15 +1362,20 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_max() -> Resu
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([0.0, 0.0, 0.0, 0.0]), create__mmask8_from(0b01010101), create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([0.0, 0.0, 0.0, 0.0]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+        ));
         check_float_array_equality(&result, &[0.0, 0.0, 0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([0.0, 0.0, 0.0, 0.0]), create__mmask8_from(0b01010101), create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -892,15 +1387,29 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_zero() -> Res
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]), create__mmask8_from(0b01010101), create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+            ]),
+        ));
         check_float_array_equality(&result, &[f32::NAN, f32::NAN, f32::NAN, f32::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN]), create__mmask8_from(0b01010101), create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -912,15 +1421,29 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_allones() -> 
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]), create__mmask8_from(0b01010101), create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[f32::INFINITY, -f32::INFINITY, -0.0, 5.877472e-39]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]), create__mmask8_from(0b01010101), create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -932,15 +1455,29 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_boundary_mixed() -> Re
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_asym_min_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), create__mmask8_from(0b01010101), create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+            ]),
+        ));
         check_float_array_equality(&result, &[3.4028235e38, -3.4028235e38, 3.4028235e38, -3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN]), create__mmask8_from(0b01010101), create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -952,15 +1489,29 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_asym_min_max() -> Resu
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_asym_max_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), create__mmask8_from(0b01010101), create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<0>(
+            create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+            ]),
+        ));
         check_float_array_equality(&result, &[-3.4028235e38, 3.4028235e38, -3.4028235e38, 3.4028235e38]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(create__m128_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX]), create__mmask8_from(0b01010101), create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<0>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -972,15 +1523,20 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_asym_max_min() -> Resu
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_mask_extractf32x4_ps_imm_1_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<1>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m256_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0])));
+        let result = unpack__m128_to_f32_array(_mm256_mask_extractf32x4_ps::<1>(
+            create__m128_from([1.0, 2.0, 3.0, 4.0]),
+            create__mmask8_from(0b01010101),
+            create__m256_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]),
+        ));
         check_float_array_equality(&result, &[9.0, 2.0, 11.0, 4.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<1>(create__m128_from([1.0, 2.0, 3.0, 4.0]), create__mmask8_from(0b01010101), create__m256_from([5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
-            let _ = _mm256_mask_extractf32x4_ps::<1>(create_random__m128(), create_random__mmask8(), create_random__m256());
+            let _ =
+                _mm256_mask_extractf32x4_ps::<1>(create_random__m128(), create_random__mmask8(), create_random__m256());
         });
         Ok(Verdict::Checked)
     }
@@ -1000,7 +1556,12 @@ fn test_x86_avx512f_mm256_mask_extractf32x4_ps_vs_unmasked_impl() -> Result<Verd
         let plain = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(a));
         let src_lanes = unpack__m128_to_f32_array(src);
         let expected: [f32; 4] = core::array::from_fn(|i| if (k >> i) & 1 == 1 { plain[i] } else { src_lanes[i] });
-        check_float_array_equality(&masked, &expected).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_extractf32x4_ps::<0>(src, k, a) vs _mm256_extractf32x4_ps::<0>(a)"))?;
+        check_float_array_equality(&masked, &expected).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_extractf32x4_ps::<0>(src, k, a) vs _mm256_extractf32x4_ps::<0>(a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -1011,11 +1572,14 @@ pub(super) fn test_x86_avx512f_mm256_mask_extractf32x4_ps_vs_unmasked() -> Resul
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]),
+        ));
         check_float_array_equality(&result, &[1.0, 0.0, 3.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1031,11 +1595,14 @@ pub(super) fn test_x86_avx512f_mm256_maskz_extractf32x4_ps() -> Result<Verdict, 
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_normal2_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32]),
+        ));
         check_float_array_equality(&result, &[0.0, 0.0, 2.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1051,11 +1618,16 @@ pub(super) fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_normal2() -> Result<V
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_normal3_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32,
+            ]),
+        ));
         check_float_array_equality(&result, &[100.0, 0.0, 300.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1071,11 +1643,23 @@ pub(super) fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_normal3() -> Result<V
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_min_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+                f32::MIN,
+            ]),
+        ));
         check_float_array_equality(&result, &[-3.4028235e38, 0.0, -3.4028235e38, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1091,11 +1675,23 @@ pub(super) fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_min() -> Res
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_max_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+                f32::MAX,
+            ]),
+        ));
         check_float_array_equality(&result, &[3.4028235e38, 0.0, 3.4028235e38, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1111,11 +1707,14 @@ pub(super) fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_max() -> Res
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_zero_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+        ));
         check_float_array_equality(&result, &[0.0, 0.0, 0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1131,11 +1730,23 @@ pub(super) fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_zero() -> Re
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_allones_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+                f32::NAN,
+            ]),
+        ));
         check_float_array_equality(&result, &[f32::NAN, 0.0, f32::NAN, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1151,11 +1762,23 @@ pub(super) fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_allones() ->
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_mixed_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+                f32::INFINITY,
+                f32::NEG_INFINITY,
+                -0.0,
+                f32::MIN_POSITIVE / 2.0,
+            ]),
+        ));
         check_float_array_equality(&result, &[f32::INFINITY, 0.0, -0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(create__mmask8_from(0b01010101), create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1171,11 +1794,14 @@ pub(super) fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_boundary_mixed() -> R
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_imm_1_impl() -> Result<Verdict, String> {
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
-        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<1>(create__mmask8_from(0b01010101), create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])));
+        let result = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<1>(
+            create__mmask8_from(0b01010101),
+            create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]),
+        ));
         check_float_array_equality(&result, &[5.0, 0.0, 7.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<1>(create__mmask8_from(0b01010101), create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -1197,7 +1823,12 @@ fn test_x86_avx512f_mm256_maskz_extractf32x4_ps_vs_unmasked_impl() -> Result<Ver
         let masked = unpack__m128_to_f32_array(_mm256_maskz_extractf32x4_ps::<0>(k, a));
         let plain = unpack__m128_to_f32_array(_mm256_extractf32x4_ps::<0>(a));
         let expected: [f32; 4] = core::array::from_fn(|i| if (k >> i) & 1 == 1 { plain[i] } else { 0.0 });
-        check_float_array_equality(&masked, &expected).map_err(|e| crate::cpu::with_call(e, "_mm256_maskz_extractf32x4_ps::<0>(k, a) vs _mm256_extractf32x4_ps::<0>(a)"))?;
+        check_float_array_equality(&masked, &expected).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_maskz_extractf32x4_ps::<0>(k, a) vs _mm256_extractf32x4_ps::<0>(a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }

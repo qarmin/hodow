@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::dynamic_control_points_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_dynamic_control_points.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_dynamic_control_points.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_dynamic_control_points.glsl")
+} else {
+    ""
+};
 
 static SPV_DYNAMIC_CONTROL_POINTS_CHANGE_OUTPUT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_DYNAMIC_CONTROL_POINTS_CHANGE_OUTPUT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 125);

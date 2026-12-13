@@ -7,14 +7,20 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_mask_ext.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_ballot_mask_ext.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_ballot_mask_ext.glsl")
+} else {
+    ""
+};
 
-static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 557);
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_COMP,
-    glsl: glsl_text(GLSL_BLOB, 0, 714),
-}];
+static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 557);
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_COMP,
+        glsl: glsl_text(GLSL_BLOB, 0, 714),
+    }];
 
 pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB: SubgroupCase = SubgroupCase {
     name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupeqmaskarb",
@@ -22,24 +28,30 @@ pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKAR
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB),
 };
 
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_REQUIREDSUBGROUPSIZE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_COMP,
     glsl: glsl_text(GLSL_BLOB, 0, 714),
 }];
 
-pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupeqmaskarb_requiredsubgroupsize",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupeqmaskarb_requiredsubgroupsize",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPEQMASKARB_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
-static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_COMP: &[u32] = spirv_words(SPIRV_BLOB, 557, 754);
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_COMP,
-    glsl: glsl_text(GLSL_BLOB, 714, 883),
-}];
+static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 557, 754);
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_COMP,
+        glsl: glsl_text(GLSL_BLOB, 714, 883),
+    }];
 
 pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB: SubgroupCase = SubgroupCase {
     name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupgemaskarb",
@@ -47,24 +59,30 @@ pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKAR
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB),
 };
 
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_REQUIREDSUBGROUPSIZE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_COMP,
     glsl: glsl_text(GLSL_BLOB, 714, 883),
 }];
 
-pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupgemaskarb_requiredsubgroupsize",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupgemaskarb_requiredsubgroupsize",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGEMASKARB_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
-static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_COMP: &[u32] = spirv_words(SPIRV_BLOB, 1311, 754);
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_COMP,
-    glsl: glsl_text(GLSL_BLOB, 1597, 883),
-}];
+static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 1311, 754);
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_COMP,
+        glsl: glsl_text(GLSL_BLOB, 1597, 883),
+    }];
 
 pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB: SubgroupCase = SubgroupCase {
     name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupgtmaskarb",
@@ -72,24 +90,30 @@ pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKAR
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB),
 };
 
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_REQUIREDSUBGROUPSIZE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_COMP,
     glsl: glsl_text(GLSL_BLOB, 1597, 883),
 }];
 
-pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupgtmaskarb_requiredsubgroupsize",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupgtmaskarb_requiredsubgroupsize",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPGTMASKARB_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
-static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_COMP: &[u32] = spirv_words(SPIRV_BLOB, 2065, 754);
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_COMP,
-    glsl: glsl_text(GLSL_BLOB, 2480, 883),
-}];
+static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 2065, 754);
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_COMP,
+        glsl: glsl_text(GLSL_BLOB, 2480, 883),
+    }];
 
 pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB: SubgroupCase = SubgroupCase {
     name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgrouplemaskarb",
@@ -97,24 +121,30 @@ pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKAR
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB),
 };
 
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_REQUIREDSUBGROUPSIZE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_COMP,
     glsl: glsl_text(GLSL_BLOB, 2480, 883),
 }];
 
-pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgrouplemaskarb_requiredsubgroupsize",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgrouplemaskarb_requiredsubgroupsize",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLEMASKARB_REQUIREDSUBGROUPSIZE,
+        ),
+    };
 
-static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_COMP: &[u32] = spirv_words(SPIRV_BLOB, 2819, 754);
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_COMP,
-    glsl: glsl_text(GLSL_BLOB, 3363, 883),
-}];
+static SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_COMP: &[u32] =
+    spirv_words(SPIRV_BLOB, 2819, 754);
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_COMP,
+        glsl: glsl_text(GLSL_BLOB, 3363, 883),
+    }];
 
 pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB: SubgroupCase = SubgroupCase {
     name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupltmaskarb",
@@ -122,14 +152,18 @@ pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKAR
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB),
 };
 
-static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
+static PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_REQUIREDSUBGROUPSIZE:
+    [ProgramBinary; 1] = [ProgramBinary {
     name: "comp",
     spirv: SPV_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_COMP,
     glsl: glsl_text(GLSL_BLOB, 3363, 883),
 }];
 
-pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
-    name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupltmaskarb_requiredsubgroupsize",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_REQUIREDSUBGROUPSIZE),
-};
+pub static SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_REQUIREDSUBGROUPSIZE: SubgroupCase =
+    SubgroupCase {
+        name: "subgroups/ballot_mask/ext_shader_subgroup_ballot/compute/gl_subgroupltmaskarb_requiredsubgroupsize",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0xf;req=arb;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_MASK_EXT_SHADER_SUBGROUP_BALLOT_COMPUTE_GL_SUBGROUPLTMASKARB_REQUIREDSUBGROUPSIZE,
+        ),
+    };

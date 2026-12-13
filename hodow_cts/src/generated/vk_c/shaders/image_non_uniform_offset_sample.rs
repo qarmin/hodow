@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::non_uniform_offset_sample_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_non_uniform_offset_sample.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_non_uniform_offset_sample.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_non_uniform_offset_sample.glsl")
+} else {
+    ""
+};
 
 static SPV_NUO_FRAG_TEXTURE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 196);
 static SPV_NUO_FRAG_TEXTURE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 196, 466);

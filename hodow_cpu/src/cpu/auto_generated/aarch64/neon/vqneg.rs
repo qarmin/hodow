@@ -1,18 +1,19 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 pub(super) fn test_aarch64_neon_vqneg_s64() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int64x1_t_to_i64_array(vqneg_s64(create_int64x1_t_from([1])));
-        check_array_equality(&result, &[-1]).map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([1]))"))?;
+        check_array_equality(&result, &[-1])
+            .map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([1]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqneg_s64(create_random_int64x1_t());
@@ -24,7 +25,8 @@ pub(super) fn test_aarch64_neon_vqneg_s64() -> Result<Verdict, String> {
 pub(super) fn test_aarch64_neon_vqneg_s64_normal2() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int64x1_t_to_i64_array(vqneg_s64(create_int64x1_t_from([0])));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([0]))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([0]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqneg_s64(create_random_int64x1_t());
@@ -36,7 +38,8 @@ pub(super) fn test_aarch64_neon_vqneg_s64_normal2() -> Result<Verdict, String> {
 pub(super) fn test_aarch64_neon_vqneg_s64_normal3() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int64x1_t_to_i64_array(vqneg_s64(create_int64x1_t_from([100])));
-        check_array_equality(&result, &[-100]).map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([100]))"))?;
+        check_array_equality(&result, &[-100])
+            .map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([100]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqneg_s64(create_random_int64x1_t());
@@ -48,7 +51,8 @@ pub(super) fn test_aarch64_neon_vqneg_s64_normal3() -> Result<Verdict, String> {
 pub(super) fn test_aarch64_neon_vqneg_s64_boundary_min() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int64x1_t_to_i64_array(vqneg_s64(create_int64x1_t_from([i64::MIN])));
-        check_array_equality(&result, &[9223372036854775807]).map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([i64::MIN]))"))?;
+        check_array_equality(&result, &[9223372036854775807])
+            .map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([i64::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqneg_s64(create_random_int64x1_t());
@@ -60,7 +64,8 @@ pub(super) fn test_aarch64_neon_vqneg_s64_boundary_min() -> Result<Verdict, Stri
 pub(super) fn test_aarch64_neon_vqneg_s64_boundary_max() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int64x1_t_to_i64_array(vqneg_s64(create_int64x1_t_from([i64::MAX])));
-        check_array_equality(&result, &[-9223372036854775807]).map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([i64::MAX]))"))?;
+        check_array_equality(&result, &[-9223372036854775807])
+            .map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([i64::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqneg_s64(create_random_int64x1_t());
@@ -72,7 +77,8 @@ pub(super) fn test_aarch64_neon_vqneg_s64_boundary_max() -> Result<Verdict, Stri
 pub(super) fn test_aarch64_neon_vqneg_s64_boundary_zero() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int64x1_t_to_i64_array(vqneg_s64(create_int64x1_t_from([0])));
-        check_array_equality(&result, &[0]).map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([0]))"))?;
+        check_array_equality(&result, &[0])
+            .map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([0]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqneg_s64(create_random_int64x1_t());
@@ -84,7 +90,8 @@ pub(super) fn test_aarch64_neon_vqneg_s64_boundary_zero() -> Result<Verdict, Str
 pub(super) fn test_aarch64_neon_vqneg_s64_boundary_allones() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int64x1_t_to_i64_array(vqneg_s64(create_int64x1_t_from([-1])));
-        check_array_equality(&result, &[1]).map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([-1]))"))?;
+        check_array_equality(&result, &[1])
+            .map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([-1]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqneg_s64(create_random_int64x1_t());
@@ -96,7 +103,8 @@ pub(super) fn test_aarch64_neon_vqneg_s64_boundary_allones() -> Result<Verdict, 
 pub(super) fn test_aarch64_neon_vqneg_s64_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int64x1_t_to_i64_array(vqneg_s64(create_int64x1_t_from([i64::MIN])));
-        check_array_equality(&result, &[9223372036854775807]).map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([i64::MIN]))"))?;
+        check_array_equality(&result, &[9223372036854775807])
+            .map_err(|e| crate::cpu::with_call(e, "vqneg_s64(create_int64x1_t_from([i64::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqneg_s64(create_random_int64x1_t());

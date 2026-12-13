@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::unused_invalid_descriptor_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_unused_invalid.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_unused_invalid.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_unused_invalid.glsl")
+} else {
+    ""
+};
 
 static SPV_UNUSED_INVALID_UNIFORM_BUFFER_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 409);
 static PROGRAMS_UNUSED_INVALID_UNIFORM_BUFFER: [ProgramBinary; 1] = [ProgramBinary {

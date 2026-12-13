@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::shader_library::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("glsl_es310_conditionals.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("glsl_es310_conditionals.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("glsl_es310_conditionals.glsl")
+} else {
+    ""
+};
 
 static SPV_GLSL_ES310_CONDITIONALS_IF_SINGLE_STATEMENT_VERTEX_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 214);
 static SPV_GLSL_ES310_CONDITIONALS_IF_SINGLE_STATEMENT_VERTEX_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 214, 375);
@@ -430,7 +434,8 @@ pub static GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_VERTEX: SharedProgram
     programs: BinaryCollection::new(&PROGRAMS_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_VERTEX),
 };
 
-static SPV_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_FRAGMENT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 10303, 454);
+static SPV_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_FRAGMENT_FRAGMENT: &[u32] =
+    spirv_words(SPIRV_BLOB, 10303, 454);
 static PROGRAMS_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_FRAGMENT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vertex",
@@ -449,7 +454,8 @@ pub static GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_FRAGMENT: SharedProgr
     programs: BinaryCollection::new(&PROGRAMS_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_FRAGMENT),
 };
 
-static SPV_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_COMPUTE_COMPUTE_0: &[u32] = spirv_words(SPIRV_BLOB, 10757, 533);
+static SPV_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_COMPUTE_COMPUTE_0: &[u32] =
+    spirv_words(SPIRV_BLOB, 10757, 533);
 static PROGRAMS_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_COMPUTE: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute_0",
     spirv: SPV_GLSL_ES310_CONDITIONALS_IF_MIXED_IF_ELSEIF_ELSE_COMPUTE_COMPUTE_0,

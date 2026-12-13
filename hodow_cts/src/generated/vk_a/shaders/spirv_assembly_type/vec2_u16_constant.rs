@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec2_u16_constant.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec2_u16_constant.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec2_u16_constant.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC2_U16_CONSTANT_COMPOSITE_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 738);
 static PROGRAMS_TYPE_VEC2_U16_CONSTANT_COMPOSITE_COMP: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,7 +26,8 @@ pub static TYPE_VEC2_U16_CONSTANT_COMPOSITE_COMP: TypeCompCase = TypeCompCase {
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC2_U16_CONSTANT_COMPOSITE_COMP),
 };
 
-static SPV_TYPE_VEC2_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 738, 751);
+static SPV_TYPE_VEC2_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_COMP_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 738, 751);
 static PROGRAMS_TYPE_VEC2_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_COMP: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_TYPE_VEC2_U16_CONSTANT_COMPOSITE_TEST_HIGH_PART_ZERO_COMP_COMPUTE,

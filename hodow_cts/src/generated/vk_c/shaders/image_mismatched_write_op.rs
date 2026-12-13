@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::mismatched_write_op_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_mismatched_write_op.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_mismatched_write_op.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_mismatched_write_op.glsl")
+} else {
+    ""
+};
 
 static SPV_SIGNEDNESS_RGBA32F_0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 326);
 static PROGRAMS_SIGNEDNESS_RGBA32F_0: [ProgramBinary; 1] = [ProgramBinary {

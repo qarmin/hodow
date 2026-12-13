@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("float16_opconstantcomposite_struct.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("float16_opconstantcomposite_struct.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("float16_opconstantcomposite_struct.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_FLOAT16_OPCONSTANTCOMPOSITE_STRUCT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 234);
 static PROGRAMS_SPVASM_FLOAT16_OPCONSTANTCOMPOSITE_STRUCT: [ProgramBinary; 1] = [ProgramBinary {

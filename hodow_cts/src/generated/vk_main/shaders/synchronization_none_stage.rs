@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::synchronization::none_stage_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("synchronization_none_stage.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("synchronization_none_stage.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("synchronization_none_stage.glsl")
+} else {
+    ""
+};
 
 static SPV_NONE_STAGE_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 256);
 static SPV_NONE_STAGE_PROGRAMS_FRAG_COLOR: &[u32] = spirv_words(SPIRV_BLOB, 256, 140);

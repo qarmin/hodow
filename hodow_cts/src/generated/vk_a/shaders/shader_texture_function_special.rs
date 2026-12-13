@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::texture_function_special_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_texture_function_special.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_texture_function_special.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_texture_function_special.glsl")
+} else {
+    ""
+};
 
 static SPV_TRUNCATION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 304);
 static SPV_TRUNCATION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 304, 253);

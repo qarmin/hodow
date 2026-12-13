@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::command_buffers_indirect_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_command_buffers.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_command_buffers.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_command_buffers.glsl")
+} else {
+    ""
+};
 
 static SPV_INDIRECT_DISPATCH_ALIGNMENT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 199);
 static PROGRAMS_INDIRECT_DISPATCH_ALIGNMENT: [ProgramBinary; 1] = [ProgramBinary {

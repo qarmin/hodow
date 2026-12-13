@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::sparse_resources::buffer_draw_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("sparse_resources_buffer_draw.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("sparse_resources_buffer_draw.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("sparse_resources_buffer_draw.glsl")
+} else {
+    ""
+};
 
 static SPV_SPARSE_UBO_SPARSE_BINDING_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_SPARSE_UBO_SPARSE_BINDING_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 126, 487);

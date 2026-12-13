@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("two_loops_set_struct.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("two_loops_set_struct.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("two_loops_set_struct.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_TWO_LOOPS_SET_STRUCT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_TWO_LOOPS_SET_STRUCT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 336);

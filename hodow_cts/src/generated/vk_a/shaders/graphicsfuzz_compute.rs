@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::graphicsfuzz::compute_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("graphicsfuzz_compute.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("graphicsfuzz_compute.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("graphicsfuzz_compute.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZC_BARRIER_IN_LOOP_WITH_BREAK_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 472);
 static PROGRAMS_GFZC_BARRIER_IN_LOOP_WITH_BREAK: [ProgramBinary; 1] = [ProgramBinary {

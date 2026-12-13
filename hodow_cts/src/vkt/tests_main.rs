@@ -36,4 +36,3 @@ pub mod wsi;
 
 #[path = "tests/ycbcr/mod.rs"]
 pub mod ycbcr;
-

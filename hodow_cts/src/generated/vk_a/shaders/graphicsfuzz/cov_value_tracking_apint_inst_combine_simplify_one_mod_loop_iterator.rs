@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_value_tracking_apint_inst_combine_simplify_one_mod_loop_iterator.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_value_tracking_apint_inst_combine_simplify_one_mod_loop_iterator.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_value_tracking_apint_inst_combine_simplify_one_mod_loop_iterator.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 431);
+static SPV_GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 431);
 static PROGRAMS_GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_
     },
 ];
 
-pub static GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-value-tracking-apint-inst-combine-simplify-one-mod-loop-iterator",
-    passes: "256,256,0,0,0,255/0:u:05000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000/",
-    expects: "0,0,0,256,256,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR),
-};
+pub static GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-value-tracking-apint-inst-combine-simplify-one-mod-loop-iterator",
+        passes: "256,256,0,0,0,255/0:u:05000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000/",
+        expects: "0,0,0,256,256,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_VALUE_TRACKING_APINT_INST_COMBINE_SIMPLIFY_ONE_MOD_LOOP_ITERATOR,
+        ),
+    };

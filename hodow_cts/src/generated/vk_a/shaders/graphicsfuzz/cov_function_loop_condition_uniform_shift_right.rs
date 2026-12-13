@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_loop_condition_uniform_shift_right.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("cov_function_loop_condition_uniform_shift_right.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_loop_condition_uniform_shift_right.glsl")
 } else {

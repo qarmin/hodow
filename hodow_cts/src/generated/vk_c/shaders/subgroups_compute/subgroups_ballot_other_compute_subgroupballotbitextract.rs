@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::compute_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_compute_subgroupballotbitextract.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_other_compute_subgroupballotbitextract.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_compute_subgroupballotbitextract.glsl")
 } else {
@@ -26,11 +28,12 @@ pub static SG_BALLOT_OTHER_COMPUTE_SUBGROUPBALLOTBITEXTRACT: SubgroupCase = Subg
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_COMPUTE_SUBGROUPBALLOTBITEXTRACT),
 };
 
-static PROGRAMS_SG_BALLOT_OTHER_COMPUTE_SUBGROUPBALLOTBITEXTRACT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] = [ProgramBinary {
-    name: "comp",
-    spirv: SPV_SG_BALLOT_OTHER_COMPUTE_SUBGROUPBALLOTBITEXTRACT_COMP,
-    glsl: glsl_text(GLSL_BLOB, 0, 1475),
-}];
+static PROGRAMS_SG_BALLOT_OTHER_COMPUTE_SUBGROUPBALLOTBITEXTRACT_REQUIREDSUBGROUPSIZE: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "comp",
+        spirv: SPV_SG_BALLOT_OTHER_COMPUTE_SUBGROUPBALLOTBITEXTRACT_COMP,
+        glsl: glsl_text(GLSL_BLOB, 0, 1475),
+    }];
 
 pub static SG_BALLOT_OTHER_COMPUTE_SUBGROUPBALLOTBITEXTRACT_REQUIREDSUBGROUPSIZE: SubgroupCase = SubgroupCase {
     name: "subgroups/ballot_other/compute/subgroupballotbitextract_requiredsubgroupsize",

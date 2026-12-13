@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::memory::map_placed_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("memory_map_placed.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("memory_map_placed.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("memory_map_placed.glsl")
+} else {
+    ""
+};
 
 static SPV_MAP_PLACED_PROGRAMS_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 253);
 static PROGRAMS_MAP_PLACED_PROGRAMS: [ProgramBinary; 1] = [ProgramBinary {

@@ -26,17 +26,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 1137),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 1137),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_int8_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i8;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_int8_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i8;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 738, 727);
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_TASK_MESH: &[u32] = spirv_words(SPIRV_BLOB, 1465, 100);
@@ -72,11 +76,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_int8_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i8;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_int8_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i8;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 1565, 750);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -91,17 +98,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 2444, 1137),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 2444, 1137),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec2_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i8;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec2_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i8;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 2315, 739);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_TASK: [ProgramBinary; 2] = [
@@ -136,11 +147,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec2_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i8;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec2_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i8;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 3054, 750);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -155,17 +169,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 4646, 1137),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 4646, 1137),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec3_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i8;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec3_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i8;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 3804, 739);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_TASK: [ProgramBinary; 2] = [
@@ -200,11 +218,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec3_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i8;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec3_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i8;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 4543, 750);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -219,17 +240,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 6848, 1137),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 6848, 1137),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec4_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i8;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec4_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i8;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 5293, 739);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_TASK: [ProgramBinary; 2] = [
@@ -264,11 +289,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec4_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i8;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i8vec4_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i8;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I8VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 6032, 764);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -283,17 +311,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_MESH: SubgroupMeshC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 9050, 1198),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 9050, 1198),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int8_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i8;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int8_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i8;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 6796, 753);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_TASK: [ProgramBinary; 2] = [
@@ -328,11 +360,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGRO
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int8_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i8;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int8_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i8;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 7549, 738);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -347,17 +382,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 11374, 1139),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 11374, 1139),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_uint8_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u8;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_uint8_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u8;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 8287, 727);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_TASK: [ProgramBinary; 2] = [
@@ -392,11 +431,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_uint8_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u8;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_uint8_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u8;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 9014, 750);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -411,17 +453,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 13580, 1137),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 13580, 1137),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec2_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u8;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec2_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u8;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 9764, 739);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_TASK: [ProgramBinary; 2] = [
@@ -456,11 +502,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec2_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u8;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec2_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u8;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 10503, 750);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -475,17 +524,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 15782, 1137),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 15782, 1137),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec3_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u8;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec3_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u8;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 11253, 739);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_TASK: [ProgramBinary; 2] = [
@@ -520,11 +573,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec3_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u8;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec3_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u8;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 11992, 750);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -539,17 +595,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 17984, 1137),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 17984, 1137),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec4_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u8;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec4_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u8;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 12742, 739);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_TASK: [ProgramBinary; 2] = [
@@ -584,11 +644,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec4_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u8;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u8vec4_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u8;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U8VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 13481, 764);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -603,17 +666,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_MESH: SubgroupMesh
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 20186, 1200),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 20186, 1200),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint8_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u8;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint8_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u8;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 14245, 753);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_TASK: [ProgramBinary; 2] = [
@@ -648,11 +715,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGR
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint8_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u8;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint8_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u8;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u8:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT8_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 14998, 731);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -667,17 +737,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 22514, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 22514, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_int16_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i16;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_int16_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i16;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 15729, 720);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_TASK: [ProgramBinary; 2] = [
@@ -712,11 +786,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_int16_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i16;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_int16_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i16;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 16449, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -731,17 +808,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 24722, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 24722, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec2_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i16;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec2_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i16;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 17192, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_TASK: [ProgramBinary; 2] = [
@@ -776,11 +857,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec2_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i16;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec2_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i16;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 17924, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -795,17 +879,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 26930, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 26930, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec3_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i16;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec3_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i16;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 18667, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_TASK: [ProgramBinary; 2] = [
@@ -840,11 +928,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec3_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i16;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec3_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i16;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 19399, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -859,17 +950,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 29138, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 29138, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec4_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i16;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec4_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i16;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 20142, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_TASK: [ProgramBinary; 2] = [
@@ -904,11 +999,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec4_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i16;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i16vec4_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i16;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I16VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 20874, 757);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -923,17 +1021,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_MESH: SubgroupMesh
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 31346, 1201),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 31346, 1201),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int16_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int16_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 21631, 746);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_TASK: [ProgramBinary; 2] = [
@@ -968,11 +1070,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGR
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int16_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int16_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 22377, 731);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -987,17 +1092,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 33676, 1142),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 33676, 1142),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_uint16_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u16;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_uint16_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u16;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 23108, 720);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_TASK: [ProgramBinary; 2] = [
@@ -1032,11 +1141,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_uint16_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u16;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_uint16_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u16;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 23828, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1051,17 +1163,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 35888, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 35888, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec2_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u16;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec2_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u16;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 24571, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_TASK: [ProgramBinary; 2] = [
@@ -1096,11 +1212,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec2_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u16;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec2_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u16;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 25303, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1115,17 +1234,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 38096, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 38096, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec3_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u16;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec3_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u16;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 26046, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_TASK: [ProgramBinary; 2] = [
@@ -1160,11 +1283,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec3_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u16;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec3_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u16;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 26778, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1179,17 +1305,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 40304, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 40304, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec4_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u16;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec4_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u16;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 27521, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_TASK: [ProgramBinary; 2] = [
@@ -1224,11 +1354,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec4_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u16;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u16vec4_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u16;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U16VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 28253, 757);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1243,17 +1376,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_MESH: SubgroupMes
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 42512, 1203),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 42512, 1203),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint16_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint16_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 29010, 746);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_TASK: [ProgramBinary; 2] = [
@@ -1288,11 +1425,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBG
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint16_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint16_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 29756, 698);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1307,11 +1447,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_MESH: SubgroupMeshCase = Su
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 44846, 1068),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 44846, 1068),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_int_requiredsubgroupsize_mesh",
@@ -1371,11 +1512,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC2_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 46910, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 46910, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_ivec2_requiredsubgroupsize_mesh",
@@ -1435,11 +1577,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC3_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 48982, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 48982, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_ivec3_requiredsubgroupsize_mesh",
@@ -1499,11 +1642,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC4_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 51054, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 51054, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_IVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_ivec4_requiredsubgroupsize_mesh",
@@ -1563,17 +1707,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 53126, 1129),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 53126, 1129),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i32;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i32;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 36092, 713);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_TASK: [ProgramBinary; 2] = [
@@ -1608,11 +1756,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i32;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i32;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 36805, 690);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1627,11 +1778,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 55312, 1070),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 55312, 1070),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_uint_requiredsubgroupsize_mesh",
@@ -1691,11 +1843,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC2_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 57380, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 57380, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_uvec2_requiredsubgroupsize_mesh",
@@ -1755,11 +1908,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC3_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 59452, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 59452, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_uvec3_requiredsubgroupsize_mesh",
@@ -1819,11 +1973,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC4_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 61524, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 61524, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_uvec4_requiredsubgroupsize_mesh",
@@ -1883,17 +2038,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 63596, 1131),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 63596, 1131),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u32;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u32;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 43093, 713);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_TASK: [ProgramBinary; 2] = [
@@ -1928,11 +2087,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u32;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u32;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 43806, 729);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -1947,17 +2109,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 65786, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 65786, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_int64_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i64;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_int64_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i64;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 44535, 718);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_TASK: [ProgramBinary; 2] = [
@@ -1992,11 +2158,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_int64_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i64;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_int64_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i64;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_INT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 45253, 741);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2011,17 +2180,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 67994, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 67994, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec2_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i64;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec2_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i64;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 45994, 730);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_TASK: [ProgramBinary; 2] = [
@@ -2056,11 +2229,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec2_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i64;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec2_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i64;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 46724, 741);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2075,17 +2251,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 70202, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 70202, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec3_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i64;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec3_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i64;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 47465, 730);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_TASK: [ProgramBinary; 2] = [
@@ -2120,11 +2300,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec3_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i64;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec3_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i64;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 48195, 741);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2139,17 +2322,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 72410, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 72410, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec4_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i64;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec4_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i64;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 48936, 730);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_TASK: [ProgramBinary; 2] = [
@@ -2184,11 +2371,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec4_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i64;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_i64vec4_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i64;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_I64VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 49666, 755);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2203,17 +2393,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_MESH: SubgroupMesh
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 74618, 1201),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 74618, 1201),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int64_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=i64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int64_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=i64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:i64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 50421, 744);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_TASK: [ProgramBinary; 2] = [
@@ -2248,11 +2442,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGR
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int64_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=i64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_int64_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=i64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:i64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_INT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 51165, 729);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2267,17 +2464,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 76948, 1142),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 76948, 1142),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_uint64_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u64;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_uint64_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u64;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 51894, 718);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_TASK: [ProgramBinary; 2] = [
@@ -2312,11 +2513,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_uint64_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u64;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_uint64_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u64;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_UINT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 52612, 741);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2331,17 +2535,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 79160, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 79160, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec2_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u64;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec2_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u64;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 53353, 730);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_TASK: [ProgramBinary; 2] = [
@@ -2376,11 +2584,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec2_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u64;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec2_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u64;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 54083, 741);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2395,17 +2606,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 81368, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 81368, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec3_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u64;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec3_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u64;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 54824, 730);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_TASK: [ProgramBinary; 2] = [
@@ -2440,11 +2655,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec3_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u64;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec3_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u64;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 55554, 741);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2459,17 +2677,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 83576, 1140),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 83576, 1140),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec4_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u64;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec4_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u64;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 56295, 730);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_TASK: [ProgramBinary; 2] = [
@@ -2504,11 +2726,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec4_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u64;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_u64vec4_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u64;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_U64VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 57025, 755);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2523,17 +2748,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_MESH: SubgroupMes
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 85784, 1203),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 85784, 1203),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint64_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=u64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint64_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=u64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:u64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 57780, 744);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_TASK: [ProgramBinary; 2] = [
@@ -2568,11 +2797,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBG
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint64_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=u64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_uint64_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=u64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:u64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_UINT64_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 58524, 731);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2587,17 +2819,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 88118, 1146),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 88118, 1146),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_float16_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=f16;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_float16_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=f16;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 59255, 720);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_TASK: [ProgramBinary; 2] = [
@@ -2632,11 +2868,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_float16_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=f16;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_float16_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=f16;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 59975, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2651,17 +2890,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 90338, 1142),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 90338, 1142),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec2_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=f16;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec2_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=f16;comps=2;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 60718, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_TASK: [ProgramBinary; 2] = [
@@ -2696,11 +2939,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec2_requiredsubgroupsize_task",
-    spec: "feature=quad;type=f16;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:2:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec2_requiredsubgroupsize_task",
+        spec: "feature=quad;type=f16;comps=2;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:2:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC2_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 61450, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2715,17 +2961,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 92550, 1142),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 92550, 1142),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec3_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=f16;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec3_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=f16;comps=3;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 62193, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_TASK: [ProgramBinary; 2] = [
@@ -2760,11 +3010,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec3_requiredsubgroupsize_task",
-    spec: "feature=quad;type=f16;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:3:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec3_requiredsubgroupsize_task",
+        spec: "feature=quad;type=f16;comps=3;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:3:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC3_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 62925, 743);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2779,17 +3032,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_MESH: SubgroupMeshCase 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 94762, 1142),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 94762, 1142),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec4_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=f16;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec4_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=f16;comps=4;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 63668, 732);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_TASK: [ProgramBinary; 2] = [
@@ -2824,11 +3081,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSI
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec4_requiredsubgroupsize_task",
-    spec: "feature=quad;type=f16;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:4:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_f16vec4_requiredsubgroupsize_task",
+        spec: "feature=quad;type=f16;comps=4;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:4:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_F16VEC4_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 64400, 757);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2843,17 +3103,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_MESH: SubgroupMe
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 96974, 1207),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 96974, 1207),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_float16_t_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=f16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_float16_t_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=f16;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 65157, 746);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_TASK: [ProgramBinary; 2] = [
@@ -2888,11 +3152,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUB
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_float16_t_requiredsubgroupsize_task",
-    spec: "feature=quad;type=f16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_float16_t_requiredsubgroupsize_task",
+        spec: "feature=quad;type=f16;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f16:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT16_T_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 65903, 701);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -2907,11 +3174,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 99316, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 99316, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_FLOAT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_float_requiredsubgroupsize_mesh",
@@ -2971,11 +3239,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC2_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 101388, 1070),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 101388, 1070),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_vec2_requiredsubgroupsize_mesh",
@@ -3035,11 +3304,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC3_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 103456, 1070),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 103456, 1070),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_vec3_requiredsubgroupsize_mesh",
@@ -3099,11 +3369,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC4_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 105524, 1070),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 105524, 1070),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_vec4_requiredsubgroupsize_mesh",
@@ -3163,17 +3434,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_MESH: SubgroupMeshCa
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 107592, 1133),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 107592, 1133),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_float_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=f32;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_float_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=f32;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 72266, 716);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_TASK: [ProgramBinary; 2] = [
@@ -3208,11 +3483,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROU
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_float_requiredsubgroupsize_task",
-    spec: "feature=quad;type=f32;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_float_requiredsubgroupsize_task",
+        spec: "feature=quad;type=f32;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_FLOAT_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 72982, 703);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -3227,17 +3505,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_MESH: SubgroupMeshCase =
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 109786, 1074),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 109786, 1074),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_double_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=f64;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_double_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=f64;comps=1;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 73685, 692);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_TASK: [ProgramBinary; 2] = [
@@ -3272,11 +3554,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZ
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_double_requiredsubgroupsize_task",
-    spec: "feature=quad;type=f64;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f64:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_double_requiredsubgroupsize_task",
+        spec: "feature=quad;type=f64;comps=1;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f64:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DOUBLE_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 74377, 715);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -3291,11 +3576,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 111862, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 111862, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_dvec2_requiredsubgroupsize_mesh",
@@ -3355,11 +3641,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC3_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 113934, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 113934, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_dvec3_requiredsubgroupsize_mesh",
@@ -3419,11 +3706,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC4_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 116006, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 116006, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_DVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_dvec4_requiredsubgroupsize_mesh",
@@ -3483,17 +3771,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_MESH: SubgroupMeshC
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 118078, 1135),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 118078, 1135),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_double_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=f64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_double_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=f64;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:f64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 79363, 718);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_TASK: [ProgramBinary; 2] = [
@@ -3528,11 +3820,14 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGRO
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_double_requiredsubgroupsize_task",
-    spec: "feature=quad;type=f64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f64:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_double_requiredsubgroupsize_task",
+        spec: "feature=quad;type=f64;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:f64:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_DOUBLE_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 80081, 704);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -3547,11 +3842,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_MESH: SubgroupMeshCase = S
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 120276, 1070),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 120276, 1070),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_bool_requiredsubgroupsize_mesh",
@@ -3611,11 +3907,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC2_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC2_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC2_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 122344, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC2_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC2_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 122344, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC2_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_bvec2_requiredsubgroupsize_mesh",
@@ -3675,11 +3972,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC3_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC3_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC3_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 124416, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC3_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC3_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 124416, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC3_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_bvec3_requiredsubgroupsize_mesh",
@@ -3739,11 +4037,12 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC4_MESH: SubgroupMeshCase = 
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC4_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC4_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 126488, 1072),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC4_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC4_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 126488, 1072),
+    }];
 
 pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_BVEC4_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
     name: "subgroups/quad/mesh/subgroupquadswapvertical_bvec4_requiredsubgroupsize_mesh",
@@ -3803,17 +4102,21 @@ pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_MESH: SubgroupMeshCas
     programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_MESH),
 };
 
-static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 128560, 1131),
-}];
+static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 128560, 1131),
+    }];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_bool_requiredsubgroupsize_mesh",
-    spec: "feature=quad;type=b32;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:b32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_bool_requiredsubgroupsize_mesh",
+        spec: "feature=quad;type=b32;comps=8;rss=1;check=0x1;req=;stage=mesh;inputs=nonzero:std430:b32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 86530, 734);
 static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_TASK: [ProgramBinary; 2] = [
@@ -3848,8 +4151,11 @@ static PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUP
     },
 ];
 
-pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_bool_requiredsubgroupsize_task",
-    spec: "feature=quad;type=b32;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:b32:8:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/quad/mesh/subgroupquadswapvertical_vec8_bool_requiredsubgroupsize_task",
+        spec: "feature=quad;type=b32;comps=8;rss=1;check=0x1;req=;stage=task;inputs=nonzero:std430:b32:8:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_MESH_SUBGROUPQUADSWAPVERTICAL_VEC8_BOOL_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };

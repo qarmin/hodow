@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("float16_logical_opfunordgreaterthanequal.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("float16_logical_opfunordgreaterthanequal.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("float16_logical_opfunordgreaterthanequal.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_FLOAT16_LOGICAL_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 801);
 static SPV_GFX_FLOAT16_LOGICAL_OPFUNORDGREATERTHANEQUAL_SCALAR_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 801, 408);
@@ -63,7 +67,8 @@ pub static GFX_FLOAT16_LOGICAL_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSC: GraphicsFr
 };
 
 static SPV_GFX_FLOAT16_LOGICAL_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 3304, 599);
-static SPV_GFX_FLOAT16_LOGICAL_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 3903, 1047);
+static SPV_GFX_FLOAT16_LOGICAL_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3903, 1047);
 static PROGRAMS_GFX_FLOAT16_LOGICAL_OPFUNORDGREATERTHANEQUAL_SCALAR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",

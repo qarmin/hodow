@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::conditional_rendering::transform_feedback_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("conditional_rendering_transform_feedback.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("conditional_rendering_transform_feedback.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("conditional_rendering_transform_feedback.glsl")
+} else {
+    ""
+};
 
 static SPV_CONDITIONAL_TRANSFORM_FEEDBACK_VERTEXFETCH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 161);
 static SPV_CONDITIONAL_TRANSFORM_FEEDBACK_VERTEXFETCH_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 161, 398);

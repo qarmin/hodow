@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("indexing_input_struct_opptraccesschain.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("indexing_input_struct_opptraccesschain.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("indexing_input_struct_opptraccesschain.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 417);
 static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16: [ProgramBinary; 1] = [ProgramBinary {
@@ -32,11 +36,12 @@ pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16: SpvAsmCase = SpvAs
     programs: BinaryCollection::new(&PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16),
 };
 
-static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 0, 6148),
-}];
+static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 0, 6148),
+    }];
 
 pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U16_64BIT_INDEXING: SpvAsmCase = SpvAsmCase {
     name: "indexing/input/struct/opptraccesschain_u16_64bit_indexing",
@@ -77,11 +82,12 @@ pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16: SpvAsmCase = SpvAs
     programs: BinaryCollection::new(&PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16),
 };
 
-static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 6148, 6148),
-}];
+static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 6148, 6148),
+    }];
 
 pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S16_64BIT_INDEXING: SpvAsmCase = SpvAsmCase {
     name: "indexing/input/struct/opptraccesschain_s16_64bit_indexing",
@@ -122,11 +128,12 @@ pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32: SpvAsmCase = SpvAs
     programs: BinaryCollection::new(&PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32),
 };
 
-static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 12296, 6038),
-}];
+static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 12296, 6038),
+    }];
 
 pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U32_64BIT_INDEXING: SpvAsmCase = SpvAsmCase {
     name: "indexing/input/struct/opptraccesschain_u32_64bit_indexing",
@@ -167,11 +174,12 @@ pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32: SpvAsmCase = SpvAs
     programs: BinaryCollection::new(&PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32),
 };
 
-static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 18334, 6038),
-}];
+static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 18334, 6038),
+    }];
 
 pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S32_64BIT_INDEXING: SpvAsmCase = SpvAsmCase {
     name: "indexing/input/struct/opptraccesschain_s32_64bit_indexing",
@@ -212,11 +220,12 @@ pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64: SpvAsmCase = SpvAs
     programs: BinaryCollection::new(&PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64),
 };
 
-static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 24372, 6148),
-}];
+static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 24372, 6148),
+    }];
 
 pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_U64_64BIT_INDEXING: SpvAsmCase = SpvAsmCase {
     name: "indexing/input/struct/opptraccesschain_u64_64bit_indexing",
@@ -257,11 +266,12 @@ pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64: SpvAsmCase = SpvAs
     programs: BinaryCollection::new(&PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64),
 };
 
-static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 30520, 6148),
-}];
+static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 30520, 6148),
+    }];
 
 pub static SPVASM_INDEXING_INPUT_STRUCT_OPPTRACCESSCHAIN_S64_64BIT_INDEXING: SpvAsmCase = SpvAsmCase {
     name: "indexing/input/struct/opptraccesschain_s64_64bit_indexing",

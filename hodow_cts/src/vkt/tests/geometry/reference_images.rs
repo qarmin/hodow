@@ -17,7 +17,9 @@ pub fn reference_png(name: &str) -> Option<&'static [u8]> {
         "line_strip_emit_1_end_2" => Some(include_bytes!("../../../../data/geometry/line_strip_emit_1_end_2.png")),
         "line_strip_emit_2_end_1" => Some(include_bytes!("../../../../data/geometry/line_strip_emit_2_end_1.png")),
         "line_strip_emit_2_end_2" => Some(include_bytes!("../../../../data/geometry/line_strip_emit_2_end_2.png")),
-        "line_strip_emit_2_end_2_emit_2_end_0" => Some(include_bytes!("../../../../data/geometry/line_strip_emit_2_end_2_emit_2_end_0.png")),
+        "line_strip_emit_2_end_2_emit_2_end_0" => Some(include_bytes!(
+            "../../../../data/geometry/line_strip_emit_2_end_2_emit_2_end_0.png"
+        )),
         "lines" => Some(include_bytes!("../../../../data/geometry/lines.png")),
         "lines_adjacency" => Some(include_bytes!("../../../../data/geometry/lines_adjacency.png")),
         "lines_to_points" => Some(include_bytes!("../../../../data/geometry/lines_to_points.png")),
@@ -30,11 +32,17 @@ pub fn reference_png(name: &str) -> Option<&'static [u8]> {
         "output_128_and_0" => Some(include_bytes!("../../../../data/geometry/output_128_and_0.png")),
         "output_max" => Some(include_bytes!("../../../../data/geometry/output_max.png")),
         "output_vary_by_attribute" => Some(include_bytes!("../../../../data/geometry/output_vary_by_attribute.png")),
-        "output_vary_by_attribute_instancing" => Some(include_bytes!("../../../../data/geometry/output_vary_by_attribute_instancing.png")),
+        "output_vary_by_attribute_instancing" => Some(include_bytes!(
+            "../../../../data/geometry/output_vary_by_attribute_instancing.png"
+        )),
         "output_vary_by_texture" => Some(include_bytes!("../../../../data/geometry/output_vary_by_texture.png")),
-        "output_vary_by_texture_instancing" => Some(include_bytes!("../../../../data/geometry/output_vary_by_texture_instancing.png")),
+        "output_vary_by_texture_instancing" => Some(include_bytes!(
+            "../../../../data/geometry/output_vary_by_texture_instancing.png"
+        )),
         "output_vary_by_uniform" => Some(include_bytes!("../../../../data/geometry/output_vary_by_uniform.png")),
-        "output_vary_by_uniform_instancing" => Some(include_bytes!("../../../../data/geometry/output_vary_by_uniform_instancing.png")),
+        "output_vary_by_uniform_instancing" => Some(include_bytes!(
+            "../../../../data/geometry/output_vary_by_uniform_instancing.png"
+        )),
         "point_size" => Some(include_bytes!("../../../../data/geometry/point_size.png")),
         "points" => Some(include_bytes!("../../../../data/geometry/points.png")),
         "points_emit_0_end_0" => Some(include_bytes!("../../../../data/geometry/points_emit_0_end_0.png")),
@@ -47,19 +55,41 @@ pub fn reference_png(name: &str) -> Option<&'static [u8]> {
         "position" => Some(include_bytes!("../../../../data/geometry/position.png")),
         "primitive_id" => Some(include_bytes!("../../../../data/geometry/primitive_id.png")),
         "primitive_id_in" => Some(include_bytes!("../../../../data/geometry/primitive_id_in.png")),
-        "primitive_id_in_restarted" => Some(include_bytes!("../../../../data/geometry/primitive_id_in_restarted.png")),
+        "primitive_id_in_restarted" => Some(include_bytes!(
+            "../../../../data/geometry/primitive_id_in_restarted.png"
+        )),
         "triangle_fan" => Some(include_bytes!("../../../../data/geometry/triangle_fan.png")),
         "triangle_strip" => Some(include_bytes!("../../../../data/geometry/triangle_strip.png")),
-        "triangle_strip_emit_0_end_0" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_0_end_0.png")),
-        "triangle_strip_emit_0_end_1" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_0_end_1.png")),
-        "triangle_strip_emit_0_end_2" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_0_end_2.png")),
-        "triangle_strip_emit_1_end_1" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_1_end_1.png")),
-        "triangle_strip_emit_1_end_2" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_1_end_2.png")),
-        "triangle_strip_emit_2_end_1" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_2_end_1.png")),
-        "triangle_strip_emit_2_end_2" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_2_end_2.png")),
-        "triangle_strip_emit_3_end_1" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_3_end_1.png")),
-        "triangle_strip_emit_3_end_2" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_3_end_2.png")),
-        "triangle_strip_emit_3_end_2_emit_3_end_0" => Some(include_bytes!("../../../../data/geometry/triangle_strip_emit_3_end_2_emit_3_end_0.png")),
+        "triangle_strip_emit_0_end_0" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_0_end_0.png"
+        )),
+        "triangle_strip_emit_0_end_1" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_0_end_1.png"
+        )),
+        "triangle_strip_emit_0_end_2" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_0_end_2.png"
+        )),
+        "triangle_strip_emit_1_end_1" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_1_end_1.png"
+        )),
+        "triangle_strip_emit_1_end_2" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_1_end_2.png"
+        )),
+        "triangle_strip_emit_2_end_1" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_2_end_1.png"
+        )),
+        "triangle_strip_emit_2_end_2" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_2_end_2.png"
+        )),
+        "triangle_strip_emit_3_end_1" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_3_end_1.png"
+        )),
+        "triangle_strip_emit_3_end_2" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_3_end_2.png"
+        )),
+        "triangle_strip_emit_3_end_2_emit_3_end_0" => Some(include_bytes!(
+            "../../../../data/geometry/triangle_strip_emit_3_end_2_emit_3_end_0.png"
+        )),
         "triangles" => Some(include_bytes!("../../../../data/geometry/triangles.png")),
         "triangles_adjacency" => Some(include_bytes!("../../../../data/geometry/triangles_adjacency.png")),
         "triangles_to_lines" => Some(include_bytes!("../../../../data/geometry/triangles_to_lines.png")),
@@ -77,11 +107,21 @@ pub fn reference_png(name: &str) -> Option<&'static [u8]> {
         "vertex_count_7" => Some(include_bytes!("../../../../data/geometry/vertex_count_7.png")),
         "vertex_count_8" => Some(include_bytes!("../../../../data/geometry/vertex_count_8.png")),
         "vertex_count_9" => Some(include_bytes!("../../../../data/geometry/vertex_count_9.png")),
-        "vertex_no_op_geometry_out_1" => Some(include_bytes!("../../../../data/geometry/vertex_no_op_geometry_out_1.png")),
-        "vertex_out_0_geometry_out_1" => Some(include_bytes!("../../../../data/geometry/vertex_out_0_geometry_out_1.png")),
-        "vertex_out_0_geometry_out_2" => Some(include_bytes!("../../../../data/geometry/vertex_out_0_geometry_out_2.png")),
-        "vertex_out_1_geometry_out_0" => Some(include_bytes!("../../../../data/geometry/vertex_out_1_geometry_out_0.png")),
-        "vertex_out_1_geometry_out_2" => Some(include_bytes!("../../../../data/geometry/vertex_out_1_geometry_out_2.png")),
+        "vertex_no_op_geometry_out_1" => Some(include_bytes!(
+            "../../../../data/geometry/vertex_no_op_geometry_out_1.png"
+        )),
+        "vertex_out_0_geometry_out_1" => Some(include_bytes!(
+            "../../../../data/geometry/vertex_out_0_geometry_out_1.png"
+        )),
+        "vertex_out_0_geometry_out_2" => Some(include_bytes!(
+            "../../../../data/geometry/vertex_out_0_geometry_out_2.png"
+        )),
+        "vertex_out_1_geometry_out_0" => Some(include_bytes!(
+            "../../../../data/geometry/vertex_out_1_geometry_out_0.png"
+        )),
+        "vertex_out_1_geometry_out_2" => Some(include_bytes!(
+            "../../../../data/geometry/vertex_out_1_geometry_out_2.png"
+        )),
         _ => None,
     }
 }

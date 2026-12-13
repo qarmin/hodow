@@ -534,6 +534,10 @@ pub fn unpack__m512i_to_u64_array(val: __m512i) -> [u64; 8] {
 
 /// RDRAND/RDSEED answer 0 when no entropy is ready, which the SDM says to retry; a single attempt is flaky on a busy machine.
 /// The step runs inside the caller's `#[target_feature]` function, so it is inlined there.
+#[allow(
+    clippy::inline_always,
+    reason = "must be inlined into the caller's #[target_feature] function"
+)]
 #[inline(always)]
 pub fn retry_hw_rng(tries: usize, mut step: impl FnMut() -> i32) -> i32 {
     let mut status = 0;

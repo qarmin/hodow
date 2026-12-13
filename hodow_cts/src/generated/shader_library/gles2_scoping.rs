@@ -8,7 +8,10 @@
 
 #![allow(unused_imports)]
 
-use crate::gls::shader_library::{Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension, Value, ValueBlock};
+use crate::gls::shader_library::{
+    Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension,
+    Value, ValueBlock,
+};
 use crate::glu::shader_util::DataType;
 use crate::glu::{GlslVersion, ShaderType};
 use crate::glw;
@@ -586,11 +589,24 @@ static C1: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -602,11 +618,24 @@ static C2: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -618,11 +647,24 @@ static C3: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -634,11 +676,24 @@ static C4: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -650,11 +705,24 @@ static C5: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -666,11 +734,24 @@ static C6: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -682,11 +763,24 @@ static C7: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -698,11 +792,24 @@ static C8: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -714,11 +821,24 @@ static C9: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[RequiredCapability::FullGlslEs100Support],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -730,11 +850,24 @@ static C10: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[RequiredCapability::FullGlslEs100Support],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -746,11 +879,24 @@ static C11: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -762,11 +908,24 @@ static C12: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -778,11 +937,24 @@ static C13: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[RequiredCapability::FullGlslEs100Support],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -794,11 +966,24 @@ static C14: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[RequiredCapability::FullGlslEs100Support],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -810,11 +995,24 @@ static C15: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -826,11 +1024,24 @@ static C16: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -842,11 +1053,24 @@ static C17: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -858,11 +1082,24 @@ static C18: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -874,11 +1111,24 @@ static C19: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -890,11 +1140,24 @@ static C20: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -906,11 +1169,24 @@ static C21: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -922,11 +1198,24 @@ static C22: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -938,11 +1227,24 @@ static C23: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -954,11 +1256,24 @@ static C24: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -970,11 +1285,24 @@ static C25: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S12)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S12)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -986,11 +1314,24 @@ static C26: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S12)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S12)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1002,11 +1343,24 @@ static C27: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S13)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1018,11 +1372,24 @@ static C28: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S13)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S13)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1034,11 +1401,24 @@ static C29: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S14)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S14)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1050,11 +1430,24 @@ static C30: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S14)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S14)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1066,11 +1459,24 @@ static C31: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S15)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S15)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1082,11 +1488,24 @@ static C32: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S15)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S15)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1098,11 +1517,24 @@ static C33: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S16)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S16)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1114,11 +1546,24 @@ static C34: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[1, 2, 3]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 2, 3]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 2, 3]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S16)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S16)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1159,7 +1604,10 @@ static G35_CHILDREN: [Node; 34] = [
     Node::Case(&C34),
 ];
 
-static G35: Group = Group { name: r#"valid"#, children: &G35_CHILDREN };
+static G35: Group = Group {
+    name: r#"valid"#,
+    children: &G35_CHILDREN,
+};
 
 static C36: Case = Case {
     name: r#"redeclare_global_variable_vertex"#,
@@ -1173,7 +1621,12 @@ static C36: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S17)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S17)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1189,7 +1642,12 @@ static C37: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S17)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S17)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1205,7 +1663,12 @@ static C38: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S18)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S18)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1221,7 +1684,12 @@ static C39: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S18)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S18)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1237,7 +1705,12 @@ static C40: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S19)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S19)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1253,7 +1726,12 @@ static C41: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S19)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S19)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1269,7 +1747,12 @@ static C42: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S20)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S20)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1285,7 +1768,12 @@ static C43: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S20)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S20)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1301,7 +1789,12 @@ static C44: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S21)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S21)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1317,7 +1810,12 @@ static C45: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S21)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S21)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1333,7 +1831,12 @@ static C46: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S22)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S22)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1349,7 +1852,12 @@ static C47: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S22)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S22)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1365,7 +1873,12 @@ static C48: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S23)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S23)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1381,7 +1894,12 @@ static C49: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S23)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S23)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1397,7 +1915,12 @@ static C50: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S24)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S24)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1413,7 +1936,12 @@ static C51: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S24)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S24)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1429,7 +1957,12 @@ static C52: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S25)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S25)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1445,7 +1978,12 @@ static C53: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S25)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S25)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1461,7 +1999,12 @@ static C54: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S26)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S26)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1477,7 +2020,12 @@ static C55: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S26)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S26)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1493,7 +2041,12 @@ static C56: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S27)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S27)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1509,7 +2062,12 @@ static C57: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S27)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S27)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1525,7 +2083,12 @@ static C58: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S28)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S28)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1541,7 +2104,12 @@ static C59: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S28)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S28)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1557,7 +2125,12 @@ static C60: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S29)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S29)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1573,7 +2146,12 @@ static C61: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S29)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S29)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1589,7 +2167,12 @@ static C62: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S30)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S30)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1605,7 +2188,12 @@ static C63: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S30)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S30)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1621,7 +2209,12 @@ static C64: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S31)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S31)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1637,7 +2230,12 @@ static C65: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S31)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S31)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1653,7 +2251,12 @@ static C66: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S32)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S32)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1669,7 +2272,12 @@ static C67: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S32)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S32)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1685,7 +2293,12 @@ static C68: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S33)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S33)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1701,7 +2314,12 @@ static C69: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S33)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S33)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1717,7 +2335,12 @@ static C70: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S34)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S34)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1733,7 +2356,12 @@ static C71: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S34)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S34)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1749,7 +2377,12 @@ static C72: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S35)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S35)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1765,7 +2398,12 @@ static C73: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S35)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S35)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1781,7 +2419,12 @@ static C74: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S36)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S36)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1797,7 +2440,12 @@ static C75: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S36)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S36)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1813,7 +2461,12 @@ static C76: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S37)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S37)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1829,7 +2482,12 @@ static C77: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S37)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S37)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1845,7 +2503,12 @@ static C78: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S38)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S38)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1861,7 +2524,12 @@ static C79: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S38)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S38)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1877,7 +2545,12 @@ static C80: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1893,7 +2566,12 @@ static C81: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1909,7 +2587,12 @@ static C82: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1925,7 +2608,12 @@ static C83: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1980,11 +2668,14 @@ static G84_CHILDREN: [Node; 48] = [
     Node::Case(&C83),
 ];
 
-static G84: Group = Group { name: r#"invalid"#, children: &G84_CHILDREN };
+static G84: Group = Group {
+    name: r#"invalid"#,
+    children: &G84_CHILDREN,
+};
 
-static ROOT_CHILDREN: [Node; 2] = [
-    Node::Group(&G35),
-    Node::Group(&G84),
-];
+static ROOT_CHILDREN: [Node; 2] = [Node::Group(&G35), Node::Group(&G84)];
 
-pub static ROOT: Group = Group { name: r#"gles2"#, children: &ROOT_CHILDREN };
+pub static ROOT: Group = Group {
+    name: r#"gles2"#,
+    children: &ROOT_CHILDREN,
+};

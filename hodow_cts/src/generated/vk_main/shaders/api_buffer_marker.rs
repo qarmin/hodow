@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::buffer_marker_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_buffer_marker.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_buffer_marker.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_buffer_marker.glsl")
+} else {
+    ""
+};
 
 static SPV_MEMORY_DEP_DRAW_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 202);
 static SPV_MEMORY_DEP_DRAW_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 202, 205);

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("localsize_none.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("localsize_none.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("localsize_none.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_LOCALSIZE_NONE_WGSIZE_LITERAL_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 193);
 static PROGRAMS_SPVASM_LOCALSIZE_NONE_WGSIZE_LITERAL: [ProgramBinary; 1] = [ProgramBinary {

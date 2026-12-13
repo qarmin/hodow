@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::use_after_copy_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_use_after_copy.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_use_after_copy.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_use_after_copy.glsl")
+} else {
+    ""
+};
 
 static SPV_UAC_S0C0T0M0_VERT_SPV10: &[u32] = spirv_words(SPIRV_BLOB, 0, 244);
 static SPV_UAC_S0C0T0M0_VERT_SPV15: &[u32] = spirv_words(SPIRV_BLOB, 244, 244);

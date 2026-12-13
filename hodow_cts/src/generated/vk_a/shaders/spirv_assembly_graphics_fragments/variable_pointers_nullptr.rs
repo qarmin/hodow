@@ -7,10 +7,16 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("variable_pointers_nullptr.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("variable_pointers_nullptr.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("variable_pointers_nullptr.glsl")
+} else {
+    ""
+};
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 541);
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 541, 408);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 541);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 541, 408);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -24,15 +30,21 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NU
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_VERT,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 949, 449);
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 1398, 691);
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2089, 695);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 949, 449);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 1398, 691);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2089, 695);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -56,14 +68,19 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NU
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSC,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 2784, 599);
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 3383, 787);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 2784, 599);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3383, 787);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -87,13 +104,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NU
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_TESSE,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 4170, 669);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 4170, 669);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -112,13 +133,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NU
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_GEOM,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 4839, 500);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 4839, 500);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -132,13 +157,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NU
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opvariable_initialized_null_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPVARIABLE_INITIALIZED_NULL_FRAG,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 5339, 540);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_VERT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 5339, 540);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_VERT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -152,13 +181,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PT
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_VERT: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_vert",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_VERT),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_VERT: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_vert",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_VERT,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSC_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 5879, 690);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSC_TESSC: &[u32] =
+    spirv_words(SPIRV_BLOB, 5879, 690);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSC: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -182,13 +215,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PT
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSC: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_tessc",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSC),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSC: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_tessc",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSC,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 6569, 786);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 6569, 786);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -212,13 +249,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PT
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSE: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_tesse",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSE),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSE: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_tesse",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_TESSE,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 7355, 668);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 7355, 668);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -237,13 +278,17 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PT
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_GEOM: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_geom",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_GEOM),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_GEOM: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_geom",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_GEOM,
+        ),
+    };
 
-static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_FRAG_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 8023, 499);
+static SPV_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_FRAG_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 8023, 499);
 static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_FRAG: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -257,8 +302,11 @@ static PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PT
     },
 ];
 
-pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_FRAG: GraphicsFragmentsCase = GraphicsFragmentsCase {
-    name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_frag",
-    spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
-    programs: BinaryCollection::new(&PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_FRAG),
-};
+pub static GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_FRAG: GraphicsFragmentsCase =
+    GraphicsFragmentsCase {
+        name: "variable_pointers/nullptr_graphics/opselect_null_or_valid_ptr_frag",
+        spec: "inc=ffffffffff0000ff00ff00ff0000ffff;outc=ffffffffff0000ff00ff00ff0000ffff;spv13=0;out=;ext=VK_KHR_variable_pointers;gen=vpn;varptrfull=1;mask=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFX_VARIABLE_POINTERS_NULLPTR_GRAPHICS_OPSELECT_NULL_OR_VALID_PTR_FRAG,
+        ),
+    };

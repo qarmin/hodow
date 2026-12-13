@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_quad_graphics_subgroupquadbroadcast_uint64.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_quad_graphics_subgroupquadbroadcast_uint64.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_quad_graphics_subgroupquadbroadcast_uint64.glsl")
 } else {
@@ -17,11 +19,14 @@ static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_VERT: &[u32] = spirv_
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_TESC: &[u32] = spirv_words(SPIRV_BLOB, 1117, 1220);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_TESE: &[u32] = spirv_words(SPIRV_BLOB, 2337, 1241);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_GEOMETRY_LINES: &[u32] = spirv_words(SPIRV_BLOB, 3578, 1119);
-static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 4697, 1119);
+static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_GEOMETRY_POINTS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4697, 1119);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 5816, 1253);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 7069, 1269);
-static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 8338, 1151);
-static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 9489, 1151);
+static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8338, 1151);
+static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9489, 1151);
 static SPV_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 10640, 856);
 static PROGRAMS_SG_QUAD_GRAPHICS_SUBGROUPQUADBROADCAST_UINT64_T: [ProgramBinary; 10] = [
     ProgramBinary {

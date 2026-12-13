@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_loop_copy_array_elements_based_on_arguments.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_loop_copy_array_elements_based_on_arguments.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_loop_copy_array_elements_based_on_arguments.glsl")
 } else {
@@ -14,7 +16,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 };
 
 static SPV_GFZ_COV_FUNCTION_LOOP_COPY_ARRAY_ELEMENTS_BASED_ON_ARGUMENTS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FUNCTION_LOOP_COPY_ARRAY_ELEMENTS_BASED_ON_ARGUMENTS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 1030);
+static SPV_GFZ_COV_FUNCTION_LOOP_COPY_ARRAY_ELEMENTS_BASED_ON_ARGUMENTS_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 1030);
 static PROGRAMS_GFZ_COV_FUNCTION_LOOP_COPY_ARRAY_ELEMENTS_BASED_ON_ARGUMENTS: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

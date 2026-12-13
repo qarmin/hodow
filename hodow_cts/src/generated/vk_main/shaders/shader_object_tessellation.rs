@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::shader_object::tessellation_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_object_tessellation.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_object_tessellation.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_object_tessellation.glsl")
+} else {
+    ""
+};
 
 static SPV_TESS_GLSL_ORIENTATION_CCW_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 275);
 static SPV_TESS_GLSL_ORIENTATION_CCW_TESC: &[u32] = spirv_words(SPIRV_BLOB, 275, 443);

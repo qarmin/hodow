@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spv_stable_bifurcation_Os_mutate_var_vector_shuffle.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "spv_stable_bifurcation_Os_mutate_var_vector_shuffle.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("spv_stable_bifurcation_Os_mutate_var_vector_shuffle.glsl")
 } else {

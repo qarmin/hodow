@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::inline_uniform_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_model_inline_uniform.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_model_inline_uniform.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_model_inline_uniform.glsl")
+} else {
+    ""
+};
 
 static SPV_IUB_WRITE_SIZE_4_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 216);
 static SPV_IUB_WRITE_SIZE_4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 216, 233);

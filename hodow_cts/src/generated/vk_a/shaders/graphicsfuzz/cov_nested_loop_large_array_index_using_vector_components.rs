@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_loop_large_array_index_using_vector_components.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_loop_large_array_index_using_vector_components.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_loop_large_array_index_using_vector_components.glsl")
 } else {
@@ -14,7 +16,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 };
 
 static SPV_GFZ_COV_NESTED_LOOP_LARGE_ARRAY_INDEX_USING_VECTOR_COMPONENTS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_NESTED_LOOP_LARGE_ARRAY_INDEX_USING_VECTOR_COMPONENTS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 1010);
+static SPV_GFZ_COV_NESTED_LOOP_LARGE_ARRAY_INDEX_USING_VECTOR_COMPONENTS_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 1010);
 static PROGRAMS_GFZ_COV_NESTED_LOOP_LARGE_ARRAY_INDEX_USING_VECTOR_COMPONENTS: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

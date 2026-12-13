@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::reconvergence::maximal_fragment_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("reconvergence_fragment.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("reconvergence_fragment.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("reconvergence_fragment.glsl")
+} else {
+    ""
+};
 
 static SPV_RECONVERGENCE_FRAGMENT_DEMOTE_ENTIRE_QUAD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static SPV_RECONVERGENCE_FRAGMENT_DEMOTE_ENTIRE_QUAD_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 177, 953);

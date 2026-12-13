@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::ssbo::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("ssbo_unsized_array_length.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("ssbo_unsized_array_length.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("ssbo_unsized_array_length.glsl")
+} else {
+    ""
+};
 
 static SPV_SBL_LEN32_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 219);
 static PROGRAMS_SBL_LEN32: [ProgramBinary; 1] = [ProgramBinary {

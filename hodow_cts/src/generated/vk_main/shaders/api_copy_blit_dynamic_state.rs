@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::copy_blit_dynamic_state_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_copy_blit_dynamic_state.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_copy_blit_dynamic_state.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_copy_blit_dynamic_state.glsl")
+} else {
+    ""
+};
 
 static SPV_DYNAMIC_STATE_META_OPS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static SPV_DYNAMIC_STATE_META_OPS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 177, 656);

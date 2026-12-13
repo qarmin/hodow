@@ -1,11 +1,11 @@
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 pub(super) fn test_x86_64_bswap_bswap64() -> Result<Verdict, String> {
     unsafe {
@@ -18,7 +18,6 @@ pub(super) fn test_x86_64_bswap_bswap64() -> Result<Verdict, String> {
     }
 }
 
-
 use crate::cpu::{ExtensionTest, TestFunction};
 
 #[allow(non_camel_case_types)]
@@ -30,8 +29,6 @@ impl ExtensionTest for BSWAP {
     }
 
     fn get_tests() -> &'static [(TestFunction, &'static str)] {
-        &[
-            (test_x86_64_bswap_bswap64, "test_x86_64_bswap_bswap64"),
-        ]
+        &[(test_x86_64_bswap_bswap64, "test_x86_64_bswap_bswap64")]
     }
 }

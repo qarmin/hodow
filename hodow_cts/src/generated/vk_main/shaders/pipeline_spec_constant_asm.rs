@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::spec_constant_asm_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_spec_constant_asm.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_spec_constant_asm.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_spec_constant_asm.glsl")
+} else {
+    ""
+};
 
 static SPV_UNALIGNED_SPEC_CONSTANT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 298);
 static PROGRAMS_UNALIGNED_SPEC_CONSTANT: [ProgramBinary; 1] = [ProgramBinary {

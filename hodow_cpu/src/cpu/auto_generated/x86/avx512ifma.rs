@@ -16,192 +16,750 @@ impl ExtensionTest for AVX512IFMA {
 
     fn get_tests() -> &'static [(TestFunction, &'static str)] {
         &[
-            (test_x86_avx512ifma_mm512_madd52hi_epu64, "test_x86_avx512ifma_mm512_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm512_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm512_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm512_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm512_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm512_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm512_mask_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_vs_unmasked, "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_vs_unmasked"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64, "test_x86_avx512ifma_mm512_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm512_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm512_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm512_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm512_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm512_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm512_mask_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_vs_unmasked, "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_vs_unmasked"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64, "test_x86_avx512ifma_mm256_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm256_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm256_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm256_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm256_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm256_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm256_mask_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_vs_unmasked, "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_vs_unmasked"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64, "test_x86_avx512ifma_mm256_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm256_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm256_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm256_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm256_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm256_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm256_mask_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_vs_unmasked, "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_vs_unmasked"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64, "test_x86_avx512ifma_mm_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64, "test_x86_avx512ifma_mm_mask_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm_mask_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm_mask_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_normal2, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_normal2"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_normal3, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_normal3"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_min, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_max, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_zero, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_allones, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_mixed, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_asym_min_max, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_asym_max_min, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm_maskz_madd52hi_epu64_vs_unmasked, "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_vs_unmasked"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64, "test_x86_avx512ifma_mm_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64, "test_x86_avx512ifma_mm_mask_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm_mask_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm_mask_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_normal2, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_normal2"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_normal3, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_normal3"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_min, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_min"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_max, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_max"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_zero, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_zero"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_allones, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_allones"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_mixed, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_mixed"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_asym_min_max, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_asym_min_max"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_asym_max_min, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_asym_max_min"),
-            (test_x86_avx512ifma_mm_maskz_madd52lo_epu64_vs_unmasked, "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_vs_unmasked"),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm512_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm512_mask_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_vs_unmasked,
+                "test_x86_avx512ifma_mm512_maskz_madd52hi_epu64_vs_unmasked",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm512_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_mask_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm512_mask_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_vs_unmasked,
+                "test_x86_avx512ifma_mm512_maskz_madd52lo_epu64_vs_unmasked",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm256_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm256_mask_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_vs_unmasked,
+                "test_x86_avx512ifma_mm256_maskz_madd52hi_epu64_vs_unmasked",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm256_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_mask_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm256_mask_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_vs_unmasked,
+                "test_x86_avx512ifma_mm256_maskz_madd52lo_epu64_vs_unmasked",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64,
+                "test_x86_avx512ifma_mm_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm_mask_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_normal2,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_normal3,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_min,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_max,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52hi_epu64_vs_unmasked,
+                "test_x86_avx512ifma_mm_maskz_madd52hi_epu64_vs_unmasked",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64,
+                "test_x86_avx512ifma_mm_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_mask_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm_mask_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_normal2,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_normal2",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_normal3,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_normal3",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_min,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_max,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_zero,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_zero",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_allones,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_allones",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_mixed,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_boundary_mixed",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_asym_min_max,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_asym_min_max",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_asym_max_min,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_asym_max_min",
+            ),
+            (
+                test_x86_avx512ifma_mm_maskz_madd52lo_epu64_vs_unmasked,
+                "test_x86_avx512ifma_mm_maskz_madd52lo_epu64_vs_unmasked",
+            ),
         ]
     }
 }

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::render_pass_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_render_pass_input.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_render_pass_input.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_render_pass_input.glsl")
+} else {
+    ""
+};
 
 static SPV_RENDER_PASS_INPUT_FLOAT1_0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 164);
 static SPV_RENDER_PASS_INPUT_FLOAT1_0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 164, 403);

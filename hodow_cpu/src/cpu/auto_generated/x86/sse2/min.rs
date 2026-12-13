@@ -4,17 +4,25 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8])));
-        check_array_equality(&result, &[1, 0, 2, 0, 3, 0, 4, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))"))?;
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i32_array([1, 2, 3, 4]),
+            create__m128i_from_i32_array([5, 6, 7, 8]),
+        ));
+        check_array_equality(&result, &[1, 0, 2, 0, 3, 0, 4, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_epi16(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_epi16(create_random__m128i(), create_random__m128i());
@@ -30,7 +38,10 @@ pub(super) fn test_x86_sse2_mm_min_epi16() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m128i_from_i16_array([10, 9, 12, 7, 14, 5, 16, 3])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([0, -1, 2, -3, 4, -5, 6, -7]),
+            create__m128i_from_i16_array([10, 9, 12, 7, 14, 5, 16, 3]),
+        ));
         check_array_equality(&result, &[0, -1, 2, -3, 4, -5, 6, -7]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([0, -1, 2, -3, 4, -5, 6, -7]), create__m128i_from_i16_array([10, 9, 12, 7, 14, 5, 16, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -47,7 +58,10 @@ pub(super) fn test_x86_sse2_mm_min_epi16_normal2() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m128i_from_i16_array([110, 210, 310, 410, 510, 610, 710, 810])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([100, 200, 300, 400, 500, 600, 700, 800]),
+            create__m128i_from_i16_array([110, 210, 310, 410, 510, 610, 710, 810]),
+        ));
         check_array_equality(&result, &[100, 200, 300, 400, 500, 600, 700, 800]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([100, 200, 300, 400, 500, 600, 700, 800]), create__m128i_from_i16_array([110, 210, 310, 410, 510, 610, 710, 810]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -64,7 +78,28 @@ pub(super) fn test_x86_sse2_mm_min_epi16_normal3() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+            ]),
+            create__m128i_from_i16_array([
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+            ]),
+        ));
         check_array_equality(&result, &[-32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +116,28 @@ pub(super) fn test_x86_sse2_mm_min_epi16_boundary_min() -> Result<Verdict, Strin
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+            ]),
+            create__m128i_from_i16_array([
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+            ]),
+        ));
         check_array_equality(&result, &[32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -98,7 +154,10 @@ pub(super) fn test_x86_sse2_mm_min_epi16_boundary_max() -> Result<Verdict, Strin
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m128i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0]),
+            create__m128i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0]), create__m128i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -115,7 +174,10 @@ pub(super) fn test_x86_sse2_mm_min_epi16_boundary_zero() -> Result<Verdict, Stri
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m128i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+            create__m128i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1]),
+        ));
         check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1]), create__m128i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,7 +194,10 @@ pub(super) fn test_x86_sse2_mm_min_epi16_boundary_allones() -> Result<Verdict, S
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]), create__m128i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]),
+            create__m128i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]),
+        ));
         check_array_equality(&result, &[-32768, 32767, 0, -1, -32768, 32767, 0, -1]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]), create__m128i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -149,7 +214,28 @@ pub(super) fn test_x86_sse2_mm_min_epi16_boundary_mixed() -> Result<Verdict, Str
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+            ]),
+            create__m128i_from_i16_array([
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+            ]),
+        ));
         check_array_equality(&result, &[-32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]), create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -166,7 +252,28 @@ pub(super) fn test_x86_sse2_mm_min_epi16_asym_min_max() -> Result<Verdict, Strin
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epi16_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_i16_array(_mm_min_epi16(create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN])));
+        let result = unpack__m128i_to_i16_array(_mm_min_epi16(
+            create__m128i_from_i16_array([
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+                i16::MAX,
+            ]),
+            create__m128i_from_i16_array([
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+                i16::MIN,
+            ]),
+        ));
         check_array_equality(&result, &[-32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]), create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -187,7 +294,8 @@ fn test_x86_sse2_mm_min_epi16_prop_commutative_impl() -> Result<Verdict, String>
         let b = create__m128i_from_i16_array([9i16, 10i16, 11i16, 12i16, 13i16, 14i16, 15i16, 16i16]);
         let lhs = unpack__m128i_to_i16_array(_mm_min_epi16(a, b));
         let rhs = unpack__m128i_to_i16_array(_mm_min_epi16(b, a));
-        check_array_equality(&lhs, &rhs).map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(a, b) vs _mm_min_epi16(b, a)"))?;
+        check_array_equality(&lhs, &rhs)
+            .map_err(|e| crate::cpu::with_call(e, "_mm_min_epi16(a, b) vs _mm_min_epi16(b, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -214,8 +322,16 @@ pub(super) fn test_x86_sse2_mm_min_epi16_prop_idempotent() -> Result<Verdict, St
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8])));
-        check_array_equality(&result, &[1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))"))?;
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i32_array([1, 2, 3, 4]),
+            create__m128i_from_i32_array([5, 6, 7, 8]),
+        ));
+        check_array_equality(&result, &[1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_epu8(create__m128i_from_i32_array([1, 2, 3, 4]), create__m128i_from_i32_array([5, 6, 7, 8]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_epu8(create_random__m128i(), create_random__m128i());
@@ -231,7 +347,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((0u8) as i8), ((255u8) as i8), ((2u8) as i8), ((253u8) as i8), ((4u8) as i8), ((251u8) as i8), ((6u8) as i8), ((249u8) as i8), ((0u8) as i8), ((255u8) as i8), ((2u8) as i8), ((253u8) as i8), ((4u8) as i8), ((251u8) as i8), ((6u8) as i8), ((249u8) as i8)]), create__m128i_from_i8_array([((10u8) as i8), ((9u8) as i8), ((12u8) as i8), ((7u8) as i8), ((14u8) as i8), ((5u8) as i8), ((16u8) as i8), ((3u8) as i8), ((10u8) as i8), ((9u8) as i8), ((12u8) as i8), ((7u8) as i8), ((14u8) as i8), ((5u8) as i8), ((16u8) as i8), ((3u8) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((0u8) as i8),
+                ((255u8) as i8),
+                ((2u8) as i8),
+                ((253u8) as i8),
+                ((4u8) as i8),
+                ((251u8) as i8),
+                ((6u8) as i8),
+                ((249u8) as i8),
+                ((0u8) as i8),
+                ((255u8) as i8),
+                ((2u8) as i8),
+                ((253u8) as i8),
+                ((4u8) as i8),
+                ((251u8) as i8),
+                ((6u8) as i8),
+                ((249u8) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((10u8) as i8),
+                ((9u8) as i8),
+                ((12u8) as i8),
+                ((7u8) as i8),
+                ((14u8) as i8),
+                ((5u8) as i8),
+                ((16u8) as i8),
+                ((3u8) as i8),
+                ((10u8) as i8),
+                ((9u8) as i8),
+                ((12u8) as i8),
+                ((7u8) as i8),
+                ((14u8) as i8),
+                ((5u8) as i8),
+                ((16u8) as i8),
+                ((3u8) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[0, 9, 2, 7, 4, 5, 6, 3, 0, 9, 2, 7, 4, 5, 6, 3]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((0u8) as i8), ((255u8) as i8), ((2u8) as i8), ((253u8) as i8), ((4u8) as i8), ((251u8) as i8), ((6u8) as i8), ((249u8) as i8), ((0u8) as i8), ((255u8) as i8), ((2u8) as i8), ((253u8) as i8), ((4u8) as i8), ((251u8) as i8), ((6u8) as i8), ((249u8) as i8)]), create__m128i_from_i8_array([((10u8) as i8), ((9u8) as i8), ((12u8) as i8), ((7u8) as i8), ((14u8) as i8), ((5u8) as i8), ((16u8) as i8), ((3u8) as i8), ((10u8) as i8), ((9u8) as i8), ((12u8) as i8), ((7u8) as i8), ((14u8) as i8), ((5u8) as i8), ((16u8) as i8), ((3u8) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -248,7 +401,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8_normal2() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((100u8) as i8), ((200u8) as i8), ((44u8) as i8), ((144u8) as i8), ((244u8) as i8), ((88u8) as i8), ((188u8) as i8), ((32u8) as i8), ((132u8) as i8), ((232u8) as i8), ((76u8) as i8), ((176u8) as i8), ((20u8) as i8), ((120u8) as i8), ((220u8) as i8), ((64u8) as i8)]), create__m128i_from_i8_array([((110u8) as i8), ((210u8) as i8), ((54u8) as i8), ((154u8) as i8), ((254u8) as i8), ((98u8) as i8), ((198u8) as i8), ((42u8) as i8), ((142u8) as i8), ((242u8) as i8), ((86u8) as i8), ((186u8) as i8), ((30u8) as i8), ((130u8) as i8), ((230u8) as i8), ((74u8) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((100u8) as i8),
+                ((200u8) as i8),
+                ((44u8) as i8),
+                ((144u8) as i8),
+                ((244u8) as i8),
+                ((88u8) as i8),
+                ((188u8) as i8),
+                ((32u8) as i8),
+                ((132u8) as i8),
+                ((232u8) as i8),
+                ((76u8) as i8),
+                ((176u8) as i8),
+                ((20u8) as i8),
+                ((120u8) as i8),
+                ((220u8) as i8),
+                ((64u8) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((110u8) as i8),
+                ((210u8) as i8),
+                ((54u8) as i8),
+                ((154u8) as i8),
+                ((254u8) as i8),
+                ((98u8) as i8),
+                ((198u8) as i8),
+                ((42u8) as i8),
+                ((142u8) as i8),
+                ((242u8) as i8),
+                ((86u8) as i8),
+                ((186u8) as i8),
+                ((30u8) as i8),
+                ((130u8) as i8),
+                ((230u8) as i8),
+                ((74u8) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[100, 200, 44, 144, 244, 88, 188, 32, 132, 232, 76, 176, 20, 120, 220, 64]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((100u8) as i8), ((200u8) as i8), ((44u8) as i8), ((144u8) as i8), ((244u8) as i8), ((88u8) as i8), ((188u8) as i8), ((32u8) as i8), ((132u8) as i8), ((232u8) as i8), ((76u8) as i8), ((176u8) as i8), ((20u8) as i8), ((120u8) as i8), ((220u8) as i8), ((64u8) as i8)]), create__m128i_from_i8_array([((110u8) as i8), ((210u8) as i8), ((54u8) as i8), ((154u8) as i8), ((254u8) as i8), ((98u8) as i8), ((198u8) as i8), ((42u8) as i8), ((142u8) as i8), ((242u8) as i8), ((86u8) as i8), ((186u8) as i8), ((30u8) as i8), ((130u8) as i8), ((230u8) as i8), ((74u8) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -265,7 +455,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8_normal3() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8)]), create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8)]), create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -282,7 +509,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8_boundary_min() -> Result<Verdict, String
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]), create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]), create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -299,7 +563,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8_boundary_max() -> Result<Verdict, String
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8)]), create__m128i_from_i8_array([((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+                ((0u8) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8)]), create__m128i_from_i8_array([((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8), ((0u8) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -316,7 +617,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8_boundary_zero() -> Result<Verdict, Strin
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]), create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]), create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -333,7 +671,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8_boundary_allones() -> Result<Verdict, St
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8)]), create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((u8::MIN) as i8),
+                ((u8::MAX) as i8),
+                ((0u8) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MAX) as i8),
+                ((0u8) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MAX) as i8),
+                ((0u8) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MAX) as i8),
+                ((0u8) as i8),
+                ((u8::MAX) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((u8::MIN) as i8),
+                ((u8::MAX) as i8),
+                ((0u8) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MAX) as i8),
+                ((0u8) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MAX) as i8),
+                ((0u8) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MAX) as i8),
+                ((0u8) as i8),
+                ((u8::MAX) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255, 0, 255]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8)]), create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8), ((u8::MIN) as i8), ((u8::MAX) as i8), ((0u8) as i8), ((u8::MAX) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -350,7 +725,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8_boundary_mixed() -> Result<Verdict, Stri
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8)]), create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8)]), create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -367,7 +779,44 @@ pub(super) fn test_x86_sse2_mm_min_epu8_asym_min_max() -> Result<Verdict, String
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128i_to_u8_array(_mm_min_epu8(create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]), create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8)])));
+        let result = unpack__m128i_to_u8_array(_mm_min_epu8(
+            create__m128i_from_i8_array([
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+                ((u8::MAX) as i8),
+            ]),
+            create__m128i_from_i8_array([
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+                ((u8::MIN) as i8),
+            ]),
+        ));
         check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(create__m128i_from_i8_array([((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8), ((u8::MAX) as i8)]), create__m128i_from_i8_array([((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8), ((u8::MIN) as i8)]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -384,11 +833,16 @@ pub(super) fn test_x86_sse2_mm_min_epu8_asym_max_min() -> Result<Verdict, String
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_prop_commutative_impl() -> Result<Verdict, String> {
     unsafe {
-        let a = create__m128i_from_i8_array([1i8, 2i8, 3i8, 4i8, 5i8, 6i8, 7i8, 8i8, 9i8, 10i8, 11i8, 12i8, 13i8, 14i8, 15i8, 16i8]);
-        let b = create__m128i_from_i8_array([17i8, 18i8, 19i8, 20i8, 21i8, 22i8, 23i8, 24i8, 25i8, 26i8, 27i8, 28i8, 29i8, 30i8, 31i8, 32i8]);
+        let a = create__m128i_from_i8_array([
+            1i8, 2i8, 3i8, 4i8, 5i8, 6i8, 7i8, 8i8, 9i8, 10i8, 11i8, 12i8, 13i8, 14i8, 15i8, 16i8,
+        ]);
+        let b = create__m128i_from_i8_array([
+            17i8, 18i8, 19i8, 20i8, 21i8, 22i8, 23i8, 24i8, 25i8, 26i8, 27i8, 28i8, 29i8, 30i8, 31i8, 32i8,
+        ]);
         let lhs = unpack__m128i_to_u8_array(_mm_min_epu8(a, b));
         let rhs = unpack__m128i_to_u8_array(_mm_min_epu8(b, a));
-        check_array_equality(&lhs, &rhs).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(a, b) vs _mm_min_epu8(b, a)"))?;
+        check_array_equality(&lhs, &rhs)
+            .map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(a, b) vs _mm_min_epu8(b, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -400,7 +854,9 @@ pub(super) fn test_x86_sse2_mm_min_epu8_prop_commutative() -> Result<Verdict, St
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_epu8_prop_idempotent_impl() -> Result<Verdict, String> {
     unsafe {
-        let a = create__m128i_from_i8_array([1i8, 2i8, 3i8, 4i8, 5i8, 6i8, 7i8, 8i8, 9i8, 10i8, 11i8, 12i8, 13i8, 14i8, 15i8, 16i8]);
+        let a = create__m128i_from_i8_array([
+            1i8, 2i8, 3i8, 4i8, 5i8, 6i8, 7i8, 8i8, 9i8, 10i8, 11i8, 12i8, 13i8, 14i8, 15i8, 16i8,
+        ]);
         let lhs = unpack__m128i_to_u8_array(_mm_min_epu8(a, a));
         let rhs = unpack__m128i_to_u8_array(a);
         check_array_equality(&lhs, &rhs).map_err(|e| crate::cpu::with_call(e, "_mm_min_epu8(a, a) vs a"))?;
@@ -415,8 +871,16 @@ pub(super) fn test_x86_sse2_mm_min_epu8_prop_idempotent() -> Result<Verdict, Str
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([1.0, 2.0]), create__m128d_from([3.0, 4.0])));
-        check_float_array_equality(&result, &[1.0, 2.0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([1.0, 2.0]), create__m128d_from([3.0, 4.0]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([1.0, 2.0]),
+            create__m128d_from([3.0, 4.0]),
+        ));
+        check_float_array_equality(&result, &[1.0, 2.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([1.0, 2.0]), create__m128d_from([3.0, 4.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -432,8 +896,16 @@ pub(super) fn test_x86_sse2_mm_min_sd() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([0.0f64, -1.0f64]), create__m128d_from([10.0f64, 9.0f64])));
-        check_float_array_equality(&result, &[0.0, -1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([0.0f64, -1.0f64]), create__m128d_from([10.0f64, 9.0f64]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([0.0f64, -1.0f64]),
+            create__m128d_from([10.0f64, 9.0f64]),
+        ));
+        check_float_array_equality(&result, &[0.0, -1.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([0.0f64, -1.0f64]), create__m128d_from([10.0f64, 9.0f64]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -449,8 +921,16 @@ pub(super) fn test_x86_sse2_mm_min_sd_normal2() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([100.0f64, 200.0f64]), create__m128d_from([110.0f64, 210.0f64])));
-        check_float_array_equality(&result, &[100.0, 200.0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([100.0f64, 200.0f64]), create__m128d_from([110.0f64, 210.0f64]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([100.0f64, 200.0f64]),
+            create__m128d_from([110.0f64, 210.0f64]),
+        ));
+        check_float_array_equality(&result, &[100.0, 200.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([100.0f64, 200.0f64]), create__m128d_from([110.0f64, 210.0f64]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -466,8 +946,16 @@ pub(super) fn test_x86_sse2_mm_min_sd_normal3() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MIN, f64::MIN])));
-        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MIN, f64::MIN]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([f64::MIN, f64::MIN]),
+            create__m128d_from([f64::MIN, f64::MIN]),
+        ));
+        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MIN, f64::MIN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -483,8 +971,16 @@ pub(super) fn test_x86_sse2_mm_min_sd_boundary_min() -> Result<Verdict, String> 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MAX, f64::MAX])));
-        check_float_array_equality(&result, &[1.7976931348623157e308, 1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MAX, f64::MAX]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([f64::MAX, f64::MAX]),
+            create__m128d_from([f64::MAX, f64::MAX]),
+        ));
+        check_float_array_equality(&result, &[1.7976931348623157e308, 1.7976931348623157e308]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MAX, f64::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -500,8 +996,16 @@ pub(super) fn test_x86_sse2_mm_min_sd_boundary_max() -> Result<Verdict, String> 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([0.0, 0.0]), create__m128d_from([0.0, 0.0])));
-        check_float_array_equality(&result, &[0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([0.0, 0.0]), create__m128d_from([0.0, 0.0]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([0.0, 0.0]),
+            create__m128d_from([0.0, 0.0]),
+        ));
+        check_float_array_equality(&result, &[0.0, 0.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([0.0, 0.0]), create__m128d_from([0.0, 0.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -517,8 +1021,16 @@ pub(super) fn test_x86_sse2_mm_min_sd_boundary_zero() -> Result<Verdict, String>
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([f64::NAN, f64::NAN]), create__m128d_from([f64::NAN, f64::NAN])));
-        check_float_array_equality(&result, &[f64::NAN, f64::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([f64::NAN, f64::NAN]), create__m128d_from([f64::NAN, f64::NAN]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([f64::NAN, f64::NAN]),
+            create__m128d_from([f64::NAN, f64::NAN]),
+        ));
+        check_float_array_equality(&result, &[f64::NAN, f64::NAN]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([f64::NAN, f64::NAN]), create__m128d_from([f64::NAN, f64::NAN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -534,7 +1046,10 @@ pub(super) fn test_x86_sse2_mm_min_sd_boundary_allones() -> Result<Verdict, Stri
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]), create__m128d_from([f64::INFINITY, f64::NEG_INFINITY])));
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]),
+            create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]),
+        ));
         check_float_array_equality(&result, &[f64::INFINITY, -f64::INFINITY]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]), create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -551,8 +1066,16 @@ pub(super) fn test_x86_sse2_mm_min_sd_boundary_mixed() -> Result<Verdict, String
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MAX, f64::MAX])));
-        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MAX, f64::MAX]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([f64::MIN, f64::MIN]),
+            create__m128d_from([f64::MAX, f64::MAX]),
+        ));
+        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MAX, f64::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -568,8 +1091,16 @@ pub(super) fn test_x86_sse2_mm_min_sd_asym_min_max() -> Result<Verdict, String> 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_sd_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_sd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MIN, f64::MIN])));
-        check_float_array_equality(&result, &[-1.7976931348623157e308, 1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_min_sd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MIN, f64::MIN]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_sd(
+            create__m128d_from([f64::MAX, f64::MAX]),
+            create__m128d_from([f64::MIN, f64::MIN]),
+        ));
+        check_float_array_equality(&result, &[-1.7976931348623157e308, 1.7976931348623157e308]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_sd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MIN, f64::MIN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_sd(create_random__m128d(), create_random__m128d());
@@ -585,8 +1116,16 @@ pub(super) fn test_x86_sse2_mm_min_sd_asym_max_min() -> Result<Verdict, String> 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([1.0, 2.0]), create__m128d_from([3.0, 4.0])));
-        check_float_array_equality(&result, &[1.0, 2.0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([1.0, 2.0]), create__m128d_from([3.0, 4.0]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([1.0, 2.0]),
+            create__m128d_from([3.0, 4.0]),
+        ));
+        check_float_array_equality(&result, &[1.0, 2.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([1.0, 2.0]), create__m128d_from([3.0, 4.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -602,8 +1141,16 @@ pub(super) fn test_x86_sse2_mm_min_pd() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([0.0f64, -1.0f64]), create__m128d_from([10.0f64, 9.0f64])));
-        check_float_array_equality(&result, &[0.0, -1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([0.0f64, -1.0f64]), create__m128d_from([10.0f64, 9.0f64]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([0.0f64, -1.0f64]),
+            create__m128d_from([10.0f64, 9.0f64]),
+        ));
+        check_float_array_equality(&result, &[0.0, -1.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([0.0f64, -1.0f64]), create__m128d_from([10.0f64, 9.0f64]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -619,8 +1166,16 @@ pub(super) fn test_x86_sse2_mm_min_pd_normal2() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([100.0f64, 200.0f64]), create__m128d_from([110.0f64, 210.0f64])));
-        check_float_array_equality(&result, &[100.0, 200.0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([100.0f64, 200.0f64]), create__m128d_from([110.0f64, 210.0f64]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([100.0f64, 200.0f64]),
+            create__m128d_from([110.0f64, 210.0f64]),
+        ));
+        check_float_array_equality(&result, &[100.0, 200.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([100.0f64, 200.0f64]), create__m128d_from([110.0f64, 210.0f64]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -636,8 +1191,16 @@ pub(super) fn test_x86_sse2_mm_min_pd_normal3() -> Result<Verdict, String> {
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MIN, f64::MIN])));
-        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MIN, f64::MIN]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([f64::MIN, f64::MIN]),
+            create__m128d_from([f64::MIN, f64::MIN]),
+        ));
+        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MIN, f64::MIN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -653,8 +1216,16 @@ pub(super) fn test_x86_sse2_mm_min_pd_boundary_min() -> Result<Verdict, String> 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MAX, f64::MAX])));
-        check_float_array_equality(&result, &[1.7976931348623157e308, 1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MAX, f64::MAX]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([f64::MAX, f64::MAX]),
+            create__m128d_from([f64::MAX, f64::MAX]),
+        ));
+        check_float_array_equality(&result, &[1.7976931348623157e308, 1.7976931348623157e308]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MAX, f64::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -670,8 +1241,16 @@ pub(super) fn test_x86_sse2_mm_min_pd_boundary_max() -> Result<Verdict, String> 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([0.0, 0.0]), create__m128d_from([0.0, 0.0])));
-        check_float_array_equality(&result, &[0.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([0.0, 0.0]), create__m128d_from([0.0, 0.0]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([0.0, 0.0]),
+            create__m128d_from([0.0, 0.0]),
+        ));
+        check_float_array_equality(&result, &[0.0, 0.0]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([0.0, 0.0]), create__m128d_from([0.0, 0.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -687,8 +1266,16 @@ pub(super) fn test_x86_sse2_mm_min_pd_boundary_zero() -> Result<Verdict, String>
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([f64::NAN, f64::NAN]), create__m128d_from([f64::NAN, f64::NAN])));
-        check_float_array_equality(&result, &[f64::NAN, f64::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([f64::NAN, f64::NAN]), create__m128d_from([f64::NAN, f64::NAN]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([f64::NAN, f64::NAN]),
+            create__m128d_from([f64::NAN, f64::NAN]),
+        ));
+        check_float_array_equality(&result, &[f64::NAN, f64::NAN]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([f64::NAN, f64::NAN]), create__m128d_from([f64::NAN, f64::NAN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -704,7 +1291,10 @@ pub(super) fn test_x86_sse2_mm_min_pd_boundary_allones() -> Result<Verdict, Stri
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]), create__m128d_from([f64::INFINITY, f64::NEG_INFINITY])));
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]),
+            create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]),
+        ));
         check_float_array_equality(&result, &[f64::INFINITY, -f64::INFINITY]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]), create__m128d_from([f64::INFINITY, f64::NEG_INFINITY]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -721,8 +1311,16 @@ pub(super) fn test_x86_sse2_mm_min_pd_boundary_mixed() -> Result<Verdict, String
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_asym_min_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MAX, f64::MAX])));
-        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MAX, f64::MAX]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([f64::MIN, f64::MIN]),
+            create__m128d_from([f64::MAX, f64::MAX]),
+        ));
+        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([f64::MIN, f64::MIN]), create__m128d_from([f64::MAX, f64::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -738,8 +1336,16 @@ pub(super) fn test_x86_sse2_mm_min_pd_asym_min_max() -> Result<Verdict, String> 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_min_pd_asym_max_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m128d_to_f64_array(_mm_min_pd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MIN, f64::MIN])));
-        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MIN, f64::MIN]))"))?;
+        let result = unpack__m128d_to_f64_array(_mm_min_pd(
+            create__m128d_from([f64::MAX, f64::MAX]),
+            create__m128d_from([f64::MIN, f64::MIN]),
+        ));
+        check_float_array_equality(&result, &[-1.7976931348623157e308, -1.7976931348623157e308]).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm_min_pd(create__m128d_from([f64::MAX, f64::MAX]), create__m128d_from([f64::MIN, f64::MIN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm_min_pd(create_random__m128d(), create_random__m128d());
@@ -759,7 +1365,8 @@ fn test_x86_sse2_mm_min_pd_prop_commutative_impl() -> Result<Verdict, String> {
         let b = create__m128d_from([3.0f64, 4.0f64]);
         let lhs = unpack__m128d_to_f64_array(_mm_min_pd(a, b));
         let rhs = unpack__m128d_to_f64_array(_mm_min_pd(b, a));
-        check_float_array_equality(&lhs, &rhs).map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(a, b) vs _mm_min_pd(b, a)"))?;
+        check_float_array_equality(&lhs, &rhs)
+            .map_err(|e| crate::cpu::with_call(e, "_mm_min_pd(a, b) vs _mm_min_pd(b, a)"))?;
         Ok(Verdict::Checked)
     }
 }

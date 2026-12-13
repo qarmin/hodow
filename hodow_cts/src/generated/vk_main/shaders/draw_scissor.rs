@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::scissor_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_scissor.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_scissor.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_scissor.glsl")
+} else {
+    ""
+};
 
 static SPV_SCISSOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 199);
 static SPV_SCISSOR_GEOM_2: &[u32] = spirv_words(SPIRV_BLOB, 199, 417);

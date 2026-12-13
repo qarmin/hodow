@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::no_position_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_no_position.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_no_position.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_no_position.glsl")
+} else {
+    ""
+};
 
 static SPV_NO_POSITION_E0_B1_S1_W0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 66);
 static SPV_NO_POSITION_E0_B1_S1_W0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 66, 88);

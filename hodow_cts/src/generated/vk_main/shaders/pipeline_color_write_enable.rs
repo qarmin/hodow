@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::color_write_enable_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_color_write_enable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_color_write_enable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_color_write_enable.glsl")
+} else {
+    ""
+};
 
 static SPV_COLOR_WRITE_ENABLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 376);
 static SPV_COLOR_WRITE_ENABLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 376, 265);
@@ -89,4 +93,9 @@ pub static COLOR_WRITE_ENABLE_MAXA_5: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_COLOR_WRITE_ENABLE_MAXA_5),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&COLOR_WRITE_ENABLE, &COLOR_WRITE_ENABLE_MAXA_3, &COLOR_WRITE_ENABLE_MAXA_4, &COLOR_WRITE_ENABLE_MAXA_5];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [
+    &COLOR_WRITE_ENABLE,
+    &COLOR_WRITE_ENABLE_MAXA_3,
+    &COLOR_WRITE_ENABLE_MAXA_4,
+    &COLOR_WRITE_ENABLE_MAXA_5,
+];

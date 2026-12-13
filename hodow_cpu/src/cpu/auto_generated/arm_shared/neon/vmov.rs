@@ -1,14 +1,14 @@
-#[cfg(target_arch = "arm")]
-use std::arch::arm::*;
 #[cfg(target_arch = "aarch64")]
 use std::arch::aarch64::*;
+#[cfg(target_arch = "arm")]
+use std::arch::arm::*;
 
+#[allow(unused_imports)]
+use crate::cpu::Verdict;
 #[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 pub(super) fn test_arm_shared_neon_vmov_n_f32() -> Result<Verdict, String> {
     unsafe {
@@ -37,7 +37,8 @@ pub(super) fn test_arm_shared_neon_vmov_n_p16() -> Result<Verdict, String> {
 pub(super) fn test_arm_shared_neon_vmov_n_p8() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_poly8x8_t_to_u8_array(vmov_n_p8(1u8));
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "vmov_n_p8(1u8)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "vmov_n_p8(1u8)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vmov_n_p8(rand::random::<u8>());
@@ -85,7 +86,8 @@ pub(super) fn test_arm_shared_neon_vmov_n_s64() -> Result<Verdict, String> {
 pub(super) fn test_arm_shared_neon_vmov_n_s8() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_int8x8_t_to_i8_array(vmov_n_s8(1i8));
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "vmov_n_s8(1i8)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "vmov_n_s8(1i8)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vmov_n_s8(rand::random::<i8>());
@@ -133,7 +135,8 @@ pub(super) fn test_arm_shared_neon_vmov_n_u64() -> Result<Verdict, String> {
 pub(super) fn test_arm_shared_neon_vmov_n_u8() -> Result<Verdict, String> {
     unsafe {
         let result = unpack_uint8x8_t_to_u8_array(vmov_n_u8(1u8));
-        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "vmov_n_u8(1u8)"))?;
+        check_array_equality(&result, &[1, 1, 1, 1, 1, 1, 1, 1])
+            .map_err(|e| crate::cpu::with_call(e, "vmov_n_u8(1u8)"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vmov_n_u8(rand::random::<u8>());

@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_value_tracking_constant_fold_refraction_dfxd_determinant.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_value_tracking_constant_fold_refraction_dfxd_determinant.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_value_tracking_constant_fold_refraction_dfxd_determinant.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_VALUE_TRACKING_CONSTANT_FOLD_REFRACTION_DFXD_DETERMINANT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_VALUE_TRACKING_CONSTANT_FOLD_REFRACTION_DFXD_DETERMINANT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 691);
+static SPV_GFZ_COV_VALUE_TRACKING_CONSTANT_FOLD_REFRACTION_DFXD_DETERMINANT_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_VALUE_TRACKING_CONSTANT_FOLD_REFRACTION_DFXD_DETERMINANT_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 691);
 static PROGRAMS_GFZ_COV_VALUE_TRACKING_CONSTANT_FOLD_REFRACTION_DFXD_DETERMINANT: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

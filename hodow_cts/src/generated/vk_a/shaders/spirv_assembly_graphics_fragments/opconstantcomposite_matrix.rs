@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opconstantcomposite_matrix.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opconstantcomposite_matrix.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opconstantcomposite_matrix.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_OPCONSTANTCOMPOSITE_MATRIX_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 493);
 static SPV_GFX_OPCONSTANTCOMPOSITE_MATRIX_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 493, 408);

@@ -8,7 +8,13 @@
 // SPDX-License-Identifier: Apache-2.0
 // Derived from VK-GL-CTS, Copyright (c) The Khronos Group Inc. and others.
 
-#![allow(clippy::too_many_arguments, clippy::missing_safety_doc, non_snake_case, non_camel_case_types, non_upper_case_globals)]
+#![allow(
+    clippy::too_many_arguments,
+    clippy::missing_safety_doc,
+    non_snake_case,
+    non_camel_case_types,
+    non_upper_case_globals
+)]
 
 use std::collections::BTreeSet;
 use std::ffi::{c_char, c_void};
@@ -37,8 +43,17 @@ pub type GLintptr = isize;
 pub type GLsizeiptr = isize;
 pub type GLsync = *mut c_void;
 pub type GLeglImageOES = *mut c_void;
-pub type GLDEBUGPROC =
-    Option<unsafe extern "C" fn(source: GLenum, gltype: GLenum, id: GLuint, severity: GLenum, length: GLsizei, message: *const GLchar, user_param: *const c_void)>;
+pub type GLDEBUGPROC = Option<
+    unsafe extern "C" fn(
+        source: GLenum,
+        gltype: GLenum,
+        id: GLuint,
+        severity: GLenum,
+        length: GLsizei,
+        message: *const GLchar,
+        user_param: *const c_void,
+    ),
+>;
 
 // Enumerants. Every one the registry declares is here, whatever API version it
 // belongs to, because a test that queries an unsupported enum still has to name it.
@@ -1895,13 +1910,31 @@ pub type PfnGlBeginTransformFeedback = unsafe extern "C" fn(primitive_mode: GLen
 pub type PfnGlBindAttribLocation = unsafe extern "C" fn(program: GLuint, index: GLuint, name: *const GLchar);
 pub type PfnGlBindBuffer = unsafe extern "C" fn(target: GLenum, buffer: GLuint);
 pub type PfnGlBindBufferBase = unsafe extern "C" fn(target: GLenum, index: GLuint, buffer: GLuint);
-pub type PfnGlBindBufferRange = unsafe extern "C" fn(target: GLenum, index: GLuint, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
-pub type PfnGlBindBuffersBase = unsafe extern "C" fn(target: GLenum, first: GLuint, count: GLsizei, buffers: *const GLuint);
-pub type PfnGlBindBuffersRange = unsafe extern "C" fn(target: GLenum, first: GLuint, count: GLsizei, buffers: *const GLuint, offsets: *const GLintptr, sizes: *const GLsizeiptr);
+pub type PfnGlBindBufferRange =
+    unsafe extern "C" fn(target: GLenum, index: GLuint, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
+pub type PfnGlBindBuffersBase =
+    unsafe extern "C" fn(target: GLenum, first: GLuint, count: GLsizei, buffers: *const GLuint);
+pub type PfnGlBindBuffersRange = unsafe extern "C" fn(
+    target: GLenum,
+    first: GLuint,
+    count: GLsizei,
+    buffers: *const GLuint,
+    offsets: *const GLintptr,
+    sizes: *const GLsizeiptr,
+);
 pub type PfnGlBindFragDataLocation = unsafe extern "C" fn(program: GLuint, color: GLuint, name: *const GLchar);
-pub type PfnGlBindFragDataLocationIndexed = unsafe extern "C" fn(program: GLuint, color_number: GLuint, index: GLuint, name: *const GLchar);
+pub type PfnGlBindFragDataLocationIndexed =
+    unsafe extern "C" fn(program: GLuint, color_number: GLuint, index: GLuint, name: *const GLchar);
 pub type PfnGlBindFramebuffer = unsafe extern "C" fn(target: GLenum, framebuffer: GLuint);
-pub type PfnGlBindImageTexture = unsafe extern "C" fn(unit: GLuint, texture: GLuint, level: GLint, layered: GLboolean, layer: GLint, access: GLenum, format: GLenum);
+pub type PfnGlBindImageTexture = unsafe extern "C" fn(
+    unit: GLuint,
+    texture: GLuint,
+    level: GLint,
+    layered: GLboolean,
+    layer: GLint,
+    access: GLenum,
+    format: GLenum,
+);
 pub type PfnGlBindImageTextures = unsafe extern "C" fn(first: GLuint, count: GLsizei, textures: *const GLuint);
 pub type PfnGlBindMultiTextureEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, texture: GLuint);
 pub type PfnGlBindProgramPipeline = unsafe extern "C" fn(pipeline: GLuint);
@@ -1913,8 +1946,15 @@ pub type PfnGlBindTextureUnit = unsafe extern "C" fn(unit: GLuint, texture: GLui
 pub type PfnGlBindTextures = unsafe extern "C" fn(first: GLuint, count: GLsizei, textures: *const GLuint);
 pub type PfnGlBindTransformFeedback = unsafe extern "C" fn(target: GLenum, id: GLuint);
 pub type PfnGlBindVertexArray = unsafe extern "C" fn(array: GLuint);
-pub type PfnGlBindVertexBuffer = unsafe extern "C" fn(bindingindex: GLuint, buffer: GLuint, offset: GLintptr, stride: GLsizei);
-pub type PfnGlBindVertexBuffers = unsafe extern "C" fn(first: GLuint, count: GLsizei, buffers: *const GLuint, offsets: *const GLintptr, strides: *const GLsizei);
+pub type PfnGlBindVertexBuffer =
+    unsafe extern "C" fn(bindingindex: GLuint, buffer: GLuint, offset: GLintptr, stride: GLsizei);
+pub type PfnGlBindVertexBuffers = unsafe extern "C" fn(
+    first: GLuint,
+    count: GLsizei,
+    buffers: *const GLuint,
+    offsets: *const GLintptr,
+    strides: *const GLsizei,
+);
 pub type PfnGlBlendBarrier = unsafe extern "C" fn();
 pub type PfnGlBlendColor = unsafe extern "C" fn(red: GLfloat, green: GLfloat, blue: GLfloat, alpha: GLfloat);
 pub type PfnGlBlendEquation = unsafe extern "C" fn(mode: GLenum);
@@ -1922,8 +1962,10 @@ pub type PfnGlBlendEquationSeparate = unsafe extern "C" fn(mode_rgb: GLenum, mod
 pub type PfnGlBlendEquationSeparatei = unsafe extern "C" fn(buf: GLuint, mode_rgb: GLenum, mode_alpha: GLenum);
 pub type PfnGlBlendEquationi = unsafe extern "C" fn(buf: GLuint, mode: GLenum);
 pub type PfnGlBlendFunc = unsafe extern "C" fn(sfactor: GLenum, dfactor: GLenum);
-pub type PfnGlBlendFuncSeparate = unsafe extern "C" fn(sfactor_rgb: GLenum, dfactor_rgb: GLenum, sfactor_alpha: GLenum, dfactor_alpha: GLenum);
-pub type PfnGlBlendFuncSeparatei = unsafe extern "C" fn(buf: GLuint, src_rgb: GLenum, dst_rgb: GLenum, src_alpha: GLenum, dst_alpha: GLenum);
+pub type PfnGlBlendFuncSeparate =
+    unsafe extern "C" fn(sfactor_rgb: GLenum, dfactor_rgb: GLenum, sfactor_alpha: GLenum, dfactor_alpha: GLenum);
+pub type PfnGlBlendFuncSeparatei =
+    unsafe extern "C" fn(buf: GLuint, src_rgb: GLenum, dst_rgb: GLenum, src_alpha: GLenum, dst_alpha: GLenum);
 pub type PfnGlBlendFunci = unsafe extern "C" fn(buf: GLuint, src: GLenum, dst: GLenum);
 pub type PfnGlBlitFramebuffer = unsafe extern "C" fn(
     src_x_0: GLint,
@@ -1952,17 +1994,28 @@ pub type PfnGlBlitNamedFramebuffer = unsafe extern "C" fn(
     filter: GLenum,
 );
 pub type PfnGlBufferData = unsafe extern "C" fn(target: GLenum, size: GLsizeiptr, data: *const c_void, usage: GLenum);
-pub type PfnGlBufferPageCommitmentARB = unsafe extern "C" fn(target: GLenum, offset: GLintptr, size: GLsizeiptr, commit: GLboolean);
-pub type PfnGlBufferStorage = unsafe extern "C" fn(target: GLenum, size: GLsizeiptr, data: *const c_void, flags: GLbitfield);
-pub type PfnGlBufferSubData = unsafe extern "C" fn(target: GLenum, offset: GLintptr, size: GLsizeiptr, data: *const c_void);
+pub type PfnGlBufferPageCommitmentARB =
+    unsafe extern "C" fn(target: GLenum, offset: GLintptr, size: GLsizeiptr, commit: GLboolean);
+pub type PfnGlBufferStorage =
+    unsafe extern "C" fn(target: GLenum, size: GLsizeiptr, data: *const c_void, flags: GLbitfield);
+pub type PfnGlBufferSubData =
+    unsafe extern "C" fn(target: GLenum, offset: GLintptr, size: GLsizeiptr, data: *const c_void);
 pub type PfnGlCheckFramebufferStatus = unsafe extern "C" fn(target: GLenum) -> GLenum;
 pub type PfnGlCheckNamedFramebufferStatus = unsafe extern "C" fn(framebuffer: GLuint, target: GLenum) -> GLenum;
 pub type PfnGlCheckNamedFramebufferStatusEXT = unsafe extern "C" fn(framebuffer: GLuint, target: GLenum) -> GLenum;
 pub type PfnGlClampColor = unsafe extern "C" fn(target: GLenum, clamp: GLenum);
 pub type PfnGlClear = unsafe extern "C" fn(mask: GLbitfield);
-pub type PfnGlClearBufferData = unsafe extern "C" fn(target: GLenum, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void);
-pub type PfnGlClearBufferSubData =
-    unsafe extern "C" fn(target: GLenum, internalformat: GLenum, offset: GLintptr, size: GLsizeiptr, format: GLenum, type_: GLenum, data: *const c_void);
+pub type PfnGlClearBufferData =
+    unsafe extern "C" fn(target: GLenum, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void);
+pub type PfnGlClearBufferSubData = unsafe extern "C" fn(
+    target: GLenum,
+    internalformat: GLenum,
+    offset: GLintptr,
+    size: GLsizeiptr,
+    format: GLenum,
+    type_: GLenum,
+    data: *const c_void,
+);
 pub type PfnGlClearBufferfi = unsafe extern "C" fn(buffer: GLenum, drawbuffer: GLint, depth: GLfloat, stencil: GLint);
 pub type PfnGlClearBufferfv = unsafe extern "C" fn(buffer: GLenum, drawbuffer: GLint, value: *const GLfloat);
 pub type PfnGlClearBufferiv = unsafe extern "C" fn(buffer: GLenum, drawbuffer: GLint, value: *const GLint);
@@ -1970,18 +2023,39 @@ pub type PfnGlClearBufferuiv = unsafe extern "C" fn(buffer: GLenum, drawbuffer: 
 pub type PfnGlClearColor = unsafe extern "C" fn(red: GLfloat, green: GLfloat, blue: GLfloat, alpha: GLfloat);
 pub type PfnGlClearDepth = unsafe extern "C" fn(depth: GLdouble);
 pub type PfnGlClearDepthf = unsafe extern "C" fn(d: GLfloat);
-pub type PfnGlClearNamedBufferData = unsafe extern "C" fn(buffer: GLuint, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void);
-pub type PfnGlClearNamedBufferDataEXT = unsafe extern "C" fn(buffer: GLuint, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void);
-pub type PfnGlClearNamedBufferSubData =
-    unsafe extern "C" fn(buffer: GLuint, internalformat: GLenum, offset: GLintptr, size: GLsizeiptr, format: GLenum, type_: GLenum, data: *const c_void);
-pub type PfnGlClearNamedBufferSubDataEXT =
-    unsafe extern "C" fn(buffer: GLuint, internalformat: GLenum, offset: GLsizeiptr, size: GLsizeiptr, format: GLenum, type_: GLenum, data: *const c_void);
-pub type PfnGlClearNamedFramebufferfi = unsafe extern "C" fn(framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, depth: GLfloat, stencil: GLint);
-pub type PfnGlClearNamedFramebufferfv = unsafe extern "C" fn(framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLfloat);
-pub type PfnGlClearNamedFramebufferiv = unsafe extern "C" fn(framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLint);
-pub type PfnGlClearNamedFramebufferuiv = unsafe extern "C" fn(framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLuint);
+pub type PfnGlClearNamedBufferData =
+    unsafe extern "C" fn(buffer: GLuint, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void);
+pub type PfnGlClearNamedBufferDataEXT =
+    unsafe extern "C" fn(buffer: GLuint, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void);
+pub type PfnGlClearNamedBufferSubData = unsafe extern "C" fn(
+    buffer: GLuint,
+    internalformat: GLenum,
+    offset: GLintptr,
+    size: GLsizeiptr,
+    format: GLenum,
+    type_: GLenum,
+    data: *const c_void,
+);
+pub type PfnGlClearNamedBufferSubDataEXT = unsafe extern "C" fn(
+    buffer: GLuint,
+    internalformat: GLenum,
+    offset: GLsizeiptr,
+    size: GLsizeiptr,
+    format: GLenum,
+    type_: GLenum,
+    data: *const c_void,
+);
+pub type PfnGlClearNamedFramebufferfi =
+    unsafe extern "C" fn(framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, depth: GLfloat, stencil: GLint);
+pub type PfnGlClearNamedFramebufferfv =
+    unsafe extern "C" fn(framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLfloat);
+pub type PfnGlClearNamedFramebufferiv =
+    unsafe extern "C" fn(framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLint);
+pub type PfnGlClearNamedFramebufferuiv =
+    unsafe extern "C" fn(framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLuint);
 pub type PfnGlClearStencil = unsafe extern "C" fn(s: GLint);
-pub type PfnGlClearTexImage = unsafe extern "C" fn(texture: GLuint, level: GLint, format: GLenum, type_: GLenum, data: *const c_void);
+pub type PfnGlClearTexImage =
+    unsafe extern "C" fn(texture: GLuint, level: GLint, format: GLenum, type_: GLenum, data: *const c_void);
 pub type PfnGlClearTexSubImage = unsafe extern "C" fn(
     texture: GLuint,
     level: GLint,
@@ -2001,8 +2075,16 @@ pub type PfnGlClipControl = unsafe extern "C" fn(origin: GLenum, depth: GLenum);
 pub type PfnGlColorMask = unsafe extern "C" fn(red: GLboolean, green: GLboolean, blue: GLboolean, alpha: GLboolean);
 pub type PfnGlColorMaski = unsafe extern "C" fn(index: GLuint, r: GLboolean, g: GLboolean, b: GLboolean, a: GLboolean);
 pub type PfnGlCompileShader = unsafe extern "C" fn(shader: GLuint);
-pub type PfnGlCompressedMultiTexImage1DEXT =
-    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, border: GLint, image_size: GLsizei, bits: *const c_void);
+pub type PfnGlCompressedMultiTexImage1DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    width: GLsizei,
+    border: GLint,
+    image_size: GLsizei,
+    bits: *const c_void,
+);
 pub type PfnGlCompressedMultiTexImage2DEXT = unsafe extern "C" fn(
     texunit: GLenum,
     target: GLenum,
@@ -2026,8 +2108,16 @@ pub type PfnGlCompressedMultiTexImage3DEXT = unsafe extern "C" fn(
     image_size: GLsizei,
     bits: *const c_void,
 );
-pub type PfnGlCompressedMultiTexSubImage1DEXT =
-    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, image_size: GLsizei, bits: *const c_void);
+pub type PfnGlCompressedMultiTexSubImage1DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    width: GLsizei,
+    format: GLenum,
+    image_size: GLsizei,
+    bits: *const c_void,
+);
 pub type PfnGlCompressedMultiTexSubImage2DEXT = unsafe extern "C" fn(
     texunit: GLenum,
     target: GLenum,
@@ -2054,10 +2144,25 @@ pub type PfnGlCompressedMultiTexSubImage3DEXT = unsafe extern "C" fn(
     image_size: GLsizei,
     bits: *const c_void,
 );
-pub type PfnGlCompressedTexImage1D =
-    unsafe extern "C" fn(target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, border: GLint, image_size: GLsizei, data: *const c_void);
-pub type PfnGlCompressedTexImage2D =
-    unsafe extern "C" fn(target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, height: GLsizei, border: GLint, image_size: GLsizei, data: *const c_void);
+pub type PfnGlCompressedTexImage1D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    width: GLsizei,
+    border: GLint,
+    image_size: GLsizei,
+    data: *const c_void,
+);
+pub type PfnGlCompressedTexImage2D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    border: GLint,
+    image_size: GLsizei,
+    data: *const c_void,
+);
 pub type PfnGlCompressedTexImage3D = unsafe extern "C" fn(
     target: GLenum,
     level: GLint,
@@ -2080,10 +2185,26 @@ pub type PfnGlCompressedTexImage3DOES = unsafe extern "C" fn(
     image_size: GLsizei,
     data: *const c_void,
 );
-pub type PfnGlCompressedTexSubImage1D =
-    unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, image_size: GLsizei, data: *const c_void);
-pub type PfnGlCompressedTexSubImage2D =
-    unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, image_size: GLsizei, data: *const c_void);
+pub type PfnGlCompressedTexSubImage1D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    width: GLsizei,
+    format: GLenum,
+    image_size: GLsizei,
+    data: *const c_void,
+);
+pub type PfnGlCompressedTexSubImage2D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    format: GLenum,
+    image_size: GLsizei,
+    data: *const c_void,
+);
 pub type PfnGlCompressedTexSubImage3D = unsafe extern "C" fn(
     target: GLenum,
     level: GLint,
@@ -2110,8 +2231,16 @@ pub type PfnGlCompressedTexSubImage3DOES = unsafe extern "C" fn(
     image_size: GLsizei,
     data: *const c_void,
 );
-pub type PfnGlCompressedTextureImage1DEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, border: GLint, image_size: GLsizei, bits: *const c_void);
+pub type PfnGlCompressedTextureImage1DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    width: GLsizei,
+    border: GLint,
+    image_size: GLsizei,
+    bits: *const c_void,
+);
 pub type PfnGlCompressedTextureImage2DEXT = unsafe extern "C" fn(
     texture: GLuint,
     target: GLenum,
@@ -2135,12 +2264,36 @@ pub type PfnGlCompressedTextureImage3DEXT = unsafe extern "C" fn(
     image_size: GLsizei,
     bits: *const c_void,
 );
-pub type PfnGlCompressedTextureSubImage1D =
-    unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, image_size: GLsizei, data: *const c_void);
-pub type PfnGlCompressedTextureSubImage1DEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, image_size: GLsizei, bits: *const c_void);
-pub type PfnGlCompressedTextureSubImage2D =
-    unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, image_size: GLsizei, data: *const c_void);
+pub type PfnGlCompressedTextureSubImage1D = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    xoffset: GLint,
+    width: GLsizei,
+    format: GLenum,
+    image_size: GLsizei,
+    data: *const c_void,
+);
+pub type PfnGlCompressedTextureSubImage1DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    width: GLsizei,
+    format: GLenum,
+    image_size: GLsizei,
+    bits: *const c_void,
+);
+pub type PfnGlCompressedTextureSubImage2D = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    format: GLenum,
+    image_size: GLsizei,
+    data: *const c_void,
+);
 pub type PfnGlCompressedTextureSubImage2DEXT = unsafe extern "C" fn(
     texture: GLuint,
     target: GLenum,
@@ -2180,7 +2333,13 @@ pub type PfnGlCompressedTextureSubImage3DEXT = unsafe extern "C" fn(
     image_size: GLsizei,
     bits: *const c_void,
 );
-pub type PfnGlCopyBufferSubData = unsafe extern "C" fn(read_target: GLenum, write_target: GLenum, read_offset: GLintptr, write_offset: GLintptr, size: GLsizeiptr);
+pub type PfnGlCopyBufferSubData = unsafe extern "C" fn(
+    read_target: GLenum,
+    write_target: GLenum,
+    read_offset: GLintptr,
+    write_offset: GLintptr,
+    size: GLsizeiptr,
+);
 pub type PfnGlCopyImageSubData = unsafe extern "C" fn(
     src_name: GLuint,
     src_target: GLenum,
@@ -2198,37 +2357,195 @@ pub type PfnGlCopyImageSubData = unsafe extern "C" fn(
     src_height: GLsizei,
     src_depth: GLsizei,
 );
-pub type PfnGlCopyMultiTexImage1DEXT =
-    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, border: GLint);
-pub type PfnGlCopyMultiTexImage2DEXT =
-    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, height: GLsizei, border: GLint);
-pub type PfnGlCopyMultiTexSubImage1DEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei);
-pub type PfnGlCopyMultiTexSubImage2DEXT =
-    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlCopyMultiTexSubImage3DEXT =
-    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlCopyNamedBufferSubData = unsafe extern "C" fn(read_buffer: GLuint, write_buffer: GLuint, read_offset: GLintptr, write_offset: GLintptr, size: GLsizeiptr);
-pub type PfnGlCopyTexImage1D = unsafe extern "C" fn(target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, border: GLint);
-pub type PfnGlCopyTexImage2D = unsafe extern "C" fn(target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, height: GLsizei, border: GLint);
-pub type PfnGlCopyTexSubImage1D = unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei);
-pub type PfnGlCopyTexSubImage2D = unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlCopyTexSubImage3D =
-    unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlCopyTexSubImage3DOES =
-    unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlCopyTextureImage1DEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, border: GLint);
-pub type PfnGlCopyTextureImage2DEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, height: GLsizei, border: GLint);
-pub type PfnGlCopyTextureSubImage1D = unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei);
-pub type PfnGlCopyTextureSubImage1DEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei);
-pub type PfnGlCopyTextureSubImage2D = unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, yoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlCopyTextureSubImage2DEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlCopyTextureSubImage3D =
-    unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlCopyTextureSubImage3DEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
+pub type PfnGlCopyMultiTexImage1DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    border: GLint,
+);
+pub type PfnGlCopyMultiTexImage2DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    border: GLint,
+);
+pub type PfnGlCopyMultiTexSubImage1DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+);
+pub type PfnGlCopyMultiTexSubImage2DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlCopyMultiTexSubImage3DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    zoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlCopyNamedBufferSubData = unsafe extern "C" fn(
+    read_buffer: GLuint,
+    write_buffer: GLuint,
+    read_offset: GLintptr,
+    write_offset: GLintptr,
+    size: GLsizeiptr,
+);
+pub type PfnGlCopyTexImage1D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    border: GLint,
+);
+pub type PfnGlCopyTexImage2D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    border: GLint,
+);
+pub type PfnGlCopyTexSubImage1D =
+    unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei);
+pub type PfnGlCopyTexSubImage2D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlCopyTexSubImage3D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    zoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlCopyTexSubImage3DOES = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    zoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlCopyTextureImage1DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    border: GLint,
+);
+pub type PfnGlCopyTextureImage2DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    internalformat: GLenum,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    border: GLint,
+);
+pub type PfnGlCopyTextureSubImage1D =
+    unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei);
+pub type PfnGlCopyTextureSubImage1DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+);
+pub type PfnGlCopyTextureSubImage2D = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlCopyTextureSubImage2DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlCopyTextureSubImage3D = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    zoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlCopyTextureSubImage3DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    zoffset: GLint,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
 pub type PfnGlCreateBuffers = unsafe extern "C" fn(n: GLsizei, buffers: *mut GLuint);
 pub type PfnGlCreateFramebuffers = unsafe extern "C" fn(n: GLsizei, framebuffers: *mut GLuint);
 pub type PfnGlCreateProgram = unsafe extern "C" fn() -> GLuint;
@@ -2237,14 +2554,29 @@ pub type PfnGlCreateQueries = unsafe extern "C" fn(target: GLenum, n: GLsizei, i
 pub type PfnGlCreateRenderbuffers = unsafe extern "C" fn(n: GLsizei, renderbuffers: *mut GLuint);
 pub type PfnGlCreateSamplers = unsafe extern "C" fn(n: GLsizei, samplers: *mut GLuint);
 pub type PfnGlCreateShader = unsafe extern "C" fn(type_: GLenum) -> GLuint;
-pub type PfnGlCreateShaderProgramv = unsafe extern "C" fn(type_: GLenum, count: GLsizei, strings: *const *const GLchar) -> GLuint;
+pub type PfnGlCreateShaderProgramv =
+    unsafe extern "C" fn(type_: GLenum, count: GLsizei, strings: *const *const GLchar) -> GLuint;
 pub type PfnGlCreateTextures = unsafe extern "C" fn(target: GLenum, n: GLsizei, textures: *mut GLuint);
 pub type PfnGlCreateTransformFeedbacks = unsafe extern "C" fn(n: GLsizei, ids: *mut GLuint);
 pub type PfnGlCreateVertexArrays = unsafe extern "C" fn(n: GLsizei, arrays: *mut GLuint);
 pub type PfnGlCullFace = unsafe extern "C" fn(mode: GLenum);
 pub type PfnGlDebugMessageCallback = unsafe extern "C" fn(callback: GLDEBUGPROC, user_param: *const c_void);
-pub type PfnGlDebugMessageControl = unsafe extern "C" fn(source: GLenum, type_: GLenum, severity: GLenum, count: GLsizei, ids: *const GLuint, enabled: GLboolean);
-pub type PfnGlDebugMessageInsert = unsafe extern "C" fn(source: GLenum, type_: GLenum, id: GLuint, severity: GLenum, length: GLsizei, buf: *const GLchar);
+pub type PfnGlDebugMessageControl = unsafe extern "C" fn(
+    source: GLenum,
+    type_: GLenum,
+    severity: GLenum,
+    count: GLsizei,
+    ids: *const GLuint,
+    enabled: GLboolean,
+);
+pub type PfnGlDebugMessageInsert = unsafe extern "C" fn(
+    source: GLenum,
+    type_: GLenum,
+    id: GLuint,
+    severity: GLenum,
+    length: GLsizei,
+    buf: *const GLchar,
+);
 pub type PfnGlDeleteBuffers = unsafe extern "C" fn(n: GLsizei, buffers: *const GLuint);
 pub type PfnGlDeleteFramebuffers = unsafe extern "C" fn(n: GLsizei, framebuffers: *const GLuint);
 pub type PfnGlDeleteProgram = unsafe extern "C" fn(program: GLuint);
@@ -2279,27 +2611,65 @@ pub type PfnGlDispatchCompute = unsafe extern "C" fn(num_groups_x: GLuint, num_g
 pub type PfnGlDispatchComputeIndirect = unsafe extern "C" fn(indirect: GLintptr);
 pub type PfnGlDrawArrays = unsafe extern "C" fn(mode: GLenum, first: GLint, count: GLsizei);
 pub type PfnGlDrawArraysIndirect = unsafe extern "C" fn(mode: GLenum, indirect: *const c_void);
-pub type PfnGlDrawArraysInstanced = unsafe extern "C" fn(mode: GLenum, first: GLint, count: GLsizei, instancecount: GLsizei);
-pub type PfnGlDrawArraysInstancedBaseInstance = unsafe extern "C" fn(mode: GLenum, first: GLint, count: GLsizei, instancecount: GLsizei, baseinstance: GLuint);
+pub type PfnGlDrawArraysInstanced =
+    unsafe extern "C" fn(mode: GLenum, first: GLint, count: GLsizei, instancecount: GLsizei);
+pub type PfnGlDrawArraysInstancedBaseInstance =
+    unsafe extern "C" fn(mode: GLenum, first: GLint, count: GLsizei, instancecount: GLsizei, baseinstance: GLuint);
 pub type PfnGlDrawBuffer = unsafe extern "C" fn(buf: GLenum);
 pub type PfnGlDrawBuffers = unsafe extern "C" fn(n: GLsizei, bufs: *const GLenum);
 pub type PfnGlDrawElements = unsafe extern "C" fn(mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void);
-pub type PfnGlDrawElementsBaseVertex = unsafe extern "C" fn(mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, basevertex: GLint);
+pub type PfnGlDrawElementsBaseVertex =
+    unsafe extern "C" fn(mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, basevertex: GLint);
 pub type PfnGlDrawElementsIndirect = unsafe extern "C" fn(mode: GLenum, type_: GLenum, indirect: *const c_void);
-pub type PfnGlDrawElementsInstanced = unsafe extern "C" fn(mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, instancecount: GLsizei);
-pub type PfnGlDrawElementsInstancedBaseInstance =
-    unsafe extern "C" fn(mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, instancecount: GLsizei, baseinstance: GLuint);
-pub type PfnGlDrawElementsInstancedBaseVertex =
-    unsafe extern "C" fn(mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, instancecount: GLsizei, basevertex: GLint);
-pub type PfnGlDrawElementsInstancedBaseVertexBaseInstance =
-    unsafe extern "C" fn(mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, instancecount: GLsizei, basevertex: GLint, baseinstance: GLuint);
-pub type PfnGlDrawRangeElements = unsafe extern "C" fn(mode: GLenum, start: GLuint, end: GLuint, count: GLsizei, type_: GLenum, indices: *const c_void);
-pub type PfnGlDrawRangeElementsBaseVertex =
-    unsafe extern "C" fn(mode: GLenum, start: GLuint, end: GLuint, count: GLsizei, type_: GLenum, indices: *const c_void, basevertex: GLint);
+pub type PfnGlDrawElementsInstanced =
+    unsafe extern "C" fn(mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, instancecount: GLsizei);
+pub type PfnGlDrawElementsInstancedBaseInstance = unsafe extern "C" fn(
+    mode: GLenum,
+    count: GLsizei,
+    type_: GLenum,
+    indices: *const c_void,
+    instancecount: GLsizei,
+    baseinstance: GLuint,
+);
+pub type PfnGlDrawElementsInstancedBaseVertex = unsafe extern "C" fn(
+    mode: GLenum,
+    count: GLsizei,
+    type_: GLenum,
+    indices: *const c_void,
+    instancecount: GLsizei,
+    basevertex: GLint,
+);
+pub type PfnGlDrawElementsInstancedBaseVertexBaseInstance = unsafe extern "C" fn(
+    mode: GLenum,
+    count: GLsizei,
+    type_: GLenum,
+    indices: *const c_void,
+    instancecount: GLsizei,
+    basevertex: GLint,
+    baseinstance: GLuint,
+);
+pub type PfnGlDrawRangeElements = unsafe extern "C" fn(
+    mode: GLenum,
+    start: GLuint,
+    end: GLuint,
+    count: GLsizei,
+    type_: GLenum,
+    indices: *const c_void,
+);
+pub type PfnGlDrawRangeElementsBaseVertex = unsafe extern "C" fn(
+    mode: GLenum,
+    start: GLuint,
+    end: GLuint,
+    count: GLsizei,
+    type_: GLenum,
+    indices: *const c_void,
+    basevertex: GLint,
+);
 pub type PfnGlDrawTransformFeedback = unsafe extern "C" fn(mode: GLenum, id: GLuint);
 pub type PfnGlDrawTransformFeedbackInstanced = unsafe extern "C" fn(mode: GLenum, id: GLuint, instancecount: GLsizei);
 pub type PfnGlDrawTransformFeedbackStream = unsafe extern "C" fn(mode: GLenum, id: GLuint, stream: GLuint);
-pub type PfnGlDrawTransformFeedbackStreamInstanced = unsafe extern "C" fn(mode: GLenum, id: GLuint, stream: GLuint, instancecount: GLsizei);
+pub type PfnGlDrawTransformFeedbackStreamInstanced =
+    unsafe extern "C" fn(mode: GLenum, id: GLuint, stream: GLuint, instancecount: GLsizei);
 pub type PfnGlEGLImageTargetRenderbufferStorageOES = unsafe extern "C" fn(target: GLenum, image: GLeglImageOES);
 pub type PfnGlEGLImageTargetTexture2DOES = unsafe extern "C" fn(target: GLenum, image: GLeglImageOES);
 pub type PfnGlEnable = unsafe extern "C" fn(cap: GLenum);
@@ -2319,24 +2689,72 @@ pub type PfnGlFinish = unsafe extern "C" fn();
 pub type PfnGlFlush = unsafe extern "C" fn();
 pub type PfnGlFlushMappedBufferRange = unsafe extern "C" fn(target: GLenum, offset: GLintptr, length: GLsizeiptr);
 pub type PfnGlFlushMappedNamedBufferRange = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, length: GLsizeiptr);
-pub type PfnGlFlushMappedNamedBufferRangeEXT = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, length: GLsizeiptr);
+pub type PfnGlFlushMappedNamedBufferRangeEXT =
+    unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, length: GLsizeiptr);
 pub type PfnGlFramebufferDrawBufferEXT = unsafe extern "C" fn(framebuffer: GLuint, mode: GLenum);
 pub type PfnGlFramebufferDrawBuffersEXT = unsafe extern "C" fn(framebuffer: GLuint, n: GLsizei, bufs: *const GLenum);
 pub type PfnGlFramebufferParameteri = unsafe extern "C" fn(target: GLenum, pname: GLenum, param: GLint);
 pub type PfnGlFramebufferReadBufferEXT = unsafe extern "C" fn(framebuffer: GLuint, mode: GLenum);
-pub type PfnGlFramebufferRenderbuffer = unsafe extern "C" fn(target: GLenum, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint);
-pub type PfnGlFramebufferShadingRateEXT =
-    unsafe extern "C" fn(target: GLenum, attachment: GLenum, texture: GLuint, base_layer: GLint, num_layers: GLsizei, texel_width: GLsizei, texel_height: GLsizei);
-pub type PfnGlFramebufferTexture = unsafe extern "C" fn(target: GLenum, attachment: GLenum, texture: GLuint, level: GLint);
-pub type PfnGlFramebufferTexture1D = unsafe extern "C" fn(target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint);
-pub type PfnGlFramebufferTexture2D = unsafe extern "C" fn(target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint);
-pub type PfnGlFramebufferTexture2DMultisampleEXT = unsafe extern "C" fn(target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint, samples: GLsizei);
-pub type PfnGlFramebufferTexture3D = unsafe extern "C" fn(target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint, zoffset: GLint);
-pub type PfnGlFramebufferTexture3DOES = unsafe extern "C" fn(target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint, zoffset: GLint);
-pub type PfnGlFramebufferTextureLayer = unsafe extern "C" fn(target: GLenum, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint);
-pub type PfnGlFramebufferTextureMultisampleMultiviewOVR =
-    unsafe extern "C" fn(target: GLenum, attachment: GLenum, texture: GLuint, level: GLint, samples: GLsizei, base_view_index: GLint, num_views: GLsizei);
-pub type PfnGlFramebufferTextureMultiviewOVR = unsafe extern "C" fn(target: GLenum, attachment: GLenum, texture: GLuint, level: GLint, base_view_index: GLint, num_views: GLsizei);
+pub type PfnGlFramebufferRenderbuffer =
+    unsafe extern "C" fn(target: GLenum, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint);
+pub type PfnGlFramebufferShadingRateEXT = unsafe extern "C" fn(
+    target: GLenum,
+    attachment: GLenum,
+    texture: GLuint,
+    base_layer: GLint,
+    num_layers: GLsizei,
+    texel_width: GLsizei,
+    texel_height: GLsizei,
+);
+pub type PfnGlFramebufferTexture =
+    unsafe extern "C" fn(target: GLenum, attachment: GLenum, texture: GLuint, level: GLint);
+pub type PfnGlFramebufferTexture1D =
+    unsafe extern "C" fn(target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint);
+pub type PfnGlFramebufferTexture2D =
+    unsafe extern "C" fn(target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint);
+pub type PfnGlFramebufferTexture2DMultisampleEXT = unsafe extern "C" fn(
+    target: GLenum,
+    attachment: GLenum,
+    textarget: GLenum,
+    texture: GLuint,
+    level: GLint,
+    samples: GLsizei,
+);
+pub type PfnGlFramebufferTexture3D = unsafe extern "C" fn(
+    target: GLenum,
+    attachment: GLenum,
+    textarget: GLenum,
+    texture: GLuint,
+    level: GLint,
+    zoffset: GLint,
+);
+pub type PfnGlFramebufferTexture3DOES = unsafe extern "C" fn(
+    target: GLenum,
+    attachment: GLenum,
+    textarget: GLenum,
+    texture: GLuint,
+    level: GLint,
+    zoffset: GLint,
+);
+pub type PfnGlFramebufferTextureLayer =
+    unsafe extern "C" fn(target: GLenum, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint);
+pub type PfnGlFramebufferTextureMultisampleMultiviewOVR = unsafe extern "C" fn(
+    target: GLenum,
+    attachment: GLenum,
+    texture: GLuint,
+    level: GLint,
+    samples: GLsizei,
+    base_view_index: GLint,
+    num_views: GLsizei,
+);
+pub type PfnGlFramebufferTextureMultiviewOVR = unsafe extern "C" fn(
+    target: GLenum,
+    attachment: GLenum,
+    texture: GLuint,
+    level: GLint,
+    base_view_index: GLint,
+    num_views: GLsizei,
+);
 pub type PfnGlFrontFace = unsafe extern "C" fn(mode: GLenum);
 pub type PfnGlGenBuffers = unsafe extern "C" fn(n: GLsizei, buffers: *mut GLuint);
 pub type PfnGlGenFramebuffers = unsafe extern "C" fn(n: GLsizei, framebuffers: *mut GLuint);
@@ -2351,31 +2769,84 @@ pub type PfnGlGenerateMipmap = unsafe extern "C" fn(target: GLenum);
 pub type PfnGlGenerateMultiTexMipmapEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum);
 pub type PfnGlGenerateTextureMipmap = unsafe extern "C" fn(texture: GLuint);
 pub type PfnGlGenerateTextureMipmapEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum);
-pub type PfnGlGetActiveAtomicCounterBufferiv = unsafe extern "C" fn(program: GLuint, buffer_index: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetActiveAttrib =
-    unsafe extern "C" fn(program: GLuint, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, size: *mut GLint, type_: *mut GLenum, name: *mut GLchar);
-pub type PfnGlGetActiveSubroutineName = unsafe extern "C" fn(program: GLuint, shadertype: GLenum, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, name: *mut GLchar);
-pub type PfnGlGetActiveSubroutineUniformName = unsafe extern "C" fn(program: GLuint, shadertype: GLenum, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, name: *mut GLchar);
-pub type PfnGlGetActiveSubroutineUniformiv = unsafe extern "C" fn(program: GLuint, shadertype: GLenum, index: GLuint, pname: GLenum, values: *mut GLint);
-pub type PfnGlGetActiveUniform =
-    unsafe extern "C" fn(program: GLuint, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, size: *mut GLint, type_: *mut GLenum, name: *mut GLchar);
-pub type PfnGlGetActiveUniformBlockName =
-    unsafe extern "C" fn(program: GLuint, uniform_block_index: GLuint, buf_size: GLsizei, length: *mut GLsizei, uniform_block_name: *mut GLchar);
-pub type PfnGlGetActiveUniformBlockiv = unsafe extern "C" fn(program: GLuint, uniform_block_index: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetActiveUniformName = unsafe extern "C" fn(program: GLuint, uniform_index: GLuint, buf_size: GLsizei, length: *mut GLsizei, uniform_name: *mut GLchar);
-pub type PfnGlGetActiveUniformsiv = unsafe extern "C" fn(program: GLuint, uniform_count: GLsizei, uniform_indices: *const GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetAttachedShaders = unsafe extern "C" fn(program: GLuint, max_count: GLsizei, count: *mut GLsizei, shaders: *mut GLuint);
+pub type PfnGlGetActiveAtomicCounterBufferiv =
+    unsafe extern "C" fn(program: GLuint, buffer_index: GLuint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetActiveAttrib = unsafe extern "C" fn(
+    program: GLuint,
+    index: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    size: *mut GLint,
+    type_: *mut GLenum,
+    name: *mut GLchar,
+);
+pub type PfnGlGetActiveSubroutineName = unsafe extern "C" fn(
+    program: GLuint,
+    shadertype: GLenum,
+    index: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    name: *mut GLchar,
+);
+pub type PfnGlGetActiveSubroutineUniformName = unsafe extern "C" fn(
+    program: GLuint,
+    shadertype: GLenum,
+    index: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    name: *mut GLchar,
+);
+pub type PfnGlGetActiveSubroutineUniformiv =
+    unsafe extern "C" fn(program: GLuint, shadertype: GLenum, index: GLuint, pname: GLenum, values: *mut GLint);
+pub type PfnGlGetActiveUniform = unsafe extern "C" fn(
+    program: GLuint,
+    index: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    size: *mut GLint,
+    type_: *mut GLenum,
+    name: *mut GLchar,
+);
+pub type PfnGlGetActiveUniformBlockName = unsafe extern "C" fn(
+    program: GLuint,
+    uniform_block_index: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    uniform_block_name: *mut GLchar,
+);
+pub type PfnGlGetActiveUniformBlockiv =
+    unsafe extern "C" fn(program: GLuint, uniform_block_index: GLuint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetActiveUniformName = unsafe extern "C" fn(
+    program: GLuint,
+    uniform_index: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    uniform_name: *mut GLchar,
+);
+pub type PfnGlGetActiveUniformsiv = unsafe extern "C" fn(
+    program: GLuint,
+    uniform_count: GLsizei,
+    uniform_indices: *const GLuint,
+    pname: GLenum,
+    params: *mut GLint,
+);
+pub type PfnGlGetAttachedShaders =
+    unsafe extern "C" fn(program: GLuint, max_count: GLsizei, count: *mut GLsizei, shaders: *mut GLuint);
 pub type PfnGlGetAttribLocation = unsafe extern "C" fn(program: GLuint, name: *const GLchar) -> GLint;
 pub type PfnGlGetBooleani_v = unsafe extern "C" fn(target: GLenum, index: GLuint, data: *mut GLboolean);
 pub type PfnGlGetBooleanv = unsafe extern "C" fn(pname: GLenum, data: *mut GLboolean);
 pub type PfnGlGetBufferParameteri64v = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *mut GLint64);
 pub type PfnGlGetBufferParameteriv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetBufferPointerv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *mut *mut c_void);
-pub type PfnGlGetBufferSubData = unsafe extern "C" fn(target: GLenum, offset: GLintptr, size: GLsizeiptr, data: *mut c_void);
-pub type PfnGlGetCompressedMultiTexImageEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, lod: GLint, img: *mut c_void);
+pub type PfnGlGetBufferSubData =
+    unsafe extern "C" fn(target: GLenum, offset: GLintptr, size: GLsizeiptr, data: *mut c_void);
+pub type PfnGlGetCompressedMultiTexImageEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, lod: GLint, img: *mut c_void);
 pub type PfnGlGetCompressedTexImage = unsafe extern "C" fn(target: GLenum, level: GLint, img: *mut c_void);
-pub type PfnGlGetCompressedTextureImage = unsafe extern "C" fn(texture: GLuint, level: GLint, buf_size: GLsizei, pixels: *mut c_void);
-pub type PfnGlGetCompressedTextureImageEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, lod: GLint, img: *mut c_void);
+pub type PfnGlGetCompressedTextureImage =
+    unsafe extern "C" fn(texture: GLuint, level: GLint, buf_size: GLsizei, pixels: *mut c_void);
+pub type PfnGlGetCompressedTextureImageEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, lod: GLint, img: *mut c_void);
 pub type PfnGlGetCompressedTextureSubImage = unsafe extern "C" fn(
     texture: GLuint,
     level: GLint,
@@ -2405,64 +2876,129 @@ pub type PfnGlGetFloati_v = unsafe extern "C" fn(target: GLenum, index: GLuint, 
 pub type PfnGlGetFloatv = unsafe extern "C" fn(pname: GLenum, data: *mut GLfloat);
 pub type PfnGlGetFragDataIndex = unsafe extern "C" fn(program: GLuint, name: *const GLchar) -> GLint;
 pub type PfnGlGetFragDataLocation = unsafe extern "C" fn(program: GLuint, name: *const GLchar) -> GLint;
-pub type PfnGlGetFragmentShadingRatesEXT = unsafe extern "C" fn(samples: GLsizei, max_count: GLsizei, count: *mut GLsizei, shading_rates: *mut GLenum);
-pub type PfnGlGetFramebufferAttachmentParameteriv = unsafe extern "C" fn(target: GLenum, attachment: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetFragmentShadingRatesEXT =
+    unsafe extern "C" fn(samples: GLsizei, max_count: GLsizei, count: *mut GLsizei, shading_rates: *mut GLenum);
+pub type PfnGlGetFramebufferAttachmentParameteriv =
+    unsafe extern "C" fn(target: GLenum, attachment: GLenum, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetFramebufferParameteriv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetFramebufferParameterivEXT = unsafe extern "C" fn(framebuffer: GLuint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetFramebufferParameterivEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetGraphicsResetStatus = unsafe extern "C" fn() -> GLenum;
 pub type PfnGlGetInteger64i_v = unsafe extern "C" fn(target: GLenum, index: GLuint, data: *mut GLint64);
 pub type PfnGlGetInteger64v = unsafe extern "C" fn(pname: GLenum, data: *mut GLint64);
 pub type PfnGlGetIntegeri_v = unsafe extern "C" fn(target: GLenum, index: GLuint, data: *mut GLint);
 pub type PfnGlGetIntegerv = unsafe extern "C" fn(pname: GLenum, data: *mut GLint);
-pub type PfnGlGetInternalformatSampleivNV = unsafe extern "C" fn(target: GLenum, internalformat: GLenum, samples: GLsizei, pname: GLenum, count: GLsizei, params: *mut GLint);
-pub type PfnGlGetInternalformati64v = unsafe extern "C" fn(target: GLenum, internalformat: GLenum, pname: GLenum, count: GLsizei, params: *mut GLint64);
-pub type PfnGlGetInternalformativ = unsafe extern "C" fn(target: GLenum, internalformat: GLenum, pname: GLenum, count: GLsizei, params: *mut GLint);
-pub type PfnGlGetMultiTexEnvfvEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLfloat);
-pub type PfnGlGetMultiTexEnvivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetMultiTexGendvEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *mut GLdouble);
-pub type PfnGlGetMultiTexGenfvEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *mut GLfloat);
-pub type PfnGlGetMultiTexGenivEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetMultiTexImageEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, format: GLenum, type_: GLenum, pixels: *mut c_void);
-pub type PfnGlGetMultiTexLevelParameterfvEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, pname: GLenum, params: *mut GLfloat);
-pub type PfnGlGetMultiTexLevelParameterivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetMultiTexParameterIivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetMultiTexParameterIuivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLuint);
-pub type PfnGlGetMultiTexParameterfvEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLfloat);
-pub type PfnGlGetMultiTexParameterivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetInternalformatSampleivNV = unsafe extern "C" fn(
+    target: GLenum,
+    internalformat: GLenum,
+    samples: GLsizei,
+    pname: GLenum,
+    count: GLsizei,
+    params: *mut GLint,
+);
+pub type PfnGlGetInternalformati64v =
+    unsafe extern "C" fn(target: GLenum, internalformat: GLenum, pname: GLenum, count: GLsizei, params: *mut GLint64);
+pub type PfnGlGetInternalformativ =
+    unsafe extern "C" fn(target: GLenum, internalformat: GLenum, pname: GLenum, count: GLsizei, params: *mut GLint);
+pub type PfnGlGetMultiTexEnvfvEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLfloat);
+pub type PfnGlGetMultiTexEnvivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetMultiTexGendvEXT =
+    unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *mut GLdouble);
+pub type PfnGlGetMultiTexGenfvEXT =
+    unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *mut GLfloat);
+pub type PfnGlGetMultiTexGenivEXT =
+    unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetMultiTexImageEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *mut c_void,
+);
+pub type PfnGlGetMultiTexLevelParameterfvEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, pname: GLenum, params: *mut GLfloat);
+pub type PfnGlGetMultiTexLevelParameterivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetMultiTexParameterIivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetMultiTexParameterIuivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLuint);
+pub type PfnGlGetMultiTexParameterfvEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLfloat);
+pub type PfnGlGetMultiTexParameterivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetMultisamplefv = unsafe extern "C" fn(pname: GLenum, index: GLuint, val: *mut GLfloat);
 pub type PfnGlGetNamedBufferParameteri64v = unsafe extern "C" fn(buffer: GLuint, pname: GLenum, params: *mut GLint64);
 pub type PfnGlGetNamedBufferParameteriv = unsafe extern "C" fn(buffer: GLuint, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetNamedBufferParameterivEXT = unsafe extern "C" fn(buffer: GLuint, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetNamedBufferPointerv = unsafe extern "C" fn(buffer: GLuint, pname: GLenum, params: *mut *mut c_void);
 pub type PfnGlGetNamedBufferPointervEXT = unsafe extern "C" fn(buffer: GLuint, pname: GLenum, params: *mut *mut c_void);
-pub type PfnGlGetNamedBufferSubData = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *mut c_void);
-pub type PfnGlGetNamedBufferSubDataEXT = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *mut c_void);
-pub type PfnGlGetNamedFramebufferAttachmentParameteriv = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetNamedFramebufferAttachmentParameterivEXT = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetNamedFramebufferParameteriv = unsafe extern "C" fn(framebuffer: GLuint, pname: GLenum, param: *mut GLint);
-pub type PfnGlGetNamedFramebufferParameterivEXT = unsafe extern "C" fn(framebuffer: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetNamedProgramLocalParameterIivEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *mut GLint);
-pub type PfnGlGetNamedProgramLocalParameterIuivEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *mut GLuint);
-pub type PfnGlGetNamedProgramLocalParameterdvEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *mut GLdouble);
-pub type PfnGlGetNamedProgramLocalParameterfvEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *mut GLfloat);
-pub type PfnGlGetNamedProgramStringEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, pname: GLenum, string: *mut c_void);
-pub type PfnGlGetNamedProgramivEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetNamedRenderbufferParameteriv = unsafe extern "C" fn(renderbuffer: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetNamedRenderbufferParameterivEXT = unsafe extern "C" fn(renderbuffer: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetObjectLabel = unsafe extern "C" fn(identifier: GLenum, name: GLuint, buf_size: GLsizei, length: *mut GLsizei, label: *mut GLchar);
-pub type PfnGlGetObjectPtrLabel = unsafe extern "C" fn(ptr: *const c_void, buf_size: GLsizei, length: *mut GLsizei, label: *mut GLchar);
+pub type PfnGlGetNamedBufferSubData =
+    unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *mut c_void);
+pub type PfnGlGetNamedBufferSubDataEXT =
+    unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *mut c_void);
+pub type PfnGlGetNamedFramebufferAttachmentParameteriv =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetNamedFramebufferAttachmentParameterivEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetNamedFramebufferParameteriv =
+    unsafe extern "C" fn(framebuffer: GLuint, pname: GLenum, param: *mut GLint);
+pub type PfnGlGetNamedFramebufferParameterivEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetNamedProgramLocalParameterIivEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *mut GLint);
+pub type PfnGlGetNamedProgramLocalParameterIuivEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *mut GLuint);
+pub type PfnGlGetNamedProgramLocalParameterdvEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *mut GLdouble);
+pub type PfnGlGetNamedProgramLocalParameterfvEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *mut GLfloat);
+pub type PfnGlGetNamedProgramStringEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, pname: GLenum, string: *mut c_void);
+pub type PfnGlGetNamedProgramivEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetNamedRenderbufferParameteriv =
+    unsafe extern "C" fn(renderbuffer: GLuint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetNamedRenderbufferParameterivEXT =
+    unsafe extern "C" fn(renderbuffer: GLuint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetObjectLabel =
+    unsafe extern "C" fn(identifier: GLenum, name: GLuint, buf_size: GLsizei, length: *mut GLsizei, label: *mut GLchar);
+pub type PfnGlGetObjectPtrLabel =
+    unsafe extern "C" fn(ptr: *const c_void, buf_size: GLsizei, length: *mut GLsizei, label: *mut GLchar);
 pub type PfnGlGetPointerIndexedvEXT = unsafe extern "C" fn(target: GLenum, index: GLuint, data: *mut *mut c_void);
 pub type PfnGlGetPointeri_vEXT = unsafe extern "C" fn(pname: GLenum, index: GLuint, params: *mut *mut c_void);
 pub type PfnGlGetPointerv = unsafe extern "C" fn(pname: GLenum, params: *mut *mut c_void);
-pub type PfnGlGetProgramBinary = unsafe extern "C" fn(program: GLuint, buf_size: GLsizei, length: *mut GLsizei, binary_format: *mut GLenum, binary: *mut c_void);
-pub type PfnGlGetProgramInfoLog = unsafe extern "C" fn(program: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar);
-pub type PfnGlGetProgramInterfaceiv = unsafe extern "C" fn(program: GLuint, program_interface: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetProgramPipelineInfoLog = unsafe extern "C" fn(pipeline: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar);
+pub type PfnGlGetProgramBinary = unsafe extern "C" fn(
+    program: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    binary_format: *mut GLenum,
+    binary: *mut c_void,
+);
+pub type PfnGlGetProgramInfoLog =
+    unsafe extern "C" fn(program: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar);
+pub type PfnGlGetProgramInterfaceiv =
+    unsafe extern "C" fn(program: GLuint, program_interface: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetProgramPipelineInfoLog =
+    unsafe extern "C" fn(pipeline: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar);
 pub type PfnGlGetProgramPipelineiv = unsafe extern "C" fn(pipeline: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetProgramResourceIndex = unsafe extern "C" fn(program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLuint;
-pub type PfnGlGetProgramResourceLocation = unsafe extern "C" fn(program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLint;
-pub type PfnGlGetProgramResourceLocationIndex = unsafe extern "C" fn(program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLint;
-pub type PfnGlGetProgramResourceName = unsafe extern "C" fn(program: GLuint, program_interface: GLenum, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, name: *mut GLchar);
+pub type PfnGlGetProgramResourceIndex =
+    unsafe extern "C" fn(program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLuint;
+pub type PfnGlGetProgramResourceLocation =
+    unsafe extern "C" fn(program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLint;
+pub type PfnGlGetProgramResourceLocationIndex =
+    unsafe extern "C" fn(program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLint;
+pub type PfnGlGetProgramResourceName = unsafe extern "C" fn(
+    program: GLuint,
+    program_interface: GLenum,
+    index: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    name: *mut GLchar,
+);
 pub type PfnGlGetProgramResourceiv = unsafe extern "C" fn(
     program: GLuint,
     program_interface: GLenum,
@@ -2473,13 +3009,19 @@ pub type PfnGlGetProgramResourceiv = unsafe extern "C" fn(
     length: *mut GLsizei,
     params: *mut GLint,
 );
-pub type PfnGlGetProgramStageiv = unsafe extern "C" fn(program: GLuint, shadertype: GLenum, pname: GLenum, values: *mut GLint);
+pub type PfnGlGetProgramStageiv =
+    unsafe extern "C" fn(program: GLuint, shadertype: GLenum, pname: GLenum, values: *mut GLint);
 pub type PfnGlGetProgramiv = unsafe extern "C" fn(program: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetQueryBufferObjecti64v = unsafe extern "C" fn(id: GLuint, buffer: GLuint, pname: GLenum, offset: GLintptr);
-pub type PfnGlGetQueryBufferObjectiv = unsafe extern "C" fn(id: GLuint, buffer: GLuint, pname: GLenum, offset: GLintptr);
-pub type PfnGlGetQueryBufferObjectui64v = unsafe extern "C" fn(id: GLuint, buffer: GLuint, pname: GLenum, offset: GLintptr);
-pub type PfnGlGetQueryBufferObjectuiv = unsafe extern "C" fn(id: GLuint, buffer: GLuint, pname: GLenum, offset: GLintptr);
-pub type PfnGlGetQueryIndexediv = unsafe extern "C" fn(target: GLenum, index: GLuint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetQueryBufferObjecti64v =
+    unsafe extern "C" fn(id: GLuint, buffer: GLuint, pname: GLenum, offset: GLintptr);
+pub type PfnGlGetQueryBufferObjectiv =
+    unsafe extern "C" fn(id: GLuint, buffer: GLuint, pname: GLenum, offset: GLintptr);
+pub type PfnGlGetQueryBufferObjectui64v =
+    unsafe extern "C" fn(id: GLuint, buffer: GLuint, pname: GLenum, offset: GLintptr);
+pub type PfnGlGetQueryBufferObjectuiv =
+    unsafe extern "C" fn(id: GLuint, buffer: GLuint, pname: GLenum, offset: GLintptr);
+pub type PfnGlGetQueryIndexediv =
+    unsafe extern "C" fn(target: GLenum, index: GLuint, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetQueryObjecti64v = unsafe extern "C" fn(id: GLuint, pname: GLenum, params: *mut GLint64);
 pub type PfnGlGetQueryObjectiv = unsafe extern "C" fn(id: GLuint, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetQueryObjectui64v = unsafe extern "C" fn(id: GLuint, pname: GLenum, params: *mut GLuint64);
@@ -2490,36 +3032,67 @@ pub type PfnGlGetSamplerParameterIiv = unsafe extern "C" fn(sampler: GLuint, pna
 pub type PfnGlGetSamplerParameterIuiv = unsafe extern "C" fn(sampler: GLuint, pname: GLenum, params: *mut GLuint);
 pub type PfnGlGetSamplerParameterfv = unsafe extern "C" fn(sampler: GLuint, pname: GLenum, params: *mut GLfloat);
 pub type PfnGlGetSamplerParameteriv = unsafe extern "C" fn(sampler: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetShaderInfoLog = unsafe extern "C" fn(shader: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar);
-pub type PfnGlGetShaderPrecisionFormat = unsafe extern "C" fn(shadertype: GLenum, precisiontype: GLenum, range: *mut GLint, precision: *mut GLint);
-pub type PfnGlGetShaderSource = unsafe extern "C" fn(shader: GLuint, buf_size: GLsizei, length: *mut GLsizei, source: *mut GLchar);
+pub type PfnGlGetShaderInfoLog =
+    unsafe extern "C" fn(shader: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar);
+pub type PfnGlGetShaderPrecisionFormat =
+    unsafe extern "C" fn(shadertype: GLenum, precisiontype: GLenum, range: *mut GLint, precision: *mut GLint);
+pub type PfnGlGetShaderSource =
+    unsafe extern "C" fn(shader: GLuint, buf_size: GLsizei, length: *mut GLsizei, source: *mut GLchar);
 pub type PfnGlGetShaderiv = unsafe extern "C" fn(shader: GLuint, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetString = unsafe extern "C" fn(name: GLenum) -> *const GLubyte;
 pub type PfnGlGetStringi = unsafe extern "C" fn(name: GLenum, index: GLuint) -> *const GLubyte;
-pub type PfnGlGetSubroutineIndex = unsafe extern "C" fn(program: GLuint, shadertype: GLenum, name: *const GLchar) -> GLuint;
-pub type PfnGlGetSubroutineUniformLocation = unsafe extern "C" fn(program: GLuint, shadertype: GLenum, name: *const GLchar) -> GLint;
-pub type PfnGlGetSynciv = unsafe extern "C" fn(sync: GLsync, pname: GLenum, count: GLsizei, length: *mut GLsizei, values: *mut GLint);
-pub type PfnGlGetTexImage = unsafe extern "C" fn(target: GLenum, level: GLint, format: GLenum, type_: GLenum, pixels: *mut c_void);
-pub type PfnGlGetTexLevelParameterfv = unsafe extern "C" fn(target: GLenum, level: GLint, pname: GLenum, params: *mut GLfloat);
-pub type PfnGlGetTexLevelParameteriv = unsafe extern "C" fn(target: GLenum, level: GLint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetSubroutineIndex =
+    unsafe extern "C" fn(program: GLuint, shadertype: GLenum, name: *const GLchar) -> GLuint;
+pub type PfnGlGetSubroutineUniformLocation =
+    unsafe extern "C" fn(program: GLuint, shadertype: GLenum, name: *const GLchar) -> GLint;
+pub type PfnGlGetSynciv =
+    unsafe extern "C" fn(sync: GLsync, pname: GLenum, count: GLsizei, length: *mut GLsizei, values: *mut GLint);
+pub type PfnGlGetTexImage =
+    unsafe extern "C" fn(target: GLenum, level: GLint, format: GLenum, type_: GLenum, pixels: *mut c_void);
+pub type PfnGlGetTexLevelParameterfv =
+    unsafe extern "C" fn(target: GLenum, level: GLint, pname: GLenum, params: *mut GLfloat);
+pub type PfnGlGetTexLevelParameteriv =
+    unsafe extern "C" fn(target: GLenum, level: GLint, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetTexParameterIiv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetTexParameterIuiv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *mut GLuint);
 pub type PfnGlGetTexParameterfv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *mut GLfloat);
 pub type PfnGlGetTexParameteriv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetTextureImage = unsafe extern "C" fn(texture: GLuint, level: GLint, format: GLenum, type_: GLenum, buf_size: GLsizei, pixels: *mut c_void);
-pub type PfnGlGetTextureImageEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, format: GLenum, type_: GLenum, pixels: *mut c_void);
-pub type PfnGlGetTextureLevelParameterfv = unsafe extern "C" fn(texture: GLuint, level: GLint, pname: GLenum, params: *mut GLfloat);
-pub type PfnGlGetTextureLevelParameterfvEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, pname: GLenum, params: *mut GLfloat);
-pub type PfnGlGetTextureLevelParameteriv = unsafe extern "C" fn(texture: GLuint, level: GLint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetTextureLevelParameterivEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetTextureImage = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    format: GLenum,
+    type_: GLenum,
+    buf_size: GLsizei,
+    pixels: *mut c_void,
+);
+pub type PfnGlGetTextureImageEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *mut c_void,
+);
+pub type PfnGlGetTextureLevelParameterfv =
+    unsafe extern "C" fn(texture: GLuint, level: GLint, pname: GLenum, params: *mut GLfloat);
+pub type PfnGlGetTextureLevelParameterfvEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, pname: GLenum, params: *mut GLfloat);
+pub type PfnGlGetTextureLevelParameteriv =
+    unsafe extern "C" fn(texture: GLuint, level: GLint, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetTextureLevelParameterivEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetTextureParameterIiv = unsafe extern "C" fn(texture: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetTextureParameterIivEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetTextureParameterIivEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetTextureParameterIuiv = unsafe extern "C" fn(texture: GLuint, pname: GLenum, params: *mut GLuint);
-pub type PfnGlGetTextureParameterIuivEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLuint);
+pub type PfnGlGetTextureParameterIuivEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLuint);
 pub type PfnGlGetTextureParameterfv = unsafe extern "C" fn(texture: GLuint, pname: GLenum, params: *mut GLfloat);
-pub type PfnGlGetTextureParameterfvEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLfloat);
+pub type PfnGlGetTextureParameterfvEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLfloat);
 pub type PfnGlGetTextureParameteriv = unsafe extern "C" fn(texture: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetTextureParameterivEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLint);
+pub type PfnGlGetTextureParameterivEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLint);
 pub type PfnGlGetTextureSubImage = unsafe extern "C" fn(
     texture: GLuint,
     level: GLint,
@@ -2534,24 +3107,42 @@ pub type PfnGlGetTextureSubImage = unsafe extern "C" fn(
     buf_size: GLsizei,
     pixels: *mut c_void,
 );
-pub type PfnGlGetTransformFeedbackVarying =
-    unsafe extern "C" fn(program: GLuint, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, size: *mut GLsizei, type_: *mut GLenum, name: *mut GLchar);
-pub type PfnGlGetTransformFeedbacki64_v = unsafe extern "C" fn(xfb: GLuint, pname: GLenum, index: GLuint, param: *mut GLint64);
-pub type PfnGlGetTransformFeedbacki_v = unsafe extern "C" fn(xfb: GLuint, pname: GLenum, index: GLuint, param: *mut GLint);
+pub type PfnGlGetTransformFeedbackVarying = unsafe extern "C" fn(
+    program: GLuint,
+    index: GLuint,
+    buf_size: GLsizei,
+    length: *mut GLsizei,
+    size: *mut GLsizei,
+    type_: *mut GLenum,
+    name: *mut GLchar,
+);
+pub type PfnGlGetTransformFeedbacki64_v =
+    unsafe extern "C" fn(xfb: GLuint, pname: GLenum, index: GLuint, param: *mut GLint64);
+pub type PfnGlGetTransformFeedbacki_v =
+    unsafe extern "C" fn(xfb: GLuint, pname: GLenum, index: GLuint, param: *mut GLint);
 pub type PfnGlGetTransformFeedbackiv = unsafe extern "C" fn(xfb: GLuint, pname: GLenum, param: *mut GLint);
 pub type PfnGlGetUniformBlockIndex = unsafe extern "C" fn(program: GLuint, uniform_block_name: *const GLchar) -> GLuint;
-pub type PfnGlGetUniformIndices = unsafe extern "C" fn(program: GLuint, uniform_count: GLsizei, uniform_names: *const *const GLchar, uniform_indices: *mut GLuint);
+pub type PfnGlGetUniformIndices = unsafe extern "C" fn(
+    program: GLuint,
+    uniform_count: GLsizei,
+    uniform_names: *const *const GLchar,
+    uniform_indices: *mut GLuint,
+);
 pub type PfnGlGetUniformLocation = unsafe extern "C" fn(program: GLuint, name: *const GLchar) -> GLint;
 pub type PfnGlGetUniformSubroutineuiv = unsafe extern "C" fn(shadertype: GLenum, location: GLint, params: *mut GLuint);
 pub type PfnGlGetUniformdv = unsafe extern "C" fn(program: GLuint, location: GLint, params: *mut GLdouble);
 pub type PfnGlGetUniformfv = unsafe extern "C" fn(program: GLuint, location: GLint, params: *mut GLfloat);
 pub type PfnGlGetUniformiv = unsafe extern "C" fn(program: GLuint, location: GLint, params: *mut GLint);
 pub type PfnGlGetUniformuiv = unsafe extern "C" fn(program: GLuint, location: GLint, params: *mut GLuint);
-pub type PfnGlGetVertexArrayIndexed64iv = unsafe extern "C" fn(vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut GLint64);
-pub type PfnGlGetVertexArrayIndexediv = unsafe extern "C" fn(vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut GLint);
-pub type PfnGlGetVertexArrayIntegeri_vEXT = unsafe extern "C" fn(vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut GLint);
+pub type PfnGlGetVertexArrayIndexed64iv =
+    unsafe extern "C" fn(vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut GLint64);
+pub type PfnGlGetVertexArrayIndexediv =
+    unsafe extern "C" fn(vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut GLint);
+pub type PfnGlGetVertexArrayIntegeri_vEXT =
+    unsafe extern "C" fn(vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut GLint);
 pub type PfnGlGetVertexArrayIntegervEXT = unsafe extern "C" fn(vaobj: GLuint, pname: GLenum, param: *mut GLint);
-pub type PfnGlGetVertexArrayPointeri_vEXT = unsafe extern "C" fn(vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut *mut c_void);
+pub type PfnGlGetVertexArrayPointeri_vEXT =
+    unsafe extern "C" fn(vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut *mut c_void);
 pub type PfnGlGetVertexArrayPointervEXT = unsafe extern "C" fn(vaobj: GLuint, pname: GLenum, param: *mut *mut c_void);
 pub type PfnGlGetVertexArrayiv = unsafe extern "C" fn(vaobj: GLuint, pname: GLenum, param: *mut GLint);
 pub type PfnGlGetVertexAttribIiv = unsafe extern "C" fn(index: GLuint, pname: GLenum, params: *mut GLint);
@@ -2561,25 +3152,61 @@ pub type PfnGlGetVertexAttribPointerv = unsafe extern "C" fn(index: GLuint, pnam
 pub type PfnGlGetVertexAttribdv = unsafe extern "C" fn(index: GLuint, pname: GLenum, params: *mut GLdouble);
 pub type PfnGlGetVertexAttribfv = unsafe extern "C" fn(index: GLuint, pname: GLenum, params: *mut GLfloat);
 pub type PfnGlGetVertexAttribiv = unsafe extern "C" fn(index: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlGetnCompressedTexImage = unsafe extern "C" fn(target: GLenum, lod: GLint, buf_size: GLsizei, pixels: *mut c_void);
-pub type PfnGlGetnTexImage = unsafe extern "C" fn(target: GLenum, level: GLint, format: GLenum, type_: GLenum, buf_size: GLsizei, pixels: *mut c_void);
-pub type PfnGlGetnUniformdv = unsafe extern "C" fn(program: GLuint, location: GLint, buf_size: GLsizei, params: *mut GLdouble);
-pub type PfnGlGetnUniformfv = unsafe extern "C" fn(program: GLuint, location: GLint, buf_size: GLsizei, params: *mut GLfloat);
-pub type PfnGlGetnUniformiv = unsafe extern "C" fn(program: GLuint, location: GLint, buf_size: GLsizei, params: *mut GLint);
-pub type PfnGlGetnUniformuiv = unsafe extern "C" fn(program: GLuint, location: GLint, buf_size: GLsizei, params: *mut GLuint);
+pub type PfnGlGetnCompressedTexImage =
+    unsafe extern "C" fn(target: GLenum, lod: GLint, buf_size: GLsizei, pixels: *mut c_void);
+pub type PfnGlGetnTexImage = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    format: GLenum,
+    type_: GLenum,
+    buf_size: GLsizei,
+    pixels: *mut c_void,
+);
+pub type PfnGlGetnUniformdv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, buf_size: GLsizei, params: *mut GLdouble);
+pub type PfnGlGetnUniformfv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, buf_size: GLsizei, params: *mut GLfloat);
+pub type PfnGlGetnUniformiv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, buf_size: GLsizei, params: *mut GLint);
+pub type PfnGlGetnUniformuiv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, buf_size: GLsizei, params: *mut GLuint);
 pub type PfnGlHint = unsafe extern "C" fn(target: GLenum, mode: GLenum);
 pub type PfnGlInsertEventMarkerEXT = unsafe extern "C" fn(length: GLsizei, marker: *const GLchar);
 pub type PfnGlInvalidateBufferData = unsafe extern "C" fn(buffer: GLuint);
 pub type PfnGlInvalidateBufferSubData = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, length: GLsizeiptr);
-pub type PfnGlInvalidateFramebuffer = unsafe extern "C" fn(target: GLenum, num_attachments: GLsizei, attachments: *const GLenum);
-pub type PfnGlInvalidateNamedFramebufferData = unsafe extern "C" fn(framebuffer: GLuint, num_attachments: GLsizei, attachments: *const GLenum);
-pub type PfnGlInvalidateNamedFramebufferSubData =
-    unsafe extern "C" fn(framebuffer: GLuint, num_attachments: GLsizei, attachments: *const GLenum, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
-pub type PfnGlInvalidateSubFramebuffer =
-    unsafe extern "C" fn(target: GLenum, num_attachments: GLsizei, attachments: *const GLenum, x: GLint, y: GLint, width: GLsizei, height: GLsizei);
+pub type PfnGlInvalidateFramebuffer =
+    unsafe extern "C" fn(target: GLenum, num_attachments: GLsizei, attachments: *const GLenum);
+pub type PfnGlInvalidateNamedFramebufferData =
+    unsafe extern "C" fn(framebuffer: GLuint, num_attachments: GLsizei, attachments: *const GLenum);
+pub type PfnGlInvalidateNamedFramebufferSubData = unsafe extern "C" fn(
+    framebuffer: GLuint,
+    num_attachments: GLsizei,
+    attachments: *const GLenum,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlInvalidateSubFramebuffer = unsafe extern "C" fn(
+    target: GLenum,
+    num_attachments: GLsizei,
+    attachments: *const GLenum,
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+);
 pub type PfnGlInvalidateTexImage = unsafe extern "C" fn(texture: GLuint, level: GLint);
-pub type PfnGlInvalidateTexSubImage =
-    unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei);
+pub type PfnGlInvalidateTexSubImage = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    zoffset: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+);
 pub type PfnGlIsBuffer = unsafe extern "C" fn(buffer: GLuint) -> GLboolean;
 pub type PfnGlIsEnabled = unsafe extern "C" fn(cap: GLenum) -> GLboolean;
 pub type PfnGlIsEnabledi = unsafe extern "C" fn(target: GLenum, index: GLuint) -> GLboolean;
@@ -2598,12 +3225,23 @@ pub type PfnGlLineWidth = unsafe extern "C" fn(width: GLfloat);
 pub type PfnGlLinkProgram = unsafe extern "C" fn(program: GLuint);
 pub type PfnGlLogicOp = unsafe extern "C" fn(opcode: GLenum);
 pub type PfnGlMapBuffer = unsafe extern "C" fn(target: GLenum, access: GLenum) -> *mut c_void;
-pub type PfnGlMapBufferRange = unsafe extern "C" fn(target: GLenum, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void;
+pub type PfnGlMapBufferRange =
+    unsafe extern "C" fn(target: GLenum, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void;
 pub type PfnGlMapNamedBuffer = unsafe extern "C" fn(buffer: GLuint, access: GLenum) -> *mut c_void;
 pub type PfnGlMapNamedBufferEXT = unsafe extern "C" fn(buffer: GLuint, access: GLenum) -> *mut c_void;
-pub type PfnGlMapNamedBufferRange = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void;
-pub type PfnGlMapNamedBufferRangeEXT = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void;
-pub type PfnGlMatrixFrustumEXT = unsafe extern "C" fn(mode: GLenum, left: GLdouble, right: GLdouble, bottom: GLdouble, top: GLdouble, z_near: GLdouble, z_far: GLdouble);
+pub type PfnGlMapNamedBufferRange =
+    unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void;
+pub type PfnGlMapNamedBufferRangeEXT =
+    unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void;
+pub type PfnGlMatrixFrustumEXT = unsafe extern "C" fn(
+    mode: GLenum,
+    left: GLdouble,
+    right: GLdouble,
+    bottom: GLdouble,
+    top: GLdouble,
+    z_near: GLdouble,
+    z_far: GLdouble,
+);
 pub type PfnGlMatrixLoadIdentityEXT = unsafe extern "C" fn(mode: GLenum);
 pub type PfnGlMatrixLoadTransposedEXT = unsafe extern "C" fn(mode: GLenum, m: *const GLdouble);
 pub type PfnGlMatrixLoadTransposefEXT = unsafe extern "C" fn(mode: GLenum, m: *const GLfloat);
@@ -2613,10 +3251,19 @@ pub type PfnGlMatrixMultTransposedEXT = unsafe extern "C" fn(mode: GLenum, m: *c
 pub type PfnGlMatrixMultTransposefEXT = unsafe extern "C" fn(mode: GLenum, m: *const GLfloat);
 pub type PfnGlMatrixMultdEXT = unsafe extern "C" fn(mode: GLenum, m: *const GLdouble);
 pub type PfnGlMatrixMultfEXT = unsafe extern "C" fn(mode: GLenum, m: *const GLfloat);
-pub type PfnGlMatrixOrthoEXT = unsafe extern "C" fn(mode: GLenum, left: GLdouble, right: GLdouble, bottom: GLdouble, top: GLdouble, z_near: GLdouble, z_far: GLdouble);
+pub type PfnGlMatrixOrthoEXT = unsafe extern "C" fn(
+    mode: GLenum,
+    left: GLdouble,
+    right: GLdouble,
+    bottom: GLdouble,
+    top: GLdouble,
+    z_near: GLdouble,
+    z_far: GLdouble,
+);
 pub type PfnGlMatrixPopEXT = unsafe extern "C" fn(mode: GLenum);
 pub type PfnGlMatrixPushEXT = unsafe extern "C" fn(mode: GLenum);
-pub type PfnGlMatrixRotatedEXT = unsafe extern "C" fn(mode: GLenum, angle: GLdouble, x: GLdouble, y: GLdouble, z: GLdouble);
+pub type PfnGlMatrixRotatedEXT =
+    unsafe extern "C" fn(mode: GLenum, angle: GLdouble, x: GLdouble, y: GLdouble, z: GLdouble);
 pub type PfnGlMatrixRotatefEXT = unsafe extern "C" fn(mode: GLenum, angle: GLfloat, x: GLfloat, y: GLfloat, z: GLfloat);
 pub type PfnGlMatrixScaledEXT = unsafe extern "C" fn(mode: GLenum, x: GLdouble, y: GLdouble, z: GLdouble);
 pub type PfnGlMatrixScalefEXT = unsafe extern "C" fn(mode: GLenum, x: GLfloat, y: GLfloat, z: GLfloat);
@@ -2626,29 +3273,72 @@ pub type PfnGlMaxShaderCompilerThreadsKHR = unsafe extern "C" fn(count: GLuint);
 pub type PfnGlMemoryBarrier = unsafe extern "C" fn(barriers: GLbitfield);
 pub type PfnGlMemoryBarrierByRegion = unsafe extern "C" fn(barriers: GLbitfield);
 pub type PfnGlMinSampleShading = unsafe extern "C" fn(value: GLfloat);
-pub type PfnGlMultiDrawArrays = unsafe extern "C" fn(mode: GLenum, first: *const GLint, count: *const GLsizei, drawcount: GLsizei);
-pub type PfnGlMultiDrawArraysIndirect = unsafe extern "C" fn(mode: GLenum, indirect: *const c_void, drawcount: GLsizei, stride: GLsizei);
-pub type PfnGlMultiDrawArraysIndirectCount = unsafe extern "C" fn(mode: GLenum, indirect: *const c_void, drawcount: GLintptr, maxdrawcount: GLsizei, stride: GLsizei);
-pub type PfnGlMultiDrawElements = unsafe extern "C" fn(mode: GLenum, count: *const GLsizei, type_: GLenum, indices: *const *const c_void, drawcount: GLsizei);
-pub type PfnGlMultiDrawElementsBaseVertex =
-    unsafe extern "C" fn(mode: GLenum, count: *const GLsizei, type_: GLenum, indices: *const *const c_void, drawcount: GLsizei, basevertex: *const GLint);
-pub type PfnGlMultiDrawElementsIndirect = unsafe extern "C" fn(mode: GLenum, type_: GLenum, indirect: *const c_void, drawcount: GLsizei, stride: GLsizei);
-pub type PfnGlMultiDrawElementsIndirectCount =
-    unsafe extern "C" fn(mode: GLenum, type_: GLenum, indirect: *const c_void, drawcount: GLintptr, maxdrawcount: GLsizei, stride: GLsizei);
-pub type PfnGlMultiTexBufferEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, internalformat: GLenum, buffer: GLuint);
-pub type PfnGlMultiTexCoordPointerEXT = unsafe extern "C" fn(texunit: GLenum, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void);
+pub type PfnGlMultiDrawArrays =
+    unsafe extern "C" fn(mode: GLenum, first: *const GLint, count: *const GLsizei, drawcount: GLsizei);
+pub type PfnGlMultiDrawArraysIndirect =
+    unsafe extern "C" fn(mode: GLenum, indirect: *const c_void, drawcount: GLsizei, stride: GLsizei);
+pub type PfnGlMultiDrawArraysIndirectCount = unsafe extern "C" fn(
+    mode: GLenum,
+    indirect: *const c_void,
+    drawcount: GLintptr,
+    maxdrawcount: GLsizei,
+    stride: GLsizei,
+);
+pub type PfnGlMultiDrawElements = unsafe extern "C" fn(
+    mode: GLenum,
+    count: *const GLsizei,
+    type_: GLenum,
+    indices: *const *const c_void,
+    drawcount: GLsizei,
+);
+pub type PfnGlMultiDrawElementsBaseVertex = unsafe extern "C" fn(
+    mode: GLenum,
+    count: *const GLsizei,
+    type_: GLenum,
+    indices: *const *const c_void,
+    drawcount: GLsizei,
+    basevertex: *const GLint,
+);
+pub type PfnGlMultiDrawElementsIndirect =
+    unsafe extern "C" fn(mode: GLenum, type_: GLenum, indirect: *const c_void, drawcount: GLsizei, stride: GLsizei);
+pub type PfnGlMultiDrawElementsIndirectCount = unsafe extern "C" fn(
+    mode: GLenum,
+    type_: GLenum,
+    indirect: *const c_void,
+    drawcount: GLintptr,
+    maxdrawcount: GLsizei,
+    stride: GLsizei,
+);
+pub type PfnGlMultiTexBufferEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, internalformat: GLenum, buffer: GLuint);
+pub type PfnGlMultiTexCoordPointerEXT =
+    unsafe extern "C" fn(texunit: GLenum, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void);
 pub type PfnGlMultiTexEnvfEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, param: GLfloat);
-pub type PfnGlMultiTexEnvfvEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLfloat);
+pub type PfnGlMultiTexEnvfvEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLfloat);
 pub type PfnGlMultiTexEnviEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, param: GLint);
-pub type PfnGlMultiTexEnvivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLint);
+pub type PfnGlMultiTexEnvivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLint);
 pub type PfnGlMultiTexGendEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, param: GLdouble);
-pub type PfnGlMultiTexGendvEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *const GLdouble);
+pub type PfnGlMultiTexGendvEXT =
+    unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *const GLdouble);
 pub type PfnGlMultiTexGenfEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, param: GLfloat);
-pub type PfnGlMultiTexGenfvEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *const GLfloat);
+pub type PfnGlMultiTexGenfvEXT =
+    unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *const GLfloat);
 pub type PfnGlMultiTexGeniEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, param: GLint);
-pub type PfnGlMultiTexGenivEXT = unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *const GLint);
-pub type PfnGlMultiTexImage1DEXT =
-    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, border: GLint, format: GLenum, type_: GLenum, pixels: *const c_void);
+pub type PfnGlMultiTexGenivEXT =
+    unsafe extern "C" fn(texunit: GLenum, coord: GLenum, pname: GLenum, params: *const GLint);
+pub type PfnGlMultiTexImage1DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    internalformat: GLint,
+    width: GLsizei,
+    border: GLint,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
 pub type PfnGlMultiTexImage2DEXT = unsafe extern "C" fn(
     texunit: GLenum,
     target: GLenum,
@@ -2674,15 +3364,29 @@ pub type PfnGlMultiTexImage3DEXT = unsafe extern "C" fn(
     type_: GLenum,
     pixels: *const c_void,
 );
-pub type PfnGlMultiTexParameterIivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLint);
-pub type PfnGlMultiTexParameterIuivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLuint);
-pub type PfnGlMultiTexParameterfEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, param: GLfloat);
-pub type PfnGlMultiTexParameterfvEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLfloat);
-pub type PfnGlMultiTexParameteriEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, param: GLint);
-pub type PfnGlMultiTexParameterivEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLint);
+pub type PfnGlMultiTexParameterIivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLint);
+pub type PfnGlMultiTexParameterIuivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLuint);
+pub type PfnGlMultiTexParameterfEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, param: GLfloat);
+pub type PfnGlMultiTexParameterfvEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLfloat);
+pub type PfnGlMultiTexParameteriEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, param: GLint);
+pub type PfnGlMultiTexParameterivEXT =
+    unsafe extern "C" fn(texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLint);
 pub type PfnGlMultiTexRenderbufferEXT = unsafe extern "C" fn(texunit: GLenum, target: GLenum, renderbuffer: GLuint);
-pub type PfnGlMultiTexSubImage1DEXT =
-    unsafe extern "C" fn(texunit: GLenum, target: GLenum, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, type_: GLenum, pixels: *const c_void);
+pub type PfnGlMultiTexSubImage1DEXT = unsafe extern "C" fn(
+    texunit: GLenum,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    width: GLsizei,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
 pub type PfnGlMultiTexSubImage2DEXT = unsafe extern "C" fn(
     texunit: GLenum,
     target: GLenum,
@@ -2724,9 +3428,17 @@ pub type PfnGlMulticastBlitFramebufferNV = unsafe extern "C" fn(
     mask: GLbitfield,
     filter: GLenum,
 );
-pub type PfnGlMulticastBufferSubDataNV = unsafe extern "C" fn(gpu_mask: GLbitfield, buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *const c_void);
-pub type PfnGlMulticastCopyBufferSubDataNV =
-    unsafe extern "C" fn(read_gpu: GLuint, write_gpu_mask: GLbitfield, read_buffer: GLuint, write_buffer: GLuint, read_offset: GLintptr, write_offset: GLintptr, size: GLsizeiptr);
+pub type PfnGlMulticastBufferSubDataNV =
+    unsafe extern "C" fn(gpu_mask: GLbitfield, buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *const c_void);
+pub type PfnGlMulticastCopyBufferSubDataNV = unsafe extern "C" fn(
+    read_gpu: GLuint,
+    write_gpu_mask: GLbitfield,
+    read_buffer: GLuint,
+    write_buffer: GLuint,
+    read_offset: GLintptr,
+    write_offset: GLintptr,
+    size: GLsizeiptr,
+);
 pub type PfnGlMulticastCopyImageSubDataNV = unsafe extern "C" fn(
     src_gpu: GLuint,
     dst_gpu_mask: GLbitfield,
@@ -2746,55 +3458,141 @@ pub type PfnGlMulticastCopyImageSubDataNV = unsafe extern "C" fn(
     src_height: GLsizei,
     src_depth: GLsizei,
 );
-pub type PfnGlMulticastFramebufferSampleLocationsfvNV = unsafe extern "C" fn(gpu: GLuint, framebuffer: GLuint, start: GLuint, count: GLsizei, v: *const GLfloat);
-pub type PfnGlMulticastGetQueryObjecti64vNV = unsafe extern "C" fn(gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLint64);
-pub type PfnGlMulticastGetQueryObjectivNV = unsafe extern "C" fn(gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLint);
-pub type PfnGlMulticastGetQueryObjectui64vNV = unsafe extern "C" fn(gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLuint64);
-pub type PfnGlMulticastGetQueryObjectuivNV = unsafe extern "C" fn(gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLuint);
+pub type PfnGlMulticastFramebufferSampleLocationsfvNV =
+    unsafe extern "C" fn(gpu: GLuint, framebuffer: GLuint, start: GLuint, count: GLsizei, v: *const GLfloat);
+pub type PfnGlMulticastGetQueryObjecti64vNV =
+    unsafe extern "C" fn(gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLint64);
+pub type PfnGlMulticastGetQueryObjectivNV =
+    unsafe extern "C" fn(gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLint);
+pub type PfnGlMulticastGetQueryObjectui64vNV =
+    unsafe extern "C" fn(gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLuint64);
+pub type PfnGlMulticastGetQueryObjectuivNV =
+    unsafe extern "C" fn(gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLuint);
 pub type PfnGlMulticastWaitSyncNV = unsafe extern "C" fn(signal_gpu: GLuint, wait_gpu_mask: GLbitfield);
-pub type PfnGlNamedBufferData = unsafe extern "C" fn(buffer: GLuint, size: GLsizeiptr, data: *const c_void, usage: GLenum);
-pub type PfnGlNamedBufferDataEXT = unsafe extern "C" fn(buffer: GLuint, size: GLsizeiptr, data: *const c_void, usage: GLenum);
-pub type PfnGlNamedBufferPageCommitmentARB = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, commit: GLboolean);
-pub type PfnGlNamedBufferPageCommitmentEXT = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, commit: GLboolean);
-pub type PfnGlNamedBufferStorage = unsafe extern "C" fn(buffer: GLuint, size: GLsizeiptr, data: *const c_void, flags: GLbitfield);
-pub type PfnGlNamedBufferSubData = unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *const c_void);
-pub type PfnGlNamedCopyBufferSubDataEXT = unsafe extern "C" fn(read_buffer: GLuint, write_buffer: GLuint, read_offset: GLintptr, write_offset: GLintptr, size: GLsizeiptr);
+pub type PfnGlNamedBufferData =
+    unsafe extern "C" fn(buffer: GLuint, size: GLsizeiptr, data: *const c_void, usage: GLenum);
+pub type PfnGlNamedBufferDataEXT =
+    unsafe extern "C" fn(buffer: GLuint, size: GLsizeiptr, data: *const c_void, usage: GLenum);
+pub type PfnGlNamedBufferPageCommitmentARB =
+    unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, commit: GLboolean);
+pub type PfnGlNamedBufferPageCommitmentEXT =
+    unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, commit: GLboolean);
+pub type PfnGlNamedBufferStorage =
+    unsafe extern "C" fn(buffer: GLuint, size: GLsizeiptr, data: *const c_void, flags: GLbitfield);
+pub type PfnGlNamedBufferSubData =
+    unsafe extern "C" fn(buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *const c_void);
+pub type PfnGlNamedCopyBufferSubDataEXT = unsafe extern "C" fn(
+    read_buffer: GLuint,
+    write_buffer: GLuint,
+    read_offset: GLintptr,
+    write_offset: GLintptr,
+    size: GLsizeiptr,
+);
 pub type PfnGlNamedFramebufferDrawBuffer = unsafe extern "C" fn(framebuffer: GLuint, buf: GLenum);
 pub type PfnGlNamedFramebufferDrawBuffers = unsafe extern "C" fn(framebuffer: GLuint, n: GLsizei, bufs: *const GLenum);
 pub type PfnGlNamedFramebufferParameteri = unsafe extern "C" fn(framebuffer: GLuint, pname: GLenum, param: GLint);
 pub type PfnGlNamedFramebufferParameteriEXT = unsafe extern "C" fn(framebuffer: GLuint, pname: GLenum, param: GLint);
 pub type PfnGlNamedFramebufferReadBuffer = unsafe extern "C" fn(framebuffer: GLuint, src: GLenum);
-pub type PfnGlNamedFramebufferRenderbuffer = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint);
-pub type PfnGlNamedFramebufferRenderbufferEXT = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint);
-pub type PfnGlNamedFramebufferTexture = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint);
-pub type PfnGlNamedFramebufferTexture1DEXT = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint);
-pub type PfnGlNamedFramebufferTexture2DEXT = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint);
-pub type PfnGlNamedFramebufferTexture3DEXT = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint, zoffset: GLint);
-pub type PfnGlNamedFramebufferTextureEXT = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint);
-pub type PfnGlNamedFramebufferTextureFaceEXT = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, face: GLenum);
-pub type PfnGlNamedFramebufferTextureLayer = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint);
-pub type PfnGlNamedFramebufferTextureLayerEXT = unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint);
-pub type PfnGlNamedFramebufferTextureMultiviewOVR =
-    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, base_view_index: GLint, num_views: GLsizei);
-pub type PfnGlNamedProgramLocalParameter4dEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, x: GLdouble, y: GLdouble, z: GLdouble, w: GLdouble);
-pub type PfnGlNamedProgramLocalParameter4dvEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *const GLdouble);
-pub type PfnGlNamedProgramLocalParameter4fEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, x: GLfloat, y: GLfloat, z: GLfloat, w: GLfloat);
-pub type PfnGlNamedProgramLocalParameter4fvEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *const GLfloat);
-pub type PfnGlNamedProgramLocalParameterI4iEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, x: GLint, y: GLint, z: GLint, w: GLint);
-pub type PfnGlNamedProgramLocalParameterI4ivEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *const GLint);
-pub type PfnGlNamedProgramLocalParameterI4uiEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, x: GLuint, y: GLuint, z: GLuint, w: GLuint);
-pub type PfnGlNamedProgramLocalParameterI4uivEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *const GLuint);
-pub type PfnGlNamedProgramLocalParameters4fvEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLfloat);
-pub type PfnGlNamedProgramLocalParametersI4ivEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLint);
-pub type PfnGlNamedProgramLocalParametersI4uivEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLuint);
-pub type PfnGlNamedProgramStringEXT = unsafe extern "C" fn(program: GLuint, target: GLenum, format: GLenum, len: GLsizei, string: *const c_void);
-pub type PfnGlNamedRenderbufferStorage = unsafe extern "C" fn(renderbuffer: GLuint, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlNamedRenderbufferStorageEXT = unsafe extern "C" fn(renderbuffer: GLuint, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlNamedRenderbufferStorageMultisample = unsafe extern "C" fn(renderbuffer: GLuint, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlNamedRenderbufferStorageMultisampleCoverageEXT =
-    unsafe extern "C" fn(renderbuffer: GLuint, coverage_samples: GLsizei, color_samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlNamedRenderbufferStorageMultisampleEXT = unsafe extern "C" fn(renderbuffer: GLuint, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlObjectLabel = unsafe extern "C" fn(identifier: GLenum, name: GLuint, length: GLsizei, label: *const GLchar);
+pub type PfnGlNamedFramebufferRenderbuffer =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint);
+pub type PfnGlNamedFramebufferRenderbufferEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint);
+pub type PfnGlNamedFramebufferTexture =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint);
+pub type PfnGlNamedFramebufferTexture1DEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint);
+pub type PfnGlNamedFramebufferTexture2DEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint);
+pub type PfnGlNamedFramebufferTexture3DEXT = unsafe extern "C" fn(
+    framebuffer: GLuint,
+    attachment: GLenum,
+    textarget: GLenum,
+    texture: GLuint,
+    level: GLint,
+    zoffset: GLint,
+);
+pub type PfnGlNamedFramebufferTextureEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint);
+pub type PfnGlNamedFramebufferTextureFaceEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, face: GLenum);
+pub type PfnGlNamedFramebufferTextureLayer =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint);
+pub type PfnGlNamedFramebufferTextureLayerEXT =
+    unsafe extern "C" fn(framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint);
+pub type PfnGlNamedFramebufferTextureMultiviewOVR = unsafe extern "C" fn(
+    framebuffer: GLuint,
+    attachment: GLenum,
+    texture: GLuint,
+    level: GLint,
+    base_view_index: GLint,
+    num_views: GLsizei,
+);
+pub type PfnGlNamedProgramLocalParameter4dEXT = unsafe extern "C" fn(
+    program: GLuint,
+    target: GLenum,
+    index: GLuint,
+    x: GLdouble,
+    y: GLdouble,
+    z: GLdouble,
+    w: GLdouble,
+);
+pub type PfnGlNamedProgramLocalParameter4dvEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *const GLdouble);
+pub type PfnGlNamedProgramLocalParameter4fEXT = unsafe extern "C" fn(
+    program: GLuint,
+    target: GLenum,
+    index: GLuint,
+    x: GLfloat,
+    y: GLfloat,
+    z: GLfloat,
+    w: GLfloat,
+);
+pub type PfnGlNamedProgramLocalParameter4fvEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *const GLfloat);
+pub type PfnGlNamedProgramLocalParameterI4iEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, x: GLint, y: GLint, z: GLint, w: GLint);
+pub type PfnGlNamedProgramLocalParameterI4ivEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *const GLint);
+pub type PfnGlNamedProgramLocalParameterI4uiEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, x: GLuint, y: GLuint, z: GLuint, w: GLuint);
+pub type PfnGlNamedProgramLocalParameterI4uivEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, params: *const GLuint);
+pub type PfnGlNamedProgramLocalParameters4fvEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLfloat);
+pub type PfnGlNamedProgramLocalParametersI4ivEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLint);
+pub type PfnGlNamedProgramLocalParametersI4uivEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLuint);
+pub type PfnGlNamedProgramStringEXT =
+    unsafe extern "C" fn(program: GLuint, target: GLenum, format: GLenum, len: GLsizei, string: *const c_void);
+pub type PfnGlNamedRenderbufferStorage =
+    unsafe extern "C" fn(renderbuffer: GLuint, internalformat: GLenum, width: GLsizei, height: GLsizei);
+pub type PfnGlNamedRenderbufferStorageEXT =
+    unsafe extern "C" fn(renderbuffer: GLuint, internalformat: GLenum, width: GLsizei, height: GLsizei);
+pub type PfnGlNamedRenderbufferStorageMultisample = unsafe extern "C" fn(
+    renderbuffer: GLuint,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlNamedRenderbufferStorageMultisampleCoverageEXT = unsafe extern "C" fn(
+    renderbuffer: GLuint,
+    coverage_samples: GLsizei,
+    color_samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlNamedRenderbufferStorageMultisampleEXT = unsafe extern "C" fn(
+    renderbuffer: GLuint,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlObjectLabel =
+    unsafe extern "C" fn(identifier: GLenum, name: GLuint, length: GLsizei, label: *const GLchar);
 pub type PfnGlObjectPtrLabel = unsafe extern "C" fn(ptr: *const c_void, length: GLsizei, label: *const GLchar);
 pub type PfnGlPatchParameterfv = unsafe extern "C" fn(pname: GLenum, values: *const GLfloat);
 pub type PfnGlPatchParameteri = unsafe extern "C" fn(pname: GLenum, value: GLint);
@@ -2811,91 +3609,268 @@ pub type PfnGlPolygonOffset = unsafe extern "C" fn(factor: GLfloat, units: GLflo
 pub type PfnGlPolygonOffsetClamp = unsafe extern "C" fn(factor: GLfloat, units: GLfloat, clamp: GLfloat);
 pub type PfnGlPopDebugGroup = unsafe extern "C" fn();
 pub type PfnGlPopGroupMarkerEXT = unsafe extern "C" fn();
-pub type PfnGlPrimitiveBoundingBox =
-    unsafe extern "C" fn(min_x: GLfloat, min_y: GLfloat, min_z: GLfloat, min_w: GLfloat, max_x: GLfloat, max_y: GLfloat, max_z: GLfloat, max_w: GLfloat);
+pub type PfnGlPrimitiveBoundingBox = unsafe extern "C" fn(
+    min_x: GLfloat,
+    min_y: GLfloat,
+    min_z: GLfloat,
+    min_w: GLfloat,
+    max_x: GLfloat,
+    max_y: GLfloat,
+    max_z: GLfloat,
+    max_w: GLfloat,
+);
 pub type PfnGlPrimitiveRestartIndex = unsafe extern "C" fn(index: GLuint);
-pub type PfnGlProgramBinary = unsafe extern "C" fn(program: GLuint, binary_format: GLenum, binary: *const c_void, length: GLsizei);
+pub type PfnGlProgramBinary =
+    unsafe extern "C" fn(program: GLuint, binary_format: GLenum, binary: *const c_void, length: GLsizei);
 pub type PfnGlProgramParameteri = unsafe extern "C" fn(program: GLuint, pname: GLenum, value: GLint);
 pub type PfnGlProgramUniform1d = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLdouble);
 pub type PfnGlProgramUniform1dEXT = unsafe extern "C" fn(program: GLuint, location: GLint, x: GLdouble);
-pub type PfnGlProgramUniform1dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
-pub type PfnGlProgramUniform1dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
+pub type PfnGlProgramUniform1dv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
+pub type PfnGlProgramUniform1dvEXT =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
 pub type PfnGlProgramUniform1f = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLfloat);
-pub type PfnGlProgramUniform1fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLfloat);
+pub type PfnGlProgramUniform1fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLfloat);
 pub type PfnGlProgramUniform1i = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLint);
-pub type PfnGlProgramUniform1iv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLint);
+pub type PfnGlProgramUniform1iv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLint);
 pub type PfnGlProgramUniform1ui = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLuint);
-pub type PfnGlProgramUniform1uiv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLuint);
+pub type PfnGlProgramUniform1uiv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLuint);
 pub type PfnGlProgramUniform2d = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLdouble, v_1: GLdouble);
 pub type PfnGlProgramUniform2dEXT = unsafe extern "C" fn(program: GLuint, location: GLint, x: GLdouble, y: GLdouble);
-pub type PfnGlProgramUniform2dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
-pub type PfnGlProgramUniform2dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
+pub type PfnGlProgramUniform2dv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
+pub type PfnGlProgramUniform2dvEXT =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
 pub type PfnGlProgramUniform2f = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLfloat, v_1: GLfloat);
-pub type PfnGlProgramUniform2fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLfloat);
+pub type PfnGlProgramUniform2fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLfloat);
 pub type PfnGlProgramUniform2i = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLint, v_1: GLint);
-pub type PfnGlProgramUniform2iv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLint);
+pub type PfnGlProgramUniform2iv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLint);
 pub type PfnGlProgramUniform2ui = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLuint, v_1: GLuint);
-pub type PfnGlProgramUniform2uiv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLuint);
-pub type PfnGlProgramUniform3d = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLdouble, v_1: GLdouble, v_2: GLdouble);
-pub type PfnGlProgramUniform3dEXT = unsafe extern "C" fn(program: GLuint, location: GLint, x: GLdouble, y: GLdouble, z: GLdouble);
-pub type PfnGlProgramUniform3dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
-pub type PfnGlProgramUniform3dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
-pub type PfnGlProgramUniform3f = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLfloat, v_1: GLfloat, v_2: GLfloat);
-pub type PfnGlProgramUniform3fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLfloat);
-pub type PfnGlProgramUniform3i = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLint, v_1: GLint, v_2: GLint);
-pub type PfnGlProgramUniform3iv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLint);
-pub type PfnGlProgramUniform3ui = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLuint, v_1: GLuint, v_2: GLuint);
-pub type PfnGlProgramUniform3uiv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLuint);
-pub type PfnGlProgramUniform4d = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLdouble, v_1: GLdouble, v_2: GLdouble, v_3: GLdouble);
-pub type PfnGlProgramUniform4dEXT = unsafe extern "C" fn(program: GLuint, location: GLint, x: GLdouble, y: GLdouble, z: GLdouble, w: GLdouble);
-pub type PfnGlProgramUniform4dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
-pub type PfnGlProgramUniform4dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
-pub type PfnGlProgramUniform4f = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLfloat, v_1: GLfloat, v_2: GLfloat, v_3: GLfloat);
-pub type PfnGlProgramUniform4fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLfloat);
-pub type PfnGlProgramUniform4i = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLint, v_1: GLint, v_2: GLint, v_3: GLint);
-pub type PfnGlProgramUniform4iv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLint);
-pub type PfnGlProgramUniform4ui = unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLuint, v_1: GLuint, v_2: GLuint, v_3: GLuint);
-pub type PfnGlProgramUniform4uiv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLuint);
-pub type PfnGlProgramUniformMatrix2dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix2dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix2fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlProgramUniformMatrix2x3dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix2x3dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix2x3fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlProgramUniformMatrix2x4dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix2x4dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix2x4fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlProgramUniformMatrix3dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix3dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix3fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlProgramUniformMatrix3x2dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix3x2dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix3x2fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlProgramUniformMatrix3x4dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix3x4dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix3x4fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlProgramUniformMatrix4dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix4dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix4fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlProgramUniformMatrix4x2dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix4x2dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix4x2fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlProgramUniformMatrix4x3dv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix4x3dvEXT = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlProgramUniformMatrix4x3fv = unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniform2uiv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLuint);
+pub type PfnGlProgramUniform3d =
+    unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLdouble, v_1: GLdouble, v_2: GLdouble);
+pub type PfnGlProgramUniform3dEXT =
+    unsafe extern "C" fn(program: GLuint, location: GLint, x: GLdouble, y: GLdouble, z: GLdouble);
+pub type PfnGlProgramUniform3dv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
+pub type PfnGlProgramUniform3dvEXT =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
+pub type PfnGlProgramUniform3f =
+    unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLfloat, v_1: GLfloat, v_2: GLfloat);
+pub type PfnGlProgramUniform3fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLfloat);
+pub type PfnGlProgramUniform3i =
+    unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLint, v_1: GLint, v_2: GLint);
+pub type PfnGlProgramUniform3iv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLint);
+pub type PfnGlProgramUniform3ui =
+    unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLuint, v_1: GLuint, v_2: GLuint);
+pub type PfnGlProgramUniform3uiv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLuint);
+pub type PfnGlProgramUniform4d =
+    unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLdouble, v_1: GLdouble, v_2: GLdouble, v_3: GLdouble);
+pub type PfnGlProgramUniform4dEXT =
+    unsafe extern "C" fn(program: GLuint, location: GLint, x: GLdouble, y: GLdouble, z: GLdouble, w: GLdouble);
+pub type PfnGlProgramUniform4dv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
+pub type PfnGlProgramUniform4dvEXT =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble);
+pub type PfnGlProgramUniform4f =
+    unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLfloat, v_1: GLfloat, v_2: GLfloat, v_3: GLfloat);
+pub type PfnGlProgramUniform4fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLfloat);
+pub type PfnGlProgramUniform4i =
+    unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLint, v_1: GLint, v_2: GLint, v_3: GLint);
+pub type PfnGlProgramUniform4iv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLint);
+pub type PfnGlProgramUniform4ui =
+    unsafe extern "C" fn(program: GLuint, location: GLint, v_0: GLuint, v_1: GLuint, v_2: GLuint, v_3: GLuint);
+pub type PfnGlProgramUniform4uiv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, value: *const GLuint);
+pub type PfnGlProgramUniformMatrix2dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix2dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix2fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniformMatrix2x3dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix2x3dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix2x3fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniformMatrix2x4dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix2x4dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix2x4fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniformMatrix3dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix3dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix3fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniformMatrix3x2dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix3x2dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix3x2fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniformMatrix3x4dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix3x4dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix3x4fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniformMatrix4dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix4dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix4fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniformMatrix4x2dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix4x2dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix4x2fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlProgramUniformMatrix4x3dv = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix4x3dvEXT = unsafe extern "C" fn(
+    program: GLuint,
+    location: GLint,
+    count: GLsizei,
+    transpose: GLboolean,
+    value: *const GLdouble,
+);
+pub type PfnGlProgramUniformMatrix4x3fv =
+    unsafe extern "C" fn(program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
 pub type PfnGlProvokingVertex = unsafe extern "C" fn(mode: GLenum);
 pub type PfnGlPushClientAttribDefaultEXT = unsafe extern "C" fn(mask: GLbitfield);
-pub type PfnGlPushDebugGroup = unsafe extern "C" fn(source: GLenum, id: GLuint, length: GLsizei, message: *const GLchar);
+pub type PfnGlPushDebugGroup =
+    unsafe extern "C" fn(source: GLenum, id: GLuint, length: GLsizei, message: *const GLchar);
 pub type PfnGlPushGroupMarkerEXT = unsafe extern "C" fn(length: GLsizei, marker: *const GLchar);
 pub type PfnGlQueryCounter = unsafe extern "C" fn(id: GLuint, target: GLenum);
 pub type PfnGlReadBuffer = unsafe extern "C" fn(src: GLenum);
-pub type PfnGlReadPixels = unsafe extern "C" fn(x: GLint, y: GLint, width: GLsizei, height: GLsizei, format: GLenum, type_: GLenum, pixels: *mut c_void);
-pub type PfnGlReadnPixels = unsafe extern "C" fn(x: GLint, y: GLint, width: GLsizei, height: GLsizei, format: GLenum, type_: GLenum, buf_size: GLsizei, data: *mut c_void);
+pub type PfnGlReadPixels = unsafe extern "C" fn(
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *mut c_void,
+);
+pub type PfnGlReadnPixels = unsafe extern "C" fn(
+    x: GLint,
+    y: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    format: GLenum,
+    type_: GLenum,
+    buf_size: GLsizei,
+    data: *mut c_void,
+);
 pub type PfnGlReleaseShaderCompiler = unsafe extern "C" fn();
 pub type PfnGlRenderGpuMaskNV = unsafe extern "C" fn(mask: GLbitfield);
-pub type PfnGlRenderbufferStorage = unsafe extern "C" fn(target: GLenum, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlRenderbufferStorageMultisample = unsafe extern "C" fn(target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlRenderbufferStorageMultisampleEXT = unsafe extern "C" fn(target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
+pub type PfnGlRenderbufferStorage =
+    unsafe extern "C" fn(target: GLenum, internalformat: GLenum, width: GLsizei, height: GLsizei);
+pub type PfnGlRenderbufferStorageMultisample =
+    unsafe extern "C" fn(target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
+pub type PfnGlRenderbufferStorageMultisampleEXT =
+    unsafe extern "C" fn(target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
 pub type PfnGlResumeTransformFeedback = unsafe extern "C" fn();
 pub type PfnGlSampleCoverage = unsafe extern "C" fn(value: GLfloat, invert: GLboolean);
 pub type PfnGlSampleMaski = unsafe extern "C" fn(mask_number: GLuint, mask: GLbitfield);
@@ -2907,15 +3882,29 @@ pub type PfnGlSamplerParameteri = unsafe extern "C" fn(sampler: GLuint, pname: G
 pub type PfnGlSamplerParameteriv = unsafe extern "C" fn(sampler: GLuint, pname: GLenum, param: *const GLint);
 pub type PfnGlScissor = unsafe extern "C" fn(x: GLint, y: GLint, width: GLsizei, height: GLsizei);
 pub type PfnGlScissorArrayv = unsafe extern "C" fn(first: GLuint, count: GLsizei, v: *const GLint);
-pub type PfnGlScissorIndexed = unsafe extern "C" fn(index: GLuint, left: GLint, bottom: GLint, width: GLsizei, height: GLsizei);
+pub type PfnGlScissorIndexed =
+    unsafe extern "C" fn(index: GLuint, left: GLint, bottom: GLint, width: GLsizei, height: GLsizei);
 pub type PfnGlScissorIndexedv = unsafe extern "C" fn(index: GLuint, v: *const GLint);
-pub type PfnGlShaderBinary = unsafe extern "C" fn(count: GLsizei, shaders: *const GLuint, binary_format: GLenum, binary: *const c_void, length: GLsizei);
-pub type PfnGlShaderSource = unsafe extern "C" fn(shader: GLuint, count: GLsizei, string: *const *const GLchar, length: *const GLint);
-pub type PfnGlShaderStorageBlockBinding = unsafe extern "C" fn(program: GLuint, storage_block_index: GLuint, storage_block_binding: GLuint);
+pub type PfnGlShaderBinary = unsafe extern "C" fn(
+    count: GLsizei,
+    shaders: *const GLuint,
+    binary_format: GLenum,
+    binary: *const c_void,
+    length: GLsizei,
+);
+pub type PfnGlShaderSource =
+    unsafe extern "C" fn(shader: GLuint, count: GLsizei, string: *const *const GLchar, length: *const GLint);
+pub type PfnGlShaderStorageBlockBinding =
+    unsafe extern "C" fn(program: GLuint, storage_block_index: GLuint, storage_block_binding: GLuint);
 pub type PfnGlShadingRateCombinerOpsEXT = unsafe extern "C" fn(combiner_op_0: GLenum, combiner_op_1: GLenum);
 pub type PfnGlShadingRateEXT = unsafe extern "C" fn(rate: GLenum);
-pub type PfnGlSpecializeShader =
-    unsafe extern "C" fn(shader: GLuint, p_entry_point: *const GLchar, num_specialization_constants: GLuint, p_constant_index: *const GLuint, p_constant_value: *const GLuint);
+pub type PfnGlSpecializeShader = unsafe extern "C" fn(
+    shader: GLuint,
+    p_entry_point: *const GLchar,
+    num_specialization_constants: GLuint,
+    p_constant_index: *const GLuint,
+    p_constant_value: *const GLuint,
+);
 pub type PfnGlStencilFunc = unsafe extern "C" fn(func: GLenum, ref_: GLint, mask: GLuint);
 pub type PfnGlStencilFuncSeparate = unsafe extern "C" fn(face: GLenum, func: GLenum, ref_: GLint, mask: GLuint);
 pub type PfnGlStencilMask = unsafe extern "C" fn(mask: GLuint);
@@ -2923,13 +3912,37 @@ pub type PfnGlStencilMaskSeparate = unsafe extern "C" fn(face: GLenum, mask: GLu
 pub type PfnGlStencilOp = unsafe extern "C" fn(fail: GLenum, zfail: GLenum, zpass: GLenum);
 pub type PfnGlStencilOpSeparate = unsafe extern "C" fn(face: GLenum, sfail: GLenum, dpfail: GLenum, dppass: GLenum);
 pub type PfnGlTexBuffer = unsafe extern "C" fn(target: GLenum, internalformat: GLenum, buffer: GLuint);
-pub type PfnGlTexBufferRange = unsafe extern "C" fn(target: GLenum, internalformat: GLenum, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
-pub type PfnGlTexImage1D =
-    unsafe extern "C" fn(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, border: GLint, format: GLenum, type_: GLenum, pixels: *const c_void);
-pub type PfnGlTexImage2D =
-    unsafe extern "C" fn(target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, height: GLsizei, border: GLint, format: GLenum, type_: GLenum, pixels: *const c_void);
-pub type PfnGlTexImage2DMultisample =
-    unsafe extern "C" fn(target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, fixedsamplelocations: GLboolean);
+pub type PfnGlTexBufferRange =
+    unsafe extern "C" fn(target: GLenum, internalformat: GLenum, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
+pub type PfnGlTexImage1D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    internalformat: GLint,
+    width: GLsizei,
+    border: GLint,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
+pub type PfnGlTexImage2D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    internalformat: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    border: GLint,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
+pub type PfnGlTexImage2DMultisample = unsafe extern "C" fn(
+    target: GLenum,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    fixedsamplelocations: GLboolean,
+);
 pub type PfnGlTexImage3D = unsafe extern "C" fn(
     target: GLenum,
     level: GLint,
@@ -2942,8 +3955,15 @@ pub type PfnGlTexImage3D = unsafe extern "C" fn(
     type_: GLenum,
     pixels: *const c_void,
 );
-pub type PfnGlTexImage3DMultisample =
-    unsafe extern "C" fn(target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei, fixedsamplelocations: GLboolean);
+pub type PfnGlTexImage3DMultisample = unsafe extern "C" fn(
+    target: GLenum,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+    fixedsamplelocations: GLboolean,
+);
 pub type PfnGlTexImage3DOES = unsafe extern "C" fn(
     target: GLenum,
     level: GLint,
@@ -2956,24 +3976,72 @@ pub type PfnGlTexImage3DOES = unsafe extern "C" fn(
     type_: GLenum,
     pixels: *const c_void,
 );
-pub type PfnGlTexPageCommitmentARB =
-    unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, commit: GLboolean);
+pub type PfnGlTexPageCommitmentARB = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    zoffset: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+    commit: GLboolean,
+);
 pub type PfnGlTexParameterIiv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *const GLint);
 pub type PfnGlTexParameterIuiv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *const GLuint);
 pub type PfnGlTexParameterf = unsafe extern "C" fn(target: GLenum, pname: GLenum, param: GLfloat);
 pub type PfnGlTexParameterfv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *const GLfloat);
 pub type PfnGlTexParameteri = unsafe extern "C" fn(target: GLenum, pname: GLenum, param: GLint);
 pub type PfnGlTexParameteriv = unsafe extern "C" fn(target: GLenum, pname: GLenum, params: *const GLint);
-pub type PfnGlTexStorage1D = unsafe extern "C" fn(target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei);
-pub type PfnGlTexStorage2D = unsafe extern "C" fn(target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlTexStorage2DMultisample =
-    unsafe extern "C" fn(target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, fixedsamplelocations: GLboolean);
-pub type PfnGlTexStorage3D = unsafe extern "C" fn(target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei);
-pub type PfnGlTexStorage3DMultisample =
-    unsafe extern "C" fn(target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei, fixedsamplelocations: GLboolean);
-pub type PfnGlTexSubImage1D = unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, type_: GLenum, pixels: *const c_void);
-pub type PfnGlTexSubImage2D =
-    unsafe extern "C" fn(target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, type_: GLenum, pixels: *const c_void);
+pub type PfnGlTexStorage1D =
+    unsafe extern "C" fn(target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei);
+pub type PfnGlTexStorage2D =
+    unsafe extern "C" fn(target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
+pub type PfnGlTexStorage2DMultisample = unsafe extern "C" fn(
+    target: GLenum,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    fixedsamplelocations: GLboolean,
+);
+pub type PfnGlTexStorage3D = unsafe extern "C" fn(
+    target: GLenum,
+    levels: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+);
+pub type PfnGlTexStorage3DMultisample = unsafe extern "C" fn(
+    target: GLenum,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+    fixedsamplelocations: GLboolean,
+);
+pub type PfnGlTexSubImage1D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    width: GLsizei,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
+pub type PfnGlTexSubImage2D = unsafe extern "C" fn(
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
 pub type PfnGlTexSubImage3D = unsafe extern "C" fn(
     target: GLenum,
     level: GLint,
@@ -3002,11 +4070,29 @@ pub type PfnGlTexSubImage3DOES = unsafe extern "C" fn(
 );
 pub type PfnGlTextureBarrier = unsafe extern "C" fn();
 pub type PfnGlTextureBuffer = unsafe extern "C" fn(texture: GLuint, internalformat: GLenum, buffer: GLuint);
-pub type PfnGlTextureBufferEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, internalformat: GLenum, buffer: GLuint);
-pub type PfnGlTextureBufferRange = unsafe extern "C" fn(texture: GLuint, internalformat: GLenum, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
-pub type PfnGlTextureBufferRangeEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, internalformat: GLenum, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
-pub type PfnGlTextureImage1DEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, border: GLint, format: GLenum, type_: GLenum, pixels: *const c_void);
+pub type PfnGlTextureBufferEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, internalformat: GLenum, buffer: GLuint);
+pub type PfnGlTextureBufferRange =
+    unsafe extern "C" fn(texture: GLuint, internalformat: GLenum, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
+pub type PfnGlTextureBufferRangeEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    internalformat: GLenum,
+    buffer: GLuint,
+    offset: GLintptr,
+    size: GLsizeiptr,
+);
+pub type PfnGlTextureImage1DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    internalformat: GLint,
+    width: GLsizei,
+    border: GLint,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
 pub type PfnGlTextureImage2DEXT = unsafe extern "C" fn(
     texture: GLuint,
     target: GLenum,
@@ -3032,33 +4118,92 @@ pub type PfnGlTextureImage3DEXT = unsafe extern "C" fn(
     type_: GLenum,
     pixels: *const c_void,
 );
-pub type PfnGlTexturePageCommitmentEXT =
-    unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei, commit: GLboolean);
+pub type PfnGlTexturePageCommitmentEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    zoffset: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+    commit: GLboolean,
+);
 pub type PfnGlTextureParameterIiv = unsafe extern "C" fn(texture: GLuint, pname: GLenum, params: *const GLint);
-pub type PfnGlTextureParameterIivEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *const GLint);
+pub type PfnGlTextureParameterIivEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *const GLint);
 pub type PfnGlTextureParameterIuiv = unsafe extern "C" fn(texture: GLuint, pname: GLenum, params: *const GLuint);
-pub type PfnGlTextureParameterIuivEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *const GLuint);
+pub type PfnGlTextureParameterIuivEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *const GLuint);
 pub type PfnGlTextureParameterf = unsafe extern "C" fn(texture: GLuint, pname: GLenum, param: GLfloat);
-pub type PfnGlTextureParameterfEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, param: GLfloat);
+pub type PfnGlTextureParameterfEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, param: GLfloat);
 pub type PfnGlTextureParameterfv = unsafe extern "C" fn(texture: GLuint, pname: GLenum, param: *const GLfloat);
-pub type PfnGlTextureParameterfvEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *const GLfloat);
+pub type PfnGlTextureParameterfvEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *const GLfloat);
 pub type PfnGlTextureParameteri = unsafe extern "C" fn(texture: GLuint, pname: GLenum, param: GLint);
 pub type PfnGlTextureParameteriEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, param: GLint);
 pub type PfnGlTextureParameteriv = unsafe extern "C" fn(texture: GLuint, pname: GLenum, param: *const GLint);
-pub type PfnGlTextureParameterivEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *const GLint);
+pub type PfnGlTextureParameterivEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, pname: GLenum, params: *const GLint);
 pub type PfnGlTextureRenderbufferEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, renderbuffer: GLuint);
-pub type PfnGlTextureStorage1D = unsafe extern "C" fn(texture: GLuint, levels: GLsizei, internalformat: GLenum, width: GLsizei);
-pub type PfnGlTextureStorage1DEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei);
-pub type PfnGlTextureStorage2D = unsafe extern "C" fn(texture: GLuint, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlTextureStorage2DEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
-pub type PfnGlTextureStorage2DMultisample =
-    unsafe extern "C" fn(texture: GLuint, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, fixedsamplelocations: GLboolean);
-pub type PfnGlTextureStorage2DMultisampleEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, fixedsamplelocations: GLboolean);
-pub type PfnGlTextureStorage3D = unsafe extern "C" fn(texture: GLuint, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei);
-pub type PfnGlTextureStorage3DEXT = unsafe extern "C" fn(texture: GLuint, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei);
-pub type PfnGlTextureStorage3DMultisample =
-    unsafe extern "C" fn(texture: GLuint, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei, fixedsamplelocations: GLboolean);
+pub type PfnGlTextureStorage1D =
+    unsafe extern "C" fn(texture: GLuint, levels: GLsizei, internalformat: GLenum, width: GLsizei);
+pub type PfnGlTextureStorage1DEXT =
+    unsafe extern "C" fn(texture: GLuint, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei);
+pub type PfnGlTextureStorage2D =
+    unsafe extern "C" fn(texture: GLuint, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei);
+pub type PfnGlTextureStorage2DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    levels: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+);
+pub type PfnGlTextureStorage2DMultisample = unsafe extern "C" fn(
+    texture: GLuint,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    fixedsamplelocations: GLboolean,
+);
+pub type PfnGlTextureStorage2DMultisampleEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    fixedsamplelocations: GLboolean,
+);
+pub type PfnGlTextureStorage3D = unsafe extern "C" fn(
+    texture: GLuint,
+    levels: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+);
+pub type PfnGlTextureStorage3DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    levels: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+);
+pub type PfnGlTextureStorage3DMultisample = unsafe extern "C" fn(
+    texture: GLuint,
+    samples: GLsizei,
+    internalformat: GLenum,
+    width: GLsizei,
+    height: GLsizei,
+    depth: GLsizei,
+    fixedsamplelocations: GLboolean,
+);
 pub type PfnGlTextureStorage3DMultisampleEXT = unsafe extern "C" fn(
     texture: GLuint,
     target: GLenum,
@@ -3069,11 +4214,36 @@ pub type PfnGlTextureStorage3DMultisampleEXT = unsafe extern "C" fn(
     depth: GLsizei,
     fixedsamplelocations: GLboolean,
 );
-pub type PfnGlTextureSubImage1D = unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, type_: GLenum, pixels: *const c_void);
-pub type PfnGlTextureSubImage1DEXT =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, type_: GLenum, pixels: *const c_void);
-pub type PfnGlTextureSubImage2D =
-    unsafe extern "C" fn(texture: GLuint, level: GLint, xoffset: GLint, yoffset: GLint, width: GLsizei, height: GLsizei, format: GLenum, type_: GLenum, pixels: *const c_void);
+pub type PfnGlTextureSubImage1D = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    xoffset: GLint,
+    width: GLsizei,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
+pub type PfnGlTextureSubImage1DEXT = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    level: GLint,
+    xoffset: GLint,
+    width: GLsizei,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
+pub type PfnGlTextureSubImage2D = unsafe extern "C" fn(
+    texture: GLuint,
+    level: GLint,
+    xoffset: GLint,
+    yoffset: GLint,
+    width: GLsizei,
+    height: GLsizei,
+    format: GLenum,
+    type_: GLenum,
+    pixels: *const c_void,
+);
 pub type PfnGlTextureSubImage2DEXT = unsafe extern "C" fn(
     texture: GLuint,
     target: GLenum,
@@ -3113,11 +4283,21 @@ pub type PfnGlTextureSubImage3DEXT = unsafe extern "C" fn(
     type_: GLenum,
     pixels: *const c_void,
 );
-pub type PfnGlTextureView =
-    unsafe extern "C" fn(texture: GLuint, target: GLenum, origtexture: GLuint, internalformat: GLenum, minlevel: GLuint, numlevels: GLuint, minlayer: GLuint, numlayers: GLuint);
+pub type PfnGlTextureView = unsafe extern "C" fn(
+    texture: GLuint,
+    target: GLenum,
+    origtexture: GLuint,
+    internalformat: GLenum,
+    minlevel: GLuint,
+    numlevels: GLuint,
+    minlayer: GLuint,
+    numlayers: GLuint,
+);
 pub type PfnGlTransformFeedbackBufferBase = unsafe extern "C" fn(xfb: GLuint, index: GLuint, buffer: GLuint);
-pub type PfnGlTransformFeedbackBufferRange = unsafe extern "C" fn(xfb: GLuint, index: GLuint, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
-pub type PfnGlTransformFeedbackVaryings = unsafe extern "C" fn(program: GLuint, count: GLsizei, varyings: *const *const GLchar, buffer_mode: GLenum);
+pub type PfnGlTransformFeedbackBufferRange =
+    unsafe extern "C" fn(xfb: GLuint, index: GLuint, buffer: GLuint, offset: GLintptr, size: GLsizeiptr);
+pub type PfnGlTransformFeedbackVaryings =
+    unsafe extern "C" fn(program: GLuint, count: GLsizei, varyings: *const *const GLchar, buffer_mode: GLenum);
 pub type PfnGlUniform1d = unsafe extern "C" fn(location: GLint, x: GLdouble);
 pub type PfnGlUniform1dv = unsafe extern "C" fn(location: GLint, count: GLsizei, value: *const GLdouble);
 pub type PfnGlUniform1f = unsafe extern "C" fn(location: GLint, v_0: GLfloat);
@@ -3150,25 +4330,44 @@ pub type PfnGlUniform4i = unsafe extern "C" fn(location: GLint, v_0: GLint, v_1:
 pub type PfnGlUniform4iv = unsafe extern "C" fn(location: GLint, count: GLsizei, value: *const GLint);
 pub type PfnGlUniform4ui = unsafe extern "C" fn(location: GLint, v_0: GLuint, v_1: GLuint, v_2: GLuint, v_3: GLuint);
 pub type PfnGlUniform4uiv = unsafe extern "C" fn(location: GLint, count: GLsizei, value: *const GLuint);
-pub type PfnGlUniformBlockBinding = unsafe extern "C" fn(program: GLuint, uniform_block_index: GLuint, uniform_block_binding: GLuint);
-pub type PfnGlUniformMatrix2dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix2fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlUniformMatrix2x3dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix2x3fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlUniformMatrix2x4dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix2x4fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlUniformMatrix3dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix3fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlUniformMatrix3x2dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix3x2fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlUniformMatrix3x4dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix3x4fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlUniformMatrix4dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix4fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlUniformMatrix4x2dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix4x2fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
-pub type PfnGlUniformMatrix4x3dv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
-pub type PfnGlUniformMatrix4x3fv = unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformBlockBinding =
+    unsafe extern "C" fn(program: GLuint, uniform_block_index: GLuint, uniform_block_binding: GLuint);
+pub type PfnGlUniformMatrix2dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix2fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformMatrix2x3dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix2x3fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformMatrix2x4dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix2x4fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformMatrix3dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix3fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformMatrix3x2dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix3x2fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformMatrix3x4dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix3x4fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformMatrix4dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix4fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformMatrix4x2dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix4x2fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
+pub type PfnGlUniformMatrix4x3dv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble);
+pub type PfnGlUniformMatrix4x3fv =
+    unsafe extern "C" fn(location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat);
 pub type PfnGlUniformSubroutinesuiv = unsafe extern "C" fn(shadertype: GLenum, count: GLsizei, indices: *const GLuint);
 pub type PfnGlUnmapBuffer = unsafe extern "C" fn(target: GLenum) -> GLboolean;
 pub type PfnGlUnmapNamedBuffer = unsafe extern "C" fn(buffer: GLuint) -> GLboolean;
@@ -3178,36 +4377,102 @@ pub type PfnGlUseProgramStages = unsafe extern "C" fn(pipeline: GLuint, stages: 
 pub type PfnGlValidateProgram = unsafe extern "C" fn(program: GLuint);
 pub type PfnGlValidateProgramPipeline = unsafe extern "C" fn(pipeline: GLuint);
 pub type PfnGlVertexArrayAttribBinding = unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, bindingindex: GLuint);
-pub type PfnGlVertexArrayAttribFormat = unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, relativeoffset: GLuint);
-pub type PfnGlVertexArrayAttribIFormat = unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
-pub type PfnGlVertexArrayAttribLFormat = unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
-pub type PfnGlVertexArrayBindVertexBufferEXT = unsafe extern "C" fn(vaobj: GLuint, bindingindex: GLuint, buffer: GLuint, offset: GLintptr, stride: GLsizei);
+pub type PfnGlVertexArrayAttribFormat = unsafe extern "C" fn(
+    vaobj: GLuint,
+    attribindex: GLuint,
+    size: GLint,
+    type_: GLenum,
+    normalized: GLboolean,
+    relativeoffset: GLuint,
+);
+pub type PfnGlVertexArrayAttribIFormat =
+    unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
+pub type PfnGlVertexArrayAttribLFormat =
+    unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
+pub type PfnGlVertexArrayBindVertexBufferEXT =
+    unsafe extern "C" fn(vaobj: GLuint, bindingindex: GLuint, buffer: GLuint, offset: GLintptr, stride: GLsizei);
 pub type PfnGlVertexArrayBindingDivisor = unsafe extern "C" fn(vaobj: GLuint, bindingindex: GLuint, divisor: GLuint);
-pub type PfnGlVertexArrayColorOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayEdgeFlagOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, stride: GLsizei, offset: GLintptr);
+pub type PfnGlVertexArrayColorOffsetEXT =
+    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
+pub type PfnGlVertexArrayEdgeFlagOffsetEXT =
+    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, stride: GLsizei, offset: GLintptr);
 pub type PfnGlVertexArrayElementBuffer = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint);
-pub type PfnGlVertexArrayFogCoordOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayIndexOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayMultiTexCoordOffsetEXT =
-    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, texunit: GLenum, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayNormalOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArraySecondaryColorOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayTexCoordOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayVertexAttribBindingEXT = unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, bindingindex: GLuint);
+pub type PfnGlVertexArrayFogCoordOffsetEXT =
+    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr);
+pub type PfnGlVertexArrayIndexOffsetEXT =
+    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr);
+pub type PfnGlVertexArrayMultiTexCoordOffsetEXT = unsafe extern "C" fn(
+    vaobj: GLuint,
+    buffer: GLuint,
+    texunit: GLenum,
+    size: GLint,
+    type_: GLenum,
+    stride: GLsizei,
+    offset: GLintptr,
+);
+pub type PfnGlVertexArrayNormalOffsetEXT =
+    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr);
+pub type PfnGlVertexArraySecondaryColorOffsetEXT =
+    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
+pub type PfnGlVertexArrayTexCoordOffsetEXT =
+    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
+pub type PfnGlVertexArrayVertexAttribBindingEXT =
+    unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, bindingindex: GLuint);
 pub type PfnGlVertexArrayVertexAttribDivisorEXT = unsafe extern "C" fn(vaobj: GLuint, index: GLuint, divisor: GLuint);
-pub type PfnGlVertexArrayVertexAttribFormatEXT =
-    unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, relativeoffset: GLuint);
-pub type PfnGlVertexArrayVertexAttribIFormatEXT = unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
-pub type PfnGlVertexArrayVertexAttribIOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayVertexAttribLFormatEXT = unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
-pub type PfnGlVertexArrayVertexAttribLOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayVertexAttribOffsetEXT =
-    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, index: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, stride: GLsizei, offset: GLintptr);
-pub type PfnGlVertexArrayVertexBindingDivisorEXT = unsafe extern "C" fn(vaobj: GLuint, bindingindex: GLuint, divisor: GLuint);
-pub type PfnGlVertexArrayVertexBuffer = unsafe extern "C" fn(vaobj: GLuint, bindingindex: GLuint, buffer: GLuint, offset: GLintptr, stride: GLsizei);
-pub type PfnGlVertexArrayVertexBuffers =
-    unsafe extern "C" fn(vaobj: GLuint, first: GLuint, count: GLsizei, buffers: *const GLuint, offsets: *const GLintptr, strides: *const GLsizei);
-pub type PfnGlVertexArrayVertexOffsetEXT = unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
+pub type PfnGlVertexArrayVertexAttribFormatEXT = unsafe extern "C" fn(
+    vaobj: GLuint,
+    attribindex: GLuint,
+    size: GLint,
+    type_: GLenum,
+    normalized: GLboolean,
+    relativeoffset: GLuint,
+);
+pub type PfnGlVertexArrayVertexAttribIFormatEXT =
+    unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
+pub type PfnGlVertexArrayVertexAttribIOffsetEXT = unsafe extern "C" fn(
+    vaobj: GLuint,
+    buffer: GLuint,
+    index: GLuint,
+    size: GLint,
+    type_: GLenum,
+    stride: GLsizei,
+    offset: GLintptr,
+);
+pub type PfnGlVertexArrayVertexAttribLFormatEXT =
+    unsafe extern "C" fn(vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
+pub type PfnGlVertexArrayVertexAttribLOffsetEXT = unsafe extern "C" fn(
+    vaobj: GLuint,
+    buffer: GLuint,
+    index: GLuint,
+    size: GLint,
+    type_: GLenum,
+    stride: GLsizei,
+    offset: GLintptr,
+);
+pub type PfnGlVertexArrayVertexAttribOffsetEXT = unsafe extern "C" fn(
+    vaobj: GLuint,
+    buffer: GLuint,
+    index: GLuint,
+    size: GLint,
+    type_: GLenum,
+    normalized: GLboolean,
+    stride: GLsizei,
+    offset: GLintptr,
+);
+pub type PfnGlVertexArrayVertexBindingDivisorEXT =
+    unsafe extern "C" fn(vaobj: GLuint, bindingindex: GLuint, divisor: GLuint);
+pub type PfnGlVertexArrayVertexBuffer =
+    unsafe extern "C" fn(vaobj: GLuint, bindingindex: GLuint, buffer: GLuint, offset: GLintptr, stride: GLsizei);
+pub type PfnGlVertexArrayVertexBuffers = unsafe extern "C" fn(
+    vaobj: GLuint,
+    first: GLuint,
+    count: GLsizei,
+    buffers: *const GLuint,
+    offsets: *const GLintptr,
+    strides: *const GLsizei,
+);
+pub type PfnGlVertexArrayVertexOffsetEXT =
+    unsafe extern "C" fn(vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr);
 pub type PfnGlVertexAttrib1d = unsafe extern "C" fn(index: GLuint, x: GLdouble);
 pub type PfnGlVertexAttrib1dv = unsafe extern "C" fn(index: GLuint, v: *const GLdouble);
 pub type PfnGlVertexAttrib1f = unsafe extern "C" fn(index: GLuint, x: GLfloat);
@@ -3246,7 +4511,13 @@ pub type PfnGlVertexAttrib4uiv = unsafe extern "C" fn(index: GLuint, v: *const G
 pub type PfnGlVertexAttrib4usv = unsafe extern "C" fn(index: GLuint, v: *const GLushort);
 pub type PfnGlVertexAttribBinding = unsafe extern "C" fn(attribindex: GLuint, bindingindex: GLuint);
 pub type PfnGlVertexAttribDivisor = unsafe extern "C" fn(index: GLuint, divisor: GLuint);
-pub type PfnGlVertexAttribFormat = unsafe extern "C" fn(attribindex: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, relativeoffset: GLuint);
+pub type PfnGlVertexAttribFormat = unsafe extern "C" fn(
+    attribindex: GLuint,
+    size: GLint,
+    type_: GLenum,
+    normalized: GLboolean,
+    relativeoffset: GLuint,
+);
 pub type PfnGlVertexAttribI1i = unsafe extern "C" fn(index: GLuint, x: GLint);
 pub type PfnGlVertexAttribI1iv = unsafe extern "C" fn(index: GLuint, v: *const GLint);
 pub type PfnGlVertexAttribI1ui = unsafe extern "C" fn(index: GLuint, x: GLuint);
@@ -3267,8 +4538,10 @@ pub type PfnGlVertexAttribI4ubv = unsafe extern "C" fn(index: GLuint, v: *const 
 pub type PfnGlVertexAttribI4ui = unsafe extern "C" fn(index: GLuint, x: GLuint, y: GLuint, z: GLuint, w: GLuint);
 pub type PfnGlVertexAttribI4uiv = unsafe extern "C" fn(index: GLuint, v: *const GLuint);
 pub type PfnGlVertexAttribI4usv = unsafe extern "C" fn(index: GLuint, v: *const GLushort);
-pub type PfnGlVertexAttribIFormat = unsafe extern "C" fn(attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
-pub type PfnGlVertexAttribIPointer = unsafe extern "C" fn(index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void);
+pub type PfnGlVertexAttribIFormat =
+    unsafe extern "C" fn(attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
+pub type PfnGlVertexAttribIPointer =
+    unsafe extern "C" fn(index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void);
 pub type PfnGlVertexAttribL1d = unsafe extern "C" fn(index: GLuint, x: GLdouble);
 pub type PfnGlVertexAttribL1dv = unsafe extern "C" fn(index: GLuint, v: *const GLdouble);
 pub type PfnGlVertexAttribL2d = unsafe extern "C" fn(index: GLuint, x: GLdouble, y: GLdouble);
@@ -3277,17 +4550,34 @@ pub type PfnGlVertexAttribL3d = unsafe extern "C" fn(index: GLuint, x: GLdouble,
 pub type PfnGlVertexAttribL3dv = unsafe extern "C" fn(index: GLuint, v: *const GLdouble);
 pub type PfnGlVertexAttribL4d = unsafe extern "C" fn(index: GLuint, x: GLdouble, y: GLdouble, z: GLdouble, w: GLdouble);
 pub type PfnGlVertexAttribL4dv = unsafe extern "C" fn(index: GLuint, v: *const GLdouble);
-pub type PfnGlVertexAttribLFormat = unsafe extern "C" fn(attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
-pub type PfnGlVertexAttribLPointer = unsafe extern "C" fn(index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void);
-pub type PfnGlVertexAttribP1ui = unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: GLuint);
-pub type PfnGlVertexAttribP1uiv = unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint);
-pub type PfnGlVertexAttribP2ui = unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: GLuint);
-pub type PfnGlVertexAttribP2uiv = unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint);
-pub type PfnGlVertexAttribP3ui = unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: GLuint);
-pub type PfnGlVertexAttribP3uiv = unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint);
-pub type PfnGlVertexAttribP4ui = unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: GLuint);
-pub type PfnGlVertexAttribP4uiv = unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint);
-pub type PfnGlVertexAttribPointer = unsafe extern "C" fn(index: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, stride: GLsizei, pointer: *const c_void);
+pub type PfnGlVertexAttribLFormat =
+    unsafe extern "C" fn(attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint);
+pub type PfnGlVertexAttribLPointer =
+    unsafe extern "C" fn(index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void);
+pub type PfnGlVertexAttribP1ui =
+    unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: GLuint);
+pub type PfnGlVertexAttribP1uiv =
+    unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint);
+pub type PfnGlVertexAttribP2ui =
+    unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: GLuint);
+pub type PfnGlVertexAttribP2uiv =
+    unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint);
+pub type PfnGlVertexAttribP3ui =
+    unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: GLuint);
+pub type PfnGlVertexAttribP3uiv =
+    unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint);
+pub type PfnGlVertexAttribP4ui =
+    unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: GLuint);
+pub type PfnGlVertexAttribP4uiv =
+    unsafe extern "C" fn(index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint);
+pub type PfnGlVertexAttribPointer = unsafe extern "C" fn(
+    index: GLuint,
+    size: GLint,
+    type_: GLenum,
+    normalized: GLboolean,
+    stride: GLsizei,
+    pointer: *const c_void,
+);
 pub type PfnGlVertexBindingDivisor = unsafe extern "C" fn(bindingindex: GLuint, divisor: GLuint);
 pub type PfnGlViewport = unsafe extern "C" fn(x: GLint, y: GLint, width: GLsizei, height: GLsizei);
 pub type PfnGlViewportArrayv = unsafe extern "C" fn(first: GLuint, count: GLsizei, v: *const GLfloat);
@@ -3853,7 +5143,8 @@ pub struct Functions {
     pub named_renderbuffer_storage: Option<PfnGlNamedRenderbufferStorage>,
     pub named_renderbuffer_storage_ext: Option<PfnGlNamedRenderbufferStorageEXT>,
     pub named_renderbuffer_storage_multisample: Option<PfnGlNamedRenderbufferStorageMultisample>,
-    pub named_renderbuffer_storage_multisample_coverage_ext: Option<PfnGlNamedRenderbufferStorageMultisampleCoverageEXT>,
+    pub named_renderbuffer_storage_multisample_coverage_ext:
+        Option<PfnGlNamedRenderbufferStorageMultisampleCoverageEXT>,
     pub named_renderbuffer_storage_multisample_ext: Option<PfnGlNamedRenderbufferStorageMultisampleEXT>,
     pub object_label: Option<PfnGlObjectLabel>,
     pub object_ptr_label: Option<PfnGlObjectPtrLabel>,
@@ -5407,7 +6698,8 @@ impl Functions {
             self.shading_rate_combiner_ops_ext = unsafe { cast(get("glShadingRateCombinerOpsEXT")) };
         }
         if extensions.contains("GL_OES_EGL_image") {
-            self.egl_image_target_renderbuffer_storage_oes = unsafe { cast(get("glEGLImageTargetRenderbufferStorageOES")) };
+            self.egl_image_target_renderbuffer_storage_oes =
+                unsafe { cast(get("glEGLImageTargetRenderbufferStorageOES")) };
             self.egl_image_target_texture_2does = unsafe { cast(get("glEGLImageTargetTexture2DOES")) };
         }
         if extensions.contains("GL_OES_EGL_image_external") {
@@ -5463,10 +6755,12 @@ impl Functions {
         }
         if extensions.contains("GL_OVR_multiview") {
             self.framebuffer_texture_multiview_ovr = unsafe { cast(get("glFramebufferTextureMultiviewOVR")) };
-            self.named_framebuffer_texture_multiview_ovr = unsafe { cast(get("glNamedFramebufferTextureMultiviewOVR")) };
+            self.named_framebuffer_texture_multiview_ovr =
+                unsafe { cast(get("glNamedFramebufferTextureMultiviewOVR")) };
         }
         if extensions.contains("GL_OVR_multiview_multisampled_render_to_texture") {
-            self.framebuffer_texture_multisample_multiview_ovr = unsafe { cast(get("glFramebufferTextureMultisampleMultiviewOVR")) };
+            self.framebuffer_texture_multisample_multiview_ovr =
+                unsafe { cast(get("glFramebufferTextureMultisampleMultiviewOVR")) };
         }
     }
 
@@ -5568,10 +6862,13 @@ impl Functions {
             self.get_named_buffer_parameteriv_ext = unsafe { cast(get("glGetNamedBufferParameterivEXT")) };
             self.get_named_buffer_pointerv_ext = unsafe { cast(get("glGetNamedBufferPointervEXT")) };
             self.get_named_buffer_sub_data_ext = unsafe { cast(get("glGetNamedBufferSubDataEXT")) };
-            self.get_named_framebuffer_attachment_parameteriv_ext = unsafe { cast(get("glGetNamedFramebufferAttachmentParameterivEXT")) };
+            self.get_named_framebuffer_attachment_parameteriv_ext =
+                unsafe { cast(get("glGetNamedFramebufferAttachmentParameterivEXT")) };
             self.get_named_framebuffer_parameteriv_ext = unsafe { cast(get("glGetNamedFramebufferParameterivEXT")) };
-            self.get_named_program_local_parameter_iiv_ext = unsafe { cast(get("glGetNamedProgramLocalParameterIivEXT")) };
-            self.get_named_program_local_parameter_iuiv_ext = unsafe { cast(get("glGetNamedProgramLocalParameterIuivEXT")) };
+            self.get_named_program_local_parameter_iiv_ext =
+                unsafe { cast(get("glGetNamedProgramLocalParameterIivEXT")) };
+            self.get_named_program_local_parameter_iuiv_ext =
+                unsafe { cast(get("glGetNamedProgramLocalParameterIuivEXT")) };
             self.get_named_program_local_parameterdv_ext = unsafe { cast(get("glGetNamedProgramLocalParameterdvEXT")) };
             self.get_named_program_local_parameterfv_ext = unsafe { cast(get("glGetNamedProgramLocalParameterfvEXT")) };
             self.get_named_program_string_ext = unsafe { cast(get("glGetNamedProgramStringEXT")) };
@@ -5656,14 +6953,19 @@ impl Functions {
             self.named_program_local_parameter_i_4i_ext = unsafe { cast(get("glNamedProgramLocalParameterI4iEXT")) };
             self.named_program_local_parameter_i_4iv_ext = unsafe { cast(get("glNamedProgramLocalParameterI4ivEXT")) };
             self.named_program_local_parameter_i_4ui_ext = unsafe { cast(get("glNamedProgramLocalParameterI4uiEXT")) };
-            self.named_program_local_parameter_i_4uiv_ext = unsafe { cast(get("glNamedProgramLocalParameterI4uivEXT")) };
+            self.named_program_local_parameter_i_4uiv_ext =
+                unsafe { cast(get("glNamedProgramLocalParameterI4uivEXT")) };
             self.named_program_local_parameters_4fv_ext = unsafe { cast(get("glNamedProgramLocalParameters4fvEXT")) };
-            self.named_program_local_parameters_i_4iv_ext = unsafe { cast(get("glNamedProgramLocalParametersI4ivEXT")) };
-            self.named_program_local_parameters_i_4uiv_ext = unsafe { cast(get("glNamedProgramLocalParametersI4uivEXT")) };
+            self.named_program_local_parameters_i_4iv_ext =
+                unsafe { cast(get("glNamedProgramLocalParametersI4ivEXT")) };
+            self.named_program_local_parameters_i_4uiv_ext =
+                unsafe { cast(get("glNamedProgramLocalParametersI4uivEXT")) };
             self.named_program_string_ext = unsafe { cast(get("glNamedProgramStringEXT")) };
             self.named_renderbuffer_storage_ext = unsafe { cast(get("glNamedRenderbufferStorageEXT")) };
-            self.named_renderbuffer_storage_multisample_coverage_ext = unsafe { cast(get("glNamedRenderbufferStorageMultisampleCoverageEXT")) };
-            self.named_renderbuffer_storage_multisample_ext = unsafe { cast(get("glNamedRenderbufferStorageMultisampleEXT")) };
+            self.named_renderbuffer_storage_multisample_coverage_ext =
+                unsafe { cast(get("glNamedRenderbufferStorageMultisampleCoverageEXT")) };
+            self.named_renderbuffer_storage_multisample_ext =
+                unsafe { cast(get("glNamedRenderbufferStorageMultisampleEXT")) };
             self.program_uniform_1d_ext = unsafe { cast(get("glProgramUniform1dEXT")) };
             self.program_uniform_1dv_ext = unsafe { cast(get("glProgramUniform1dvEXT")) };
             self.program_uniform_1f = unsafe { cast(get("glProgramUniform1fEXT")) };
@@ -5823,10 +7125,13 @@ impl Functions {
             self.get_named_buffer_parameteriv_ext = unsafe { cast(get("glGetNamedBufferParameterivEXT")) };
             self.get_named_buffer_pointerv_ext = unsafe { cast(get("glGetNamedBufferPointervEXT")) };
             self.get_named_buffer_sub_data_ext = unsafe { cast(get("glGetNamedBufferSubDataEXT")) };
-            self.get_named_framebuffer_attachment_parameteriv_ext = unsafe { cast(get("glGetNamedFramebufferAttachmentParameterivEXT")) };
+            self.get_named_framebuffer_attachment_parameteriv_ext =
+                unsafe { cast(get("glGetNamedFramebufferAttachmentParameterivEXT")) };
             self.get_named_framebuffer_parameteriv_ext = unsafe { cast(get("glGetNamedFramebufferParameterivEXT")) };
-            self.get_named_program_local_parameter_iiv_ext = unsafe { cast(get("glGetNamedProgramLocalParameterIivEXT")) };
-            self.get_named_program_local_parameter_iuiv_ext = unsafe { cast(get("glGetNamedProgramLocalParameterIuivEXT")) };
+            self.get_named_program_local_parameter_iiv_ext =
+                unsafe { cast(get("glGetNamedProgramLocalParameterIivEXT")) };
+            self.get_named_program_local_parameter_iuiv_ext =
+                unsafe { cast(get("glGetNamedProgramLocalParameterIuivEXT")) };
             self.get_named_program_local_parameterdv_ext = unsafe { cast(get("glGetNamedProgramLocalParameterdvEXT")) };
             self.get_named_program_local_parameterfv_ext = unsafe { cast(get("glGetNamedProgramLocalParameterfvEXT")) };
             self.get_named_program_string_ext = unsafe { cast(get("glGetNamedProgramStringEXT")) };
@@ -5911,14 +7216,19 @@ impl Functions {
             self.named_program_local_parameter_i_4i_ext = unsafe { cast(get("glNamedProgramLocalParameterI4iEXT")) };
             self.named_program_local_parameter_i_4iv_ext = unsafe { cast(get("glNamedProgramLocalParameterI4ivEXT")) };
             self.named_program_local_parameter_i_4ui_ext = unsafe { cast(get("glNamedProgramLocalParameterI4uiEXT")) };
-            self.named_program_local_parameter_i_4uiv_ext = unsafe { cast(get("glNamedProgramLocalParameterI4uivEXT")) };
+            self.named_program_local_parameter_i_4uiv_ext =
+                unsafe { cast(get("glNamedProgramLocalParameterI4uivEXT")) };
             self.named_program_local_parameters_4fv_ext = unsafe { cast(get("glNamedProgramLocalParameters4fvEXT")) };
-            self.named_program_local_parameters_i_4iv_ext = unsafe { cast(get("glNamedProgramLocalParametersI4ivEXT")) };
-            self.named_program_local_parameters_i_4uiv_ext = unsafe { cast(get("glNamedProgramLocalParametersI4uivEXT")) };
+            self.named_program_local_parameters_i_4iv_ext =
+                unsafe { cast(get("glNamedProgramLocalParametersI4ivEXT")) };
+            self.named_program_local_parameters_i_4uiv_ext =
+                unsafe { cast(get("glNamedProgramLocalParametersI4uivEXT")) };
             self.named_program_string_ext = unsafe { cast(get("glNamedProgramStringEXT")) };
             self.named_renderbuffer_storage_ext = unsafe { cast(get("glNamedRenderbufferStorageEXT")) };
-            self.named_renderbuffer_storage_multisample_coverage_ext = unsafe { cast(get("glNamedRenderbufferStorageMultisampleCoverageEXT")) };
-            self.named_renderbuffer_storage_multisample_ext = unsafe { cast(get("glNamedRenderbufferStorageMultisampleEXT")) };
+            self.named_renderbuffer_storage_multisample_coverage_ext =
+                unsafe { cast(get("glNamedRenderbufferStorageMultisampleCoverageEXT")) };
+            self.named_renderbuffer_storage_multisample_ext =
+                unsafe { cast(get("glNamedRenderbufferStorageMultisampleEXT")) };
             self.program_uniform_1d_ext = unsafe { cast(get("glProgramUniform1dEXT")) };
             self.program_uniform_1dv_ext = unsafe { cast(get("glProgramUniform1dvEXT")) };
             self.program_uniform_1f = unsafe { cast(get("glProgramUniform1fEXT")) };
@@ -6093,7 +7403,8 @@ impl Functions {
             self.get_named_buffer_parameteriv = unsafe { cast(get("glGetNamedBufferParameteriv")) };
             self.get_named_buffer_pointerv = unsafe { cast(get("glGetNamedBufferPointerv")) };
             self.get_named_buffer_sub_data = unsafe { cast(get("glGetNamedBufferSubData")) };
-            self.get_named_framebuffer_attachment_parameteriv = unsafe { cast(get("glGetNamedFramebufferAttachmentParameteriv")) };
+            self.get_named_framebuffer_attachment_parameteriv =
+                unsafe { cast(get("glGetNamedFramebufferAttachmentParameteriv")) };
             self.get_named_framebuffer_parameteriv = unsafe { cast(get("glGetNamedFramebufferParameteriv")) };
             self.get_named_renderbuffer_parameteriv = unsafe { cast(get("glGetNamedRenderbufferParameteriv")) };
             self.get_query_buffer_objecti_64v = unsafe { cast(get("glGetQueryBufferObjecti64v")) };
@@ -6307,7 +7618,8 @@ impl Functions {
         }
         if extensions.contains("GL_ARB_transform_feedback_instanced") {
             self.draw_transform_feedback_instanced = unsafe { cast(get("glDrawTransformFeedbackInstanced")) };
-            self.draw_transform_feedback_stream_instanced = unsafe { cast(get("glDrawTransformFeedbackStreamInstanced")) };
+            self.draw_transform_feedback_stream_instanced =
+                unsafe { cast(get("glDrawTransformFeedbackStreamInstanced")) };
         }
         if extensions.contains("GL_ARB_vertex_attrib_64bit") {
             self.get_vertex_attrib_ldv = unsafe { cast(get("glGetVertexAttribLdv")) };
@@ -6334,7 +7646,8 @@ impl Functions {
         }
         if extensions.contains("GL_OVR_multiview") {
             self.framebuffer_texture_multiview_ovr = unsafe { cast(get("glFramebufferTextureMultiviewOVR")) };
-            self.named_framebuffer_texture_multiview_ovr = unsafe { cast(get("glNamedFramebufferTextureMultiviewOVR")) };
+            self.named_framebuffer_texture_multiview_ovr =
+                unsafe { cast(get("glNamedFramebufferTextureMultiviewOVR")) };
         }
     }
 
@@ -6400,7 +7713,14 @@ impl Functions {
 
     /// `glBindBufferRange`
     #[inline]
-    pub unsafe fn bind_buffer_range(&self, target: GLenum, index: GLuint, buffer: GLuint, offset: GLintptr, size: GLsizeiptr) {
+    pub unsafe fn bind_buffer_range(
+        &self,
+        target: GLenum,
+        index: GLuint,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+    ) {
         unsafe { need(self.bind_buffer_range, "glBindBufferRange")(target, index, buffer, offset, size) }
     }
 
@@ -6412,7 +7732,15 @@ impl Functions {
 
     /// `glBindBuffersRange`
     #[inline]
-    pub unsafe fn bind_buffers_range(&self, target: GLenum, first: GLuint, count: GLsizei, buffers: *const GLuint, offsets: *const GLintptr, sizes: *const GLsizeiptr) {
+    pub unsafe fn bind_buffers_range(
+        &self,
+        target: GLenum,
+        first: GLuint,
+        count: GLsizei,
+        buffers: *const GLuint,
+        offsets: *const GLintptr,
+        sizes: *const GLsizeiptr,
+    ) {
         unsafe { need(self.bind_buffers_range, "glBindBuffersRange")(target, first, count, buffers, offsets, sizes) }
     }
 
@@ -6424,8 +7752,21 @@ impl Functions {
 
     /// `glBindFragDataLocationIndexed`
     #[inline]
-    pub unsafe fn bind_frag_data_location_indexed(&self, program: GLuint, color_number: GLuint, index: GLuint, name: *const GLchar) {
-        unsafe { need(self.bind_frag_data_location_indexed, "glBindFragDataLocationIndexed")(program, color_number, index, name) }
+    pub unsafe fn bind_frag_data_location_indexed(
+        &self,
+        program: GLuint,
+        color_number: GLuint,
+        index: GLuint,
+        name: *const GLchar,
+    ) {
+        unsafe {
+            need(self.bind_frag_data_location_indexed, "glBindFragDataLocationIndexed")(
+                program,
+                color_number,
+                index,
+                name,
+            )
+        }
     }
 
     /// `glBindFramebuffer`
@@ -6436,8 +7777,19 @@ impl Functions {
 
     /// `glBindImageTexture`
     #[inline]
-    pub unsafe fn bind_image_texture(&self, unit: GLuint, texture: GLuint, level: GLint, layered: GLboolean, layer: GLint, access: GLenum, format: GLenum) {
-        unsafe { need(self.bind_image_texture, "glBindImageTexture")(unit, texture, level, layered, layer, access, format) }
+    pub unsafe fn bind_image_texture(
+        &self,
+        unit: GLuint,
+        texture: GLuint,
+        level: GLint,
+        layered: GLboolean,
+        layer: GLint,
+        access: GLenum,
+        format: GLenum,
+    ) {
+        unsafe {
+            need(self.bind_image_texture, "glBindImageTexture")(unit, texture, level, layered, layer, access, format)
+        }
     }
 
     /// `glBindImageTextures`
@@ -6514,7 +7866,14 @@ impl Functions {
 
     /// `glBindVertexBuffers`
     #[inline]
-    pub unsafe fn bind_vertex_buffers(&self, first: GLuint, count: GLsizei, buffers: *const GLuint, offsets: *const GLintptr, strides: *const GLsizei) {
+    pub unsafe fn bind_vertex_buffers(
+        &self,
+        first: GLuint,
+        count: GLsizei,
+        buffers: *const GLuint,
+        offsets: *const GLintptr,
+        strides: *const GLsizei,
+    ) {
         unsafe { need(self.bind_vertex_buffers, "glBindVertexBuffers")(first, count, buffers, offsets, strides) }
     }
 
@@ -6562,13 +7921,33 @@ impl Functions {
 
     /// `glBlendFuncSeparate`
     #[inline]
-    pub unsafe fn blend_func_separate(&self, sfactor_rgb: GLenum, dfactor_rgb: GLenum, sfactor_alpha: GLenum, dfactor_alpha: GLenum) {
-        unsafe { need(self.blend_func_separate, "glBlendFuncSeparate")(sfactor_rgb, dfactor_rgb, sfactor_alpha, dfactor_alpha) }
+    pub unsafe fn blend_func_separate(
+        &self,
+        sfactor_rgb: GLenum,
+        dfactor_rgb: GLenum,
+        sfactor_alpha: GLenum,
+        dfactor_alpha: GLenum,
+    ) {
+        unsafe {
+            need(self.blend_func_separate, "glBlendFuncSeparate")(
+                sfactor_rgb,
+                dfactor_rgb,
+                sfactor_alpha,
+                dfactor_alpha,
+            )
+        }
     }
 
     /// `glBlendFuncSeparatei`
     #[inline]
-    pub unsafe fn blend_func_separatei(&self, buf: GLuint, src_rgb: GLenum, dst_rgb: GLenum, src_alpha: GLenum, dst_alpha: GLenum) {
+    pub unsafe fn blend_func_separatei(
+        &self,
+        buf: GLuint,
+        src_rgb: GLenum,
+        dst_rgb: GLenum,
+        src_alpha: GLenum,
+        dst_alpha: GLenum,
+    ) {
         unsafe { need(self.blend_func_separatei, "glBlendFuncSeparatei")(buf, src_rgb, dst_rgb, src_alpha, dst_alpha) }
     }
 
@@ -6593,7 +7972,11 @@ impl Functions {
         mask: GLbitfield,
         filter: GLenum,
     ) {
-        unsafe { need(self.blit_framebuffer, "glBlitFramebuffer")(src_x_0, src_y_0, src_x_1, src_y_1, dst_x_0, dst_y_0, dst_x_1, dst_y_1, mask, filter) }
+        unsafe {
+            need(self.blit_framebuffer, "glBlitFramebuffer")(
+                src_x_0, src_y_0, src_x_1, src_y_1, dst_x_0, dst_y_0, dst_x_1, dst_y_1, mask, filter,
+            )
+        }
     }
 
     /// `glBlitNamedFramebuffer`
@@ -6639,7 +8022,13 @@ impl Functions {
 
     /// `glBufferPageCommitmentARB`
     #[inline]
-    pub unsafe fn buffer_page_commitment_arb(&self, target: GLenum, offset: GLintptr, size: GLsizeiptr, commit: GLboolean) {
+    pub unsafe fn buffer_page_commitment_arb(
+        &self,
+        target: GLenum,
+        offset: GLintptr,
+        size: GLsizeiptr,
+        commit: GLboolean,
+    ) {
         unsafe { need(self.buffer_page_commitment_arb, "glBufferPageCommitmentARB")(target, offset, size, commit) }
     }
 
@@ -6670,7 +8059,12 @@ impl Functions {
     /// `glCheckNamedFramebufferStatusEXT`
     #[inline]
     pub unsafe fn check_named_framebuffer_status_ext(&self, framebuffer: GLuint, target: GLenum) -> GLenum {
-        unsafe { need(self.check_named_framebuffer_status_ext, "glCheckNamedFramebufferStatusEXT")(framebuffer, target) }
+        unsafe {
+            need(
+                self.check_named_framebuffer_status_ext,
+                "glCheckNamedFramebufferStatusEXT",
+            )(framebuffer, target)
+        }
     }
 
     /// `glClampColor`
@@ -6687,14 +8081,40 @@ impl Functions {
 
     /// `glClearBufferData`
     #[inline]
-    pub unsafe fn clear_buffer_data(&self, target: GLenum, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void) {
+    pub unsafe fn clear_buffer_data(
+        &self,
+        target: GLenum,
+        internalformat: GLenum,
+        format: GLenum,
+        type_: GLenum,
+        data: *const c_void,
+    ) {
         unsafe { need(self.clear_buffer_data, "glClearBufferData")(target, internalformat, format, type_, data) }
     }
 
     /// `glClearBufferSubData`
     #[inline]
-    pub unsafe fn clear_buffer_sub_data(&self, target: GLenum, internalformat: GLenum, offset: GLintptr, size: GLsizeiptr, format: GLenum, type_: GLenum, data: *const c_void) {
-        unsafe { need(self.clear_buffer_sub_data, "glClearBufferSubData")(target, internalformat, offset, size, format, type_, data) }
+    pub unsafe fn clear_buffer_sub_data(
+        &self,
+        target: GLenum,
+        internalformat: GLenum,
+        offset: GLintptr,
+        size: GLsizeiptr,
+        format: GLenum,
+        type_: GLenum,
+        data: *const c_void,
+    ) {
+        unsafe {
+            need(self.clear_buffer_sub_data, "glClearBufferSubData")(
+                target,
+                internalformat,
+                offset,
+                size,
+                format,
+                type_,
+                data,
+            )
+        }
     }
 
     /// `glClearBufferfi`
@@ -6741,14 +8161,38 @@ impl Functions {
 
     /// `glClearNamedBufferData`
     #[inline]
-    pub unsafe fn clear_named_buffer_data(&self, buffer: GLuint, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void) {
-        unsafe { need(self.clear_named_buffer_data, "glClearNamedBufferData")(buffer, internalformat, format, type_, data) }
+    pub unsafe fn clear_named_buffer_data(
+        &self,
+        buffer: GLuint,
+        internalformat: GLenum,
+        format: GLenum,
+        type_: GLenum,
+        data: *const c_void,
+    ) {
+        unsafe {
+            need(self.clear_named_buffer_data, "glClearNamedBufferData")(buffer, internalformat, format, type_, data)
+        }
     }
 
     /// `glClearNamedBufferDataEXT`
     #[inline]
-    pub unsafe fn clear_named_buffer_data_ext(&self, buffer: GLuint, internalformat: GLenum, format: GLenum, type_: GLenum, data: *const c_void) {
-        unsafe { need(self.clear_named_buffer_data_ext, "glClearNamedBufferDataEXT")(buffer, internalformat, format, type_, data) }
+    pub unsafe fn clear_named_buffer_data_ext(
+        &self,
+        buffer: GLuint,
+        internalformat: GLenum,
+        format: GLenum,
+        type_: GLenum,
+        data: *const c_void,
+    ) {
+        unsafe {
+            need(self.clear_named_buffer_data_ext, "glClearNamedBufferDataEXT")(
+                buffer,
+                internalformat,
+                format,
+                type_,
+                data,
+            )
+        }
     }
 
     /// `glClearNamedBufferSubData`
@@ -6763,7 +8207,17 @@ impl Functions {
         type_: GLenum,
         data: *const c_void,
     ) {
-        unsafe { need(self.clear_named_buffer_sub_data, "glClearNamedBufferSubData")(buffer, internalformat, offset, size, format, type_, data) }
+        unsafe {
+            need(self.clear_named_buffer_sub_data, "glClearNamedBufferSubData")(
+                buffer,
+                internalformat,
+                offset,
+                size,
+                format,
+                type_,
+                data,
+            )
+        }
     }
 
     /// `glClearNamedBufferSubDataEXT`
@@ -6778,31 +8232,80 @@ impl Functions {
         type_: GLenum,
         data: *const c_void,
     ) {
-        unsafe { need(self.clear_named_buffer_sub_data_ext, "glClearNamedBufferSubDataEXT")(buffer, internalformat, offset, size, format, type_, data) }
+        unsafe {
+            need(self.clear_named_buffer_sub_data_ext, "glClearNamedBufferSubDataEXT")(
+                buffer,
+                internalformat,
+                offset,
+                size,
+                format,
+                type_,
+                data,
+            )
+        }
     }
 
     /// `glClearNamedFramebufferfi`
     #[inline]
-    pub unsafe fn clear_named_framebufferfi(&self, framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, depth: GLfloat, stencil: GLint) {
-        unsafe { need(self.clear_named_framebufferfi, "glClearNamedFramebufferfi")(framebuffer, buffer, drawbuffer, depth, stencil) }
+    pub unsafe fn clear_named_framebufferfi(
+        &self,
+        framebuffer: GLuint,
+        buffer: GLenum,
+        drawbuffer: GLint,
+        depth: GLfloat,
+        stencil: GLint,
+    ) {
+        unsafe {
+            need(self.clear_named_framebufferfi, "glClearNamedFramebufferfi")(
+                framebuffer,
+                buffer,
+                drawbuffer,
+                depth,
+                stencil,
+            )
+        }
     }
 
     /// `glClearNamedFramebufferfv`
     #[inline]
-    pub unsafe fn clear_named_framebufferfv(&self, framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLfloat) {
-        unsafe { need(self.clear_named_framebufferfv, "glClearNamedFramebufferfv")(framebuffer, buffer, drawbuffer, value) }
+    pub unsafe fn clear_named_framebufferfv(
+        &self,
+        framebuffer: GLuint,
+        buffer: GLenum,
+        drawbuffer: GLint,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.clear_named_framebufferfv, "glClearNamedFramebufferfv")(framebuffer, buffer, drawbuffer, value)
+        }
     }
 
     /// `glClearNamedFramebufferiv`
     #[inline]
-    pub unsafe fn clear_named_framebufferiv(&self, framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLint) {
-        unsafe { need(self.clear_named_framebufferiv, "glClearNamedFramebufferiv")(framebuffer, buffer, drawbuffer, value) }
+    pub unsafe fn clear_named_framebufferiv(
+        &self,
+        framebuffer: GLuint,
+        buffer: GLenum,
+        drawbuffer: GLint,
+        value: *const GLint,
+    ) {
+        unsafe {
+            need(self.clear_named_framebufferiv, "glClearNamedFramebufferiv")(framebuffer, buffer, drawbuffer, value)
+        }
     }
 
     /// `glClearNamedFramebufferuiv`
     #[inline]
-    pub unsafe fn clear_named_framebufferuiv(&self, framebuffer: GLuint, buffer: GLenum, drawbuffer: GLint, value: *const GLuint) {
-        unsafe { need(self.clear_named_framebufferuiv, "glClearNamedFramebufferuiv")(framebuffer, buffer, drawbuffer, value) }
+    pub unsafe fn clear_named_framebufferuiv(
+        &self,
+        framebuffer: GLuint,
+        buffer: GLenum,
+        drawbuffer: GLint,
+        value: *const GLuint,
+    ) {
+        unsafe {
+            need(self.clear_named_framebufferuiv, "glClearNamedFramebufferuiv")(framebuffer, buffer, drawbuffer, value)
+        }
     }
 
     /// `glClearStencil`
@@ -6813,7 +8316,14 @@ impl Functions {
 
     /// `glClearTexImage`
     #[inline]
-    pub unsafe fn clear_tex_image(&self, texture: GLuint, level: GLint, format: GLenum, type_: GLenum, data: *const c_void) {
+    pub unsafe fn clear_tex_image(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        format: GLenum,
+        type_: GLenum,
+        data: *const c_void,
+    ) {
         unsafe { need(self.clear_tex_image, "glClearTexImage")(texture, level, format, type_, data) }
     }
 
@@ -6833,7 +8343,11 @@ impl Functions {
         type_: GLenum,
         data: *const c_void,
     ) {
-        unsafe { need(self.clear_tex_sub_image, "glClearTexSubImage")(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, data) }
+        unsafe {
+            need(self.clear_tex_sub_image, "glClearTexSubImage")(
+                texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, data,
+            )
+        }
     }
 
     /// `glClientAttribDefaultEXT`
@@ -6885,7 +8399,18 @@ impl Functions {
         image_size: GLsizei,
         bits: *const c_void,
     ) {
-        unsafe { need(self.compressed_multi_tex_image_1dext, "glCompressedMultiTexImage1DEXT")(texunit, target, level, internalformat, width, border, image_size, bits) }
+        unsafe {
+            need(self.compressed_multi_tex_image_1dext, "glCompressedMultiTexImage1DEXT")(
+                texunit,
+                target,
+                level,
+                internalformat,
+                width,
+                border,
+                image_size,
+                bits,
+            )
+        }
     }
 
     /// `glCompressedMultiTexImage2DEXT`
@@ -6902,7 +8427,19 @@ impl Functions {
         image_size: GLsizei,
         bits: *const c_void,
     ) {
-        unsafe { need(self.compressed_multi_tex_image_2dext, "glCompressedMultiTexImage2DEXT")(texunit, target, level, internalformat, width, height, border, image_size, bits) }
+        unsafe {
+            need(self.compressed_multi_tex_image_2dext, "glCompressedMultiTexImage2DEXT")(
+                texunit,
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                border,
+                image_size,
+                bits,
+            )
+        }
     }
 
     /// `glCompressedMultiTexImage3DEXT`
@@ -6921,7 +8458,18 @@ impl Functions {
         bits: *const c_void,
     ) {
         unsafe {
-            need(self.compressed_multi_tex_image_3dext, "glCompressedMultiTexImage3DEXT")(texunit, target, level, internalformat, width, height, depth, border, image_size, bits)
+            need(self.compressed_multi_tex_image_3dext, "glCompressedMultiTexImage3DEXT")(
+                texunit,
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                depth,
+                border,
+                image_size,
+                bits,
+            )
         }
     }
 
@@ -6938,7 +8486,12 @@ impl Functions {
         image_size: GLsizei,
         bits: *const c_void,
     ) {
-        unsafe { need(self.compressed_multi_tex_sub_image_1dext, "glCompressedMultiTexSubImage1DEXT")(texunit, target, level, xoffset, width, format, image_size, bits) }
+        unsafe {
+            need(
+                self.compressed_multi_tex_sub_image_1dext,
+                "glCompressedMultiTexSubImage1DEXT",
+            )(texunit, target, level, xoffset, width, format, image_size, bits)
+        }
     }
 
     /// `glCompressedMultiTexSubImage2DEXT`
@@ -6957,7 +8510,12 @@ impl Functions {
         bits: *const c_void,
     ) {
         unsafe {
-            need(self.compressed_multi_tex_sub_image_2dext, "glCompressedMultiTexSubImage2DEXT")(texunit, target, level, xoffset, yoffset, width, height, format, image_size, bits)
+            need(
+                self.compressed_multi_tex_sub_image_2dext,
+                "glCompressedMultiTexSubImage2DEXT",
+            )(
+                texunit, target, level, xoffset, yoffset, width, height, format, image_size, bits,
+            )
         }
     }
 
@@ -6979,7 +8537,10 @@ impl Functions {
         bits: *const c_void,
     ) {
         unsafe {
-            need(self.compressed_multi_tex_sub_image_3dext, "glCompressedMultiTexSubImage3DEXT")(
+            need(
+                self.compressed_multi_tex_sub_image_3dext,
+                "glCompressedMultiTexSubImage3DEXT",
+            )(
                 texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, image_size, bits,
             )
         }
@@ -6987,8 +8548,27 @@ impl Functions {
 
     /// `glCompressedTexImage1D`
     #[inline]
-    pub unsafe fn compressed_tex_image_1d(&self, target: GLenum, level: GLint, internalformat: GLenum, width: GLsizei, border: GLint, image_size: GLsizei, data: *const c_void) {
-        unsafe { need(self.compressed_tex_image_1d, "glCompressedTexImage1D")(target, level, internalformat, width, border, image_size, data) }
+    pub unsafe fn compressed_tex_image_1d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        internalformat: GLenum,
+        width: GLsizei,
+        border: GLint,
+        image_size: GLsizei,
+        data: *const c_void,
+    ) {
+        unsafe {
+            need(self.compressed_tex_image_1d, "glCompressedTexImage1D")(
+                target,
+                level,
+                internalformat,
+                width,
+                border,
+                image_size,
+                data,
+            )
+        }
     }
 
     /// `glCompressedTexImage2D`
@@ -7004,7 +8584,18 @@ impl Functions {
         image_size: GLsizei,
         data: *const c_void,
     ) {
-        unsafe { need(self.compressed_tex_image_2d, "glCompressedTexImage2D")(target, level, internalformat, width, height, border, image_size, data) }
+        unsafe {
+            need(self.compressed_tex_image_2d, "glCompressedTexImage2D")(
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                border,
+                image_size,
+                data,
+            )
+        }
     }
 
     /// `glCompressedTexImage3D`
@@ -7021,7 +8612,19 @@ impl Functions {
         image_size: GLsizei,
         data: *const c_void,
     ) {
-        unsafe { need(self.compressed_tex_image_3d, "glCompressedTexImage3D")(target, level, internalformat, width, height, depth, border, image_size, data) }
+        unsafe {
+            need(self.compressed_tex_image_3d, "glCompressedTexImage3D")(
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                depth,
+                border,
+                image_size,
+                data,
+            )
+        }
     }
 
     /// `glCompressedTexImage3DOES`
@@ -7038,13 +8641,38 @@ impl Functions {
         image_size: GLsizei,
         data: *const c_void,
     ) {
-        unsafe { need(self.compressed_tex_image_3does, "glCompressedTexImage3DOES")(target, level, internalformat, width, height, depth, border, image_size, data) }
+        unsafe {
+            need(self.compressed_tex_image_3does, "glCompressedTexImage3DOES")(
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                depth,
+                border,
+                image_size,
+                data,
+            )
+        }
     }
 
     /// `glCompressedTexSubImage1D`
     #[inline]
-    pub unsafe fn compressed_tex_sub_image_1d(&self, target: GLenum, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, image_size: GLsizei, data: *const c_void) {
-        unsafe { need(self.compressed_tex_sub_image_1d, "glCompressedTexSubImage1D")(target, level, xoffset, width, format, image_size, data) }
+    pub unsafe fn compressed_tex_sub_image_1d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        xoffset: GLint,
+        width: GLsizei,
+        format: GLenum,
+        image_size: GLsizei,
+        data: *const c_void,
+    ) {
+        unsafe {
+            need(self.compressed_tex_sub_image_1d, "glCompressedTexSubImage1D")(
+                target, level, xoffset, width, format, image_size, data,
+            )
+        }
     }
 
     /// `glCompressedTexSubImage2D`
@@ -7061,7 +8689,11 @@ impl Functions {
         image_size: GLsizei,
         data: *const c_void,
     ) {
-        unsafe { need(self.compressed_tex_sub_image_2d, "glCompressedTexSubImage2D")(target, level, xoffset, yoffset, width, height, format, image_size, data) }
+        unsafe {
+            need(self.compressed_tex_sub_image_2d, "glCompressedTexSubImage2D")(
+                target, level, xoffset, yoffset, width, height, format, image_size, data,
+            )
+        }
     }
 
     /// `glCompressedTexSubImage3D`
@@ -7080,7 +8712,11 @@ impl Functions {
         image_size: GLsizei,
         data: *const c_void,
     ) {
-        unsafe { need(self.compressed_tex_sub_image_3d, "glCompressedTexSubImage3D")(target, level, xoffset, yoffset, zoffset, width, height, depth, format, image_size, data) }
+        unsafe {
+            need(self.compressed_tex_sub_image_3d, "glCompressedTexSubImage3D")(
+                target, level, xoffset, yoffset, zoffset, width, height, depth, format, image_size, data,
+            )
+        }
     }
 
     /// `glCompressedTexSubImage3DOES`
@@ -7100,7 +8736,9 @@ impl Functions {
         data: *const c_void,
     ) {
         unsafe {
-            need(self.compressed_tex_sub_image_3does, "glCompressedTexSubImage3DOES")(target, level, xoffset, yoffset, zoffset, width, height, depth, format, image_size, data)
+            need(self.compressed_tex_sub_image_3does, "glCompressedTexSubImage3DOES")(
+                target, level, xoffset, yoffset, zoffset, width, height, depth, format, image_size, data,
+            )
         }
     }
 
@@ -7117,7 +8755,18 @@ impl Functions {
         image_size: GLsizei,
         bits: *const c_void,
     ) {
-        unsafe { need(self.compressed_texture_image_1dext, "glCompressedTextureImage1DEXT")(texture, target, level, internalformat, width, border, image_size, bits) }
+        unsafe {
+            need(self.compressed_texture_image_1dext, "glCompressedTextureImage1DEXT")(
+                texture,
+                target,
+                level,
+                internalformat,
+                width,
+                border,
+                image_size,
+                bits,
+            )
+        }
     }
 
     /// `glCompressedTextureImage2DEXT`
@@ -7134,7 +8783,19 @@ impl Functions {
         image_size: GLsizei,
         bits: *const c_void,
     ) {
-        unsafe { need(self.compressed_texture_image_2dext, "glCompressedTextureImage2DEXT")(texture, target, level, internalformat, width, height, border, image_size, bits) }
+        unsafe {
+            need(self.compressed_texture_image_2dext, "glCompressedTextureImage2DEXT")(
+                texture,
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                border,
+                image_size,
+                bits,
+            )
+        }
     }
 
     /// `glCompressedTextureImage3DEXT`
@@ -7153,14 +8814,38 @@ impl Functions {
         bits: *const c_void,
     ) {
         unsafe {
-            need(self.compressed_texture_image_3dext, "glCompressedTextureImage3DEXT")(texture, target, level, internalformat, width, height, depth, border, image_size, bits)
+            need(self.compressed_texture_image_3dext, "glCompressedTextureImage3DEXT")(
+                texture,
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                depth,
+                border,
+                image_size,
+                bits,
+            )
         }
     }
 
     /// `glCompressedTextureSubImage1D`
     #[inline]
-    pub unsafe fn compressed_texture_sub_image_1d(&self, texture: GLuint, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, image_size: GLsizei, data: *const c_void) {
-        unsafe { need(self.compressed_texture_sub_image_1d, "glCompressedTextureSubImage1D")(texture, level, xoffset, width, format, image_size, data) }
+    pub unsafe fn compressed_texture_sub_image_1d(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        xoffset: GLint,
+        width: GLsizei,
+        format: GLenum,
+        image_size: GLsizei,
+        data: *const c_void,
+    ) {
+        unsafe {
+            need(self.compressed_texture_sub_image_1d, "glCompressedTextureSubImage1D")(
+                texture, level, xoffset, width, format, image_size, data,
+            )
+        }
     }
 
     /// `glCompressedTextureSubImage1DEXT`
@@ -7176,7 +8861,12 @@ impl Functions {
         image_size: GLsizei,
         bits: *const c_void,
     ) {
-        unsafe { need(self.compressed_texture_sub_image_1dext, "glCompressedTextureSubImage1DEXT")(texture, target, level, xoffset, width, format, image_size, bits) }
+        unsafe {
+            need(
+                self.compressed_texture_sub_image_1dext,
+                "glCompressedTextureSubImage1DEXT",
+            )(texture, target, level, xoffset, width, format, image_size, bits)
+        }
     }
 
     /// `glCompressedTextureSubImage2D`
@@ -7193,7 +8883,11 @@ impl Functions {
         image_size: GLsizei,
         data: *const c_void,
     ) {
-        unsafe { need(self.compressed_texture_sub_image_2d, "glCompressedTextureSubImage2D")(texture, level, xoffset, yoffset, width, height, format, image_size, data) }
+        unsafe {
+            need(self.compressed_texture_sub_image_2d, "glCompressedTextureSubImage2D")(
+                texture, level, xoffset, yoffset, width, height, format, image_size, data,
+            )
+        }
     }
 
     /// `glCompressedTextureSubImage2DEXT`
@@ -7212,7 +8906,12 @@ impl Functions {
         bits: *const c_void,
     ) {
         unsafe {
-            need(self.compressed_texture_sub_image_2dext, "glCompressedTextureSubImage2DEXT")(texture, target, level, xoffset, yoffset, width, height, format, image_size, bits)
+            need(
+                self.compressed_texture_sub_image_2dext,
+                "glCompressedTextureSubImage2DEXT",
+            )(
+                texture, target, level, xoffset, yoffset, width, height, format, image_size, bits,
+            )
         }
     }
 
@@ -7233,7 +8932,9 @@ impl Functions {
         data: *const c_void,
     ) {
         unsafe {
-            need(self.compressed_texture_sub_image_3d, "glCompressedTextureSubImage3D")(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, image_size, data)
+            need(self.compressed_texture_sub_image_3d, "glCompressedTextureSubImage3D")(
+                texture, level, xoffset, yoffset, zoffset, width, height, depth, format, image_size, data,
+            )
         }
     }
 
@@ -7255,7 +8956,10 @@ impl Functions {
         bits: *const c_void,
     ) {
         unsafe {
-            need(self.compressed_texture_sub_image_3dext, "glCompressedTextureSubImage3DEXT")(
+            need(
+                self.compressed_texture_sub_image_3dext,
+                "glCompressedTextureSubImage3DEXT",
+            )(
                 texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, image_size, bits,
             )
         }
@@ -7263,8 +8967,23 @@ impl Functions {
 
     /// `glCopyBufferSubData`
     #[inline]
-    pub unsafe fn copy_buffer_sub_data(&self, read_target: GLenum, write_target: GLenum, read_offset: GLintptr, write_offset: GLintptr, size: GLsizeiptr) {
-        unsafe { need(self.copy_buffer_sub_data, "glCopyBufferSubData")(read_target, write_target, read_offset, write_offset, size) }
+    pub unsafe fn copy_buffer_sub_data(
+        &self,
+        read_target: GLenum,
+        write_target: GLenum,
+        read_offset: GLintptr,
+        write_offset: GLintptr,
+        size: GLsizeiptr,
+    ) {
+        unsafe {
+            need(self.copy_buffer_sub_data, "glCopyBufferSubData")(
+                read_target,
+                write_target,
+                read_offset,
+                write_offset,
+                size,
+            )
+        }
     }
 
     /// `glCopyImageSubData`
@@ -7289,15 +9008,37 @@ impl Functions {
     ) {
         unsafe {
             need(self.copy_image_sub_data, "glCopyImageSubData")(
-                src_name, src_target, src_level, src_x, src_y, src_z, dst_name, dst_target, dst_level, dst_x, dst_y, dst_z, src_width, src_height, src_depth,
+                src_name, src_target, src_level, src_x, src_y, src_z, dst_name, dst_target, dst_level, dst_x, dst_y,
+                dst_z, src_width, src_height, src_depth,
             )
         }
     }
 
     /// `glCopyMultiTexImage1DEXT`
     #[inline]
-    pub unsafe fn copy_multi_tex_image_1dext(&self, texunit: GLenum, target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, border: GLint) {
-        unsafe { need(self.copy_multi_tex_image_1dext, "glCopyMultiTexImage1DEXT")(texunit, target, level, internalformat, x, y, width, border) }
+    pub unsafe fn copy_multi_tex_image_1dext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        level: GLint,
+        internalformat: GLenum,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        border: GLint,
+    ) {
+        unsafe {
+            need(self.copy_multi_tex_image_1dext, "glCopyMultiTexImage1DEXT")(
+                texunit,
+                target,
+                level,
+                internalformat,
+                x,
+                y,
+                width,
+                border,
+            )
+        }
     }
 
     /// `glCopyMultiTexImage2DEXT`
@@ -7314,13 +9055,38 @@ impl Functions {
         height: GLsizei,
         border: GLint,
     ) {
-        unsafe { need(self.copy_multi_tex_image_2dext, "glCopyMultiTexImage2DEXT")(texunit, target, level, internalformat, x, y, width, height, border) }
+        unsafe {
+            need(self.copy_multi_tex_image_2dext, "glCopyMultiTexImage2DEXT")(
+                texunit,
+                target,
+                level,
+                internalformat,
+                x,
+                y,
+                width,
+                height,
+                border,
+            )
+        }
     }
 
     /// `glCopyMultiTexSubImage1DEXT`
     #[inline]
-    pub unsafe fn copy_multi_tex_sub_image_1dext(&self, texunit: GLenum, target: GLenum, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei) {
-        unsafe { need(self.copy_multi_tex_sub_image_1dext, "glCopyMultiTexSubImage1DEXT")(texunit, target, level, xoffset, x, y, width) }
+    pub unsafe fn copy_multi_tex_sub_image_1dext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        level: GLint,
+        xoffset: GLint,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+    ) {
+        unsafe {
+            need(self.copy_multi_tex_sub_image_1dext, "glCopyMultiTexSubImage1DEXT")(
+                texunit, target, level, xoffset, x, y, width,
+            )
+        }
     }
 
     /// `glCopyMultiTexSubImage2DEXT`
@@ -7337,7 +9103,11 @@ impl Functions {
         width: GLsizei,
         height: GLsizei,
     ) {
-        unsafe { need(self.copy_multi_tex_sub_image_2dext, "glCopyMultiTexSubImage2DEXT")(texunit, target, level, xoffset, yoffset, x, y, width, height) }
+        unsafe {
+            need(self.copy_multi_tex_sub_image_2dext, "glCopyMultiTexSubImage2DEXT")(
+                texunit, target, level, xoffset, yoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCopyMultiTexSubImage3DEXT`
@@ -7355,43 +9125,120 @@ impl Functions {
         width: GLsizei,
         height: GLsizei,
     ) {
-        unsafe { need(self.copy_multi_tex_sub_image_3dext, "glCopyMultiTexSubImage3DEXT")(texunit, target, level, xoffset, yoffset, zoffset, x, y, width, height) }
+        unsafe {
+            need(self.copy_multi_tex_sub_image_3dext, "glCopyMultiTexSubImage3DEXT")(
+                texunit, target, level, xoffset, yoffset, zoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCopyNamedBufferSubData`
     #[inline]
-    pub unsafe fn copy_named_buffer_sub_data(&self, read_buffer: GLuint, write_buffer: GLuint, read_offset: GLintptr, write_offset: GLintptr, size: GLsizeiptr) {
-        unsafe { need(self.copy_named_buffer_sub_data, "glCopyNamedBufferSubData")(read_buffer, write_buffer, read_offset, write_offset, size) }
+    pub unsafe fn copy_named_buffer_sub_data(
+        &self,
+        read_buffer: GLuint,
+        write_buffer: GLuint,
+        read_offset: GLintptr,
+        write_offset: GLintptr,
+        size: GLsizeiptr,
+    ) {
+        unsafe {
+            need(self.copy_named_buffer_sub_data, "glCopyNamedBufferSubData")(
+                read_buffer,
+                write_buffer,
+                read_offset,
+                write_offset,
+                size,
+            )
+        }
     }
 
     /// `glCopyTexImage1D`
     #[inline]
-    pub unsafe fn copy_tex_image_1d(&self, target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, border: GLint) {
+    pub unsafe fn copy_tex_image_1d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        internalformat: GLenum,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        border: GLint,
+    ) {
         unsafe { need(self.copy_tex_image_1d, "glCopyTexImage1D")(target, level, internalformat, x, y, width, border) }
     }
 
     /// `glCopyTexImage2D`
     #[inline]
-    pub unsafe fn copy_tex_image_2d(&self, target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, height: GLsizei, border: GLint) {
-        unsafe { need(self.copy_tex_image_2d, "glCopyTexImage2D")(target, level, internalformat, x, y, width, height, border) }
+    pub unsafe fn copy_tex_image_2d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        internalformat: GLenum,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        height: GLsizei,
+        border: GLint,
+    ) {
+        unsafe {
+            need(self.copy_tex_image_2d, "glCopyTexImage2D")(target, level, internalformat, x, y, width, height, border)
+        }
     }
 
     /// `glCopyTexSubImage1D`
     #[inline]
-    pub unsafe fn copy_tex_sub_image_1d(&self, target: GLenum, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei) {
+    pub unsafe fn copy_tex_sub_image_1d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        xoffset: GLint,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+    ) {
         unsafe { need(self.copy_tex_sub_image_1d, "glCopyTexSubImage1D")(target, level, xoffset, x, y, width) }
     }
 
     /// `glCopyTexSubImage2D`
     #[inline]
-    pub unsafe fn copy_tex_sub_image_2d(&self, target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.copy_tex_sub_image_2d, "glCopyTexSubImage2D")(target, level, xoffset, yoffset, x, y, width, height) }
+    pub unsafe fn copy_tex_sub_image_2d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        xoffset: GLint,
+        yoffset: GLint,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(self.copy_tex_sub_image_2d, "glCopyTexSubImage2D")(
+                target, level, xoffset, yoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCopyTexSubImage3D`
     #[inline]
-    pub unsafe fn copy_tex_sub_image_3d(&self, target: GLenum, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.copy_tex_sub_image_3d, "glCopyTexSubImage3D")(target, level, xoffset, yoffset, zoffset, x, y, width, height) }
+    pub unsafe fn copy_tex_sub_image_3d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        xoffset: GLint,
+        yoffset: GLint,
+        zoffset: GLint,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(self.copy_tex_sub_image_3d, "glCopyTexSubImage3D")(
+                target, level, xoffset, yoffset, zoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCopyTexSubImage3DOES`
@@ -7408,13 +9255,38 @@ impl Functions {
         width: GLsizei,
         height: GLsizei,
     ) {
-        unsafe { need(self.copy_tex_sub_image_3does, "glCopyTexSubImage3DOES")(target, level, xoffset, yoffset, zoffset, x, y, width, height) }
+        unsafe {
+            need(self.copy_tex_sub_image_3does, "glCopyTexSubImage3DOES")(
+                target, level, xoffset, yoffset, zoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCopyTextureImage1DEXT`
     #[inline]
-    pub unsafe fn copy_texture_image_1dext(&self, texture: GLuint, target: GLenum, level: GLint, internalformat: GLenum, x: GLint, y: GLint, width: GLsizei, border: GLint) {
-        unsafe { need(self.copy_texture_image_1dext, "glCopyTextureImage1DEXT")(texture, target, level, internalformat, x, y, width, border) }
+    pub unsafe fn copy_texture_image_1dext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        level: GLint,
+        internalformat: GLenum,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        border: GLint,
+    ) {
+        unsafe {
+            need(self.copy_texture_image_1dext, "glCopyTextureImage1DEXT")(
+                texture,
+                target,
+                level,
+                internalformat,
+                x,
+                y,
+                width,
+                border,
+            )
+        }
     }
 
     /// `glCopyTextureImage2DEXT`
@@ -7431,25 +9303,72 @@ impl Functions {
         height: GLsizei,
         border: GLint,
     ) {
-        unsafe { need(self.copy_texture_image_2dext, "glCopyTextureImage2DEXT")(texture, target, level, internalformat, x, y, width, height, border) }
+        unsafe {
+            need(self.copy_texture_image_2dext, "glCopyTextureImage2DEXT")(
+                texture,
+                target,
+                level,
+                internalformat,
+                x,
+                y,
+                width,
+                height,
+                border,
+            )
+        }
     }
 
     /// `glCopyTextureSubImage1D`
     #[inline]
-    pub unsafe fn copy_texture_sub_image_1d(&self, texture: GLuint, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei) {
+    pub unsafe fn copy_texture_sub_image_1d(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        xoffset: GLint,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+    ) {
         unsafe { need(self.copy_texture_sub_image_1d, "glCopyTextureSubImage1D")(texture, level, xoffset, x, y, width) }
     }
 
     /// `glCopyTextureSubImage1DEXT`
     #[inline]
-    pub unsafe fn copy_texture_sub_image_1dext(&self, texture: GLuint, target: GLenum, level: GLint, xoffset: GLint, x: GLint, y: GLint, width: GLsizei) {
-        unsafe { need(self.copy_texture_sub_image_1dext, "glCopyTextureSubImage1DEXT")(texture, target, level, xoffset, x, y, width) }
+    pub unsafe fn copy_texture_sub_image_1dext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        level: GLint,
+        xoffset: GLint,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+    ) {
+        unsafe {
+            need(self.copy_texture_sub_image_1dext, "glCopyTextureSubImage1DEXT")(
+                texture, target, level, xoffset, x, y, width,
+            )
+        }
     }
 
     /// `glCopyTextureSubImage2D`
     #[inline]
-    pub unsafe fn copy_texture_sub_image_2d(&self, texture: GLuint, level: GLint, xoffset: GLint, yoffset: GLint, x: GLint, y: GLint, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.copy_texture_sub_image_2d, "glCopyTextureSubImage2D")(texture, level, xoffset, yoffset, x, y, width, height) }
+    pub unsafe fn copy_texture_sub_image_2d(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        xoffset: GLint,
+        yoffset: GLint,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(self.copy_texture_sub_image_2d, "glCopyTextureSubImage2D")(
+                texture, level, xoffset, yoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCopyTextureSubImage2DEXT`
@@ -7466,7 +9385,11 @@ impl Functions {
         width: GLsizei,
         height: GLsizei,
     ) {
-        unsafe { need(self.copy_texture_sub_image_2dext, "glCopyTextureSubImage2DEXT")(texture, target, level, xoffset, yoffset, x, y, width, height) }
+        unsafe {
+            need(self.copy_texture_sub_image_2dext, "glCopyTextureSubImage2DEXT")(
+                texture, target, level, xoffset, yoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCopyTextureSubImage3D`
@@ -7483,7 +9406,11 @@ impl Functions {
         width: GLsizei,
         height: GLsizei,
     ) {
-        unsafe { need(self.copy_texture_sub_image_3d, "glCopyTextureSubImage3D")(texture, level, xoffset, yoffset, zoffset, x, y, width, height) }
+        unsafe {
+            need(self.copy_texture_sub_image_3d, "glCopyTextureSubImage3D")(
+                texture, level, xoffset, yoffset, zoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCopyTextureSubImage3DEXT`
@@ -7501,7 +9428,11 @@ impl Functions {
         width: GLsizei,
         height: GLsizei,
     ) {
-        unsafe { need(self.copy_texture_sub_image_3dext, "glCopyTextureSubImage3DEXT")(texture, target, level, xoffset, yoffset, zoffset, x, y, width, height) }
+        unsafe {
+            need(self.copy_texture_sub_image_3dext, "glCopyTextureSubImage3DEXT")(
+                texture, target, level, xoffset, yoffset, zoffset, x, y, width, height,
+            )
+        }
     }
 
     /// `glCreateBuffers`
@@ -7554,7 +9485,12 @@ impl Functions {
 
     /// `glCreateShaderProgramv`
     #[inline]
-    pub unsafe fn create_shader_programv(&self, type_: GLenum, count: GLsizei, strings: *const *const GLchar) -> GLuint {
+    pub unsafe fn create_shader_programv(
+        &self,
+        type_: GLenum,
+        count: GLsizei,
+        strings: *const *const GLchar,
+    ) -> GLuint {
         unsafe { need(self.create_shader_programv, "glCreateShaderProgramv")(type_, count, strings) }
     }
 
@@ -7590,13 +9526,31 @@ impl Functions {
 
     /// `glDebugMessageControl`
     #[inline]
-    pub unsafe fn debug_message_control(&self, source: GLenum, type_: GLenum, severity: GLenum, count: GLsizei, ids: *const GLuint, enabled: GLboolean) {
-        unsafe { need(self.debug_message_control, "glDebugMessageControl")(source, type_, severity, count, ids, enabled) }
+    pub unsafe fn debug_message_control(
+        &self,
+        source: GLenum,
+        type_: GLenum,
+        severity: GLenum,
+        count: GLsizei,
+        ids: *const GLuint,
+        enabled: GLboolean,
+    ) {
+        unsafe {
+            need(self.debug_message_control, "glDebugMessageControl")(source, type_, severity, count, ids, enabled)
+        }
     }
 
     /// `glDebugMessageInsert`
     #[inline]
-    pub unsafe fn debug_message_insert(&self, source: GLenum, type_: GLenum, id: GLuint, severity: GLenum, length: GLsizei, buf: *const GLchar) {
+    pub unsafe fn debug_message_insert(
+        &self,
+        source: GLenum,
+        type_: GLenum,
+        id: GLuint,
+        severity: GLenum,
+        length: GLsizei,
+        buf: *const GLchar,
+    ) {
         unsafe { need(self.debug_message_insert, "glDebugMessageInsert")(source, type_, id, severity, length, buf) }
     }
 
@@ -7812,8 +9766,20 @@ impl Functions {
 
     /// `glDrawArraysInstancedBaseInstance`
     #[inline]
-    pub unsafe fn draw_arrays_instanced_base_instance(&self, mode: GLenum, first: GLint, count: GLsizei, instancecount: GLsizei, baseinstance: GLuint) {
-        unsafe { need(self.draw_arrays_instanced_base_instance, "glDrawArraysInstancedBaseInstance")(mode, first, count, instancecount, baseinstance) }
+    pub unsafe fn draw_arrays_instanced_base_instance(
+        &self,
+        mode: GLenum,
+        first: GLint,
+        count: GLsizei,
+        instancecount: GLsizei,
+        baseinstance: GLuint,
+    ) {
+        unsafe {
+            need(
+                self.draw_arrays_instanced_base_instance,
+                "glDrawArraysInstancedBaseInstance",
+            )(mode, first, count, instancecount, baseinstance)
+        }
     }
 
     /// `glDrawBuffer`
@@ -7836,8 +9802,17 @@ impl Functions {
 
     /// `glDrawElementsBaseVertex`
     #[inline]
-    pub unsafe fn draw_elements_base_vertex(&self, mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, basevertex: GLint) {
-        unsafe { need(self.draw_elements_base_vertex, "glDrawElementsBaseVertex")(mode, count, type_, indices, basevertex) }
+    pub unsafe fn draw_elements_base_vertex(
+        &self,
+        mode: GLenum,
+        count: GLsizei,
+        type_: GLenum,
+        indices: *const c_void,
+        basevertex: GLint,
+    ) {
+        unsafe {
+            need(self.draw_elements_base_vertex, "glDrawElementsBaseVertex")(mode, count, type_, indices, basevertex)
+        }
     }
 
     /// `glDrawElementsIndirect`
@@ -7848,20 +9823,55 @@ impl Functions {
 
     /// `glDrawElementsInstanced`
     #[inline]
-    pub unsafe fn draw_elements_instanced(&self, mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, instancecount: GLsizei) {
-        unsafe { need(self.draw_elements_instanced, "glDrawElementsInstanced")(mode, count, type_, indices, instancecount) }
+    pub unsafe fn draw_elements_instanced(
+        &self,
+        mode: GLenum,
+        count: GLsizei,
+        type_: GLenum,
+        indices: *const c_void,
+        instancecount: GLsizei,
+    ) {
+        unsafe {
+            need(self.draw_elements_instanced, "glDrawElementsInstanced")(mode, count, type_, indices, instancecount)
+        }
     }
 
     /// `glDrawElementsInstancedBaseInstance`
     #[inline]
-    pub unsafe fn draw_elements_instanced_base_instance(&self, mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, instancecount: GLsizei, baseinstance: GLuint) {
-        unsafe { need(self.draw_elements_instanced_base_instance, "glDrawElementsInstancedBaseInstance")(mode, count, type_, indices, instancecount, baseinstance) }
+    pub unsafe fn draw_elements_instanced_base_instance(
+        &self,
+        mode: GLenum,
+        count: GLsizei,
+        type_: GLenum,
+        indices: *const c_void,
+        instancecount: GLsizei,
+        baseinstance: GLuint,
+    ) {
+        unsafe {
+            need(
+                self.draw_elements_instanced_base_instance,
+                "glDrawElementsInstancedBaseInstance",
+            )(mode, count, type_, indices, instancecount, baseinstance)
+        }
     }
 
     /// `glDrawElementsInstancedBaseVertex`
     #[inline]
-    pub unsafe fn draw_elements_instanced_base_vertex(&self, mode: GLenum, count: GLsizei, type_: GLenum, indices: *const c_void, instancecount: GLsizei, basevertex: GLint) {
-        unsafe { need(self.draw_elements_instanced_base_vertex, "glDrawElementsInstancedBaseVertex")(mode, count, type_, indices, instancecount, basevertex) }
+    pub unsafe fn draw_elements_instanced_base_vertex(
+        &self,
+        mode: GLenum,
+        count: GLsizei,
+        type_: GLenum,
+        indices: *const c_void,
+        instancecount: GLsizei,
+        basevertex: GLint,
+    ) {
+        unsafe {
+            need(
+                self.draw_elements_instanced_base_vertex,
+                "glDrawElementsInstancedBaseVertex",
+            )(mode, count, type_, indices, instancecount, basevertex)
+        }
     }
 
     /// `glDrawElementsInstancedBaseVertexBaseInstance`
@@ -7877,28 +9887,44 @@ impl Functions {
         baseinstance: GLuint,
     ) {
         unsafe {
-            need(self.draw_elements_instanced_base_vertex_base_instance, "glDrawElementsInstancedBaseVertexBaseInstance")(
-                mode,
-                count,
-                type_,
-                indices,
-                instancecount,
-                basevertex,
-                baseinstance,
-            )
+            need(
+                self.draw_elements_instanced_base_vertex_base_instance,
+                "glDrawElementsInstancedBaseVertexBaseInstance",
+            )(mode, count, type_, indices, instancecount, basevertex, baseinstance)
         }
     }
 
     /// `glDrawRangeElements`
     #[inline]
-    pub unsafe fn draw_range_elements(&self, mode: GLenum, start: GLuint, end: GLuint, count: GLsizei, type_: GLenum, indices: *const c_void) {
+    pub unsafe fn draw_range_elements(
+        &self,
+        mode: GLenum,
+        start: GLuint,
+        end: GLuint,
+        count: GLsizei,
+        type_: GLenum,
+        indices: *const c_void,
+    ) {
         unsafe { need(self.draw_range_elements, "glDrawRangeElements")(mode, start, end, count, type_, indices) }
     }
 
     /// `glDrawRangeElementsBaseVertex`
     #[inline]
-    pub unsafe fn draw_range_elements_base_vertex(&self, mode: GLenum, start: GLuint, end: GLuint, count: GLsizei, type_: GLenum, indices: *const c_void, basevertex: GLint) {
-        unsafe { need(self.draw_range_elements_base_vertex, "glDrawRangeElementsBaseVertex")(mode, start, end, count, type_, indices, basevertex) }
+    pub unsafe fn draw_range_elements_base_vertex(
+        &self,
+        mode: GLenum,
+        start: GLuint,
+        end: GLuint,
+        count: GLsizei,
+        type_: GLenum,
+        indices: *const c_void,
+        basevertex: GLint,
+    ) {
+        unsafe {
+            need(self.draw_range_elements_base_vertex, "glDrawRangeElementsBaseVertex")(
+                mode, start, end, count, type_, indices, basevertex,
+            )
+        }
     }
 
     /// `glDrawTransformFeedback`
@@ -7910,7 +9936,12 @@ impl Functions {
     /// `glDrawTransformFeedbackInstanced`
     #[inline]
     pub unsafe fn draw_transform_feedback_instanced(&self, mode: GLenum, id: GLuint, instancecount: GLsizei) {
-        unsafe { need(self.draw_transform_feedback_instanced, "glDrawTransformFeedbackInstanced")(mode, id, instancecount) }
+        unsafe {
+            need(
+                self.draw_transform_feedback_instanced,
+                "glDrawTransformFeedbackInstanced",
+            )(mode, id, instancecount)
+        }
     }
 
     /// `glDrawTransformFeedbackStream`
@@ -7921,14 +9952,30 @@ impl Functions {
 
     /// `glDrawTransformFeedbackStreamInstanced`
     #[inline]
-    pub unsafe fn draw_transform_feedback_stream_instanced(&self, mode: GLenum, id: GLuint, stream: GLuint, instancecount: GLsizei) {
-        unsafe { need(self.draw_transform_feedback_stream_instanced, "glDrawTransformFeedbackStreamInstanced")(mode, id, stream, instancecount) }
+    pub unsafe fn draw_transform_feedback_stream_instanced(
+        &self,
+        mode: GLenum,
+        id: GLuint,
+        stream: GLuint,
+        instancecount: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.draw_transform_feedback_stream_instanced,
+                "glDrawTransformFeedbackStreamInstanced",
+            )(mode, id, stream, instancecount)
+        }
     }
 
     /// `glEGLImageTargetRenderbufferStorageOES`
     #[inline]
     pub unsafe fn egl_image_target_renderbuffer_storage_oes(&self, target: GLenum, image: GLeglImageOES) {
-        unsafe { need(self.egl_image_target_renderbuffer_storage_oes, "glEGLImageTargetRenderbufferStorageOES")(target, image) }
+        unsafe {
+            need(
+                self.egl_image_target_renderbuffer_storage_oes,
+                "glEGLImageTargetRenderbufferStorageOES",
+            )(target, image)
+        }
     }
 
     /// `glEGLImageTargetTexture2DOES`
@@ -8042,7 +10089,12 @@ impl Functions {
     /// `glFlushMappedNamedBufferRangeEXT`
     #[inline]
     pub unsafe fn flush_mapped_named_buffer_range_ext(&self, buffer: GLuint, offset: GLintptr, length: GLsizeiptr) {
-        unsafe { need(self.flush_mapped_named_buffer_range_ext, "glFlushMappedNamedBufferRangeEXT")(buffer, offset, length) }
+        unsafe {
+            need(
+                self.flush_mapped_named_buffer_range_ext,
+                "glFlushMappedNamedBufferRangeEXT",
+            )(buffer, offset, length)
+        }
     }
 
     /// `glFramebufferDrawBufferEXT`
@@ -8071,8 +10123,21 @@ impl Functions {
 
     /// `glFramebufferRenderbuffer`
     #[inline]
-    pub unsafe fn framebuffer_renderbuffer(&self, target: GLenum, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint) {
-        unsafe { need(self.framebuffer_renderbuffer, "glFramebufferRenderbuffer")(target, attachment, renderbuffertarget, renderbuffer) }
+    pub unsafe fn framebuffer_renderbuffer(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        renderbuffertarget: GLenum,
+        renderbuffer: GLuint,
+    ) {
+        unsafe {
+            need(self.framebuffer_renderbuffer, "glFramebufferRenderbuffer")(
+                target,
+                attachment,
+                renderbuffertarget,
+                renderbuffer,
+            )
+        }
     }
 
     /// `glFramebufferShadingRateEXT`
@@ -8087,7 +10152,17 @@ impl Functions {
         texel_width: GLsizei,
         texel_height: GLsizei,
     ) {
-        unsafe { need(self.framebuffer_shading_rate_ext, "glFramebufferShadingRateEXT")(target, attachment, texture, base_layer, num_layers, texel_width, texel_height) }
+        unsafe {
+            need(self.framebuffer_shading_rate_ext, "glFramebufferShadingRateEXT")(
+                target,
+                attachment,
+                texture,
+                base_layer,
+                num_layers,
+                texel_width,
+                texel_height,
+            )
+        }
     }
 
     /// `glFramebufferTexture`
@@ -8098,38 +10173,102 @@ impl Functions {
 
     /// `glFramebufferTexture1D`
     #[inline]
-    pub unsafe fn framebuffer_texture_1d(&self, target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint) {
-        unsafe { need(self.framebuffer_texture_1d, "glFramebufferTexture1D")(target, attachment, textarget, texture, level) }
+    pub unsafe fn framebuffer_texture_1d(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        textarget: GLenum,
+        texture: GLuint,
+        level: GLint,
+    ) {
+        unsafe {
+            need(self.framebuffer_texture_1d, "glFramebufferTexture1D")(target, attachment, textarget, texture, level)
+        }
     }
 
     /// `glFramebufferTexture2D`
     #[inline]
-    pub unsafe fn framebuffer_texture_2d(&self, target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint) {
-        unsafe { need(self.framebuffer_texture_2d, "glFramebufferTexture2D")(target, attachment, textarget, texture, level) }
+    pub unsafe fn framebuffer_texture_2d(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        textarget: GLenum,
+        texture: GLuint,
+        level: GLint,
+    ) {
+        unsafe {
+            need(self.framebuffer_texture_2d, "glFramebufferTexture2D")(target, attachment, textarget, texture, level)
+        }
     }
 
     /// `glFramebufferTexture2DMultisampleEXT`
     #[inline]
-    pub unsafe fn framebuffer_texture_2d_multisample_ext(&self, target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint, samples: GLsizei) {
-        unsafe { need(self.framebuffer_texture_2d_multisample_ext, "glFramebufferTexture2DMultisampleEXT")(target, attachment, textarget, texture, level, samples) }
+    pub unsafe fn framebuffer_texture_2d_multisample_ext(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        textarget: GLenum,
+        texture: GLuint,
+        level: GLint,
+        samples: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.framebuffer_texture_2d_multisample_ext,
+                "glFramebufferTexture2DMultisampleEXT",
+            )(target, attachment, textarget, texture, level, samples)
+        }
     }
 
     /// `glFramebufferTexture3D`
     #[inline]
-    pub unsafe fn framebuffer_texture_3d(&self, target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint, zoffset: GLint) {
-        unsafe { need(self.framebuffer_texture_3d, "glFramebufferTexture3D")(target, attachment, textarget, texture, level, zoffset) }
+    pub unsafe fn framebuffer_texture_3d(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        textarget: GLenum,
+        texture: GLuint,
+        level: GLint,
+        zoffset: GLint,
+    ) {
+        unsafe {
+            need(self.framebuffer_texture_3d, "glFramebufferTexture3D")(
+                target, attachment, textarget, texture, level, zoffset,
+            )
+        }
     }
 
     /// `glFramebufferTexture3DOES`
     #[inline]
-    pub unsafe fn framebuffer_texture_3does(&self, target: GLenum, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint, zoffset: GLint) {
-        unsafe { need(self.framebuffer_texture_3does, "glFramebufferTexture3DOES")(target, attachment, textarget, texture, level, zoffset) }
+    pub unsafe fn framebuffer_texture_3does(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        textarget: GLenum,
+        texture: GLuint,
+        level: GLint,
+        zoffset: GLint,
+    ) {
+        unsafe {
+            need(self.framebuffer_texture_3does, "glFramebufferTexture3DOES")(
+                target, attachment, textarget, texture, level, zoffset,
+            )
+        }
     }
 
     /// `glFramebufferTextureLayer`
     #[inline]
-    pub unsafe fn framebuffer_texture_layer(&self, target: GLenum, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint) {
-        unsafe { need(self.framebuffer_texture_layer, "glFramebufferTextureLayer")(target, attachment, texture, level, layer) }
+    pub unsafe fn framebuffer_texture_layer(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        texture: GLuint,
+        level: GLint,
+        layer: GLint,
+    ) {
+        unsafe {
+            need(self.framebuffer_texture_layer, "glFramebufferTextureLayer")(target, attachment, texture, level, layer)
+        }
     }
 
     /// `glFramebufferTextureMultisampleMultiviewOVR`
@@ -8145,22 +10284,30 @@ impl Functions {
         num_views: GLsizei,
     ) {
         unsafe {
-            need(self.framebuffer_texture_multisample_multiview_ovr, "glFramebufferTextureMultisampleMultiviewOVR")(
-                target,
-                attachment,
-                texture,
-                level,
-                samples,
-                base_view_index,
-                num_views,
-            )
+            need(
+                self.framebuffer_texture_multisample_multiview_ovr,
+                "glFramebufferTextureMultisampleMultiviewOVR",
+            )(target, attachment, texture, level, samples, base_view_index, num_views)
         }
     }
 
     /// `glFramebufferTextureMultiviewOVR`
     #[inline]
-    pub unsafe fn framebuffer_texture_multiview_ovr(&self, target: GLenum, attachment: GLenum, texture: GLuint, level: GLint, base_view_index: GLint, num_views: GLsizei) {
-        unsafe { need(self.framebuffer_texture_multiview_ovr, "glFramebufferTextureMultiviewOVR")(target, attachment, texture, level, base_view_index, num_views) }
+    pub unsafe fn framebuffer_texture_multiview_ovr(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        texture: GLuint,
+        level: GLint,
+        base_view_index: GLint,
+        num_views: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.framebuffer_texture_multiview_ovr,
+                "glFramebufferTextureMultiviewOVR",
+            )(target, attachment, texture, level, base_view_index, num_views)
+        }
     }
 
     /// `glFrontFace`
@@ -8249,67 +10396,200 @@ impl Functions {
 
     /// `glGetActiveAtomicCounterBufferiv`
     #[inline]
-    pub unsafe fn get_active_atomic_counter_bufferiv(&self, program: GLuint, buffer_index: GLuint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_active_atomic_counter_bufferiv, "glGetActiveAtomicCounterBufferiv")(program, buffer_index, pname, params) }
+    pub unsafe fn get_active_atomic_counter_bufferiv(
+        &self,
+        program: GLuint,
+        buffer_index: GLuint,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(
+                self.get_active_atomic_counter_bufferiv,
+                "glGetActiveAtomicCounterBufferiv",
+            )(program, buffer_index, pname, params)
+        }
     }
 
     /// `glGetActiveAttrib`
     #[inline]
-    pub unsafe fn get_active_attrib(&self, program: GLuint, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, size: *mut GLint, type_: *mut GLenum, name: *mut GLchar) {
-        unsafe { need(self.get_active_attrib, "glGetActiveAttrib")(program, index, buf_size, length, size, type_, name) }
+    pub unsafe fn get_active_attrib(
+        &self,
+        program: GLuint,
+        index: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        size: *mut GLint,
+        type_: *mut GLenum,
+        name: *mut GLchar,
+    ) {
+        unsafe {
+            need(self.get_active_attrib, "glGetActiveAttrib")(program, index, buf_size, length, size, type_, name)
+        }
     }
 
     /// `glGetActiveSubroutineName`
     #[inline]
-    pub unsafe fn get_active_subroutine_name(&self, program: GLuint, shadertype: GLenum, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, name: *mut GLchar) {
-        unsafe { need(self.get_active_subroutine_name, "glGetActiveSubroutineName")(program, shadertype, index, buf_size, length, name) }
+    pub unsafe fn get_active_subroutine_name(
+        &self,
+        program: GLuint,
+        shadertype: GLenum,
+        index: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        name: *mut GLchar,
+    ) {
+        unsafe {
+            need(self.get_active_subroutine_name, "glGetActiveSubroutineName")(
+                program, shadertype, index, buf_size, length, name,
+            )
+        }
     }
 
     /// `glGetActiveSubroutineUniformName`
     #[inline]
-    pub unsafe fn get_active_subroutine_uniform_name(&self, program: GLuint, shadertype: GLenum, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, name: *mut GLchar) {
-        unsafe { need(self.get_active_subroutine_uniform_name, "glGetActiveSubroutineUniformName")(program, shadertype, index, buf_size, length, name) }
+    pub unsafe fn get_active_subroutine_uniform_name(
+        &self,
+        program: GLuint,
+        shadertype: GLenum,
+        index: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        name: *mut GLchar,
+    ) {
+        unsafe {
+            need(
+                self.get_active_subroutine_uniform_name,
+                "glGetActiveSubroutineUniformName",
+            )(program, shadertype, index, buf_size, length, name)
+        }
     }
 
     /// `glGetActiveSubroutineUniformiv`
     #[inline]
-    pub unsafe fn get_active_subroutine_uniformiv(&self, program: GLuint, shadertype: GLenum, index: GLuint, pname: GLenum, values: *mut GLint) {
-        unsafe { need(self.get_active_subroutine_uniformiv, "glGetActiveSubroutineUniformiv")(program, shadertype, index, pname, values) }
+    pub unsafe fn get_active_subroutine_uniformiv(
+        &self,
+        program: GLuint,
+        shadertype: GLenum,
+        index: GLuint,
+        pname: GLenum,
+        values: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_active_subroutine_uniformiv, "glGetActiveSubroutineUniformiv")(
+                program, shadertype, index, pname, values,
+            )
+        }
     }
 
     /// `glGetActiveUniform`
     #[inline]
-    pub unsafe fn get_active_uniform(&self, program: GLuint, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, size: *mut GLint, type_: *mut GLenum, name: *mut GLchar) {
-        unsafe { need(self.get_active_uniform, "glGetActiveUniform")(program, index, buf_size, length, size, type_, name) }
+    pub unsafe fn get_active_uniform(
+        &self,
+        program: GLuint,
+        index: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        size: *mut GLint,
+        type_: *mut GLenum,
+        name: *mut GLchar,
+    ) {
+        unsafe {
+            need(self.get_active_uniform, "glGetActiveUniform")(program, index, buf_size, length, size, type_, name)
+        }
     }
 
     /// `glGetActiveUniformBlockName`
     #[inline]
-    pub unsafe fn get_active_uniform_block_name(&self, program: GLuint, uniform_block_index: GLuint, buf_size: GLsizei, length: *mut GLsizei, uniform_block_name: *mut GLchar) {
-        unsafe { need(self.get_active_uniform_block_name, "glGetActiveUniformBlockName")(program, uniform_block_index, buf_size, length, uniform_block_name) }
+    pub unsafe fn get_active_uniform_block_name(
+        &self,
+        program: GLuint,
+        uniform_block_index: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        uniform_block_name: *mut GLchar,
+    ) {
+        unsafe {
+            need(self.get_active_uniform_block_name, "glGetActiveUniformBlockName")(
+                program,
+                uniform_block_index,
+                buf_size,
+                length,
+                uniform_block_name,
+            )
+        }
     }
 
     /// `glGetActiveUniformBlockiv`
     #[inline]
-    pub unsafe fn get_active_uniform_blockiv(&self, program: GLuint, uniform_block_index: GLuint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_active_uniform_blockiv, "glGetActiveUniformBlockiv")(program, uniform_block_index, pname, params) }
+    pub unsafe fn get_active_uniform_blockiv(
+        &self,
+        program: GLuint,
+        uniform_block_index: GLuint,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_active_uniform_blockiv, "glGetActiveUniformBlockiv")(
+                program,
+                uniform_block_index,
+                pname,
+                params,
+            )
+        }
     }
 
     /// `glGetActiveUniformName`
     #[inline]
-    pub unsafe fn get_active_uniform_name(&self, program: GLuint, uniform_index: GLuint, buf_size: GLsizei, length: *mut GLsizei, uniform_name: *mut GLchar) {
-        unsafe { need(self.get_active_uniform_name, "glGetActiveUniformName")(program, uniform_index, buf_size, length, uniform_name) }
+    pub unsafe fn get_active_uniform_name(
+        &self,
+        program: GLuint,
+        uniform_index: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        uniform_name: *mut GLchar,
+    ) {
+        unsafe {
+            need(self.get_active_uniform_name, "glGetActiveUniformName")(
+                program,
+                uniform_index,
+                buf_size,
+                length,
+                uniform_name,
+            )
+        }
     }
 
     /// `glGetActiveUniformsiv`
     #[inline]
-    pub unsafe fn get_active_uniformsiv(&self, program: GLuint, uniform_count: GLsizei, uniform_indices: *const GLuint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_active_uniformsiv, "glGetActiveUniformsiv")(program, uniform_count, uniform_indices, pname, params) }
+    pub unsafe fn get_active_uniformsiv(
+        &self,
+        program: GLuint,
+        uniform_count: GLsizei,
+        uniform_indices: *const GLuint,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_active_uniformsiv, "glGetActiveUniformsiv")(
+                program,
+                uniform_count,
+                uniform_indices,
+                pname,
+                params,
+            )
+        }
     }
 
     /// `glGetAttachedShaders`
     #[inline]
-    pub unsafe fn get_attached_shaders(&self, program: GLuint, max_count: GLsizei, count: *mut GLsizei, shaders: *mut GLuint) {
+    pub unsafe fn get_attached_shaders(
+        &self,
+        program: GLuint,
+        max_count: GLsizei,
+        count: *mut GLsizei,
+        shaders: *mut GLuint,
+    ) {
         unsafe { need(self.get_attached_shaders, "glGetAttachedShaders")(program, max_count, count, shaders) }
     }
 
@@ -8357,8 +10637,19 @@ impl Functions {
 
     /// `glGetCompressedMultiTexImageEXT`
     #[inline]
-    pub unsafe fn get_compressed_multi_tex_image_ext(&self, texunit: GLenum, target: GLenum, lod: GLint, img: *mut c_void) {
-        unsafe { need(self.get_compressed_multi_tex_image_ext, "glGetCompressedMultiTexImageEXT")(texunit, target, lod, img) }
+    pub unsafe fn get_compressed_multi_tex_image_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        lod: GLint,
+        img: *mut c_void,
+    ) {
+        unsafe {
+            need(
+                self.get_compressed_multi_tex_image_ext,
+                "glGetCompressedMultiTexImageEXT",
+            )(texunit, target, lod, img)
+        }
     }
 
     /// `glGetCompressedTexImage`
@@ -8369,14 +10660,30 @@ impl Functions {
 
     /// `glGetCompressedTextureImage`
     #[inline]
-    pub unsafe fn get_compressed_texture_image(&self, texture: GLuint, level: GLint, buf_size: GLsizei, pixels: *mut c_void) {
-        unsafe { need(self.get_compressed_texture_image, "glGetCompressedTextureImage")(texture, level, buf_size, pixels) }
+    pub unsafe fn get_compressed_texture_image(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        buf_size: GLsizei,
+        pixels: *mut c_void,
+    ) {
+        unsafe {
+            need(self.get_compressed_texture_image, "glGetCompressedTextureImage")(texture, level, buf_size, pixels)
+        }
     }
 
     /// `glGetCompressedTextureImageEXT`
     #[inline]
-    pub unsafe fn get_compressed_texture_image_ext(&self, texture: GLuint, target: GLenum, lod: GLint, img: *mut c_void) {
-        unsafe { need(self.get_compressed_texture_image_ext, "glGetCompressedTextureImageEXT")(texture, target, lod, img) }
+    pub unsafe fn get_compressed_texture_image_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        lod: GLint,
+        img: *mut c_void,
+    ) {
+        unsafe {
+            need(self.get_compressed_texture_image_ext, "glGetCompressedTextureImageEXT")(texture, target, lod, img)
+        }
     }
 
     /// `glGetCompressedTextureSubImage`
@@ -8394,7 +10701,11 @@ impl Functions {
         buf_size: GLsizei,
         pixels: *mut c_void,
     ) {
-        unsafe { need(self.get_compressed_texture_sub_image, "glGetCompressedTextureSubImage")(texture, level, xoffset, yoffset, zoffset, width, height, depth, buf_size, pixels) }
+        unsafe {
+            need(self.get_compressed_texture_sub_image, "glGetCompressedTextureSubImage")(
+                texture, level, xoffset, yoffset, zoffset, width, height, depth, buf_size, pixels,
+            )
+        }
     }
 
     /// `glGetDebugMessageLog`
@@ -8410,7 +10721,18 @@ impl Functions {
         lengths: *mut GLsizei,
         message_log: *mut GLchar,
     ) -> GLuint {
-        unsafe { need(self.get_debug_message_log, "glGetDebugMessageLog")(count, buf_size, sources, types, ids, severities, lengths, message_log) }
+        unsafe {
+            need(self.get_debug_message_log, "glGetDebugMessageLog")(
+                count,
+                buf_size,
+                sources,
+                types,
+                ids,
+                severities,
+                lengths,
+                message_log,
+            )
+        }
     }
 
     /// `glGetDoublei_v`
@@ -8457,14 +10779,38 @@ impl Functions {
 
     /// `glGetFragmentShadingRatesEXT`
     #[inline]
-    pub unsafe fn get_fragment_shading_rates_ext(&self, samples: GLsizei, max_count: GLsizei, count: *mut GLsizei, shading_rates: *mut GLenum) {
-        unsafe { need(self.get_fragment_shading_rates_ext, "glGetFragmentShadingRatesEXT")(samples, max_count, count, shading_rates) }
+    pub unsafe fn get_fragment_shading_rates_ext(
+        &self,
+        samples: GLsizei,
+        max_count: GLsizei,
+        count: *mut GLsizei,
+        shading_rates: *mut GLenum,
+    ) {
+        unsafe {
+            need(self.get_fragment_shading_rates_ext, "glGetFragmentShadingRatesEXT")(
+                samples,
+                max_count,
+                count,
+                shading_rates,
+            )
+        }
     }
 
     /// `glGetFramebufferAttachmentParameteriv`
     #[inline]
-    pub unsafe fn get_framebuffer_attachment_parameteriv(&self, target: GLenum, attachment: GLenum, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_framebuffer_attachment_parameteriv, "glGetFramebufferAttachmentParameteriv")(target, attachment, pname, params) }
+    pub unsafe fn get_framebuffer_attachment_parameteriv(
+        &self,
+        target: GLenum,
+        attachment: GLenum,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(
+                self.get_framebuffer_attachment_parameteriv,
+                "glGetFramebufferAttachmentParameteriv",
+            )(target, attachment, pname, params)
+        }
     }
 
     /// `glGetFramebufferParameteriv`
@@ -8476,7 +10822,9 @@ impl Functions {
     /// `glGetFramebufferParameterivEXT`
     #[inline]
     pub unsafe fn get_framebuffer_parameteriv_ext(&self, framebuffer: GLuint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_framebuffer_parameteriv_ext, "glGetFramebufferParameterivEXT")(framebuffer, pname, params) }
+        unsafe {
+            need(self.get_framebuffer_parameteriv_ext, "glGetFramebufferParameterivEXT")(framebuffer, pname, params)
+        }
     }
 
     /// `glGetGraphicsResetStatus`
@@ -8511,20 +10859,55 @@ impl Functions {
 
     /// `glGetInternalformatSampleivNV`
     #[inline]
-    pub unsafe fn get_internalformat_sampleiv_nv(&self, target: GLenum, internalformat: GLenum, samples: GLsizei, pname: GLenum, count: GLsizei, params: *mut GLint) {
-        unsafe { need(self.get_internalformat_sampleiv_nv, "glGetInternalformatSampleivNV")(target, internalformat, samples, pname, count, params) }
+    pub unsafe fn get_internalformat_sampleiv_nv(
+        &self,
+        target: GLenum,
+        internalformat: GLenum,
+        samples: GLsizei,
+        pname: GLenum,
+        count: GLsizei,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_internalformat_sampleiv_nv, "glGetInternalformatSampleivNV")(
+                target,
+                internalformat,
+                samples,
+                pname,
+                count,
+                params,
+            )
+        }
     }
 
     /// `glGetInternalformati64v`
     #[inline]
-    pub unsafe fn get_internalformati_64v(&self, target: GLenum, internalformat: GLenum, pname: GLenum, count: GLsizei, params: *mut GLint64) {
-        unsafe { need(self.get_internalformati_64v, "glGetInternalformati64v")(target, internalformat, pname, count, params) }
+    pub unsafe fn get_internalformati_64v(
+        &self,
+        target: GLenum,
+        internalformat: GLenum,
+        pname: GLenum,
+        count: GLsizei,
+        params: *mut GLint64,
+    ) {
+        unsafe {
+            need(self.get_internalformati_64v, "glGetInternalformati64v")(target, internalformat, pname, count, params)
+        }
     }
 
     /// `glGetInternalformativ`
     #[inline]
-    pub unsafe fn get_internalformativ(&self, target: GLenum, internalformat: GLenum, pname: GLenum, count: GLsizei, params: *mut GLint) {
-        unsafe { need(self.get_internalformativ, "glGetInternalformativ")(target, internalformat, pname, count, params) }
+    pub unsafe fn get_internalformativ(
+        &self,
+        target: GLenum,
+        internalformat: GLenum,
+        pname: GLenum,
+        count: GLsizei,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_internalformativ, "glGetInternalformativ")(target, internalformat, pname, count, params)
+        }
     }
 
     /// `glGetMultiTexEnvfvEXT`
@@ -8559,44 +10942,110 @@ impl Functions {
 
     /// `glGetMultiTexImageEXT`
     #[inline]
-    pub unsafe fn get_multi_tex_image_ext(&self, texunit: GLenum, target: GLenum, level: GLint, format: GLenum, type_: GLenum, pixels: *mut c_void) {
-        unsafe { need(self.get_multi_tex_image_ext, "glGetMultiTexImageEXT")(texunit, target, level, format, type_, pixels) }
+    pub unsafe fn get_multi_tex_image_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        level: GLint,
+        format: GLenum,
+        type_: GLenum,
+        pixels: *mut c_void,
+    ) {
+        unsafe {
+            need(self.get_multi_tex_image_ext, "glGetMultiTexImageEXT")(texunit, target, level, format, type_, pixels)
+        }
     }
 
     /// `glGetMultiTexLevelParameterfvEXT`
     #[inline]
-    pub unsafe fn get_multi_tex_level_parameterfv_ext(&self, texunit: GLenum, target: GLenum, level: GLint, pname: GLenum, params: *mut GLfloat) {
-        unsafe { need(self.get_multi_tex_level_parameterfv_ext, "glGetMultiTexLevelParameterfvEXT")(texunit, target, level, pname, params) }
+    pub unsafe fn get_multi_tex_level_parameterfv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        level: GLint,
+        pname: GLenum,
+        params: *mut GLfloat,
+    ) {
+        unsafe {
+            need(
+                self.get_multi_tex_level_parameterfv_ext,
+                "glGetMultiTexLevelParameterfvEXT",
+            )(texunit, target, level, pname, params)
+        }
     }
 
     /// `glGetMultiTexLevelParameterivEXT`
     #[inline]
-    pub unsafe fn get_multi_tex_level_parameteriv_ext(&self, texunit: GLenum, target: GLenum, level: GLint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_multi_tex_level_parameteriv_ext, "glGetMultiTexLevelParameterivEXT")(texunit, target, level, pname, params) }
+    pub unsafe fn get_multi_tex_level_parameteriv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        level: GLint,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(
+                self.get_multi_tex_level_parameteriv_ext,
+                "glGetMultiTexLevelParameterivEXT",
+            )(texunit, target, level, pname, params)
+        }
     }
 
     /// `glGetMultiTexParameterIivEXT`
     #[inline]
-    pub unsafe fn get_multi_tex_parameter_iiv_ext(&self, texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_multi_tex_parameter_iiv_ext, "glGetMultiTexParameterIivEXT")(texunit, target, pname, params) }
+    pub unsafe fn get_multi_tex_parameter_iiv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_multi_tex_parameter_iiv_ext, "glGetMultiTexParameterIivEXT")(texunit, target, pname, params)
+        }
     }
 
     /// `glGetMultiTexParameterIuivEXT`
     #[inline]
-    pub unsafe fn get_multi_tex_parameter_iuiv_ext(&self, texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLuint) {
-        unsafe { need(self.get_multi_tex_parameter_iuiv_ext, "glGetMultiTexParameterIuivEXT")(texunit, target, pname, params) }
+    pub unsafe fn get_multi_tex_parameter_iuiv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        pname: GLenum,
+        params: *mut GLuint,
+    ) {
+        unsafe {
+            need(self.get_multi_tex_parameter_iuiv_ext, "glGetMultiTexParameterIuivEXT")(texunit, target, pname, params)
+        }
     }
 
     /// `glGetMultiTexParameterfvEXT`
     #[inline]
-    pub unsafe fn get_multi_tex_parameterfv_ext(&self, texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLfloat) {
-        unsafe { need(self.get_multi_tex_parameterfv_ext, "glGetMultiTexParameterfvEXT")(texunit, target, pname, params) }
+    pub unsafe fn get_multi_tex_parameterfv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        pname: GLenum,
+        params: *mut GLfloat,
+    ) {
+        unsafe {
+            need(self.get_multi_tex_parameterfv_ext, "glGetMultiTexParameterfvEXT")(texunit, target, pname, params)
+        }
     }
 
     /// `glGetMultiTexParameterivEXT`
     #[inline]
-    pub unsafe fn get_multi_tex_parameteriv_ext(&self, texunit: GLenum, target: GLenum, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_multi_tex_parameteriv_ext, "glGetMultiTexParameterivEXT")(texunit, target, pname, params) }
+    pub unsafe fn get_multi_tex_parameteriv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_multi_tex_parameteriv_ext, "glGetMultiTexParameterivEXT")(texunit, target, pname, params)
+        }
     }
 
     /// `glGetMultisamplefv`
@@ -8637,67 +11086,161 @@ impl Functions {
 
     /// `glGetNamedBufferSubData`
     #[inline]
-    pub unsafe fn get_named_buffer_sub_data(&self, buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *mut c_void) {
+    pub unsafe fn get_named_buffer_sub_data(
+        &self,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+        data: *mut c_void,
+    ) {
         unsafe { need(self.get_named_buffer_sub_data, "glGetNamedBufferSubData")(buffer, offset, size, data) }
     }
 
     /// `glGetNamedBufferSubDataEXT`
     #[inline]
-    pub unsafe fn get_named_buffer_sub_data_ext(&self, buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *mut c_void) {
+    pub unsafe fn get_named_buffer_sub_data_ext(
+        &self,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+        data: *mut c_void,
+    ) {
         unsafe { need(self.get_named_buffer_sub_data_ext, "glGetNamedBufferSubDataEXT")(buffer, offset, size, data) }
     }
 
     /// `glGetNamedFramebufferAttachmentParameteriv`
     #[inline]
-    pub unsafe fn get_named_framebuffer_attachment_parameteriv(&self, framebuffer: GLuint, attachment: GLenum, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_named_framebuffer_attachment_parameteriv, "glGetNamedFramebufferAttachmentParameteriv")(framebuffer, attachment, pname, params) }
+    pub unsafe fn get_named_framebuffer_attachment_parameteriv(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(
+                self.get_named_framebuffer_attachment_parameteriv,
+                "glGetNamedFramebufferAttachmentParameteriv",
+            )(framebuffer, attachment, pname, params)
+        }
     }
 
     /// `glGetNamedFramebufferAttachmentParameterivEXT`
     #[inline]
-    pub unsafe fn get_named_framebuffer_attachment_parameteriv_ext(&self, framebuffer: GLuint, attachment: GLenum, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_named_framebuffer_attachment_parameteriv_ext, "glGetNamedFramebufferAttachmentParameterivEXT")(framebuffer, attachment, pname, params) }
+    pub unsafe fn get_named_framebuffer_attachment_parameteriv_ext(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(
+                self.get_named_framebuffer_attachment_parameteriv_ext,
+                "glGetNamedFramebufferAttachmentParameterivEXT",
+            )(framebuffer, attachment, pname, params)
+        }
     }
 
     /// `glGetNamedFramebufferParameteriv`
     #[inline]
     pub unsafe fn get_named_framebuffer_parameteriv(&self, framebuffer: GLuint, pname: GLenum, param: *mut GLint) {
-        unsafe { need(self.get_named_framebuffer_parameteriv, "glGetNamedFramebufferParameteriv")(framebuffer, pname, param) }
+        unsafe {
+            need(
+                self.get_named_framebuffer_parameteriv,
+                "glGetNamedFramebufferParameteriv",
+            )(framebuffer, pname, param)
+        }
     }
 
     /// `glGetNamedFramebufferParameterivEXT`
     #[inline]
     pub unsafe fn get_named_framebuffer_parameteriv_ext(&self, framebuffer: GLuint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_named_framebuffer_parameteriv_ext, "glGetNamedFramebufferParameterivEXT")(framebuffer, pname, params) }
+        unsafe {
+            need(
+                self.get_named_framebuffer_parameteriv_ext,
+                "glGetNamedFramebufferParameterivEXT",
+            )(framebuffer, pname, params)
+        }
     }
 
     /// `glGetNamedProgramLocalParameterIivEXT`
     #[inline]
-    pub unsafe fn get_named_program_local_parameter_iiv_ext(&self, program: GLuint, target: GLenum, index: GLuint, params: *mut GLint) {
-        unsafe { need(self.get_named_program_local_parameter_iiv_ext, "glGetNamedProgramLocalParameterIivEXT")(program, target, index, params) }
+    pub unsafe fn get_named_program_local_parameter_iiv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(
+                self.get_named_program_local_parameter_iiv_ext,
+                "glGetNamedProgramLocalParameterIivEXT",
+            )(program, target, index, params)
+        }
     }
 
     /// `glGetNamedProgramLocalParameterIuivEXT`
     #[inline]
-    pub unsafe fn get_named_program_local_parameter_iuiv_ext(&self, program: GLuint, target: GLenum, index: GLuint, params: *mut GLuint) {
-        unsafe { need(self.get_named_program_local_parameter_iuiv_ext, "glGetNamedProgramLocalParameterIuivEXT")(program, target, index, params) }
+    pub unsafe fn get_named_program_local_parameter_iuiv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        params: *mut GLuint,
+    ) {
+        unsafe {
+            need(
+                self.get_named_program_local_parameter_iuiv_ext,
+                "glGetNamedProgramLocalParameterIuivEXT",
+            )(program, target, index, params)
+        }
     }
 
     /// `glGetNamedProgramLocalParameterdvEXT`
     #[inline]
-    pub unsafe fn get_named_program_local_parameterdv_ext(&self, program: GLuint, target: GLenum, index: GLuint, params: *mut GLdouble) {
-        unsafe { need(self.get_named_program_local_parameterdv_ext, "glGetNamedProgramLocalParameterdvEXT")(program, target, index, params) }
+    pub unsafe fn get_named_program_local_parameterdv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        params: *mut GLdouble,
+    ) {
+        unsafe {
+            need(
+                self.get_named_program_local_parameterdv_ext,
+                "glGetNamedProgramLocalParameterdvEXT",
+            )(program, target, index, params)
+        }
     }
 
     /// `glGetNamedProgramLocalParameterfvEXT`
     #[inline]
-    pub unsafe fn get_named_program_local_parameterfv_ext(&self, program: GLuint, target: GLenum, index: GLuint, params: *mut GLfloat) {
-        unsafe { need(self.get_named_program_local_parameterfv_ext, "glGetNamedProgramLocalParameterfvEXT")(program, target, index, params) }
+    pub unsafe fn get_named_program_local_parameterfv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        params: *mut GLfloat,
+    ) {
+        unsafe {
+            need(
+                self.get_named_program_local_parameterfv_ext,
+                "glGetNamedProgramLocalParameterfvEXT",
+            )(program, target, index, params)
+        }
     }
 
     /// `glGetNamedProgramStringEXT`
     #[inline]
-    pub unsafe fn get_named_program_string_ext(&self, program: GLuint, target: GLenum, pname: GLenum, string: *mut c_void) {
+    pub unsafe fn get_named_program_string_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        pname: GLenum,
+        string: *mut c_void,
+    ) {
         unsafe { need(self.get_named_program_string_ext, "glGetNamedProgramStringEXT")(program, target, pname, string) }
     }
 
@@ -8710,24 +11253,52 @@ impl Functions {
     /// `glGetNamedRenderbufferParameteriv`
     #[inline]
     pub unsafe fn get_named_renderbuffer_parameteriv(&self, renderbuffer: GLuint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_named_renderbuffer_parameteriv, "glGetNamedRenderbufferParameteriv")(renderbuffer, pname, params) }
+        unsafe {
+            need(
+                self.get_named_renderbuffer_parameteriv,
+                "glGetNamedRenderbufferParameteriv",
+            )(renderbuffer, pname, params)
+        }
     }
 
     /// `glGetNamedRenderbufferParameterivEXT`
     #[inline]
-    pub unsafe fn get_named_renderbuffer_parameteriv_ext(&self, renderbuffer: GLuint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_named_renderbuffer_parameteriv_ext, "glGetNamedRenderbufferParameterivEXT")(renderbuffer, pname, params) }
+    pub unsafe fn get_named_renderbuffer_parameteriv_ext(
+        &self,
+        renderbuffer: GLuint,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(
+                self.get_named_renderbuffer_parameteriv_ext,
+                "glGetNamedRenderbufferParameterivEXT",
+            )(renderbuffer, pname, params)
+        }
     }
 
     /// `glGetObjectLabel`
     #[inline]
-    pub unsafe fn get_object_label(&self, identifier: GLenum, name: GLuint, buf_size: GLsizei, length: *mut GLsizei, label: *mut GLchar) {
+    pub unsafe fn get_object_label(
+        &self,
+        identifier: GLenum,
+        name: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        label: *mut GLchar,
+    ) {
         unsafe { need(self.get_object_label, "glGetObjectLabel")(identifier, name, buf_size, length, label) }
     }
 
     /// `glGetObjectPtrLabel`
     #[inline]
-    pub unsafe fn get_object_ptr_label(&self, ptr: *const c_void, buf_size: GLsizei, length: *mut GLsizei, label: *mut GLchar) {
+    pub unsafe fn get_object_ptr_label(
+        &self,
+        ptr: *const c_void,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        label: *mut GLchar,
+    ) {
         unsafe { need(self.get_object_ptr_label, "glGetObjectPtrLabel")(ptr, buf_size, length, label) }
     }
 
@@ -8751,26 +11322,57 @@ impl Functions {
 
     /// `glGetProgramBinary`
     #[inline]
-    pub unsafe fn get_program_binary(&self, program: GLuint, buf_size: GLsizei, length: *mut GLsizei, binary_format: *mut GLenum, binary: *mut c_void) {
+    pub unsafe fn get_program_binary(
+        &self,
+        program: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        binary_format: *mut GLenum,
+        binary: *mut c_void,
+    ) {
         unsafe { need(self.get_program_binary, "glGetProgramBinary")(program, buf_size, length, binary_format, binary) }
     }
 
     /// `glGetProgramInfoLog`
     #[inline]
-    pub unsafe fn get_program_info_log(&self, program: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar) {
+    pub unsafe fn get_program_info_log(
+        &self,
+        program: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        info_log: *mut GLchar,
+    ) {
         unsafe { need(self.get_program_info_log, "glGetProgramInfoLog")(program, buf_size, length, info_log) }
     }
 
     /// `glGetProgramInterfaceiv`
     #[inline]
-    pub unsafe fn get_program_interfaceiv(&self, program: GLuint, program_interface: GLenum, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_program_interfaceiv, "glGetProgramInterfaceiv")(program, program_interface, pname, params) }
+    pub unsafe fn get_program_interfaceiv(
+        &self,
+        program: GLuint,
+        program_interface: GLenum,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_program_interfaceiv, "glGetProgramInterfaceiv")(program, program_interface, pname, params)
+        }
     }
 
     /// `glGetProgramPipelineInfoLog`
     #[inline]
-    pub unsafe fn get_program_pipeline_info_log(&self, pipeline: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar) {
-        unsafe { need(self.get_program_pipeline_info_log, "glGetProgramPipelineInfoLog")(pipeline, buf_size, length, info_log) }
+    pub unsafe fn get_program_pipeline_info_log(
+        &self,
+        pipeline: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        info_log: *mut GLchar,
+    ) {
+        unsafe {
+            need(self.get_program_pipeline_info_log, "glGetProgramPipelineInfoLog")(
+                pipeline, buf_size, length, info_log,
+            )
+        }
     }
 
     /// `glGetProgramPipelineiv`
@@ -8781,26 +11383,65 @@ impl Functions {
 
     /// `glGetProgramResourceIndex`
     #[inline]
-    pub unsafe fn get_program_resource_index(&self, program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLuint {
+    pub unsafe fn get_program_resource_index(
+        &self,
+        program: GLuint,
+        program_interface: GLenum,
+        name: *const GLchar,
+    ) -> GLuint {
         unsafe { need(self.get_program_resource_index, "glGetProgramResourceIndex")(program, program_interface, name) }
     }
 
     /// `glGetProgramResourceLocation`
     #[inline]
-    pub unsafe fn get_program_resource_location(&self, program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLint {
-        unsafe { need(self.get_program_resource_location, "glGetProgramResourceLocation")(program, program_interface, name) }
+    pub unsafe fn get_program_resource_location(
+        &self,
+        program: GLuint,
+        program_interface: GLenum,
+        name: *const GLchar,
+    ) -> GLint {
+        unsafe {
+            need(self.get_program_resource_location, "glGetProgramResourceLocation")(program, program_interface, name)
+        }
     }
 
     /// `glGetProgramResourceLocationIndex`
     #[inline]
-    pub unsafe fn get_program_resource_location_index(&self, program: GLuint, program_interface: GLenum, name: *const GLchar) -> GLint {
-        unsafe { need(self.get_program_resource_location_index, "glGetProgramResourceLocationIndex")(program, program_interface, name) }
+    pub unsafe fn get_program_resource_location_index(
+        &self,
+        program: GLuint,
+        program_interface: GLenum,
+        name: *const GLchar,
+    ) -> GLint {
+        unsafe {
+            need(
+                self.get_program_resource_location_index,
+                "glGetProgramResourceLocationIndex",
+            )(program, program_interface, name)
+        }
     }
 
     /// `glGetProgramResourceName`
     #[inline]
-    pub unsafe fn get_program_resource_name(&self, program: GLuint, program_interface: GLenum, index: GLuint, buf_size: GLsizei, length: *mut GLsizei, name: *mut GLchar) {
-        unsafe { need(self.get_program_resource_name, "glGetProgramResourceName")(program, program_interface, index, buf_size, length, name) }
+    pub unsafe fn get_program_resource_name(
+        &self,
+        program: GLuint,
+        program_interface: GLenum,
+        index: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        name: *mut GLchar,
+    ) {
+        unsafe {
+            need(self.get_program_resource_name, "glGetProgramResourceName")(
+                program,
+                program_interface,
+                index,
+                buf_size,
+                length,
+                name,
+            )
+        }
     }
 
     /// `glGetProgramResourceiv`
@@ -8816,7 +11457,18 @@ impl Functions {
         length: *mut GLsizei,
         params: *mut GLint,
     ) {
-        unsafe { need(self.get_program_resourceiv, "glGetProgramResourceiv")(program, program_interface, index, prop_count, props, count, length, params) }
+        unsafe {
+            need(self.get_program_resourceiv, "glGetProgramResourceiv")(
+                program,
+                program_interface,
+                index,
+                prop_count,
+                props,
+                count,
+                length,
+                params,
+            )
+        }
     }
 
     /// `glGetProgramStageiv`
@@ -8923,19 +11575,44 @@ impl Functions {
 
     /// `glGetShaderInfoLog`
     #[inline]
-    pub unsafe fn get_shader_info_log(&self, shader: GLuint, buf_size: GLsizei, length: *mut GLsizei, info_log: *mut GLchar) {
+    pub unsafe fn get_shader_info_log(
+        &self,
+        shader: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        info_log: *mut GLchar,
+    ) {
         unsafe { need(self.get_shader_info_log, "glGetShaderInfoLog")(shader, buf_size, length, info_log) }
     }
 
     /// `glGetShaderPrecisionFormat`
     #[inline]
-    pub unsafe fn get_shader_precision_format(&self, shadertype: GLenum, precisiontype: GLenum, range: *mut GLint, precision: *mut GLint) {
-        unsafe { need(self.get_shader_precision_format, "glGetShaderPrecisionFormat")(shadertype, precisiontype, range, precision) }
+    pub unsafe fn get_shader_precision_format(
+        &self,
+        shadertype: GLenum,
+        precisiontype: GLenum,
+        range: *mut GLint,
+        precision: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_shader_precision_format, "glGetShaderPrecisionFormat")(
+                shadertype,
+                precisiontype,
+                range,
+                precision,
+            )
+        }
     }
 
     /// `glGetShaderSource`
     #[inline]
-    pub unsafe fn get_shader_source(&self, shader: GLuint, buf_size: GLsizei, length: *mut GLsizei, source: *mut GLchar) {
+    pub unsafe fn get_shader_source(
+        &self,
+        shader: GLuint,
+        buf_size: GLsizei,
+        length: *mut GLsizei,
+        source: *mut GLchar,
+    ) {
         unsafe { need(self.get_shader_source, "glGetShaderSource")(shader, buf_size, length, source) }
     }
 
@@ -8965,19 +11642,40 @@ impl Functions {
 
     /// `glGetSubroutineUniformLocation`
     #[inline]
-    pub unsafe fn get_subroutine_uniform_location(&self, program: GLuint, shadertype: GLenum, name: *const GLchar) -> GLint {
-        unsafe { need(self.get_subroutine_uniform_location, "glGetSubroutineUniformLocation")(program, shadertype, name) }
+    pub unsafe fn get_subroutine_uniform_location(
+        &self,
+        program: GLuint,
+        shadertype: GLenum,
+        name: *const GLchar,
+    ) -> GLint {
+        unsafe {
+            need(self.get_subroutine_uniform_location, "glGetSubroutineUniformLocation")(program, shadertype, name)
+        }
     }
 
     /// `glGetSynciv`
     #[inline]
-    pub unsafe fn get_synciv(&self, sync: GLsync, pname: GLenum, count: GLsizei, length: *mut GLsizei, values: *mut GLint) {
+    pub unsafe fn get_synciv(
+        &self,
+        sync: GLsync,
+        pname: GLenum,
+        count: GLsizei,
+        length: *mut GLsizei,
+        values: *mut GLint,
+    ) {
         unsafe { need(self.get_synciv, "glGetSynciv")(sync, pname, count, length, values) }
     }
 
     /// `glGetTexImage`
     #[inline]
-    pub unsafe fn get_tex_image(&self, target: GLenum, level: GLint, format: GLenum, type_: GLenum, pixels: *mut c_void) {
+    pub unsafe fn get_tex_image(
+        &self,
+        target: GLenum,
+        level: GLint,
+        format: GLenum,
+        type_: GLenum,
+        pixels: *mut c_void,
+    ) {
         unsafe { need(self.get_tex_image, "glGetTexImage")(target, level, format, type_, pixels) }
     }
 
@@ -9019,38 +11717,96 @@ impl Functions {
 
     /// `glGetTextureImage`
     #[inline]
-    pub unsafe fn get_texture_image(&self, texture: GLuint, level: GLint, format: GLenum, type_: GLenum, buf_size: GLsizei, pixels: *mut c_void) {
+    pub unsafe fn get_texture_image(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        format: GLenum,
+        type_: GLenum,
+        buf_size: GLsizei,
+        pixels: *mut c_void,
+    ) {
         unsafe { need(self.get_texture_image, "glGetTextureImage")(texture, level, format, type_, buf_size, pixels) }
     }
 
     /// `glGetTextureImageEXT`
     #[inline]
-    pub unsafe fn get_texture_image_ext(&self, texture: GLuint, target: GLenum, level: GLint, format: GLenum, type_: GLenum, pixels: *mut c_void) {
-        unsafe { need(self.get_texture_image_ext, "glGetTextureImageEXT")(texture, target, level, format, type_, pixels) }
+    pub unsafe fn get_texture_image_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        level: GLint,
+        format: GLenum,
+        type_: GLenum,
+        pixels: *mut c_void,
+    ) {
+        unsafe {
+            need(self.get_texture_image_ext, "glGetTextureImageEXT")(texture, target, level, format, type_, pixels)
+        }
     }
 
     /// `glGetTextureLevelParameterfv`
     #[inline]
-    pub unsafe fn get_texture_level_parameterfv(&self, texture: GLuint, level: GLint, pname: GLenum, params: *mut GLfloat) {
-        unsafe { need(self.get_texture_level_parameterfv, "glGetTextureLevelParameterfv")(texture, level, pname, params) }
+    pub unsafe fn get_texture_level_parameterfv(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        pname: GLenum,
+        params: *mut GLfloat,
+    ) {
+        unsafe {
+            need(self.get_texture_level_parameterfv, "glGetTextureLevelParameterfv")(texture, level, pname, params)
+        }
     }
 
     /// `glGetTextureLevelParameterfvEXT`
     #[inline]
-    pub unsafe fn get_texture_level_parameterfv_ext(&self, texture: GLuint, target: GLenum, level: GLint, pname: GLenum, params: *mut GLfloat) {
-        unsafe { need(self.get_texture_level_parameterfv_ext, "glGetTextureLevelParameterfvEXT")(texture, target, level, pname, params) }
+    pub unsafe fn get_texture_level_parameterfv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        level: GLint,
+        pname: GLenum,
+        params: *mut GLfloat,
+    ) {
+        unsafe {
+            need(
+                self.get_texture_level_parameterfv_ext,
+                "glGetTextureLevelParameterfvEXT",
+            )(texture, target, level, pname, params)
+        }
     }
 
     /// `glGetTextureLevelParameteriv`
     #[inline]
-    pub unsafe fn get_texture_level_parameteriv(&self, texture: GLuint, level: GLint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_texture_level_parameteriv, "glGetTextureLevelParameteriv")(texture, level, pname, params) }
+    pub unsafe fn get_texture_level_parameteriv(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_texture_level_parameteriv, "glGetTextureLevelParameteriv")(texture, level, pname, params)
+        }
     }
 
     /// `glGetTextureLevelParameterivEXT`
     #[inline]
-    pub unsafe fn get_texture_level_parameteriv_ext(&self, texture: GLuint, target: GLenum, level: GLint, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_texture_level_parameteriv_ext, "glGetTextureLevelParameterivEXT")(texture, target, level, pname, params) }
+    pub unsafe fn get_texture_level_parameteriv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        level: GLint,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(
+                self.get_texture_level_parameteriv_ext,
+                "glGetTextureLevelParameterivEXT",
+            )(texture, target, level, pname, params)
+        }
     }
 
     /// `glGetTextureParameterIiv`
@@ -9061,8 +11817,16 @@ impl Functions {
 
     /// `glGetTextureParameterIivEXT`
     #[inline]
-    pub unsafe fn get_texture_parameter_iiv_ext(&self, texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLint) {
-        unsafe { need(self.get_texture_parameter_iiv_ext, "glGetTextureParameterIivEXT")(texture, target, pname, params) }
+    pub unsafe fn get_texture_parameter_iiv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_texture_parameter_iiv_ext, "glGetTextureParameterIivEXT")(texture, target, pname, params)
+        }
     }
 
     /// `glGetTextureParameterIuiv`
@@ -9073,8 +11837,16 @@ impl Functions {
 
     /// `glGetTextureParameterIuivEXT`
     #[inline]
-    pub unsafe fn get_texture_parameter_iuiv_ext(&self, texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLuint) {
-        unsafe { need(self.get_texture_parameter_iuiv_ext, "glGetTextureParameterIuivEXT")(texture, target, pname, params) }
+    pub unsafe fn get_texture_parameter_iuiv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        pname: GLenum,
+        params: *mut GLuint,
+    ) {
+        unsafe {
+            need(self.get_texture_parameter_iuiv_ext, "glGetTextureParameterIuivEXT")(texture, target, pname, params)
+        }
     }
 
     /// `glGetTextureParameterfv`
@@ -9085,7 +11857,13 @@ impl Functions {
 
     /// `glGetTextureParameterfvEXT`
     #[inline]
-    pub unsafe fn get_texture_parameterfv_ext(&self, texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLfloat) {
+    pub unsafe fn get_texture_parameterfv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        pname: GLenum,
+        params: *mut GLfloat,
+    ) {
         unsafe { need(self.get_texture_parameterfv_ext, "glGetTextureParameterfvEXT")(texture, target, pname, params) }
     }
 
@@ -9097,7 +11875,13 @@ impl Functions {
 
     /// `glGetTextureParameterivEXT`
     #[inline]
-    pub unsafe fn get_texture_parameteriv_ext(&self, texture: GLuint, target: GLenum, pname: GLenum, params: *mut GLint) {
+    pub unsafe fn get_texture_parameteriv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        pname: GLenum,
+        params: *mut GLint,
+    ) {
         unsafe { need(self.get_texture_parameteriv_ext, "glGetTextureParameterivEXT")(texture, target, pname, params) }
     }
 
@@ -9118,7 +11902,11 @@ impl Functions {
         buf_size: GLsizei,
         pixels: *mut c_void,
     ) {
-        unsafe { need(self.get_texture_sub_image, "glGetTextureSubImage")(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, buf_size, pixels) }
+        unsafe {
+            need(self.get_texture_sub_image, "glGetTextureSubImage")(
+                texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, buf_size, pixels,
+            )
+        }
     }
 
     /// `glGetTransformFeedbackVarying`
@@ -9133,7 +11921,11 @@ impl Functions {
         type_: *mut GLenum,
         name: *mut GLchar,
     ) {
-        unsafe { need(self.get_transform_feedback_varying, "glGetTransformFeedbackVarying")(program, index, buf_size, length, size, type_, name) }
+        unsafe {
+            need(self.get_transform_feedback_varying, "glGetTransformFeedbackVarying")(
+                program, index, buf_size, length, size, type_, name,
+            )
+        }
     }
 
     /// `glGetTransformFeedbacki64_v`
@@ -9162,8 +11954,21 @@ impl Functions {
 
     /// `glGetUniformIndices`
     #[inline]
-    pub unsafe fn get_uniform_indices(&self, program: GLuint, uniform_count: GLsizei, uniform_names: *const *const GLchar, uniform_indices: *mut GLuint) {
-        unsafe { need(self.get_uniform_indices, "glGetUniformIndices")(program, uniform_count, uniform_names, uniform_indices) }
+    pub unsafe fn get_uniform_indices(
+        &self,
+        program: GLuint,
+        uniform_count: GLsizei,
+        uniform_names: *const *const GLchar,
+        uniform_indices: *mut GLuint,
+    ) {
+        unsafe {
+            need(self.get_uniform_indices, "glGetUniformIndices")(
+                program,
+                uniform_count,
+                uniform_names,
+                uniform_indices,
+            )
+        }
     }
 
     /// `glGetUniformLocation`
@@ -9204,7 +12009,13 @@ impl Functions {
 
     /// `glGetVertexArrayIndexed64iv`
     #[inline]
-    pub unsafe fn get_vertex_array_indexed_64iv(&self, vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut GLint64) {
+    pub unsafe fn get_vertex_array_indexed_64iv(
+        &self,
+        vaobj: GLuint,
+        index: GLuint,
+        pname: GLenum,
+        param: *mut GLint64,
+    ) {
         unsafe { need(self.get_vertex_array_indexed_64iv, "glGetVertexArrayIndexed64iv")(vaobj, index, pname, param) }
     }
 
@@ -9216,8 +12027,16 @@ impl Functions {
 
     /// `glGetVertexArrayIntegeri_vEXT`
     #[inline]
-    pub unsafe fn get_vertex_array_integeri_v_ext(&self, vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut GLint) {
-        unsafe { need(self.get_vertex_array_integeri_v_ext, "glGetVertexArrayIntegeri_vEXT")(vaobj, index, pname, param) }
+    pub unsafe fn get_vertex_array_integeri_v_ext(
+        &self,
+        vaobj: GLuint,
+        index: GLuint,
+        pname: GLenum,
+        param: *mut GLint,
+    ) {
+        unsafe {
+            need(self.get_vertex_array_integeri_v_ext, "glGetVertexArrayIntegeri_vEXT")(vaobj, index, pname, param)
+        }
     }
 
     /// `glGetVertexArrayIntegervEXT`
@@ -9228,8 +12047,16 @@ impl Functions {
 
     /// `glGetVertexArrayPointeri_vEXT`
     #[inline]
-    pub unsafe fn get_vertex_array_pointeri_v_ext(&self, vaobj: GLuint, index: GLuint, pname: GLenum, param: *mut *mut c_void) {
-        unsafe { need(self.get_vertex_array_pointeri_v_ext, "glGetVertexArrayPointeri_vEXT")(vaobj, index, pname, param) }
+    pub unsafe fn get_vertex_array_pointeri_v_ext(
+        &self,
+        vaobj: GLuint,
+        index: GLuint,
+        pname: GLenum,
+        param: *mut *mut c_void,
+    ) {
+        unsafe {
+            need(self.get_vertex_array_pointeri_v_ext, "glGetVertexArrayPointeri_vEXT")(vaobj, index, pname, param)
+        }
     }
 
     /// `glGetVertexArrayPointervEXT`
@@ -9294,7 +12121,15 @@ impl Functions {
 
     /// `glGetnTexImage`
     #[inline]
-    pub unsafe fn getn_tex_image(&self, target: GLenum, level: GLint, format: GLenum, type_: GLenum, buf_size: GLsizei, pixels: *mut c_void) {
+    pub unsafe fn getn_tex_image(
+        &self,
+        target: GLenum,
+        level: GLint,
+        format: GLenum,
+        type_: GLenum,
+        buf_size: GLsizei,
+        pixels: *mut c_void,
+    ) {
         unsafe { need(self.getn_tex_image, "glGetnTexImage")(target, level, format, type_, buf_size, pixels) }
     }
 
@@ -9354,8 +12189,18 @@ impl Functions {
 
     /// `glInvalidateNamedFramebufferData`
     #[inline]
-    pub unsafe fn invalidate_named_framebuffer_data(&self, framebuffer: GLuint, num_attachments: GLsizei, attachments: *const GLenum) {
-        unsafe { need(self.invalidate_named_framebuffer_data, "glInvalidateNamedFramebufferData")(framebuffer, num_attachments, attachments) }
+    pub unsafe fn invalidate_named_framebuffer_data(
+        &self,
+        framebuffer: GLuint,
+        num_attachments: GLsizei,
+        attachments: *const GLenum,
+    ) {
+        unsafe {
+            need(
+                self.invalidate_named_framebuffer_data,
+                "glInvalidateNamedFramebufferData",
+            )(framebuffer, num_attachments, attachments)
+        }
     }
 
     /// `glInvalidateNamedFramebufferSubData`
@@ -9370,13 +12215,37 @@ impl Functions {
         width: GLsizei,
         height: GLsizei,
     ) {
-        unsafe { need(self.invalidate_named_framebuffer_sub_data, "glInvalidateNamedFramebufferSubData")(framebuffer, num_attachments, attachments, x, y, width, height) }
+        unsafe {
+            need(
+                self.invalidate_named_framebuffer_sub_data,
+                "glInvalidateNamedFramebufferSubData",
+            )(framebuffer, num_attachments, attachments, x, y, width, height)
+        }
     }
 
     /// `glInvalidateSubFramebuffer`
     #[inline]
-    pub unsafe fn invalidate_sub_framebuffer(&self, target: GLenum, num_attachments: GLsizei, attachments: *const GLenum, x: GLint, y: GLint, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.invalidate_sub_framebuffer, "glInvalidateSubFramebuffer")(target, num_attachments, attachments, x, y, width, height) }
+    pub unsafe fn invalidate_sub_framebuffer(
+        &self,
+        target: GLenum,
+        num_attachments: GLsizei,
+        attachments: *const GLenum,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(self.invalidate_sub_framebuffer, "glInvalidateSubFramebuffer")(
+                target,
+                num_attachments,
+                attachments,
+                x,
+                y,
+                width,
+                height,
+            )
+        }
     }
 
     /// `glInvalidateTexImage`
@@ -9387,8 +12256,22 @@ impl Functions {
 
     /// `glInvalidateTexSubImage`
     #[inline]
-    pub unsafe fn invalidate_tex_sub_image(&self, texture: GLuint, level: GLint, xoffset: GLint, yoffset: GLint, zoffset: GLint, width: GLsizei, height: GLsizei, depth: GLsizei) {
-        unsafe { need(self.invalidate_tex_sub_image, "glInvalidateTexSubImage")(texture, level, xoffset, yoffset, zoffset, width, height, depth) }
+    pub unsafe fn invalidate_tex_sub_image(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        xoffset: GLint,
+        yoffset: GLint,
+        zoffset: GLint,
+        width: GLsizei,
+        height: GLsizei,
+        depth: GLsizei,
+    ) {
+        unsafe {
+            need(self.invalidate_tex_sub_image, "glInvalidateTexSubImage")(
+                texture, level, xoffset, yoffset, zoffset, width, height, depth,
+            )
+        }
     }
 
     /// `glIsBuffer`
@@ -9501,7 +12384,13 @@ impl Functions {
 
     /// `glMapBufferRange`
     #[inline]
-    pub unsafe fn map_buffer_range(&self, target: GLenum, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void {
+    pub unsafe fn map_buffer_range(
+        &self,
+        target: GLenum,
+        offset: GLintptr,
+        length: GLsizeiptr,
+        access: GLbitfield,
+    ) -> *mut c_void {
         unsafe { need(self.map_buffer_range, "glMapBufferRange")(target, offset, length, access) }
     }
 
@@ -9519,19 +12408,40 @@ impl Functions {
 
     /// `glMapNamedBufferRange`
     #[inline]
-    pub unsafe fn map_named_buffer_range(&self, buffer: GLuint, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void {
+    pub unsafe fn map_named_buffer_range(
+        &self,
+        buffer: GLuint,
+        offset: GLintptr,
+        length: GLsizeiptr,
+        access: GLbitfield,
+    ) -> *mut c_void {
         unsafe { need(self.map_named_buffer_range, "glMapNamedBufferRange")(buffer, offset, length, access) }
     }
 
     /// `glMapNamedBufferRangeEXT`
     #[inline]
-    pub unsafe fn map_named_buffer_range_ext(&self, buffer: GLuint, offset: GLintptr, length: GLsizeiptr, access: GLbitfield) -> *mut c_void {
+    pub unsafe fn map_named_buffer_range_ext(
+        &self,
+        buffer: GLuint,
+        offset: GLintptr,
+        length: GLsizeiptr,
+        access: GLbitfield,
+    ) -> *mut c_void {
         unsafe { need(self.map_named_buffer_range_ext, "glMapNamedBufferRangeEXT")(buffer, offset, length, access) }
     }
 
     /// `glMatrixFrustumEXT`
     #[inline]
-    pub unsafe fn matrix_frustum_ext(&self, mode: GLenum, left: GLdouble, right: GLdouble, bottom: GLdouble, top: GLdouble, z_near: GLdouble, z_far: GLdouble) {
+    pub unsafe fn matrix_frustum_ext(
+        &self,
+        mode: GLenum,
+        left: GLdouble,
+        right: GLdouble,
+        bottom: GLdouble,
+        top: GLdouble,
+        z_near: GLdouble,
+        z_far: GLdouble,
+    ) {
         unsafe { need(self.matrix_frustum_ext, "glMatrixFrustumEXT")(mode, left, right, bottom, top, z_near, z_far) }
     }
 
@@ -9591,7 +12501,16 @@ impl Functions {
 
     /// `glMatrixOrthoEXT`
     #[inline]
-    pub unsafe fn matrix_ortho_ext(&self, mode: GLenum, left: GLdouble, right: GLdouble, bottom: GLdouble, top: GLdouble, z_near: GLdouble, z_far: GLdouble) {
+    pub unsafe fn matrix_ortho_ext(
+        &self,
+        mode: GLenum,
+        left: GLdouble,
+        right: GLdouble,
+        bottom: GLdouble,
+        top: GLdouble,
+        z_near: GLdouble,
+        z_far: GLdouble,
+    ) {
         unsafe { need(self.matrix_ortho_ext, "glMatrixOrthoEXT")(mode, left, right, bottom, top, z_near, z_far) }
     }
 
@@ -9669,25 +12588,59 @@ impl Functions {
 
     /// `glMultiDrawArrays`
     #[inline]
-    pub unsafe fn multi_draw_arrays(&self, mode: GLenum, first: *const GLint, count: *const GLsizei, drawcount: GLsizei) {
+    pub unsafe fn multi_draw_arrays(
+        &self,
+        mode: GLenum,
+        first: *const GLint,
+        count: *const GLsizei,
+        drawcount: GLsizei,
+    ) {
         unsafe { need(self.multi_draw_arrays, "glMultiDrawArrays")(mode, first, count, drawcount) }
     }
 
     /// `glMultiDrawArraysIndirect`
     #[inline]
-    pub unsafe fn multi_draw_arrays_indirect(&self, mode: GLenum, indirect: *const c_void, drawcount: GLsizei, stride: GLsizei) {
+    pub unsafe fn multi_draw_arrays_indirect(
+        &self,
+        mode: GLenum,
+        indirect: *const c_void,
+        drawcount: GLsizei,
+        stride: GLsizei,
+    ) {
         unsafe { need(self.multi_draw_arrays_indirect, "glMultiDrawArraysIndirect")(mode, indirect, drawcount, stride) }
     }
 
     /// `glMultiDrawArraysIndirectCount`
     #[inline]
-    pub unsafe fn multi_draw_arrays_indirect_count(&self, mode: GLenum, indirect: *const c_void, drawcount: GLintptr, maxdrawcount: GLsizei, stride: GLsizei) {
-        unsafe { need(self.multi_draw_arrays_indirect_count, "glMultiDrawArraysIndirectCount")(mode, indirect, drawcount, maxdrawcount, stride) }
+    pub unsafe fn multi_draw_arrays_indirect_count(
+        &self,
+        mode: GLenum,
+        indirect: *const c_void,
+        drawcount: GLintptr,
+        maxdrawcount: GLsizei,
+        stride: GLsizei,
+    ) {
+        unsafe {
+            need(self.multi_draw_arrays_indirect_count, "glMultiDrawArraysIndirectCount")(
+                mode,
+                indirect,
+                drawcount,
+                maxdrawcount,
+                stride,
+            )
+        }
     }
 
     /// `glMultiDrawElements`
     #[inline]
-    pub unsafe fn multi_draw_elements(&self, mode: GLenum, count: *const GLsizei, type_: GLenum, indices: *const *const c_void, drawcount: GLsizei) {
+    pub unsafe fn multi_draw_elements(
+        &self,
+        mode: GLenum,
+        count: *const GLsizei,
+        type_: GLenum,
+        indices: *const *const c_void,
+        drawcount: GLsizei,
+    ) {
         unsafe { need(self.multi_draw_elements, "glMultiDrawElements")(mode, count, type_, indices, drawcount) }
     }
 
@@ -9702,19 +12655,47 @@ impl Functions {
         drawcount: GLsizei,
         basevertex: *const GLint,
     ) {
-        unsafe { need(self.multi_draw_elements_base_vertex, "glMultiDrawElementsBaseVertex")(mode, count, type_, indices, drawcount, basevertex) }
+        unsafe {
+            need(self.multi_draw_elements_base_vertex, "glMultiDrawElementsBaseVertex")(
+                mode, count, type_, indices, drawcount, basevertex,
+            )
+        }
     }
 
     /// `glMultiDrawElementsIndirect`
     #[inline]
-    pub unsafe fn multi_draw_elements_indirect(&self, mode: GLenum, type_: GLenum, indirect: *const c_void, drawcount: GLsizei, stride: GLsizei) {
-        unsafe { need(self.multi_draw_elements_indirect, "glMultiDrawElementsIndirect")(mode, type_, indirect, drawcount, stride) }
+    pub unsafe fn multi_draw_elements_indirect(
+        &self,
+        mode: GLenum,
+        type_: GLenum,
+        indirect: *const c_void,
+        drawcount: GLsizei,
+        stride: GLsizei,
+    ) {
+        unsafe {
+            need(self.multi_draw_elements_indirect, "glMultiDrawElementsIndirect")(
+                mode, type_, indirect, drawcount, stride,
+            )
+        }
     }
 
     /// `glMultiDrawElementsIndirectCount`
     #[inline]
-    pub unsafe fn multi_draw_elements_indirect_count(&self, mode: GLenum, type_: GLenum, indirect: *const c_void, drawcount: GLintptr, maxdrawcount: GLsizei, stride: GLsizei) {
-        unsafe { need(self.multi_draw_elements_indirect_count, "glMultiDrawElementsIndirectCount")(mode, type_, indirect, drawcount, maxdrawcount, stride) }
+    pub unsafe fn multi_draw_elements_indirect_count(
+        &self,
+        mode: GLenum,
+        type_: GLenum,
+        indirect: *const c_void,
+        drawcount: GLintptr,
+        maxdrawcount: GLsizei,
+        stride: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.multi_draw_elements_indirect_count,
+                "glMultiDrawElementsIndirectCount",
+            )(mode, type_, indirect, drawcount, maxdrawcount, stride)
+        }
     }
 
     /// `glMultiTexBufferEXT`
@@ -9725,8 +12706,17 @@ impl Functions {
 
     /// `glMultiTexCoordPointerEXT`
     #[inline]
-    pub unsafe fn multi_tex_coord_pointer_ext(&self, texunit: GLenum, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void) {
-        unsafe { need(self.multi_tex_coord_pointer_ext, "glMultiTexCoordPointerEXT")(texunit, size, type_, stride, pointer) }
+    pub unsafe fn multi_tex_coord_pointer_ext(
+        &self,
+        texunit: GLenum,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        pointer: *const c_void,
+    ) {
+        unsafe {
+            need(self.multi_tex_coord_pointer_ext, "glMultiTexCoordPointerEXT")(texunit, size, type_, stride, pointer)
+        }
     }
 
     /// `glMultiTexEnvfEXT`
@@ -9803,7 +12793,19 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.multi_tex_image_1dext, "glMultiTexImage1DEXT")(texunit, target, level, internalformat, width, border, format, type_, pixels) }
+        unsafe {
+            need(self.multi_tex_image_1dext, "glMultiTexImage1DEXT")(
+                texunit,
+                target,
+                level,
+                internalformat,
+                width,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glMultiTexImage2DEXT`
@@ -9821,7 +12823,20 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.multi_tex_image_2dext, "glMultiTexImage2DEXT")(texunit, target, level, internalformat, width, height, border, format, type_, pixels) }
+        unsafe {
+            need(self.multi_tex_image_2dext, "glMultiTexImage2DEXT")(
+                texunit,
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glMultiTexImage3DEXT`
@@ -9840,18 +12855,44 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.multi_tex_image_3dext, "glMultiTexImage3DEXT")(texunit, target, level, internalformat, width, height, depth, border, format, type_, pixels) }
+        unsafe {
+            need(self.multi_tex_image_3dext, "glMultiTexImage3DEXT")(
+                texunit,
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                depth,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glMultiTexParameterIivEXT`
     #[inline]
-    pub unsafe fn multi_tex_parameter_iiv_ext(&self, texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLint) {
+    pub unsafe fn multi_tex_parameter_iiv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        pname: GLenum,
+        params: *const GLint,
+    ) {
         unsafe { need(self.multi_tex_parameter_iiv_ext, "glMultiTexParameterIivEXT")(texunit, target, pname, params) }
     }
 
     /// `glMultiTexParameterIuivEXT`
     #[inline]
-    pub unsafe fn multi_tex_parameter_iuiv_ext(&self, texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLuint) {
+    pub unsafe fn multi_tex_parameter_iuiv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        pname: GLenum,
+        params: *const GLuint,
+    ) {
         unsafe { need(self.multi_tex_parameter_iuiv_ext, "glMultiTexParameterIuivEXT")(texunit, target, pname, params) }
     }
 
@@ -9863,7 +12904,13 @@ impl Functions {
 
     /// `glMultiTexParameterfvEXT`
     #[inline]
-    pub unsafe fn multi_tex_parameterfv_ext(&self, texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLfloat) {
+    pub unsafe fn multi_tex_parameterfv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        pname: GLenum,
+        params: *const GLfloat,
+    ) {
         unsafe { need(self.multi_tex_parameterfv_ext, "glMultiTexParameterfvEXT")(texunit, target, pname, params) }
     }
 
@@ -9875,7 +12922,13 @@ impl Functions {
 
     /// `glMultiTexParameterivEXT`
     #[inline]
-    pub unsafe fn multi_tex_parameteriv_ext(&self, texunit: GLenum, target: GLenum, pname: GLenum, params: *const GLint) {
+    pub unsafe fn multi_tex_parameteriv_ext(
+        &self,
+        texunit: GLenum,
+        target: GLenum,
+        pname: GLenum,
+        params: *const GLint,
+    ) {
         unsafe { need(self.multi_tex_parameteriv_ext, "glMultiTexParameterivEXT")(texunit, target, pname, params) }
     }
 
@@ -9898,7 +12951,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.multi_tex_sub_image_1dext, "glMultiTexSubImage1DEXT")(texunit, target, level, xoffset, width, format, type_, pixels) }
+        unsafe {
+            need(self.multi_tex_sub_image_1dext, "glMultiTexSubImage1DEXT")(
+                texunit, target, level, xoffset, width, format, type_, pixels,
+            )
+        }
     }
 
     /// `glMultiTexSubImage2DEXT`
@@ -9916,7 +12973,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.multi_tex_sub_image_2dext, "glMultiTexSubImage2DEXT")(texunit, target, level, xoffset, yoffset, width, height, format, type_, pixels) }
+        unsafe {
+            need(self.multi_tex_sub_image_2dext, "glMultiTexSubImage2DEXT")(
+                texunit, target, level, xoffset, yoffset, width, height, format, type_, pixels,
+            )
+        }
     }
 
     /// `glMultiTexSubImage3DEXT`
@@ -9936,7 +12997,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.multi_tex_sub_image_3dext, "glMultiTexSubImage3DEXT")(texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels) }
+        unsafe {
+            need(self.multi_tex_sub_image_3dext, "glMultiTexSubImage3DEXT")(
+                texunit, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels,
+            )
+        }
     }
 
     /// `glMulticastBarrierNV`
@@ -9971,8 +13036,17 @@ impl Functions {
 
     /// `glMulticastBufferSubDataNV`
     #[inline]
-    pub unsafe fn multicast_buffer_sub_data_nv(&self, gpu_mask: GLbitfield, buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *const c_void) {
-        unsafe { need(self.multicast_buffer_sub_data_nv, "glMulticastBufferSubDataNV")(gpu_mask, buffer, offset, size, data) }
+    pub unsafe fn multicast_buffer_sub_data_nv(
+        &self,
+        gpu_mask: GLbitfield,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+        data: *const c_void,
+    ) {
+        unsafe {
+            need(self.multicast_buffer_sub_data_nv, "glMulticastBufferSubDataNV")(gpu_mask, buffer, offset, size, data)
+        }
     }
 
     /// `glMulticastCopyBufferSubDataNV`
@@ -9988,7 +13062,15 @@ impl Functions {
         size: GLsizeiptr,
     ) {
         unsafe {
-            need(self.multicast_copy_buffer_sub_data_nv, "glMulticastCopyBufferSubDataNV")(read_gpu, write_gpu_mask, read_buffer, write_buffer, read_offset, write_offset, size)
+            need(self.multicast_copy_buffer_sub_data_nv, "glMulticastCopyBufferSubDataNV")(
+                read_gpu,
+                write_gpu_mask,
+                read_buffer,
+                write_buffer,
+                read_offset,
+                write_offset,
+                size,
+            )
         }
     }
 
@@ -10039,14 +13121,37 @@ impl Functions {
 
     /// `glMulticastFramebufferSampleLocationsfvNV`
     #[inline]
-    pub unsafe fn multicast_framebuffer_sample_locationsfv_nv(&self, gpu: GLuint, framebuffer: GLuint, start: GLuint, count: GLsizei, v: *const GLfloat) {
-        unsafe { need(self.multicast_framebuffer_sample_locationsfv_nv, "glMulticastFramebufferSampleLocationsfvNV")(gpu, framebuffer, start, count, v) }
+    pub unsafe fn multicast_framebuffer_sample_locationsfv_nv(
+        &self,
+        gpu: GLuint,
+        framebuffer: GLuint,
+        start: GLuint,
+        count: GLsizei,
+        v: *const GLfloat,
+    ) {
+        unsafe {
+            need(
+                self.multicast_framebuffer_sample_locationsfv_nv,
+                "glMulticastFramebufferSampleLocationsfvNV",
+            )(gpu, framebuffer, start, count, v)
+        }
     }
 
     /// `glMulticastGetQueryObjecti64vNV`
     #[inline]
-    pub unsafe fn multicast_get_query_objecti_64v_nv(&self, gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLint64) {
-        unsafe { need(self.multicast_get_query_objecti_64v_nv, "glMulticastGetQueryObjecti64vNV")(gpu, id, pname, params) }
+    pub unsafe fn multicast_get_query_objecti_64v_nv(
+        &self,
+        gpu: GLuint,
+        id: GLuint,
+        pname: GLenum,
+        params: *mut GLint64,
+    ) {
+        unsafe {
+            need(
+                self.multicast_get_query_objecti_64v_nv,
+                "glMulticastGetQueryObjecti64vNV",
+            )(gpu, id, pname, params)
+        }
     }
 
     /// `glMulticastGetQueryObjectivNV`
@@ -10057,8 +13162,19 @@ impl Functions {
 
     /// `glMulticastGetQueryObjectui64vNV`
     #[inline]
-    pub unsafe fn multicast_get_query_objectui_64v_nv(&self, gpu: GLuint, id: GLuint, pname: GLenum, params: *mut GLuint64) {
-        unsafe { need(self.multicast_get_query_objectui_64v_nv, "glMulticastGetQueryObjectui64vNV")(gpu, id, pname, params) }
+    pub unsafe fn multicast_get_query_objectui_64v_nv(
+        &self,
+        gpu: GLuint,
+        id: GLuint,
+        pname: GLenum,
+        params: *mut GLuint64,
+    ) {
+        unsafe {
+            need(
+                self.multicast_get_query_objectui_64v_nv,
+                "glMulticastGetQueryObjectui64vNV",
+            )(gpu, id, pname, params)
+        }
     }
 
     /// `glMulticastGetQueryObjectuivNV`
@@ -10087,32 +13203,75 @@ impl Functions {
 
     /// `glNamedBufferPageCommitmentARB`
     #[inline]
-    pub unsafe fn named_buffer_page_commitment_arb(&self, buffer: GLuint, offset: GLintptr, size: GLsizeiptr, commit: GLboolean) {
-        unsafe { need(self.named_buffer_page_commitment_arb, "glNamedBufferPageCommitmentARB")(buffer, offset, size, commit) }
+    pub unsafe fn named_buffer_page_commitment_arb(
+        &self,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+        commit: GLboolean,
+    ) {
+        unsafe {
+            need(self.named_buffer_page_commitment_arb, "glNamedBufferPageCommitmentARB")(buffer, offset, size, commit)
+        }
     }
 
     /// `glNamedBufferPageCommitmentEXT`
     #[inline]
-    pub unsafe fn named_buffer_page_commitment_ext(&self, buffer: GLuint, offset: GLintptr, size: GLsizeiptr, commit: GLboolean) {
-        unsafe { need(self.named_buffer_page_commitment_ext, "glNamedBufferPageCommitmentEXT")(buffer, offset, size, commit) }
+    pub unsafe fn named_buffer_page_commitment_ext(
+        &self,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+        commit: GLboolean,
+    ) {
+        unsafe {
+            need(self.named_buffer_page_commitment_ext, "glNamedBufferPageCommitmentEXT")(buffer, offset, size, commit)
+        }
     }
 
     /// `glNamedBufferStorage`
     #[inline]
-    pub unsafe fn named_buffer_storage(&self, buffer: GLuint, size: GLsizeiptr, data: *const c_void, flags: GLbitfield) {
+    pub unsafe fn named_buffer_storage(
+        &self,
+        buffer: GLuint,
+        size: GLsizeiptr,
+        data: *const c_void,
+        flags: GLbitfield,
+    ) {
         unsafe { need(self.named_buffer_storage, "glNamedBufferStorage")(buffer, size, data, flags) }
     }
 
     /// `glNamedBufferSubData`
     #[inline]
-    pub unsafe fn named_buffer_sub_data(&self, buffer: GLuint, offset: GLintptr, size: GLsizeiptr, data: *const c_void) {
+    pub unsafe fn named_buffer_sub_data(
+        &self,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+        data: *const c_void,
+    ) {
         unsafe { need(self.named_buffer_sub_data, "glNamedBufferSubData")(buffer, offset, size, data) }
     }
 
     /// `glNamedCopyBufferSubDataEXT`
     #[inline]
-    pub unsafe fn named_copy_buffer_sub_data_ext(&self, read_buffer: GLuint, write_buffer: GLuint, read_offset: GLintptr, write_offset: GLintptr, size: GLsizeiptr) {
-        unsafe { need(self.named_copy_buffer_sub_data_ext, "glNamedCopyBufferSubDataEXT")(read_buffer, write_buffer, read_offset, write_offset, size) }
+    pub unsafe fn named_copy_buffer_sub_data_ext(
+        &self,
+        read_buffer: GLuint,
+        write_buffer: GLuint,
+        read_offset: GLintptr,
+        write_offset: GLintptr,
+        size: GLsizeiptr,
+    ) {
+        unsafe {
+            need(self.named_copy_buffer_sub_data_ext, "glNamedCopyBufferSubDataEXT")(
+                read_buffer,
+                write_buffer,
+                read_offset,
+                write_offset,
+                size,
+            )
+        }
     }
 
     /// `glNamedFramebufferDrawBuffer`
@@ -10136,7 +13295,9 @@ impl Functions {
     /// `glNamedFramebufferParameteriEXT`
     #[inline]
     pub unsafe fn named_framebuffer_parameteri_ext(&self, framebuffer: GLuint, pname: GLenum, param: GLint) {
-        unsafe { need(self.named_framebuffer_parameteri_ext, "glNamedFramebufferParameteriEXT")(framebuffer, pname, param) }
+        unsafe {
+            need(self.named_framebuffer_parameteri_ext, "glNamedFramebufferParameteriEXT")(framebuffer, pname, param)
+        }
     }
 
     /// `glNamedFramebufferReadBuffer`
@@ -10147,62 +13308,193 @@ impl Functions {
 
     /// `glNamedFramebufferRenderbuffer`
     #[inline]
-    pub unsafe fn named_framebuffer_renderbuffer(&self, framebuffer: GLuint, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint) {
-        unsafe { need(self.named_framebuffer_renderbuffer, "glNamedFramebufferRenderbuffer")(framebuffer, attachment, renderbuffertarget, renderbuffer) }
+    pub unsafe fn named_framebuffer_renderbuffer(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        renderbuffertarget: GLenum,
+        renderbuffer: GLuint,
+    ) {
+        unsafe {
+            need(self.named_framebuffer_renderbuffer, "glNamedFramebufferRenderbuffer")(
+                framebuffer,
+                attachment,
+                renderbuffertarget,
+                renderbuffer,
+            )
+        }
     }
 
     /// `glNamedFramebufferRenderbufferEXT`
     #[inline]
-    pub unsafe fn named_framebuffer_renderbuffer_ext(&self, framebuffer: GLuint, attachment: GLenum, renderbuffertarget: GLenum, renderbuffer: GLuint) {
-        unsafe { need(self.named_framebuffer_renderbuffer_ext, "glNamedFramebufferRenderbufferEXT")(framebuffer, attachment, renderbuffertarget, renderbuffer) }
+    pub unsafe fn named_framebuffer_renderbuffer_ext(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        renderbuffertarget: GLenum,
+        renderbuffer: GLuint,
+    ) {
+        unsafe {
+            need(
+                self.named_framebuffer_renderbuffer_ext,
+                "glNamedFramebufferRenderbufferEXT",
+            )(framebuffer, attachment, renderbuffertarget, renderbuffer)
+        }
     }
 
     /// `glNamedFramebufferTexture`
     #[inline]
-    pub unsafe fn named_framebuffer_texture(&self, framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint) {
-        unsafe { need(self.named_framebuffer_texture, "glNamedFramebufferTexture")(framebuffer, attachment, texture, level) }
+    pub unsafe fn named_framebuffer_texture(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        texture: GLuint,
+        level: GLint,
+    ) {
+        unsafe {
+            need(self.named_framebuffer_texture, "glNamedFramebufferTexture")(framebuffer, attachment, texture, level)
+        }
     }
 
     /// `glNamedFramebufferTexture1DEXT`
     #[inline]
-    pub unsafe fn named_framebuffer_texture_1dext(&self, framebuffer: GLuint, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint) {
-        unsafe { need(self.named_framebuffer_texture_1dext, "glNamedFramebufferTexture1DEXT")(framebuffer, attachment, textarget, texture, level) }
+    pub unsafe fn named_framebuffer_texture_1dext(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        textarget: GLenum,
+        texture: GLuint,
+        level: GLint,
+    ) {
+        unsafe {
+            need(self.named_framebuffer_texture_1dext, "glNamedFramebufferTexture1DEXT")(
+                framebuffer,
+                attachment,
+                textarget,
+                texture,
+                level,
+            )
+        }
     }
 
     /// `glNamedFramebufferTexture2DEXT`
     #[inline]
-    pub unsafe fn named_framebuffer_texture_2dext(&self, framebuffer: GLuint, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint) {
-        unsafe { need(self.named_framebuffer_texture_2dext, "glNamedFramebufferTexture2DEXT")(framebuffer, attachment, textarget, texture, level) }
+    pub unsafe fn named_framebuffer_texture_2dext(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        textarget: GLenum,
+        texture: GLuint,
+        level: GLint,
+    ) {
+        unsafe {
+            need(self.named_framebuffer_texture_2dext, "glNamedFramebufferTexture2DEXT")(
+                framebuffer,
+                attachment,
+                textarget,
+                texture,
+                level,
+            )
+        }
     }
 
     /// `glNamedFramebufferTexture3DEXT`
     #[inline]
-    pub unsafe fn named_framebuffer_texture_3dext(&self, framebuffer: GLuint, attachment: GLenum, textarget: GLenum, texture: GLuint, level: GLint, zoffset: GLint) {
-        unsafe { need(self.named_framebuffer_texture_3dext, "glNamedFramebufferTexture3DEXT")(framebuffer, attachment, textarget, texture, level, zoffset) }
+    pub unsafe fn named_framebuffer_texture_3dext(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        textarget: GLenum,
+        texture: GLuint,
+        level: GLint,
+        zoffset: GLint,
+    ) {
+        unsafe {
+            need(self.named_framebuffer_texture_3dext, "glNamedFramebufferTexture3DEXT")(
+                framebuffer,
+                attachment,
+                textarget,
+                texture,
+                level,
+                zoffset,
+            )
+        }
     }
 
     /// `glNamedFramebufferTextureEXT`
     #[inline]
-    pub unsafe fn named_framebuffer_texture_ext(&self, framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint) {
-        unsafe { need(self.named_framebuffer_texture_ext, "glNamedFramebufferTextureEXT")(framebuffer, attachment, texture, level) }
+    pub unsafe fn named_framebuffer_texture_ext(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        texture: GLuint,
+        level: GLint,
+    ) {
+        unsafe {
+            need(self.named_framebuffer_texture_ext, "glNamedFramebufferTextureEXT")(
+                framebuffer,
+                attachment,
+                texture,
+                level,
+            )
+        }
     }
 
     /// `glNamedFramebufferTextureFaceEXT`
     #[inline]
-    pub unsafe fn named_framebuffer_texture_face_ext(&self, framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, face: GLenum) {
-        unsafe { need(self.named_framebuffer_texture_face_ext, "glNamedFramebufferTextureFaceEXT")(framebuffer, attachment, texture, level, face) }
+    pub unsafe fn named_framebuffer_texture_face_ext(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        texture: GLuint,
+        level: GLint,
+        face: GLenum,
+    ) {
+        unsafe {
+            need(
+                self.named_framebuffer_texture_face_ext,
+                "glNamedFramebufferTextureFaceEXT",
+            )(framebuffer, attachment, texture, level, face)
+        }
     }
 
     /// `glNamedFramebufferTextureLayer`
     #[inline]
-    pub unsafe fn named_framebuffer_texture_layer(&self, framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint) {
-        unsafe { need(self.named_framebuffer_texture_layer, "glNamedFramebufferTextureLayer")(framebuffer, attachment, texture, level, layer) }
+    pub unsafe fn named_framebuffer_texture_layer(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        texture: GLuint,
+        level: GLint,
+        layer: GLint,
+    ) {
+        unsafe {
+            need(self.named_framebuffer_texture_layer, "glNamedFramebufferTextureLayer")(
+                framebuffer,
+                attachment,
+                texture,
+                level,
+                layer,
+            )
+        }
     }
 
     /// `glNamedFramebufferTextureLayerEXT`
     #[inline]
-    pub unsafe fn named_framebuffer_texture_layer_ext(&self, framebuffer: GLuint, attachment: GLenum, texture: GLuint, level: GLint, layer: GLint) {
-        unsafe { need(self.named_framebuffer_texture_layer_ext, "glNamedFramebufferTextureLayerEXT")(framebuffer, attachment, texture, level, layer) }
+    pub unsafe fn named_framebuffer_texture_layer_ext(
+        &self,
+        framebuffer: GLuint,
+        attachment: GLenum,
+        texture: GLuint,
+        level: GLint,
+        layer: GLint,
+    ) {
+        unsafe {
+            need(
+                self.named_framebuffer_texture_layer_ext,
+                "glNamedFramebufferTextureLayerEXT",
+            )(framebuffer, attachment, texture, level, layer)
+        }
     }
 
     /// `glNamedFramebufferTextureMultiviewOVR`
@@ -10216,97 +13508,283 @@ impl Functions {
         base_view_index: GLint,
         num_views: GLsizei,
     ) {
-        unsafe { need(self.named_framebuffer_texture_multiview_ovr, "glNamedFramebufferTextureMultiviewOVR")(framebuffer, attachment, texture, level, base_view_index, num_views) }
+        unsafe {
+            need(
+                self.named_framebuffer_texture_multiview_ovr,
+                "glNamedFramebufferTextureMultiviewOVR",
+            )(framebuffer, attachment, texture, level, base_view_index, num_views)
+        }
     }
 
     /// `glNamedProgramLocalParameter4dEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameter_4d_ext(&self, program: GLuint, target: GLenum, index: GLuint, x: GLdouble, y: GLdouble, z: GLdouble, w: GLdouble) {
-        unsafe { need(self.named_program_local_parameter_4d_ext, "glNamedProgramLocalParameter4dEXT")(program, target, index, x, y, z, w) }
+    pub unsafe fn named_program_local_parameter_4d_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        x: GLdouble,
+        y: GLdouble,
+        z: GLdouble,
+        w: GLdouble,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameter_4d_ext,
+                "glNamedProgramLocalParameter4dEXT",
+            )(program, target, index, x, y, z, w)
+        }
     }
 
     /// `glNamedProgramLocalParameter4dvEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameter_4dv_ext(&self, program: GLuint, target: GLenum, index: GLuint, params: *const GLdouble) {
-        unsafe { need(self.named_program_local_parameter_4dv_ext, "glNamedProgramLocalParameter4dvEXT")(program, target, index, params) }
+    pub unsafe fn named_program_local_parameter_4dv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        params: *const GLdouble,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameter_4dv_ext,
+                "glNamedProgramLocalParameter4dvEXT",
+            )(program, target, index, params)
+        }
     }
 
     /// `glNamedProgramLocalParameter4fEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameter_4f_ext(&self, program: GLuint, target: GLenum, index: GLuint, x: GLfloat, y: GLfloat, z: GLfloat, w: GLfloat) {
-        unsafe { need(self.named_program_local_parameter_4f_ext, "glNamedProgramLocalParameter4fEXT")(program, target, index, x, y, z, w) }
+    pub unsafe fn named_program_local_parameter_4f_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        x: GLfloat,
+        y: GLfloat,
+        z: GLfloat,
+        w: GLfloat,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameter_4f_ext,
+                "glNamedProgramLocalParameter4fEXT",
+            )(program, target, index, x, y, z, w)
+        }
     }
 
     /// `glNamedProgramLocalParameter4fvEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameter_4fv_ext(&self, program: GLuint, target: GLenum, index: GLuint, params: *const GLfloat) {
-        unsafe { need(self.named_program_local_parameter_4fv_ext, "glNamedProgramLocalParameter4fvEXT")(program, target, index, params) }
+    pub unsafe fn named_program_local_parameter_4fv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        params: *const GLfloat,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameter_4fv_ext,
+                "glNamedProgramLocalParameter4fvEXT",
+            )(program, target, index, params)
+        }
     }
 
     /// `glNamedProgramLocalParameterI4iEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameter_i_4i_ext(&self, program: GLuint, target: GLenum, index: GLuint, x: GLint, y: GLint, z: GLint, w: GLint) {
-        unsafe { need(self.named_program_local_parameter_i_4i_ext, "glNamedProgramLocalParameterI4iEXT")(program, target, index, x, y, z, w) }
+    pub unsafe fn named_program_local_parameter_i_4i_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        x: GLint,
+        y: GLint,
+        z: GLint,
+        w: GLint,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameter_i_4i_ext,
+                "glNamedProgramLocalParameterI4iEXT",
+            )(program, target, index, x, y, z, w)
+        }
     }
 
     /// `glNamedProgramLocalParameterI4ivEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameter_i_4iv_ext(&self, program: GLuint, target: GLenum, index: GLuint, params: *const GLint) {
-        unsafe { need(self.named_program_local_parameter_i_4iv_ext, "glNamedProgramLocalParameterI4ivEXT")(program, target, index, params) }
+    pub unsafe fn named_program_local_parameter_i_4iv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        params: *const GLint,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameter_i_4iv_ext,
+                "glNamedProgramLocalParameterI4ivEXT",
+            )(program, target, index, params)
+        }
     }
 
     /// `glNamedProgramLocalParameterI4uiEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameter_i_4ui_ext(&self, program: GLuint, target: GLenum, index: GLuint, x: GLuint, y: GLuint, z: GLuint, w: GLuint) {
-        unsafe { need(self.named_program_local_parameter_i_4ui_ext, "glNamedProgramLocalParameterI4uiEXT")(program, target, index, x, y, z, w) }
+    pub unsafe fn named_program_local_parameter_i_4ui_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        x: GLuint,
+        y: GLuint,
+        z: GLuint,
+        w: GLuint,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameter_i_4ui_ext,
+                "glNamedProgramLocalParameterI4uiEXT",
+            )(program, target, index, x, y, z, w)
+        }
     }
 
     /// `glNamedProgramLocalParameterI4uivEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameter_i_4uiv_ext(&self, program: GLuint, target: GLenum, index: GLuint, params: *const GLuint) {
-        unsafe { need(self.named_program_local_parameter_i_4uiv_ext, "glNamedProgramLocalParameterI4uivEXT")(program, target, index, params) }
+    pub unsafe fn named_program_local_parameter_i_4uiv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        params: *const GLuint,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameter_i_4uiv_ext,
+                "glNamedProgramLocalParameterI4uivEXT",
+            )(program, target, index, params)
+        }
     }
 
     /// `glNamedProgramLocalParameters4fvEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameters_4fv_ext(&self, program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLfloat) {
-        unsafe { need(self.named_program_local_parameters_4fv_ext, "glNamedProgramLocalParameters4fvEXT")(program, target, index, count, params) }
+    pub unsafe fn named_program_local_parameters_4fv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        count: GLsizei,
+        params: *const GLfloat,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameters_4fv_ext,
+                "glNamedProgramLocalParameters4fvEXT",
+            )(program, target, index, count, params)
+        }
     }
 
     /// `glNamedProgramLocalParametersI4ivEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameters_i_4iv_ext(&self, program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLint) {
-        unsafe { need(self.named_program_local_parameters_i_4iv_ext, "glNamedProgramLocalParametersI4ivEXT")(program, target, index, count, params) }
+    pub unsafe fn named_program_local_parameters_i_4iv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        count: GLsizei,
+        params: *const GLint,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameters_i_4iv_ext,
+                "glNamedProgramLocalParametersI4ivEXT",
+            )(program, target, index, count, params)
+        }
     }
 
     /// `glNamedProgramLocalParametersI4uivEXT`
     #[inline]
-    pub unsafe fn named_program_local_parameters_i_4uiv_ext(&self, program: GLuint, target: GLenum, index: GLuint, count: GLsizei, params: *const GLuint) {
-        unsafe { need(self.named_program_local_parameters_i_4uiv_ext, "glNamedProgramLocalParametersI4uivEXT")(program, target, index, count, params) }
+    pub unsafe fn named_program_local_parameters_i_4uiv_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        index: GLuint,
+        count: GLsizei,
+        params: *const GLuint,
+    ) {
+        unsafe {
+            need(
+                self.named_program_local_parameters_i_4uiv_ext,
+                "glNamedProgramLocalParametersI4uivEXT",
+            )(program, target, index, count, params)
+        }
     }
 
     /// `glNamedProgramStringEXT`
     #[inline]
-    pub unsafe fn named_program_string_ext(&self, program: GLuint, target: GLenum, format: GLenum, len: GLsizei, string: *const c_void) {
+    pub unsafe fn named_program_string_ext(
+        &self,
+        program: GLuint,
+        target: GLenum,
+        format: GLenum,
+        len: GLsizei,
+        string: *const c_void,
+    ) {
         unsafe { need(self.named_program_string_ext, "glNamedProgramStringEXT")(program, target, format, len, string) }
     }
 
     /// `glNamedRenderbufferStorage`
     #[inline]
-    pub unsafe fn named_renderbuffer_storage(&self, renderbuffer: GLuint, internalformat: GLenum, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.named_renderbuffer_storage, "glNamedRenderbufferStorage")(renderbuffer, internalformat, width, height) }
+    pub unsafe fn named_renderbuffer_storage(
+        &self,
+        renderbuffer: GLuint,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(self.named_renderbuffer_storage, "glNamedRenderbufferStorage")(
+                renderbuffer,
+                internalformat,
+                width,
+                height,
+            )
+        }
     }
 
     /// `glNamedRenderbufferStorageEXT`
     #[inline]
-    pub unsafe fn named_renderbuffer_storage_ext(&self, renderbuffer: GLuint, internalformat: GLenum, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.named_renderbuffer_storage_ext, "glNamedRenderbufferStorageEXT")(renderbuffer, internalformat, width, height) }
+    pub unsafe fn named_renderbuffer_storage_ext(
+        &self,
+        renderbuffer: GLuint,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(self.named_renderbuffer_storage_ext, "glNamedRenderbufferStorageEXT")(
+                renderbuffer,
+                internalformat,
+                width,
+                height,
+            )
+        }
     }
 
     /// `glNamedRenderbufferStorageMultisample`
     #[inline]
-    pub unsafe fn named_renderbuffer_storage_multisample(&self, renderbuffer: GLuint, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.named_renderbuffer_storage_multisample, "glNamedRenderbufferStorageMultisample")(renderbuffer, samples, internalformat, width, height) }
+    pub unsafe fn named_renderbuffer_storage_multisample(
+        &self,
+        renderbuffer: GLuint,
+        samples: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.named_renderbuffer_storage_multisample,
+                "glNamedRenderbufferStorageMultisample",
+            )(renderbuffer, samples, internalformat, width, height)
+        }
     }
 
     /// `glNamedRenderbufferStorageMultisampleCoverageEXT`
@@ -10321,7 +13799,10 @@ impl Functions {
         height: GLsizei,
     ) {
         unsafe {
-            need(self.named_renderbuffer_storage_multisample_coverage_ext, "glNamedRenderbufferStorageMultisampleCoverageEXT")(
+            need(
+                self.named_renderbuffer_storage_multisample_coverage_ext,
+                "glNamedRenderbufferStorageMultisampleCoverageEXT",
+            )(
                 renderbuffer,
                 coverage_samples,
                 color_samples,
@@ -10334,8 +13815,20 @@ impl Functions {
 
     /// `glNamedRenderbufferStorageMultisampleEXT`
     #[inline]
-    pub unsafe fn named_renderbuffer_storage_multisample_ext(&self, renderbuffer: GLuint, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.named_renderbuffer_storage_multisample_ext, "glNamedRenderbufferStorageMultisampleEXT")(renderbuffer, samples, internalformat, width, height) }
+    pub unsafe fn named_renderbuffer_storage_multisample_ext(
+        &self,
+        renderbuffer: GLuint,
+        samples: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.named_renderbuffer_storage_multisample_ext,
+                "glNamedRenderbufferStorageMultisampleEXT",
+            )(renderbuffer, samples, internalformat, width, height)
+        }
     }
 
     /// `glObjectLabel`
@@ -10442,8 +13935,22 @@ impl Functions {
 
     /// `glPrimitiveBoundingBox`
     #[inline]
-    pub unsafe fn primitive_bounding_box(&self, min_x: GLfloat, min_y: GLfloat, min_z: GLfloat, min_w: GLfloat, max_x: GLfloat, max_y: GLfloat, max_z: GLfloat, max_w: GLfloat) {
-        unsafe { need(self.primitive_bounding_box, "glPrimitiveBoundingBox")(min_x, min_y, min_z, min_w, max_x, max_y, max_z, max_w) }
+    pub unsafe fn primitive_bounding_box(
+        &self,
+        min_x: GLfloat,
+        min_y: GLfloat,
+        min_z: GLfloat,
+        min_w: GLfloat,
+        max_x: GLfloat,
+        max_y: GLfloat,
+        max_z: GLfloat,
+        max_w: GLfloat,
+    ) {
+        unsafe {
+            need(self.primitive_bounding_box, "glPrimitiveBoundingBox")(
+                min_x, min_y, min_z, min_w, max_x, max_y, max_z, max_w,
+            )
+        }
     }
 
     /// `glPrimitiveRestartIndex`
@@ -10454,7 +13961,13 @@ impl Functions {
 
     /// `glProgramBinary`
     #[inline]
-    pub unsafe fn program_binary(&self, program: GLuint, binary_format: GLenum, binary: *const c_void, length: GLsizei) {
+    pub unsafe fn program_binary(
+        &self,
+        program: GLuint,
+        binary_format: GLenum,
+        binary: *const c_void,
+        length: GLsizei,
+    ) {
         unsafe { need(self.program_binary, "glProgramBinary")(program, binary_format, binary, length) }
     }
 
@@ -10484,7 +13997,13 @@ impl Functions {
 
     /// `glProgramUniform1dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_1dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble) {
+    pub unsafe fn program_uniform_1dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.program_uniform_1dv_ext, "glProgramUniform1dvEXT")(program, location, count, value) }
     }
 
@@ -10544,7 +14063,13 @@ impl Functions {
 
     /// `glProgramUniform2dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_2dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble) {
+    pub unsafe fn program_uniform_2dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.program_uniform_2dv_ext, "glProgramUniform2dvEXT")(program, location, count, value) }
     }
 
@@ -10586,13 +14111,27 @@ impl Functions {
 
     /// `glProgramUniform3d`
     #[inline]
-    pub unsafe fn program_uniform_3d(&self, program: GLuint, location: GLint, v_0: GLdouble, v_1: GLdouble, v_2: GLdouble) {
+    pub unsafe fn program_uniform_3d(
+        &self,
+        program: GLuint,
+        location: GLint,
+        v_0: GLdouble,
+        v_1: GLdouble,
+        v_2: GLdouble,
+    ) {
         unsafe { need(self.program_uniform_3d, "glProgramUniform3d")(program, location, v_0, v_1, v_2) }
     }
 
     /// `glProgramUniform3dEXT`
     #[inline]
-    pub unsafe fn program_uniform_3d_ext(&self, program: GLuint, location: GLint, x: GLdouble, y: GLdouble, z: GLdouble) {
+    pub unsafe fn program_uniform_3d_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        x: GLdouble,
+        y: GLdouble,
+        z: GLdouble,
+    ) {
         unsafe { need(self.program_uniform_3d_ext, "glProgramUniform3dEXT")(program, location, x, y, z) }
     }
 
@@ -10604,13 +14143,26 @@ impl Functions {
 
     /// `glProgramUniform3dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_3dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble) {
+    pub unsafe fn program_uniform_3dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.program_uniform_3dv_ext, "glProgramUniform3dvEXT")(program, location, count, value) }
     }
 
     /// `glProgramUniform3f`
     #[inline]
-    pub unsafe fn program_uniform_3f(&self, program: GLuint, location: GLint, v_0: GLfloat, v_1: GLfloat, v_2: GLfloat) {
+    pub unsafe fn program_uniform_3f(
+        &self,
+        program: GLuint,
+        location: GLint,
+        v_0: GLfloat,
+        v_1: GLfloat,
+        v_2: GLfloat,
+    ) {
         unsafe { need(self.program_uniform_3f, "glProgramUniform3f")(program, location, v_0, v_1, v_2) }
     }
 
@@ -10646,13 +14198,29 @@ impl Functions {
 
     /// `glProgramUniform4d`
     #[inline]
-    pub unsafe fn program_uniform_4d(&self, program: GLuint, location: GLint, v_0: GLdouble, v_1: GLdouble, v_2: GLdouble, v_3: GLdouble) {
+    pub unsafe fn program_uniform_4d(
+        &self,
+        program: GLuint,
+        location: GLint,
+        v_0: GLdouble,
+        v_1: GLdouble,
+        v_2: GLdouble,
+        v_3: GLdouble,
+    ) {
         unsafe { need(self.program_uniform_4d, "glProgramUniform4d")(program, location, v_0, v_1, v_2, v_3) }
     }
 
     /// `glProgramUniform4dEXT`
     #[inline]
-    pub unsafe fn program_uniform_4d_ext(&self, program: GLuint, location: GLint, x: GLdouble, y: GLdouble, z: GLdouble, w: GLdouble) {
+    pub unsafe fn program_uniform_4d_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        x: GLdouble,
+        y: GLdouble,
+        z: GLdouble,
+        w: GLdouble,
+    ) {
         unsafe { need(self.program_uniform_4d_ext, "glProgramUniform4dEXT")(program, location, x, y, z, w) }
     }
 
@@ -10664,13 +14232,27 @@ impl Functions {
 
     /// `glProgramUniform4dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_4dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, value: *const GLdouble) {
+    pub unsafe fn program_uniform_4dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.program_uniform_4dv_ext, "glProgramUniform4dvEXT")(program, location, count, value) }
     }
 
     /// `glProgramUniform4f`
     #[inline]
-    pub unsafe fn program_uniform_4f(&self, program: GLuint, location: GLint, v_0: GLfloat, v_1: GLfloat, v_2: GLfloat, v_3: GLfloat) {
+    pub unsafe fn program_uniform_4f(
+        &self,
+        program: GLuint,
+        location: GLint,
+        v_0: GLfloat,
+        v_1: GLfloat,
+        v_2: GLfloat,
+        v_3: GLfloat,
+    ) {
         unsafe { need(self.program_uniform_4f, "glProgramUniform4f")(program, location, v_0, v_1, v_2, v_3) }
     }
 
@@ -10682,7 +14264,15 @@ impl Functions {
 
     /// `glProgramUniform4i`
     #[inline]
-    pub unsafe fn program_uniform_4i(&self, program: GLuint, location: GLint, v_0: GLint, v_1: GLint, v_2: GLint, v_3: GLint) {
+    pub unsafe fn program_uniform_4i(
+        &self,
+        program: GLuint,
+        location: GLint,
+        v_0: GLint,
+        v_1: GLint,
+        v_2: GLint,
+        v_3: GLint,
+    ) {
         unsafe { need(self.program_uniform_4i, "glProgramUniform4i")(program, location, v_0, v_1, v_2, v_3) }
     }
 
@@ -10694,7 +14284,15 @@ impl Functions {
 
     /// `glProgramUniform4ui`
     #[inline]
-    pub unsafe fn program_uniform_4ui(&self, program: GLuint, location: GLint, v_0: GLuint, v_1: GLuint, v_2: GLuint, v_3: GLuint) {
+    pub unsafe fn program_uniform_4ui(
+        &self,
+        program: GLuint,
+        location: GLint,
+        v_0: GLuint,
+        v_1: GLuint,
+        v_2: GLuint,
+        v_3: GLuint,
+    ) {
         unsafe { need(self.program_uniform_4ui, "glProgramUniform4ui")(program, location, v_0, v_1, v_2, v_3) }
     }
 
@@ -10706,164 +14304,461 @@ impl Functions {
 
     /// `glProgramUniformMatrix2dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_2dv, "glProgramUniformMatrix2dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2dv, "glProgramUniformMatrix2dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix2dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_2dv_ext, "glProgramUniformMatrix2dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2dv_ext, "glProgramUniformMatrix2dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix2fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_2fv, "glProgramUniformMatrix2fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2fv, "glProgramUniformMatrix2fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix2x3dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2x_3dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_2x_3dv, "glProgramUniformMatrix2x3dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2x_3dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2x_3dv, "glProgramUniformMatrix2x3dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix2x3dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2x_3dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_2x_3dv_ext, "glProgramUniformMatrix2x3dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2x_3dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2x_3dv_ext, "glProgramUniformMatrix2x3dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix2x3fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2x_3fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_2x_3fv, "glProgramUniformMatrix2x3fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2x_3fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2x_3fv, "glProgramUniformMatrix2x3fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix2x4dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2x_4dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_2x_4dv, "glProgramUniformMatrix2x4dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2x_4dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2x_4dv, "glProgramUniformMatrix2x4dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix2x4dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2x_4dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_2x_4dv_ext, "glProgramUniformMatrix2x4dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2x_4dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2x_4dv_ext, "glProgramUniformMatrix2x4dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix2x4fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_2x_4fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_2x_4fv, "glProgramUniformMatrix2x4fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_2x_4fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_2x_4fv, "glProgramUniformMatrix2x4fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_3dv, "glProgramUniformMatrix3dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3dv, "glProgramUniformMatrix3dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_3dv_ext, "glProgramUniformMatrix3dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3dv_ext, "glProgramUniformMatrix3dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_3fv, "glProgramUniformMatrix3fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3fv, "glProgramUniformMatrix3fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3x2dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3x_2dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_3x_2dv, "glProgramUniformMatrix3x2dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3x_2dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3x_2dv, "glProgramUniformMatrix3x2dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3x2dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3x_2dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_3x_2dv_ext, "glProgramUniformMatrix3x2dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3x_2dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3x_2dv_ext, "glProgramUniformMatrix3x2dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3x2fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3x_2fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_3x_2fv, "glProgramUniformMatrix3x2fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3x_2fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3x_2fv, "glProgramUniformMatrix3x2fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3x4dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3x_4dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_3x_4dv, "glProgramUniformMatrix3x4dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3x_4dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3x_4dv, "glProgramUniformMatrix3x4dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3x4dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3x_4dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_3x_4dv_ext, "glProgramUniformMatrix3x4dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3x_4dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3x_4dv_ext, "glProgramUniformMatrix3x4dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix3x4fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_3x_4fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_3x_4fv, "glProgramUniformMatrix3x4fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_3x_4fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_3x_4fv, "glProgramUniformMatrix3x4fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_4dv, "glProgramUniformMatrix4dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4dv, "glProgramUniformMatrix4dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_4dv_ext, "glProgramUniformMatrix4dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4dv_ext, "glProgramUniformMatrix4dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_4fv, "glProgramUniformMatrix4fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4fv, "glProgramUniformMatrix4fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4x2dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4x_2dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_4x_2dv, "glProgramUniformMatrix4x2dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4x_2dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4x_2dv, "glProgramUniformMatrix4x2dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4x2dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4x_2dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_4x_2dv_ext, "glProgramUniformMatrix4x2dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4x_2dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4x_2dv_ext, "glProgramUniformMatrix4x2dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4x2fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4x_2fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_4x_2fv, "glProgramUniformMatrix4x2fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4x_2fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4x_2fv, "glProgramUniformMatrix4x2fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4x3dv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4x_3dv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_4x_3dv, "glProgramUniformMatrix4x3dv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4x_3dv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4x_3dv, "glProgramUniformMatrix4x3dv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4x3dvEXT`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4x_3dv_ext(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
-        unsafe { need(self.program_uniform_matrix_4x_3dv_ext, "glProgramUniformMatrix4x3dvEXT")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4x_3dv_ext(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4x_3dv_ext, "glProgramUniformMatrix4x3dvEXT")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProgramUniformMatrix4x3fv`
     #[inline]
-    pub unsafe fn program_uniform_matrix_4x_3fv(&self, program: GLuint, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
-        unsafe { need(self.program_uniform_matrix_4x_3fv, "glProgramUniformMatrix4x3fv")(program, location, count, transpose, value) }
+    pub unsafe fn program_uniform_matrix_4x_3fv(
+        &self,
+        program: GLuint,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
+        unsafe {
+            need(self.program_uniform_matrix_4x_3fv, "glProgramUniformMatrix4x3fv")(
+                program, location, count, transpose, value,
+            )
+        }
     }
 
     /// `glProvokingVertex`
@@ -10904,13 +14799,32 @@ impl Functions {
 
     /// `glReadPixels`
     #[inline]
-    pub unsafe fn read_pixels(&self, x: GLint, y: GLint, width: GLsizei, height: GLsizei, format: GLenum, type_: GLenum, pixels: *mut c_void) {
+    pub unsafe fn read_pixels(
+        &self,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        height: GLsizei,
+        format: GLenum,
+        type_: GLenum,
+        pixels: *mut c_void,
+    ) {
         unsafe { need(self.read_pixels, "glReadPixels")(x, y, width, height, format, type_, pixels) }
     }
 
     /// `glReadnPixels`
     #[inline]
-    pub unsafe fn readn_pixels(&self, x: GLint, y: GLint, width: GLsizei, height: GLsizei, format: GLenum, type_: GLenum, buf_size: GLsizei, data: *mut c_void) {
+    pub unsafe fn readn_pixels(
+        &self,
+        x: GLint,
+        y: GLint,
+        width: GLsizei,
+        height: GLsizei,
+        format: GLenum,
+        type_: GLenum,
+        buf_size: GLsizei,
+        data: *mut c_void,
+    ) {
         unsafe { need(self.readn_pixels, "glReadnPixels")(x, y, width, height, format, type_, buf_size, data) }
     }
 
@@ -10934,14 +14848,38 @@ impl Functions {
 
     /// `glRenderbufferStorageMultisample`
     #[inline]
-    pub unsafe fn renderbuffer_storage_multisample(&self, target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.renderbuffer_storage_multisample, "glRenderbufferStorageMultisample")(target, samples, internalformat, width, height) }
+    pub unsafe fn renderbuffer_storage_multisample(
+        &self,
+        target: GLenum,
+        samples: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.renderbuffer_storage_multisample,
+                "glRenderbufferStorageMultisample",
+            )(target, samples, internalformat, width, height)
+        }
     }
 
     /// `glRenderbufferStorageMultisampleEXT`
     #[inline]
-    pub unsafe fn renderbuffer_storage_multisample_ext(&self, target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.renderbuffer_storage_multisample_ext, "glRenderbufferStorageMultisampleEXT")(target, samples, internalformat, width, height) }
+    pub unsafe fn renderbuffer_storage_multisample_ext(
+        &self,
+        target: GLenum,
+        samples: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.renderbuffer_storage_multisample_ext,
+                "glRenderbufferStorageMultisampleEXT",
+            )(target, samples, internalformat, width, height)
+        }
     }
 
     /// `glResumeTransformFeedback`
@@ -11024,20 +14962,44 @@ impl Functions {
 
     /// `glShaderBinary`
     #[inline]
-    pub unsafe fn shader_binary(&self, count: GLsizei, shaders: *const GLuint, binary_format: GLenum, binary: *const c_void, length: GLsizei) {
+    pub unsafe fn shader_binary(
+        &self,
+        count: GLsizei,
+        shaders: *const GLuint,
+        binary_format: GLenum,
+        binary: *const c_void,
+        length: GLsizei,
+    ) {
         unsafe { need(self.shader_binary, "glShaderBinary")(count, shaders, binary_format, binary, length) }
     }
 
     /// `glShaderSource`
     #[inline]
-    pub unsafe fn shader_source(&self, shader: GLuint, count: GLsizei, string: *const *const GLchar, length: *const GLint) {
+    pub unsafe fn shader_source(
+        &self,
+        shader: GLuint,
+        count: GLsizei,
+        string: *const *const GLchar,
+        length: *const GLint,
+    ) {
         unsafe { need(self.shader_source, "glShaderSource")(shader, count, string, length) }
     }
 
     /// `glShaderStorageBlockBinding`
     #[inline]
-    pub unsafe fn shader_storage_block_binding(&self, program: GLuint, storage_block_index: GLuint, storage_block_binding: GLuint) {
-        unsafe { need(self.shader_storage_block_binding, "glShaderStorageBlockBinding")(program, storage_block_index, storage_block_binding) }
+    pub unsafe fn shader_storage_block_binding(
+        &self,
+        program: GLuint,
+        storage_block_index: GLuint,
+        storage_block_binding: GLuint,
+    ) {
+        unsafe {
+            need(self.shader_storage_block_binding, "glShaderStorageBlockBinding")(
+                program,
+                storage_block_index,
+                storage_block_binding,
+            )
+        }
     }
 
     /// `glShadingRateCombinerOpsEXT`
@@ -11062,7 +15024,15 @@ impl Functions {
         p_constant_index: *const GLuint,
         p_constant_value: *const GLuint,
     ) {
-        unsafe { need(self.specialize_shader, "glSpecializeShader")(shader, p_entry_point, num_specialization_constants, p_constant_index, p_constant_value) }
+        unsafe {
+            need(self.specialize_shader, "glSpecializeShader")(
+                shader,
+                p_entry_point,
+                num_specialization_constants,
+                p_constant_index,
+                p_constant_value,
+            )
+        }
     }
 
     /// `glStencilFunc`
@@ -11109,14 +15079,33 @@ impl Functions {
 
     /// `glTexBufferRange`
     #[inline]
-    pub unsafe fn tex_buffer_range(&self, target: GLenum, internalformat: GLenum, buffer: GLuint, offset: GLintptr, size: GLsizeiptr) {
+    pub unsafe fn tex_buffer_range(
+        &self,
+        target: GLenum,
+        internalformat: GLenum,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+    ) {
         unsafe { need(self.tex_buffer_range, "glTexBufferRange")(target, internalformat, buffer, offset, size) }
     }
 
     /// `glTexImage1D`
     #[inline]
-    pub unsafe fn tex_image_1d(&self, target: GLenum, level: GLint, internalformat: GLint, width: GLsizei, border: GLint, format: GLenum, type_: GLenum, pixels: *const c_void) {
-        unsafe { need(self.tex_image_1d, "glTexImage1D")(target, level, internalformat, width, border, format, type_, pixels) }
+    pub unsafe fn tex_image_1d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        internalformat: GLint,
+        width: GLsizei,
+        border: GLint,
+        format: GLenum,
+        type_: GLenum,
+        pixels: *const c_void,
+    ) {
+        unsafe {
+            need(self.tex_image_1d, "glTexImage1D")(target, level, internalformat, width, border, format, type_, pixels)
+        }
     }
 
     /// `glTexImage2D`
@@ -11133,13 +15122,42 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.tex_image_2d, "glTexImage2D")(target, level, internalformat, width, height, border, format, type_, pixels) }
+        unsafe {
+            need(self.tex_image_2d, "glTexImage2D")(
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glTexImage2DMultisample`
     #[inline]
-    pub unsafe fn tex_image_2d_multisample(&self, target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, fixedsamplelocations: GLboolean) {
-        unsafe { need(self.tex_image_2d_multisample, "glTexImage2DMultisample")(target, samples, internalformat, width, height, fixedsamplelocations) }
+    pub unsafe fn tex_image_2d_multisample(
+        &self,
+        target: GLenum,
+        samples: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+        fixedsamplelocations: GLboolean,
+    ) {
+        unsafe {
+            need(self.tex_image_2d_multisample, "glTexImage2DMultisample")(
+                target,
+                samples,
+                internalformat,
+                width,
+                height,
+                fixedsamplelocations,
+            )
+        }
     }
 
     /// `glTexImage3D`
@@ -11157,7 +15175,20 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.tex_image_3d, "glTexImage3D")(target, level, internalformat, width, height, depth, border, format, type_, pixels) }
+        unsafe {
+            need(self.tex_image_3d, "glTexImage3D")(
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                depth,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glTexImage3DMultisample`
@@ -11172,7 +15203,17 @@ impl Functions {
         depth: GLsizei,
         fixedsamplelocations: GLboolean,
     ) {
-        unsafe { need(self.tex_image_3d_multisample, "glTexImage3DMultisample")(target, samples, internalformat, width, height, depth, fixedsamplelocations) }
+        unsafe {
+            need(self.tex_image_3d_multisample, "glTexImage3DMultisample")(
+                target,
+                samples,
+                internalformat,
+                width,
+                height,
+                depth,
+                fixedsamplelocations,
+            )
+        }
     }
 
     /// `glTexImage3DOES`
@@ -11190,7 +15231,20 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.tex_image_3does, "glTexImage3DOES")(target, level, internalformat, width, height, depth, border, format, type_, pixels) }
+        unsafe {
+            need(self.tex_image_3does, "glTexImage3DOES")(
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                depth,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glTexPageCommitmentARB`
@@ -11207,7 +15261,11 @@ impl Functions {
         depth: GLsizei,
         commit: GLboolean,
     ) {
-        unsafe { need(self.tex_page_commitment_arb, "glTexPageCommitmentARB")(target, level, xoffset, yoffset, zoffset, width, height, depth, commit) }
+        unsafe {
+            need(self.tex_page_commitment_arb, "glTexPageCommitmentARB")(
+                target, level, xoffset, yoffset, zoffset, width, height, depth, commit,
+            )
+        }
     }
 
     /// `glTexParameterIiv`
@@ -11254,19 +15312,51 @@ impl Functions {
 
     /// `glTexStorage2D`
     #[inline]
-    pub unsafe fn tex_storage_2d(&self, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei) {
+    pub unsafe fn tex_storage_2d(
+        &self,
+        target: GLenum,
+        levels: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
         unsafe { need(self.tex_storage_2d, "glTexStorage2D")(target, levels, internalformat, width, height) }
     }
 
     /// `glTexStorage2DMultisample`
     #[inline]
-    pub unsafe fn tex_storage_2d_multisample(&self, target: GLenum, samples: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, fixedsamplelocations: GLboolean) {
-        unsafe { need(self.tex_storage_2d_multisample, "glTexStorage2DMultisample")(target, samples, internalformat, width, height, fixedsamplelocations) }
+    pub unsafe fn tex_storage_2d_multisample(
+        &self,
+        target: GLenum,
+        samples: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+        fixedsamplelocations: GLboolean,
+    ) {
+        unsafe {
+            need(self.tex_storage_2d_multisample, "glTexStorage2DMultisample")(
+                target,
+                samples,
+                internalformat,
+                width,
+                height,
+                fixedsamplelocations,
+            )
+        }
     }
 
     /// `glTexStorage3D`
     #[inline]
-    pub unsafe fn tex_storage_3d(&self, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei) {
+    pub unsafe fn tex_storage_3d(
+        &self,
+        target: GLenum,
+        levels: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+        depth: GLsizei,
+    ) {
         unsafe { need(self.tex_storage_3d, "glTexStorage3D")(target, levels, internalformat, width, height, depth) }
     }
 
@@ -11282,12 +15372,31 @@ impl Functions {
         depth: GLsizei,
         fixedsamplelocations: GLboolean,
     ) {
-        unsafe { need(self.tex_storage_3d_multisample, "glTexStorage3DMultisample")(target, samples, internalformat, width, height, depth, fixedsamplelocations) }
+        unsafe {
+            need(self.tex_storage_3d_multisample, "glTexStorage3DMultisample")(
+                target,
+                samples,
+                internalformat,
+                width,
+                height,
+                depth,
+                fixedsamplelocations,
+            )
+        }
     }
 
     /// `glTexSubImage1D`
     #[inline]
-    pub unsafe fn tex_sub_image_1d(&self, target: GLenum, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, type_: GLenum, pixels: *const c_void) {
+    pub unsafe fn tex_sub_image_1d(
+        &self,
+        target: GLenum,
+        level: GLint,
+        xoffset: GLint,
+        width: GLsizei,
+        format: GLenum,
+        type_: GLenum,
+        pixels: *const c_void,
+    ) {
         unsafe { need(self.tex_sub_image_1d, "glTexSubImage1D")(target, level, xoffset, width, format, type_, pixels) }
     }
 
@@ -11305,7 +15414,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.tex_sub_image_2d, "glTexSubImage2D")(target, level, xoffset, yoffset, width, height, format, type_, pixels) }
+        unsafe {
+            need(self.tex_sub_image_2d, "glTexSubImage2D")(
+                target, level, xoffset, yoffset, width, height, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTexSubImage3D`
@@ -11324,7 +15437,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.tex_sub_image_3d, "glTexSubImage3D")(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels) }
+        unsafe {
+            need(self.tex_sub_image_3d, "glTexSubImage3D")(
+                target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTexSubImage3DOES`
@@ -11343,7 +15460,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.tex_sub_image_3does, "glTexSubImage3DOES")(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels) }
+        unsafe {
+            need(self.tex_sub_image_3does, "glTexSubImage3DOES")(
+                target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTextureBarrier`
@@ -11366,14 +15487,40 @@ impl Functions {
 
     /// `glTextureBufferRange`
     #[inline]
-    pub unsafe fn texture_buffer_range(&self, texture: GLuint, internalformat: GLenum, buffer: GLuint, offset: GLintptr, size: GLsizeiptr) {
-        unsafe { need(self.texture_buffer_range, "glTextureBufferRange")(texture, internalformat, buffer, offset, size) }
+    pub unsafe fn texture_buffer_range(
+        &self,
+        texture: GLuint,
+        internalformat: GLenum,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+    ) {
+        unsafe {
+            need(self.texture_buffer_range, "glTextureBufferRange")(texture, internalformat, buffer, offset, size)
+        }
     }
 
     /// `glTextureBufferRangeEXT`
     #[inline]
-    pub unsafe fn texture_buffer_range_ext(&self, texture: GLuint, target: GLenum, internalformat: GLenum, buffer: GLuint, offset: GLintptr, size: GLsizeiptr) {
-        unsafe { need(self.texture_buffer_range_ext, "glTextureBufferRangeEXT")(texture, target, internalformat, buffer, offset, size) }
+    pub unsafe fn texture_buffer_range_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        internalformat: GLenum,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+    ) {
+        unsafe {
+            need(self.texture_buffer_range_ext, "glTextureBufferRangeEXT")(
+                texture,
+                target,
+                internalformat,
+                buffer,
+                offset,
+                size,
+            )
+        }
     }
 
     /// `glTextureImage1DEXT`
@@ -11390,7 +15537,19 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.texture_image_1dext, "glTextureImage1DEXT")(texture, target, level, internalformat, width, border, format, type_, pixels) }
+        unsafe {
+            need(self.texture_image_1dext, "glTextureImage1DEXT")(
+                texture,
+                target,
+                level,
+                internalformat,
+                width,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glTextureImage2DEXT`
@@ -11408,7 +15567,20 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.texture_image_2dext, "glTextureImage2DEXT")(texture, target, level, internalformat, width, height, border, format, type_, pixels) }
+        unsafe {
+            need(self.texture_image_2dext, "glTextureImage2DEXT")(
+                texture,
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glTextureImage3DEXT`
@@ -11427,7 +15599,21 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.texture_image_3dext, "glTextureImage3DEXT")(texture, target, level, internalformat, width, height, depth, border, format, type_, pixels) }
+        unsafe {
+            need(self.texture_image_3dext, "glTextureImage3DEXT")(
+                texture,
+                target,
+                level,
+                internalformat,
+                width,
+                height,
+                depth,
+                border,
+                format,
+                type_,
+                pixels,
+            )
+        }
     }
 
     /// `glTexturePageCommitmentEXT`
@@ -11444,7 +15630,11 @@ impl Functions {
         depth: GLsizei,
         commit: GLboolean,
     ) {
-        unsafe { need(self.texture_page_commitment_ext, "glTexturePageCommitmentEXT")(texture, level, xoffset, yoffset, zoffset, width, height, depth, commit) }
+        unsafe {
+            need(self.texture_page_commitment_ext, "glTexturePageCommitmentEXT")(
+                texture, level, xoffset, yoffset, zoffset, width, height, depth, commit,
+            )
+        }
     }
 
     /// `glTextureParameterIiv`
@@ -11455,7 +15645,13 @@ impl Functions {
 
     /// `glTextureParameterIivEXT`
     #[inline]
-    pub unsafe fn texture_parameter_iiv_ext(&self, texture: GLuint, target: GLenum, pname: GLenum, params: *const GLint) {
+    pub unsafe fn texture_parameter_iiv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        pname: GLenum,
+        params: *const GLint,
+    ) {
         unsafe { need(self.texture_parameter_iiv_ext, "glTextureParameterIivEXT")(texture, target, pname, params) }
     }
 
@@ -11467,7 +15663,13 @@ impl Functions {
 
     /// `glTextureParameterIuivEXT`
     #[inline]
-    pub unsafe fn texture_parameter_iuiv_ext(&self, texture: GLuint, target: GLenum, pname: GLenum, params: *const GLuint) {
+    pub unsafe fn texture_parameter_iuiv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        pname: GLenum,
+        params: *const GLuint,
+    ) {
         unsafe { need(self.texture_parameter_iuiv_ext, "glTextureParameterIuivEXT")(texture, target, pname, params) }
     }
 
@@ -11491,7 +15693,13 @@ impl Functions {
 
     /// `glTextureParameterfvEXT`
     #[inline]
-    pub unsafe fn texture_parameterfv_ext(&self, texture: GLuint, target: GLenum, pname: GLenum, params: *const GLfloat) {
+    pub unsafe fn texture_parameterfv_ext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        pname: GLenum,
+        params: *const GLfloat,
+    ) {
         unsafe { need(self.texture_parameterfv_ext, "glTextureParameterfvEXT")(texture, target, pname, params) }
     }
 
@@ -11533,20 +15741,53 @@ impl Functions {
 
     /// `glTextureStorage1DEXT`
     #[inline]
-    pub unsafe fn texture_storage_1dext(&self, texture: GLuint, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei) {
-        unsafe { need(self.texture_storage_1dext, "glTextureStorage1DEXT")(texture, target, levels, internalformat, width) }
+    pub unsafe fn texture_storage_1dext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        levels: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+    ) {
+        unsafe {
+            need(self.texture_storage_1dext, "glTextureStorage1DEXT")(texture, target, levels, internalformat, width)
+        }
     }
 
     /// `glTextureStorage2D`
     #[inline]
-    pub unsafe fn texture_storage_2d(&self, texture: GLuint, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei) {
+    pub unsafe fn texture_storage_2d(
+        &self,
+        texture: GLuint,
+        levels: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
         unsafe { need(self.texture_storage_2d, "glTextureStorage2D")(texture, levels, internalformat, width, height) }
     }
 
     /// `glTextureStorage2DEXT`
     #[inline]
-    pub unsafe fn texture_storage_2dext(&self, texture: GLuint, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei) {
-        unsafe { need(self.texture_storage_2dext, "glTextureStorage2DEXT")(texture, target, levels, internalformat, width, height) }
+    pub unsafe fn texture_storage_2dext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        levels: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+    ) {
+        unsafe {
+            need(self.texture_storage_2dext, "glTextureStorage2DEXT")(
+                texture,
+                target,
+                levels,
+                internalformat,
+                width,
+                height,
+            )
+        }
     }
 
     /// `glTextureStorage2DMultisample`
@@ -11560,7 +15801,16 @@ impl Functions {
         height: GLsizei,
         fixedsamplelocations: GLboolean,
     ) {
-        unsafe { need(self.texture_storage_2d_multisample, "glTextureStorage2DMultisample")(texture, samples, internalformat, width, height, fixedsamplelocations) }
+        unsafe {
+            need(self.texture_storage_2d_multisample, "glTextureStorage2DMultisample")(
+                texture,
+                samples,
+                internalformat,
+                width,
+                height,
+                fixedsamplelocations,
+            )
+        }
     }
 
     /// `glTextureStorage2DMultisampleEXT`
@@ -11575,19 +15825,61 @@ impl Functions {
         height: GLsizei,
         fixedsamplelocations: GLboolean,
     ) {
-        unsafe { need(self.texture_storage_2d_multisample_ext, "glTextureStorage2DMultisampleEXT")(texture, target, samples, internalformat, width, height, fixedsamplelocations) }
+        unsafe {
+            need(
+                self.texture_storage_2d_multisample_ext,
+                "glTextureStorage2DMultisampleEXT",
+            )(
+                texture,
+                target,
+                samples,
+                internalformat,
+                width,
+                height,
+                fixedsamplelocations,
+            )
+        }
     }
 
     /// `glTextureStorage3D`
     #[inline]
-    pub unsafe fn texture_storage_3d(&self, texture: GLuint, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei) {
-        unsafe { need(self.texture_storage_3d, "glTextureStorage3D")(texture, levels, internalformat, width, height, depth) }
+    pub unsafe fn texture_storage_3d(
+        &self,
+        texture: GLuint,
+        levels: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+        depth: GLsizei,
+    ) {
+        unsafe {
+            need(self.texture_storage_3d, "glTextureStorage3D")(texture, levels, internalformat, width, height, depth)
+        }
     }
 
     /// `glTextureStorage3DEXT`
     #[inline]
-    pub unsafe fn texture_storage_3dext(&self, texture: GLuint, target: GLenum, levels: GLsizei, internalformat: GLenum, width: GLsizei, height: GLsizei, depth: GLsizei) {
-        unsafe { need(self.texture_storage_3dext, "glTextureStorage3DEXT")(texture, target, levels, internalformat, width, height, depth) }
+    pub unsafe fn texture_storage_3dext(
+        &self,
+        texture: GLuint,
+        target: GLenum,
+        levels: GLsizei,
+        internalformat: GLenum,
+        width: GLsizei,
+        height: GLsizei,
+        depth: GLsizei,
+    ) {
+        unsafe {
+            need(self.texture_storage_3dext, "glTextureStorage3DEXT")(
+                texture,
+                target,
+                levels,
+                internalformat,
+                width,
+                height,
+                depth,
+            )
+        }
     }
 
     /// `glTextureStorage3DMultisample`
@@ -11602,7 +15894,17 @@ impl Functions {
         depth: GLsizei,
         fixedsamplelocations: GLboolean,
     ) {
-        unsafe { need(self.texture_storage_3d_multisample, "glTextureStorage3DMultisample")(texture, samples, internalformat, width, height, depth, fixedsamplelocations) }
+        unsafe {
+            need(self.texture_storage_3d_multisample, "glTextureStorage3DMultisample")(
+                texture,
+                samples,
+                internalformat,
+                width,
+                height,
+                depth,
+                fixedsamplelocations,
+            )
+        }
     }
 
     /// `glTextureStorage3DMultisampleEXT`
@@ -11619,14 +15921,39 @@ impl Functions {
         fixedsamplelocations: GLboolean,
     ) {
         unsafe {
-            need(self.texture_storage_3d_multisample_ext, "glTextureStorage3DMultisampleEXT")(texture, target, samples, internalformat, width, height, depth, fixedsamplelocations)
+            need(
+                self.texture_storage_3d_multisample_ext,
+                "glTextureStorage3DMultisampleEXT",
+            )(
+                texture,
+                target,
+                samples,
+                internalformat,
+                width,
+                height,
+                depth,
+                fixedsamplelocations,
+            )
         }
     }
 
     /// `glTextureSubImage1D`
     #[inline]
-    pub unsafe fn texture_sub_image_1d(&self, texture: GLuint, level: GLint, xoffset: GLint, width: GLsizei, format: GLenum, type_: GLenum, pixels: *const c_void) {
-        unsafe { need(self.texture_sub_image_1d, "glTextureSubImage1D")(texture, level, xoffset, width, format, type_, pixels) }
+    pub unsafe fn texture_sub_image_1d(
+        &self,
+        texture: GLuint,
+        level: GLint,
+        xoffset: GLint,
+        width: GLsizei,
+        format: GLenum,
+        type_: GLenum,
+        pixels: *const c_void,
+    ) {
+        unsafe {
+            need(self.texture_sub_image_1d, "glTextureSubImage1D")(
+                texture, level, xoffset, width, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTextureSubImage1DEXT`
@@ -11642,7 +15969,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.texture_sub_image_1dext, "glTextureSubImage1DEXT")(texture, target, level, xoffset, width, format, type_, pixels) }
+        unsafe {
+            need(self.texture_sub_image_1dext, "glTextureSubImage1DEXT")(
+                texture, target, level, xoffset, width, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTextureSubImage2D`
@@ -11659,7 +15990,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.texture_sub_image_2d, "glTextureSubImage2D")(texture, level, xoffset, yoffset, width, height, format, type_, pixels) }
+        unsafe {
+            need(self.texture_sub_image_2d, "glTextureSubImage2D")(
+                texture, level, xoffset, yoffset, width, height, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTextureSubImage2DEXT`
@@ -11677,7 +16012,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.texture_sub_image_2dext, "glTextureSubImage2DEXT")(texture, target, level, xoffset, yoffset, width, height, format, type_, pixels) }
+        unsafe {
+            need(self.texture_sub_image_2dext, "glTextureSubImage2DEXT")(
+                texture, target, level, xoffset, yoffset, width, height, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTextureSubImage3D`
@@ -11696,7 +16035,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.texture_sub_image_3d, "glTextureSubImage3D")(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels) }
+        unsafe {
+            need(self.texture_sub_image_3d, "glTextureSubImage3D")(
+                texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTextureSubImage3DEXT`
@@ -11716,7 +16059,11 @@ impl Functions {
         type_: GLenum,
         pixels: *const c_void,
     ) {
-        unsafe { need(self.texture_sub_image_3dext, "glTextureSubImage3DEXT")(texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels) }
+        unsafe {
+            need(self.texture_sub_image_3dext, "glTextureSubImage3DEXT")(
+                texture, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pixels,
+            )
+        }
     }
 
     /// `glTextureView`
@@ -11732,7 +16079,18 @@ impl Functions {
         minlayer: GLuint,
         numlayers: GLuint,
     ) {
-        unsafe { need(self.texture_view, "glTextureView")(texture, target, origtexture, internalformat, minlevel, numlevels, minlayer, numlayers) }
+        unsafe {
+            need(self.texture_view, "glTextureView")(
+                texture,
+                target,
+                origtexture,
+                internalformat,
+                minlevel,
+                numlevels,
+                minlayer,
+                numlayers,
+            )
+        }
     }
 
     /// `glTransformFeedbackBufferBase`
@@ -11743,14 +16101,33 @@ impl Functions {
 
     /// `glTransformFeedbackBufferRange`
     #[inline]
-    pub unsafe fn transform_feedback_buffer_range(&self, xfb: GLuint, index: GLuint, buffer: GLuint, offset: GLintptr, size: GLsizeiptr) {
-        unsafe { need(self.transform_feedback_buffer_range, "glTransformFeedbackBufferRange")(xfb, index, buffer, offset, size) }
+    pub unsafe fn transform_feedback_buffer_range(
+        &self,
+        xfb: GLuint,
+        index: GLuint,
+        buffer: GLuint,
+        offset: GLintptr,
+        size: GLsizeiptr,
+    ) {
+        unsafe {
+            need(self.transform_feedback_buffer_range, "glTransformFeedbackBufferRange")(
+                xfb, index, buffer, offset, size,
+            )
+        }
     }
 
     /// `glTransformFeedbackVaryings`
     #[inline]
-    pub unsafe fn transform_feedback_varyings(&self, program: GLuint, count: GLsizei, varyings: *const *const GLchar, buffer_mode: GLenum) {
-        unsafe { need(self.transform_feedback_varyings, "glTransformFeedbackVaryings")(program, count, varyings, buffer_mode) }
+    pub unsafe fn transform_feedback_varyings(
+        &self,
+        program: GLuint,
+        count: GLsizei,
+        varyings: *const *const GLchar,
+        buffer_mode: GLenum,
+    ) {
+        unsafe {
+            need(self.transform_feedback_varyings, "glTransformFeedbackVaryings")(program, count, varyings, buffer_mode)
+        }
     }
 
     /// `glUniform1d`
@@ -11947,115 +16324,234 @@ impl Functions {
 
     /// `glUniformBlockBinding`
     #[inline]
-    pub unsafe fn uniform_block_binding(&self, program: GLuint, uniform_block_index: GLuint, uniform_block_binding: GLuint) {
-        unsafe { need(self.uniform_block_binding, "glUniformBlockBinding")(program, uniform_block_index, uniform_block_binding) }
+    pub unsafe fn uniform_block_binding(
+        &self,
+        program: GLuint,
+        uniform_block_index: GLuint,
+        uniform_block_binding: GLuint,
+    ) {
+        unsafe {
+            need(self.uniform_block_binding, "glUniformBlockBinding")(
+                program,
+                uniform_block_index,
+                uniform_block_binding,
+            )
+        }
     }
 
     /// `glUniformMatrix2dv`
     #[inline]
-    pub unsafe fn uniform_matrix_2dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_2dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_2dv, "glUniformMatrix2dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix2fv`
     #[inline]
-    pub unsafe fn uniform_matrix_2fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_2fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_2fv, "glUniformMatrix2fv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix2x3dv`
     #[inline]
-    pub unsafe fn uniform_matrix_2x_3dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_2x_3dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_2x_3dv, "glUniformMatrix2x3dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix2x3fv`
     #[inline]
-    pub unsafe fn uniform_matrix_2x_3fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_2x_3fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_2x_3fv, "glUniformMatrix2x3fv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix2x4dv`
     #[inline]
-    pub unsafe fn uniform_matrix_2x_4dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_2x_4dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_2x_4dv, "glUniformMatrix2x4dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix2x4fv`
     #[inline]
-    pub unsafe fn uniform_matrix_2x_4fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_2x_4fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_2x_4fv, "glUniformMatrix2x4fv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix3dv`
     #[inline]
-    pub unsafe fn uniform_matrix_3dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_3dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_3dv, "glUniformMatrix3dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix3fv`
     #[inline]
-    pub unsafe fn uniform_matrix_3fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_3fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_3fv, "glUniformMatrix3fv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix3x2dv`
     #[inline]
-    pub unsafe fn uniform_matrix_3x_2dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_3x_2dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_3x_2dv, "glUniformMatrix3x2dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix3x2fv`
     #[inline]
-    pub unsafe fn uniform_matrix_3x_2fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_3x_2fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_3x_2fv, "glUniformMatrix3x2fv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix3x4dv`
     #[inline]
-    pub unsafe fn uniform_matrix_3x_4dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_3x_4dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_3x_4dv, "glUniformMatrix3x4dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix3x4fv`
     #[inline]
-    pub unsafe fn uniform_matrix_3x_4fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_3x_4fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_3x_4fv, "glUniformMatrix3x4fv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix4dv`
     #[inline]
-    pub unsafe fn uniform_matrix_4dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_4dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_4dv, "glUniformMatrix4dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix4fv`
     #[inline]
-    pub unsafe fn uniform_matrix_4fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_4fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_4fv, "glUniformMatrix4fv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix4x2dv`
     #[inline]
-    pub unsafe fn uniform_matrix_4x_2dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_4x_2dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_4x_2dv, "glUniformMatrix4x2dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix4x2fv`
     #[inline]
-    pub unsafe fn uniform_matrix_4x_2fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_4x_2fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_4x_2fv, "glUniformMatrix4x2fv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix4x3dv`
     #[inline]
-    pub unsafe fn uniform_matrix_4x_3dv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLdouble) {
+    pub unsafe fn uniform_matrix_4x_3dv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLdouble,
+    ) {
         unsafe { need(self.uniform_matrix_4x_3dv, "glUniformMatrix4x3dv")(location, count, transpose, value) }
     }
 
     /// `glUniformMatrix4x3fv`
     #[inline]
-    pub unsafe fn uniform_matrix_4x_3fv(&self, location: GLint, count: GLsizei, transpose: GLboolean, value: *const GLfloat) {
+    pub unsafe fn uniform_matrix_4x_3fv(
+        &self,
+        location: GLint,
+        count: GLsizei,
+        transpose: GLboolean,
+        value: *const GLfloat,
+    ) {
         unsafe { need(self.uniform_matrix_4x_3fv, "glUniformMatrix4x3fv")(location, count, transpose, value) }
     }
 
@@ -12110,31 +16606,92 @@ impl Functions {
     /// `glVertexArrayAttribBinding`
     #[inline]
     pub unsafe fn vertex_array_attrib_binding(&self, vaobj: GLuint, attribindex: GLuint, bindingindex: GLuint) {
-        unsafe { need(self.vertex_array_attrib_binding, "glVertexArrayAttribBinding")(vaobj, attribindex, bindingindex) }
+        unsafe {
+            need(self.vertex_array_attrib_binding, "glVertexArrayAttribBinding")(vaobj, attribindex, bindingindex)
+        }
     }
 
     /// `glVertexArrayAttribFormat`
     #[inline]
-    pub unsafe fn vertex_array_attrib_format(&self, vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, relativeoffset: GLuint) {
-        unsafe { need(self.vertex_array_attrib_format, "glVertexArrayAttribFormat")(vaobj, attribindex, size, type_, normalized, relativeoffset) }
+    pub unsafe fn vertex_array_attrib_format(
+        &self,
+        vaobj: GLuint,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        normalized: GLboolean,
+        relativeoffset: GLuint,
+    ) {
+        unsafe {
+            need(self.vertex_array_attrib_format, "glVertexArrayAttribFormat")(
+                vaobj,
+                attribindex,
+                size,
+                type_,
+                normalized,
+                relativeoffset,
+            )
+        }
     }
 
     /// `glVertexArrayAttribIFormat`
     #[inline]
-    pub unsafe fn vertex_array_attrib_i_format(&self, vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint) {
-        unsafe { need(self.vertex_array_attrib_i_format, "glVertexArrayAttribIFormat")(vaobj, attribindex, size, type_, relativeoffset) }
+    pub unsafe fn vertex_array_attrib_i_format(
+        &self,
+        vaobj: GLuint,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        relativeoffset: GLuint,
+    ) {
+        unsafe {
+            need(self.vertex_array_attrib_i_format, "glVertexArrayAttribIFormat")(
+                vaobj,
+                attribindex,
+                size,
+                type_,
+                relativeoffset,
+            )
+        }
     }
 
     /// `glVertexArrayAttribLFormat`
     #[inline]
-    pub unsafe fn vertex_array_attrib_l_format(&self, vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint) {
-        unsafe { need(self.vertex_array_attrib_l_format, "glVertexArrayAttribLFormat")(vaobj, attribindex, size, type_, relativeoffset) }
+    pub unsafe fn vertex_array_attrib_l_format(
+        &self,
+        vaobj: GLuint,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        relativeoffset: GLuint,
+    ) {
+        unsafe {
+            need(self.vertex_array_attrib_l_format, "glVertexArrayAttribLFormat")(
+                vaobj,
+                attribindex,
+                size,
+                type_,
+                relativeoffset,
+            )
+        }
     }
 
     /// `glVertexArrayBindVertexBufferEXT`
     #[inline]
-    pub unsafe fn vertex_array_bind_vertex_buffer_ext(&self, vaobj: GLuint, bindingindex: GLuint, buffer: GLuint, offset: GLintptr, stride: GLsizei) {
-        unsafe { need(self.vertex_array_bind_vertex_buffer_ext, "glVertexArrayBindVertexBufferEXT")(vaobj, bindingindex, buffer, offset, stride) }
+    pub unsafe fn vertex_array_bind_vertex_buffer_ext(
+        &self,
+        vaobj: GLuint,
+        bindingindex: GLuint,
+        buffer: GLuint,
+        offset: GLintptr,
+        stride: GLsizei,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_bind_vertex_buffer_ext,
+                "glVertexArrayBindVertexBufferEXT",
+            )(vaobj, bindingindex, buffer, offset, stride)
+        }
     }
 
     /// `glVertexArrayBindingDivisor`
@@ -12145,14 +16702,36 @@ impl Functions {
 
     /// `glVertexArrayColorOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_color_offset_ext(&self, vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_color_offset_ext, "glVertexArrayColorOffsetEXT")(vaobj, buffer, size, type_, stride, offset) }
+    pub unsafe fn vertex_array_color_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(self.vertex_array_color_offset_ext, "glVertexArrayColorOffsetEXT")(
+                vaobj, buffer, size, type_, stride, offset,
+            )
+        }
     }
 
     /// `glVertexArrayEdgeFlagOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_edge_flag_offset_ext(&self, vaobj: GLuint, buffer: GLuint, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_edge_flag_offset_ext, "glVertexArrayEdgeFlagOffsetEXT")(vaobj, buffer, stride, offset) }
+    pub unsafe fn vertex_array_edge_flag_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(self.vertex_array_edge_flag_offset_ext, "glVertexArrayEdgeFlagOffsetEXT")(
+                vaobj, buffer, stride, offset,
+            )
+        }
     }
 
     /// `glVertexArrayElementBuffer`
@@ -12163,80 +16742,232 @@ impl Functions {
 
     /// `glVertexArrayFogCoordOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_fog_coord_offset_ext(&self, vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_fog_coord_offset_ext, "glVertexArrayFogCoordOffsetEXT")(vaobj, buffer, type_, stride, offset) }
+    pub unsafe fn vertex_array_fog_coord_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(self.vertex_array_fog_coord_offset_ext, "glVertexArrayFogCoordOffsetEXT")(
+                vaobj, buffer, type_, stride, offset,
+            )
+        }
     }
 
     /// `glVertexArrayIndexOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_index_offset_ext(&self, vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_index_offset_ext, "glVertexArrayIndexOffsetEXT")(vaobj, buffer, type_, stride, offset) }
+    pub unsafe fn vertex_array_index_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(self.vertex_array_index_offset_ext, "glVertexArrayIndexOffsetEXT")(
+                vaobj, buffer, type_, stride, offset,
+            )
+        }
     }
 
     /// `glVertexArrayMultiTexCoordOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_multi_tex_coord_offset_ext(&self, vaobj: GLuint, buffer: GLuint, texunit: GLenum, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_multi_tex_coord_offset_ext, "glVertexArrayMultiTexCoordOffsetEXT")(vaobj, buffer, texunit, size, type_, stride, offset) }
+    pub unsafe fn vertex_array_multi_tex_coord_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        texunit: GLenum,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_multi_tex_coord_offset_ext,
+                "glVertexArrayMultiTexCoordOffsetEXT",
+            )(vaobj, buffer, texunit, size, type_, stride, offset)
+        }
     }
 
     /// `glVertexArrayNormalOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_normal_offset_ext(&self, vaobj: GLuint, buffer: GLuint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_normal_offset_ext, "glVertexArrayNormalOffsetEXT")(vaobj, buffer, type_, stride, offset) }
+    pub unsafe fn vertex_array_normal_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(self.vertex_array_normal_offset_ext, "glVertexArrayNormalOffsetEXT")(
+                vaobj, buffer, type_, stride, offset,
+            )
+        }
     }
 
     /// `glVertexArraySecondaryColorOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_secondary_color_offset_ext(&self, vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_secondary_color_offset_ext, "glVertexArraySecondaryColorOffsetEXT")(vaobj, buffer, size, type_, stride, offset) }
+    pub unsafe fn vertex_array_secondary_color_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_secondary_color_offset_ext,
+                "glVertexArraySecondaryColorOffsetEXT",
+            )(vaobj, buffer, size, type_, stride, offset)
+        }
     }
 
     /// `glVertexArrayTexCoordOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_tex_coord_offset_ext(&self, vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_tex_coord_offset_ext, "glVertexArrayTexCoordOffsetEXT")(vaobj, buffer, size, type_, stride, offset) }
+    pub unsafe fn vertex_array_tex_coord_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(self.vertex_array_tex_coord_offset_ext, "glVertexArrayTexCoordOffsetEXT")(
+                vaobj, buffer, size, type_, stride, offset,
+            )
+        }
     }
 
     /// `glVertexArrayVertexAttribBindingEXT`
     #[inline]
-    pub unsafe fn vertex_array_vertex_attrib_binding_ext(&self, vaobj: GLuint, attribindex: GLuint, bindingindex: GLuint) {
-        unsafe { need(self.vertex_array_vertex_attrib_binding_ext, "glVertexArrayVertexAttribBindingEXT")(vaobj, attribindex, bindingindex) }
+    pub unsafe fn vertex_array_vertex_attrib_binding_ext(
+        &self,
+        vaobj: GLuint,
+        attribindex: GLuint,
+        bindingindex: GLuint,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_vertex_attrib_binding_ext,
+                "glVertexArrayVertexAttribBindingEXT",
+            )(vaobj, attribindex, bindingindex)
+        }
     }
 
     /// `glVertexArrayVertexAttribDivisorEXT`
     #[inline]
     pub unsafe fn vertex_array_vertex_attrib_divisor_ext(&self, vaobj: GLuint, index: GLuint, divisor: GLuint) {
-        unsafe { need(self.vertex_array_vertex_attrib_divisor_ext, "glVertexArrayVertexAttribDivisorEXT")(vaobj, index, divisor) }
+        unsafe {
+            need(
+                self.vertex_array_vertex_attrib_divisor_ext,
+                "glVertexArrayVertexAttribDivisorEXT",
+            )(vaobj, index, divisor)
+        }
     }
 
     /// `glVertexArrayVertexAttribFormatEXT`
     #[inline]
-    pub unsafe fn vertex_array_vertex_attrib_format_ext(&self, vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, relativeoffset: GLuint) {
-        unsafe { need(self.vertex_array_vertex_attrib_format_ext, "glVertexArrayVertexAttribFormatEXT")(vaobj, attribindex, size, type_, normalized, relativeoffset) }
+    pub unsafe fn vertex_array_vertex_attrib_format_ext(
+        &self,
+        vaobj: GLuint,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        normalized: GLboolean,
+        relativeoffset: GLuint,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_vertex_attrib_format_ext,
+                "glVertexArrayVertexAttribFormatEXT",
+            )(vaobj, attribindex, size, type_, normalized, relativeoffset)
+        }
     }
 
     /// `glVertexArrayVertexAttribIFormatEXT`
     #[inline]
-    pub unsafe fn vertex_array_vertex_attrib_i_format_ext(&self, vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint) {
-        unsafe { need(self.vertex_array_vertex_attrib_i_format_ext, "glVertexArrayVertexAttribIFormatEXT")(vaobj, attribindex, size, type_, relativeoffset) }
+    pub unsafe fn vertex_array_vertex_attrib_i_format_ext(
+        &self,
+        vaobj: GLuint,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        relativeoffset: GLuint,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_vertex_attrib_i_format_ext,
+                "glVertexArrayVertexAttribIFormatEXT",
+            )(vaobj, attribindex, size, type_, relativeoffset)
+        }
     }
 
     /// `glVertexArrayVertexAttribIOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_vertex_attrib_i_offset_ext(&self, vaobj: GLuint, buffer: GLuint, index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_vertex_attrib_i_offset_ext, "glVertexArrayVertexAttribIOffsetEXT")(vaobj, buffer, index, size, type_, stride, offset) }
+    pub unsafe fn vertex_array_vertex_attrib_i_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        index: GLuint,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_vertex_attrib_i_offset_ext,
+                "glVertexArrayVertexAttribIOffsetEXT",
+            )(vaobj, buffer, index, size, type_, stride, offset)
+        }
     }
 
     /// `glVertexArrayVertexAttribLFormatEXT`
     #[inline]
-    pub unsafe fn vertex_array_vertex_attrib_l_format_ext(&self, vaobj: GLuint, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint) {
-        unsafe { need(self.vertex_array_vertex_attrib_l_format_ext, "glVertexArrayVertexAttribLFormatEXT")(vaobj, attribindex, size, type_, relativeoffset) }
+    pub unsafe fn vertex_array_vertex_attrib_l_format_ext(
+        &self,
+        vaobj: GLuint,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        relativeoffset: GLuint,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_vertex_attrib_l_format_ext,
+                "glVertexArrayVertexAttribLFormatEXT",
+            )(vaobj, attribindex, size, type_, relativeoffset)
+        }
     }
 
     /// `glVertexArrayVertexAttribLOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_vertex_attrib_l_offset_ext(&self, vaobj: GLuint, buffer: GLuint, index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_vertex_attrib_l_offset_ext, "glVertexArrayVertexAttribLOffsetEXT")(vaobj, buffer, index, size, type_, stride, offset) }
+    pub unsafe fn vertex_array_vertex_attrib_l_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        index: GLuint,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(
+                self.vertex_array_vertex_attrib_l_offset_ext,
+                "glVertexArrayVertexAttribLOffsetEXT",
+            )(vaobj, buffer, index, size, type_, stride, offset)
+        }
     }
 
     /// `glVertexArrayVertexAttribOffsetEXT`
@@ -12252,31 +16983,80 @@ impl Functions {
         stride: GLsizei,
         offset: GLintptr,
     ) {
-        unsafe { need(self.vertex_array_vertex_attrib_offset_ext, "glVertexArrayVertexAttribOffsetEXT")(vaobj, buffer, index, size, type_, normalized, stride, offset) }
+        unsafe {
+            need(
+                self.vertex_array_vertex_attrib_offset_ext,
+                "glVertexArrayVertexAttribOffsetEXT",
+            )(vaobj, buffer, index, size, type_, normalized, stride, offset)
+        }
     }
 
     /// `glVertexArrayVertexBindingDivisorEXT`
     #[inline]
     pub unsafe fn vertex_array_vertex_binding_divisor_ext(&self, vaobj: GLuint, bindingindex: GLuint, divisor: GLuint) {
-        unsafe { need(self.vertex_array_vertex_binding_divisor_ext, "glVertexArrayVertexBindingDivisorEXT")(vaobj, bindingindex, divisor) }
+        unsafe {
+            need(
+                self.vertex_array_vertex_binding_divisor_ext,
+                "glVertexArrayVertexBindingDivisorEXT",
+            )(vaobj, bindingindex, divisor)
+        }
     }
 
     /// `glVertexArrayVertexBuffer`
     #[inline]
-    pub unsafe fn vertex_array_vertex_buffer(&self, vaobj: GLuint, bindingindex: GLuint, buffer: GLuint, offset: GLintptr, stride: GLsizei) {
-        unsafe { need(self.vertex_array_vertex_buffer, "glVertexArrayVertexBuffer")(vaobj, bindingindex, buffer, offset, stride) }
+    pub unsafe fn vertex_array_vertex_buffer(
+        &self,
+        vaobj: GLuint,
+        bindingindex: GLuint,
+        buffer: GLuint,
+        offset: GLintptr,
+        stride: GLsizei,
+    ) {
+        unsafe {
+            need(self.vertex_array_vertex_buffer, "glVertexArrayVertexBuffer")(
+                vaobj,
+                bindingindex,
+                buffer,
+                offset,
+                stride,
+            )
+        }
     }
 
     /// `glVertexArrayVertexBuffers`
     #[inline]
-    pub unsafe fn vertex_array_vertex_buffers(&self, vaobj: GLuint, first: GLuint, count: GLsizei, buffers: *const GLuint, offsets: *const GLintptr, strides: *const GLsizei) {
-        unsafe { need(self.vertex_array_vertex_buffers, "glVertexArrayVertexBuffers")(vaobj, first, count, buffers, offsets, strides) }
+    pub unsafe fn vertex_array_vertex_buffers(
+        &self,
+        vaobj: GLuint,
+        first: GLuint,
+        count: GLsizei,
+        buffers: *const GLuint,
+        offsets: *const GLintptr,
+        strides: *const GLsizei,
+    ) {
+        unsafe {
+            need(self.vertex_array_vertex_buffers, "glVertexArrayVertexBuffers")(
+                vaobj, first, count, buffers, offsets, strides,
+            )
+        }
     }
 
     /// `glVertexArrayVertexOffsetEXT`
     #[inline]
-    pub unsafe fn vertex_array_vertex_offset_ext(&self, vaobj: GLuint, buffer: GLuint, size: GLint, type_: GLenum, stride: GLsizei, offset: GLintptr) {
-        unsafe { need(self.vertex_array_vertex_offset_ext, "glVertexArrayVertexOffsetEXT")(vaobj, buffer, size, type_, stride, offset) }
+    pub unsafe fn vertex_array_vertex_offset_ext(
+        &self,
+        vaobj: GLuint,
+        buffer: GLuint,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        offset: GLintptr,
+    ) {
+        unsafe {
+            need(self.vertex_array_vertex_offset_ext, "glVertexArrayVertexOffsetEXT")(
+                vaobj, buffer, size, type_, stride, offset,
+            )
+        }
     }
 
     /// `glVertexAttrib1d`
@@ -12509,8 +17289,23 @@ impl Functions {
 
     /// `glVertexAttribFormat`
     #[inline]
-    pub unsafe fn vertex_attrib_format(&self, attribindex: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, relativeoffset: GLuint) {
-        unsafe { need(self.vertex_attrib_format, "glVertexAttribFormat")(attribindex, size, type_, normalized, relativeoffset) }
+    pub unsafe fn vertex_attrib_format(
+        &self,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        normalized: GLboolean,
+        relativeoffset: GLuint,
+    ) {
+        unsafe {
+            need(self.vertex_attrib_format, "glVertexAttribFormat")(
+                attribindex,
+                size,
+                type_,
+                normalized,
+                relativeoffset,
+            )
+        }
     }
 
     /// `glVertexAttribI1i`
@@ -12635,13 +17430,26 @@ impl Functions {
 
     /// `glVertexAttribIFormat`
     #[inline]
-    pub unsafe fn vertex_attrib_i_format(&self, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint) {
+    pub unsafe fn vertex_attrib_i_format(
+        &self,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        relativeoffset: GLuint,
+    ) {
         unsafe { need(self.vertex_attrib_i_format, "glVertexAttribIFormat")(attribindex, size, type_, relativeoffset) }
     }
 
     /// `glVertexAttribIPointer`
     #[inline]
-    pub unsafe fn vertex_attrib_i_pointer(&self, index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void) {
+    pub unsafe fn vertex_attrib_i_pointer(
+        &self,
+        index: GLuint,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        pointer: *const c_void,
+    ) {
         unsafe { need(self.vertex_attrib_i_pointer, "glVertexAttribIPointer")(index, size, type_, stride, pointer) }
     }
 
@@ -12695,13 +17503,26 @@ impl Functions {
 
     /// `glVertexAttribLFormat`
     #[inline]
-    pub unsafe fn vertex_attrib_l_format(&self, attribindex: GLuint, size: GLint, type_: GLenum, relativeoffset: GLuint) {
+    pub unsafe fn vertex_attrib_l_format(
+        &self,
+        attribindex: GLuint,
+        size: GLint,
+        type_: GLenum,
+        relativeoffset: GLuint,
+    ) {
         unsafe { need(self.vertex_attrib_l_format, "glVertexAttribLFormat")(attribindex, size, type_, relativeoffset) }
     }
 
     /// `glVertexAttribLPointer`
     #[inline]
-    pub unsafe fn vertex_attrib_l_pointer(&self, index: GLuint, size: GLint, type_: GLenum, stride: GLsizei, pointer: *const c_void) {
+    pub unsafe fn vertex_attrib_l_pointer(
+        &self,
+        index: GLuint,
+        size: GLint,
+        type_: GLenum,
+        stride: GLsizei,
+        pointer: *const c_void,
+    ) {
         unsafe { need(self.vertex_attrib_l_pointer, "glVertexAttribLPointer")(index, size, type_, stride, pointer) }
     }
 
@@ -12713,7 +17534,13 @@ impl Functions {
 
     /// `glVertexAttribP1uiv`
     #[inline]
-    pub unsafe fn vertex_attrib_p_1uiv(&self, index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint) {
+    pub unsafe fn vertex_attrib_p_1uiv(
+        &self,
+        index: GLuint,
+        type_: GLenum,
+        normalized: GLboolean,
+        value: *const GLuint,
+    ) {
         unsafe { need(self.vertex_attrib_p_1uiv, "glVertexAttribP1uiv")(index, type_, normalized, value) }
     }
 
@@ -12725,7 +17552,13 @@ impl Functions {
 
     /// `glVertexAttribP2uiv`
     #[inline]
-    pub unsafe fn vertex_attrib_p_2uiv(&self, index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint) {
+    pub unsafe fn vertex_attrib_p_2uiv(
+        &self,
+        index: GLuint,
+        type_: GLenum,
+        normalized: GLboolean,
+        value: *const GLuint,
+    ) {
         unsafe { need(self.vertex_attrib_p_2uiv, "glVertexAttribP2uiv")(index, type_, normalized, value) }
     }
 
@@ -12737,7 +17570,13 @@ impl Functions {
 
     /// `glVertexAttribP3uiv`
     #[inline]
-    pub unsafe fn vertex_attrib_p_3uiv(&self, index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint) {
+    pub unsafe fn vertex_attrib_p_3uiv(
+        &self,
+        index: GLuint,
+        type_: GLenum,
+        normalized: GLboolean,
+        value: *const GLuint,
+    ) {
         unsafe { need(self.vertex_attrib_p_3uiv, "glVertexAttribP3uiv")(index, type_, normalized, value) }
     }
 
@@ -12749,14 +17588,30 @@ impl Functions {
 
     /// `glVertexAttribP4uiv`
     #[inline]
-    pub unsafe fn vertex_attrib_p_4uiv(&self, index: GLuint, type_: GLenum, normalized: GLboolean, value: *const GLuint) {
+    pub unsafe fn vertex_attrib_p_4uiv(
+        &self,
+        index: GLuint,
+        type_: GLenum,
+        normalized: GLboolean,
+        value: *const GLuint,
+    ) {
         unsafe { need(self.vertex_attrib_p_4uiv, "glVertexAttribP4uiv")(index, type_, normalized, value) }
     }
 
     /// `glVertexAttribPointer`
     #[inline]
-    pub unsafe fn vertex_attrib_pointer(&self, index: GLuint, size: GLint, type_: GLenum, normalized: GLboolean, stride: GLsizei, pointer: *const c_void) {
-        unsafe { need(self.vertex_attrib_pointer, "glVertexAttribPointer")(index, size, type_, normalized, stride, pointer) }
+    pub unsafe fn vertex_attrib_pointer(
+        &self,
+        index: GLuint,
+        size: GLint,
+        type_: GLenum,
+        normalized: GLboolean,
+        stride: GLsizei,
+        pointer: *const c_void,
+    ) {
+        unsafe {
+            need(self.vertex_attrib_pointer, "glVertexAttribPointer")(index, size, type_, normalized, stride, pointer)
+        }
     }
 
     /// `glVertexBindingDivisor`

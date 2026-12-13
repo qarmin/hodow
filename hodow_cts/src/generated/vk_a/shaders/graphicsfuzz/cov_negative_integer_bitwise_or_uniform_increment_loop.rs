@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_negative_integer_bitwise_or_uniform_increment_loop.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_negative_integer_bitwise_or_uniform_increment_loop.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_negative_integer_bitwise_or_uniform_increment_loop.glsl")
 } else {

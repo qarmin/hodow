@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::stencil_no_att_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_stencil_no_att.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_stencil_no_att.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_stencil_no_att.glsl")
+} else {
+    ""
+};
 
 static SPV_NO_STENCIL_ATT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 325);
 static SPV_NO_STENCIL_ATT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 325, 88);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::point_clamp_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_point_clamp.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_point_clamp.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_point_clamp.glsl")
+} else {
+    ""
+};
 
 static SPV_POINT_SIZE_CLAMP_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 239);
 static SPV_POINT_SIZE_CLAMP_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 239, 98);

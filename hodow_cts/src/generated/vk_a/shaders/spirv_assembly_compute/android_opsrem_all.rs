@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("android_opsrem_all.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("android_opsrem_all.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("android_opsrem_all.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_ANDROID_OPSREM_ALL_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 197);
 static PROGRAMS_SPVASM_ANDROID_OPSREM_ALL: [ProgramBinary; 1] = [ProgramBinary {

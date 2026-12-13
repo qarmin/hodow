@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opphi_vartype.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opphi_vartype.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opphi_vartype.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPPHI_VARTYPE_INT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 218);
 static PROGRAMS_SPVASM_OPPHI_VARTYPE_INT: [ProgramBinary; 1] = [ProgramBinary {

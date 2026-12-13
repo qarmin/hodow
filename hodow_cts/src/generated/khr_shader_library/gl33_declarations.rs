@@ -8,8 +8,8 @@
 
 #![allow(unused_imports)]
 
-use crate::glu::shader_util::DataType;
 use crate::glu::GlslVersion;
+use crate::glu::shader_util::DataType;
 use crate::khr_gl::shader_library::{Case, CaseSpec, Element, ExpectResult, Group, Node, Storage, Value, ValueBlock};
 
 const S0: &[u8] = b"#version 330\n${DECLARATIONS}\nvoid main()\n{\n    int;\n    ${OUTPUT}\n}\n";
@@ -18,17 +18,111 @@ const S2: &[u8] = b"#version 330\n${DECLARATIONS}\nvoid main()\n{\n    int a,;\n
 const S3: &[u8] = b"#version 330\n${DECLARATIONS}\nvoid main()\n{\n    struct Data { int; };\n    ${OUTPUT}\n}\n";
 const S4: &[u8] = b"#version 330\n${DECLARATIONS}\nvoid main()\n{\n    struct Data { int ,a; };\n    ${OUTPUT}\n}\n";
 
-pub static ROOT: Group = Group { name: "", children: &[
-        Node::Group(&Group { name: r#"declarations"#, children: &[
-            Node::Case(&Case { name: r#"missing_variable_name_vertex"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: Some(S0), fragment_source: None } }),
-            Node::Case(&Case { name: r#"missing_variable_name_fragment"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: None, fragment_source: Some(S0) } }),
-            Node::Case(&Case { name: r#"comma_preceding_variable_vertex"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: Some(S1), fragment_source: None } }),
-            Node::Case(&Case { name: r#"comma_preceding_variable_fragment"#, spec: CaseSpec { expect_result: ExpectResult::Pass, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: None, fragment_source: Some(S1) } }),
-            Node::Case(&Case { name: r#"comma_following_variable_vertex"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: Some(S2), fragment_source: None } }),
-            Node::Case(&Case { name: r#"comma_following_variable_fragment"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: None, fragment_source: Some(S2) } }),
-            Node::Case(&Case { name: r#"struct_missing_attribute_name_vertex"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: Some(S3), fragment_source: None } }),
-            Node::Case(&Case { name: r#"struct_missing_attribute_name_fragment"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: None, fragment_source: Some(S3) } }),
-            Node::Case(&Case { name: r#"struct_comma_preceding_attribute_vertex"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: Some(S4), fragment_source: None } }),
-            Node::Case(&Case { name: r#"struct_comma_preceding_attribute_fragment"#, spec: CaseSpec { expect_result: ExpectResult::CompileFail, target_version: GlslVersion::Glsl330, value_blocks: &[], vertex_source: None, fragment_source: Some(S4) } }),
-        ] }),
-] };
+pub static ROOT: Group = Group {
+    name: "",
+    children: &[Node::Group(&Group {
+        name: r#"declarations"#,
+        children: &[
+            Node::Case(&Case {
+                name: r#"missing_variable_name_vertex"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::Pass,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: Some(S0),
+                    fragment_source: None,
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"missing_variable_name_fragment"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::Pass,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: None,
+                    fragment_source: Some(S0),
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"comma_preceding_variable_vertex"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::Pass,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: Some(S1),
+                    fragment_source: None,
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"comma_preceding_variable_fragment"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::Pass,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: None,
+                    fragment_source: Some(S1),
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"comma_following_variable_vertex"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: Some(S2),
+                    fragment_source: None,
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"comma_following_variable_fragment"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: None,
+                    fragment_source: Some(S2),
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"struct_missing_attribute_name_vertex"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: Some(S3),
+                    fragment_source: None,
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"struct_missing_attribute_name_fragment"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: None,
+                    fragment_source: Some(S3),
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"struct_comma_preceding_attribute_vertex"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: Some(S4),
+                    fragment_source: None,
+                },
+            }),
+            Node::Case(&Case {
+                name: r#"struct_comma_preceding_attribute_fragment"#,
+                spec: CaseSpec {
+                    expect_result: ExpectResult::CompileFail,
+                    target_version: GlslVersion::Glsl330,
+                    value_blocks: &[],
+                    vertex_source: None,
+                    fragment_source: Some(S4),
+                },
+            }),
+        ],
+    })],
+};

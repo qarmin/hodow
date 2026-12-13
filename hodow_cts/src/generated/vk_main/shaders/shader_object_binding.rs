@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::shader_object::binding_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_object_binding.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_object_binding.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_object_binding.glsl")
+} else {
+    ""
+};
 
 static SPV_BINDING_DRAW_NONE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 275);
 static SPV_BINDING_DRAW_NONE_TESC: &[u32] = spirv_words(SPIRV_BLOB, 275, 443);

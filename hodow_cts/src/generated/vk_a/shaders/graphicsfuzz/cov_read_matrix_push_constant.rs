@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_read_matrix_push_constant.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_read_matrix_push_constant.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_read_matrix_push_constant.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_READ_MATRIX_PUSH_CONSTANT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_READ_MATRIX_PUSH_CONSTANT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 408);

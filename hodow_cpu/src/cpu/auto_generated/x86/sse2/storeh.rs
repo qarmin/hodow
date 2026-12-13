@@ -4,11 +4,11 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sse2")]
 fn test_x86_sse2_mm_storeh_pd_impl() -> Result<Verdict, String> {
@@ -18,7 +18,8 @@ fn test_x86_sse2_mm_storeh_pd_impl() -> Result<Verdict, String> {
         _mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[3.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
+        check_float_array_equality(&result, &[3.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -35,7 +36,8 @@ fn test_x86_sse2_mm_storeh_pd_normal2_impl() -> Result<Verdict, String> {
         _mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[-1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
+        check_float_array_equality(&result, &[-1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -52,7 +54,8 @@ fn test_x86_sse2_mm_storeh_pd_normal3_impl() -> Result<Verdict, String> {
         _mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[200.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
+        check_float_array_equality(&result, &[200.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -69,7 +72,8 @@ fn test_x86_sse2_mm_storeh_pd_boundary_min_impl() -> Result<Verdict, String> {
         _mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[-1.7976931348623157e308, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
+        check_float_array_equality(&result, &[-1.7976931348623157e308, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -86,7 +90,8 @@ fn test_x86_sse2_mm_storeh_pd_boundary_max_impl() -> Result<Verdict, String> {
         _mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[1.7976931348623157e308, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
+        check_float_array_equality(&result, &[1.7976931348623157e308, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -103,7 +108,8 @@ fn test_x86_sse2_mm_storeh_pd_boundary_zero_impl() -> Result<Verdict, String> {
         _mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
+        check_float_array_equality(&result, &[0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -120,7 +126,8 @@ fn test_x86_sse2_mm_storeh_pd_boundary_allones_impl() -> Result<Verdict, String>
         _mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[f64::NAN, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
+        check_float_array_equality(&result, &[f64::NAN, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -137,7 +144,8 @@ fn test_x86_sse2_mm_storeh_pd_boundary_mixed_impl() -> Result<Verdict, String> {
         _mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a);
         let _ = core::hint::black_box(&mut ptr_mem_addr);
         let result = core::ptr::read(ptr_mem_addr.0.as_ptr().cast::<[f64; 8]>());
-        check_float_array_equality(&result, &[-f64::INFINITY, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]).map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
+        check_float_array_equality(&result, &[-f64::INFINITY, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+            .map_err(|e| crate::cpu::with_call(e, "_mm_storeh_pd(ptr_mem_addr.0.as_mut_ptr(), a)"))?;
         Ok(Verdict::Checked)
     }
 }

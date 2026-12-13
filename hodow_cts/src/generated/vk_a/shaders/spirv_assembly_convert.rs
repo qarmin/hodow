@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_convert.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_convert.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_convert.glsl")
+} else {
+    ""
+};
 
 static SPV_CONVERT_SCONVERT_INT8_TO_INT16_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 206);
 static PROGRAMS_CONVERT_SCONVERT_INT8_TO_INT16: [ProgramBinary; 1] = [ProgramBinary {

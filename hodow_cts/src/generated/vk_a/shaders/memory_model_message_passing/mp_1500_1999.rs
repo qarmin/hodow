@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::memory_model::message_passing_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mp_1500_1999.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mp_1500_1999.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mp_1500_1999.glsl")
+} else {
+    ""
+};
 
 static SPV_MP_1500_TEST: &[u32] = spirv_words(SPIRV_BLOB, 0, 1105);
 static PROGRAMS_MP_1500: [ProgramBinary; 1] = [ProgramBinary {

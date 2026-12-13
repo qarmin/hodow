@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_clustered_graphics_subgroupclusteredmin_int.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_clustered_graphics_subgroupclusteredmin_int.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_clustered_graphics_subgroupclusteredmin_int.glsl")
 } else {
@@ -17,11 +19,14 @@ static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_VERT: &[u32] = spirv_w
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_TESC: &[u32] = spirv_words(SPIRV_BLOB, 3523, 3618);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_TESE: &[u32] = spirv_words(SPIRV_BLOB, 7141, 3647);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_GEOMETRY_LINES: &[u32] = spirv_words(SPIRV_BLOB, 10788, 3529);
-static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 14317, 3529);
+static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_GEOMETRY_POINTS: &[u32] =
+    spirv_words(SPIRV_BLOB, 14317, 3529);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 17846, 3651);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 21497, 3671);
-static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 25168, 3557);
-static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 28725, 3557);
+static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 25168, 3557);
+static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 28725, 3557);
 static SPV_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 32282, 3269);
 static PROGRAMS_SG_CLUSTERED_GRAPHICS_SUBGROUPCLUSTEREDMIN_INT: [ProgramBinary; 10] = [
     ProgramBinary {

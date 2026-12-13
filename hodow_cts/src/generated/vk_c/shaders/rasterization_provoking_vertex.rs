@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::rasterization::provoking_vertex_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("rasterization_provoking_vertex.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("rasterization_provoking_vertex.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("rasterization_provoking_vertex.glsl")
+} else {
+    ""
+};
 
 static SPV_PROVOKING_VERTEX_DRAW_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 215);
 static SPV_PROVOKING_VERTEX_DRAW_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 215, 98);

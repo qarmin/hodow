@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::synchronization::operation::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("synchronization_buffer.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("synchronization_buffer.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("synchronization_buffer.glsl")
+} else {
+    ""
+};
 
 static SPV_WRITE_SSBO_BUFFER_16384_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 298);
 static PROGRAMS_WRITE_SSBO_BUFFER_16384: [ProgramBinary; 1] = [ProgramBinary {
@@ -2164,7 +2168,8 @@ pub static ALL_IMAGE_GRAPHICS_SHADER: [&ImageGraphicsShader; 35] = [
 
 pub static ALL_DRAW_SHADER: [&DrawShader; 2] = [&DRAW_FLOAT, &DRAW_INTEGER];
 
-pub static ALL_VERTEX_INPUT_SHADER: [&VertexInputShader; 3] = [&VERTEX_INPUT_16384, &VERTEX_INPUT_262144, &INDEX_INPUT_20];
+pub static ALL_VERTEX_INPUT_SHADER: [&VertexInputShader; 3] =
+    [&VERTEX_INPUT_16384, &VERTEX_INPUT_262144, &INDEX_INPUT_20];
 
 pub static ALL_INDIRECT_BUFFER_SHADER: [&IndirectBufferShader; 1] = [&READ_INDIRECT_BUFFER];
 

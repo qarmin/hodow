@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::geometry::layered_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("geometry_layered.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("geometry_layered.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("geometry_layered.glsl")
+} else {
+    ""
+};
 
 static SPV_LAYERED_DEFAULT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 42);
 static SPV_LAYERED_DEFAULT_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 42, 241);

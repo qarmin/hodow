@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::multiview::render_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("multiview_render.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("multiview_render.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("multiview_render.glsl")
+} else {
+    ""
+};
 
 static SPV_MV_MASKS_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 218);
 static SPV_MV_MASKS_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 218, 101);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::transform_feedback::simple_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("transform_feedback_simple.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("transform_feedback_simple.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("transform_feedback_simple.glsl")
+} else {
+    ""
+};
 
 static SPV_SIMPLE_BASIC_PROGRAMS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 287);
 static PROGRAMS_SIMPLE_BASIC_PROGRAMS: [ProgramBinary; 1] = [ProgramBinary {

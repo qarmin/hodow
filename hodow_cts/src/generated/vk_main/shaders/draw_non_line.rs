@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::non_line_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_non_line.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_non_line.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_non_line.glsl")
+} else {
+    ""
+};
 
 static SPV_NON_LINE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 192);
 static SPV_NON_LINE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 192, 94);

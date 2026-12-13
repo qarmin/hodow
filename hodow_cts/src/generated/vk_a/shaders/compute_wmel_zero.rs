@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::workgroup_memory_explicit_layout_zero_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_wmel_zero.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_wmel_zero.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_wmel_zero.glsl")
+} else {
+    ""
+};
 
 static SPV_UINT_TO_FLOAT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 588);
 static PROGRAMS_UINT_TO_FLOAT: [ProgramBinary; 1] = [ProgramBinary {

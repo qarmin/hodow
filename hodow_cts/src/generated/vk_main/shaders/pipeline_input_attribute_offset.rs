@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::input_attribute_offset_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_input_attribute_offset.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_input_attribute_offset.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_input_attribute_offset.glsl")
+} else {
+    ""
+};
 
 static SPV_INPUT_ATTRIBUTE_OFFSET_VEC4_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 176);
 static SPV_INPUT_ATTRIBUTE_OFFSET_VEC4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 176, 88);

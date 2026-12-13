@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::device_scope_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_device_scope.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_device_scope.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_device_scope.glsl")
+} else {
+    ""
+};
 
 static SPV_DS_1D_R32G32B32A32_SFLOAT_COMP_STORE: &[u32] = spirv_words(SPIRV_BLOB, 0, 266);
 static SPV_DS_1D_R32G32B32A32_SFLOAT_COMP_LOAD: &[u32] = spirv_words(SPIRV_BLOB, 266, 257);

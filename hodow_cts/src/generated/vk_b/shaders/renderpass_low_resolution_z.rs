@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::low_resolution_z_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_low_resolution_z.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_low_resolution_z.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_low_resolution_z.glsl")
+} else {
+    ""
+};
 
 static SPV_LOW_RESOLUTION_Z_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 575);
 static SPV_LOW_RESOLUTION_Z_BASIC_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 575, 160);

@@ -9,14 +9,20 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::storage8_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_8bit_storage.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_8bit_storage.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_8bit_storage.glsl")
+} else {
+    ""
+};
 
-static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 267);
-static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 0, 2348),
-}];
+static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 267);
+static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 0, 2348),
+    }];
 
 pub static S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT: Storage8Case = Storage8Case {
     name: "8bit_storage/storagebuffer_32_to_8/storage_buffer_scalar_sint",
@@ -24,12 +30,14 @@ pub static S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_SINT),
 };
 
-static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 267, 271);
-static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 2348, 2402),
-}];
+static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 267, 271);
+static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 2348, 2402),
+    }];
 
 pub static S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT: Storage8Case = Storage8Case {
     name: "8bit_storage/storagebuffer_32_to_8/storage_buffer_scalar_uint",
@@ -37,12 +45,14 @@ pub static S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_SCALAR_UINT),
 };
 
-static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 538, 267);
-static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 4750, 2364),
-}];
+static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 538, 267);
+static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 4750, 2364),
+    }];
 
 pub static S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT: Storage8Case = Storage8Case {
     name: "8bit_storage/storagebuffer_32_to_8/storage_buffer_vector_sint",
@@ -50,12 +60,14 @@ pub static S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_SINT),
 };
 
-static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 805, 271);
-static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 7114, 2418),
-}];
+static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 805, 271);
+static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 7114, 2418),
+    }];
 
 pub static S8_8BIT_STORAGE_STORAGEBUFFER_32_TO_8_STORAGE_BUFFER_VECTOR_UINT: Storage8Case = Storage8Case {
     name: "8bit_storage/storagebuffer_32_to_8/storage_buffer_vector_uint",
@@ -167,12 +179,14 @@ pub static S8_8BIT_STORAGE_PUSH_CONSTANT_8_TO_32_VECTOR_UINT: Storage8Case = Sto
     programs: BinaryCollection::new(&PROGRAMS_S8_8BIT_STORAGE_PUSH_CONSTANT_8_TO_32_VECTOR_UINT),
 };
 
-static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3060, 257);
-static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 26884, 2232),
-}];
+static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3060, 257);
+static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 26884, 2232),
+    }];
 
 pub static S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT: Storage8Case = Storage8Case {
     name: "8bit_storage/storagebuffer_16_to_8/storage_buffer_scalar_sint",
@@ -180,12 +194,14 @@ pub static S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_SINT),
 };
 
-static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3317, 257);
-static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 29116, 2232),
-}];
+static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3317, 257);
+static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 29116, 2232),
+    }];
 
 pub static S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT: Storage8Case = Storage8Case {
     name: "8bit_storage/storagebuffer_16_to_8/storage_buffer_scalar_uint",
@@ -193,12 +209,14 @@ pub static S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_SCALAR_UINT),
 };
 
-static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3574, 257);
-static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 31348, 2248),
-}];
+static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3574, 257);
+static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 31348, 2248),
+    }];
 
 pub static S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT: Storage8Case = Storage8Case {
     name: "8bit_storage/storagebuffer_16_to_8/storage_buffer_vector_sint",
@@ -206,12 +224,14 @@ pub static S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT: Sto
     programs: BinaryCollection::new(&PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_SINT),
 };
 
-static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_UINT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 3831, 257);
-static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_UINT: [ProgramBinary; 1] = [ProgramBinary {
-    name: "compute",
-    spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_UINT_COMPUTE,
-    glsl: glsl_text(GLSL_BLOB, 33596, 2248),
-}];
+static SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_UINT_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 3831, 257);
+static PROGRAMS_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_UINT: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "compute",
+        spirv: SPV_S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_UINT_COMPUTE,
+        glsl: glsl_text(GLSL_BLOB, 33596, 2248),
+    }];
 
 pub static S8_8BIT_STORAGE_STORAGEBUFFER_16_TO_8_STORAGE_BUFFER_VECTOR_UINT: Storage8Case = Storage8Case {
     name: "8bit_storage/storagebuffer_16_to_8/storage_buffer_vector_uint",

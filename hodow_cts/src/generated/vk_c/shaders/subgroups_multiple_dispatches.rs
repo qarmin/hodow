@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::subgroups::multiple_dispatches_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_multiple_dispatches.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_multiple_dispatches.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_multiple_dispatches.glsl")
+} else {
+    ""
+};
 
 static SPV_MULTIPLE_DISPATCHES_UNIFORM_SUBGROUP_SIZE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 305);
 static PROGRAMS_MULTIPLE_DISPATCHES_UNIFORM_SUBGROUP_SIZE: [ProgramBinary; 1] = [ProgramBinary {

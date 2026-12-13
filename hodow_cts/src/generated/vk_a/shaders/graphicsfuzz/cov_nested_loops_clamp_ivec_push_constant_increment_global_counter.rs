@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_nested_loops_clamp_ivec_push_constant_increment_global_counter.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_nested_loops_clamp_ivec_push_constant_increment_global_counter.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_nested_loops_clamp_ivec_push_constant_increment_global_counter.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 391);
+static SPV_GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 391);
 static PROGRAMS_GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_C
     },
 ];
 
-pub static GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-nested-loops-clamp-ivec-push-constant-increment-global-counter",
-    passes: "256,256,0,0,0,255/0:u:01000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000003000000000000000000000000000000;1:u:000000000000803f/",
-    expects: "0,0,0,256,256,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER),
-};
+pub static GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-nested-loops-clamp-ivec-push-constant-increment-global-counter",
+        passes: "256,256,0,0,0,255/0:u:01000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000003000000000000000000000000000000;1:u:000000000000803f/",
+        expects: "0,0,0,256,256,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_NESTED_LOOPS_CLAMP_IVEC_PUSH_CONSTANT_INCREMENT_GLOBAL_COUNTER,
+        ),
+    };

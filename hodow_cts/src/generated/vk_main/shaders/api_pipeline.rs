@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::pipeline_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_pipeline.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_pipeline.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_pipeline.glsl")
+} else {
+    ""
+};
 
 static SPV_DRAW_TRIANGLE_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 219);
 static SPV_DRAW_TRIANGLE_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 219, 87);
@@ -94,4 +98,5 @@ pub static INVALID_POINTERS: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_INVALID_POINTERS),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&DRAW_TRIANGLE, &LAYOUT_LIFETIME, &DESTROY_EARLY, &INVALID_POINTERS];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] =
+    [&DRAW_TRIANGLE, &LAYOUT_LIFETIME, &DESTROY_EARLY, &INVALID_POINTERS];

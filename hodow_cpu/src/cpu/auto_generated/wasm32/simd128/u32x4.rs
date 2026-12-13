@@ -1,16 +1,21 @@
 use std::arch::wasm32::*;
 
 #[allow(unused_imports)]
-use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
 use crate::cpu::Verdict;
+#[allow(unused_imports)]
+use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
 
 pub(super) fn test_wasm32_simd128_u32x4() -> Result<Verdict, String> {
     unsafe {
         let _result = core::hint::black_box(u32x4(1u32, 2u32, 3u32, 4u32));
 
         crate::cpu::fuzz(&mut || {
-            let _ = u32x4(rand::random::<u32>(), rand::random::<u32>(), rand::random::<u32>(), rand::random::<u32>());
+            let _ = u32x4(
+                rand::random::<u32>(),
+                rand::random::<u32>(),
+                rand::random::<u32>(),
+                rand::random::<u32>(),
+            );
         });
         Ok(Verdict::Unverified(None))
     }

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::binding_model::descriptor_copy_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("binding_descriptor_copy.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("binding_descriptor_copy.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("binding_descriptor_copy.glsl")
+} else {
+    ""
+};
 
 static SPV_DC_46B7E62C8EDC_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 299);
 static PROGRAMS_DC_46B7E62C8EDC: [ProgramBinary; 1] = [ProgramBinary {

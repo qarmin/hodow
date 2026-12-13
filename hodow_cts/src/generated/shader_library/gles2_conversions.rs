@@ -8,7 +8,10 @@
 
 #![allow(unused_imports)]
 
-use crate::gls::shader_library::{Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension, Value, ValueBlock};
+use crate::gls::shader_library::{
+    Case, CaseSpec, CaseType, Elements, ExpectResult, Group, Node, ProgramSpec, RequiredCapability, RequiredExtension,
+    Value, ValueBlock,
+};
 use crate::glu::shader_util::DataType;
 use crate::glu::{GlslVersion, ShaderType};
 use crate::glw;
@@ -865,11 +868,24 @@ static C1: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -881,11 +897,24 @@ static C2: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -897,11 +926,24 @@ static C3: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 2, 3, 0, -8, -20, 36]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 2, 3, 0, -8, -20, 36]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -913,11 +955,24 @@ static C4: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 2, 3, 0, -8, -20, 36]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 2, 3, 0, -8, -20, 36]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -929,11 +984,24 @@ static C5: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -945,11 +1013,24 @@ static C6: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -961,11 +1042,24 @@ static C7: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 5.0, 8.0, 11.0, -12.0, -66.0, -192.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 5.0, 8.0, 11.0, -12.0, -66.0, -192.0, 255.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -977,11 +1071,24 @@ static C8: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 5.0, 8.0, 11.0, -12.0, -66.0, -192.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 5.0, 8.0, 11.0, -12.0, -66.0, -192.0, 255.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -993,11 +1100,24 @@ static C9: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1009,11 +1129,24 @@ static C10: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1025,11 +1158,24 @@ static C11: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1041,11 +1187,24 @@ static C12: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1057,11 +1216,24 @@ static C13: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1073,11 +1245,24 @@ static C14: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1089,11 +1274,24 @@ static C15: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1105,11 +1303,24 @@ static C16: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1121,11 +1332,24 @@ static C17: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1137,11 +1361,24 @@ static C18: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1166,7 +1403,10 @@ static G19_CHILDREN: [Node; 18] = [
     Node::Case(&C18),
 ];
 
-static G19: Group = Group { name: r#"scalar_to_scalar"#, children: &G19_CHILDREN };
+static G19: Group = Group {
+    name: r#"scalar_to_scalar"#,
+    children: &G19_CHILDREN,
+};
 
 static C20: Case = Case {
     name: r#"float_to_vec2_vertex"#,
@@ -1176,11 +1416,27 @@ static C20: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 3.5, 3.5, -0.5, -0.5, -8.25, -8.25, -20.125, -20.125, 36.8125, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 3.5, 3.5, -0.5, -0.5, -8.25, -8.25, -20.125, -20.125, 36.8125,
+                    36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1192,11 +1448,27 @@ static C21: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 3.5, 3.5, -0.5, -0.5, -8.25, -8.25, -20.125, -20.125, 36.8125, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 3.5, 3.5, -0.5, -0.5, -8.25, -8.25, -20.125, -20.125, 36.8125,
+                    36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1208,11 +1480,27 @@ static C22: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 3.5, 3.5, 3.5, -0.5, -0.5, -0.5, -8.25, -8.25, -8.25, -20.125, -20.125, -20.125, 36.8125, 36.8125, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 3.5, 3.5, 3.5, -0.5, -0.5, -0.5, -8.25, -8.25, -8.25,
+                    -20.125, -20.125, -20.125, 36.8125, 36.8125, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1224,11 +1512,27 @@ static C23: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 3.5, 3.5, 3.5, -0.5, -0.5, -0.5, -8.25, -8.25, -8.25, -20.125, -20.125, -20.125, 36.8125, 36.8125, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 3.5, 3.5, 3.5, -0.5, -0.5, -0.5, -8.25, -8.25, -8.25,
+                    -20.125, -20.125, -20.125, 36.8125, 36.8125, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1240,11 +1544,28 @@ static C24: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.5, 3.5, 3.5, 3.5, -0.5, -0.5, -0.5, -0.5, -8.25, -8.25, -8.25, -8.25, -20.125, -20.125, -20.125, -20.125, 36.8125, 36.8125, 36.8125, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.5, 3.5, 3.5, 3.5, -0.5, -0.5, -0.5,
+                    -0.5, -8.25, -8.25, -8.25, -8.25, -20.125, -20.125, -20.125, -20.125, 36.8125, 36.8125, 36.8125,
+                    36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1256,11 +1577,28 @@ static C25: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.5, 3.5, 3.5, 3.5, -0.5, -0.5, -0.5, -0.5, -8.25, -8.25, -8.25, -8.25, -20.125, -20.125, -20.125, -20.125, 36.8125, 36.8125, 36.8125, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.5, 3.5, 3.5, 3.5, -0.5, -0.5, -0.5,
+                    -0.5, -8.25, -8.25, -8.25, -8.25, -20.125, -20.125, -20.125, -20.125, 36.8125, 36.8125, 36.8125,
+                    36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1272,11 +1610,24 @@ static C26: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 2, 2, 3, 3, 0, 0, -8, -8, -20, -20, 36, 36]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 2, 2, 3, 3, 0, 0, -8, -8, -20, -20, 36, 36]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1288,11 +1639,24 @@ static C27: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 2, 2, 3, 3, 0, 0, -8, -8, -20, -20, 36, 36]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 2, 2, 3, 3, 0, 0, -8, -8, -20, -20, 36, 36]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1304,11 +1668,26 @@ static C28: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0, 0, 0, -8, -8, -8, -20, -20, -20, 36, 36, 36]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0, 0, 0, -8, -8, -8, -20, -20, -20, 36, 36, 36,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1320,11 +1699,26 @@ static C29: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0, 0, 0, -8, -8, -8, -20, -20, -20, 36, 36, 36]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0, 0, 0, -8, -8, -8, -20, -20, -20, 36, 36, 36,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1336,11 +1730,27 @@ static C30: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0, 0, 0, 0, -8, -8, -8, -8, -20, -20, -20, -20, 36, 36, 36, 36]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0, 0, 0, 0, -8, -8, -8, -8, -20, -20, -20, -20, 36,
+                    36, 36, 36,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1352,11 +1762,27 @@ static C31: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0, 0, 0, 0, -8, -8, -8, -8, -20, -20, -20, -20, 36, 36, 36, 36]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 0, 0, 0, 0, -8, -8, -8, -8, -20, -20, -20, -20, 36,
+                    36, 36, 36,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1368,11 +1794,24 @@ static C32: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1384,11 +1823,24 @@ static C33: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1400,11 +1852,24 @@ static C34: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1416,11 +1881,24 @@ static C35: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1432,11 +1910,26 @@ static C36: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1448,11 +1941,26 @@ static C37: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1464,11 +1972,27 @@ static C38: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 8.0, 8.0, 11.0, 11.0, -12.0, -12.0, -66.0, -66.0, -192.0, -192.0, 255.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 8.0, 8.0, 11.0, 11.0, -12.0, -12.0, -66.0, -66.0, -192.0,
+                    -192.0, 255.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1480,11 +2004,27 @@ static C39: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 8.0, 8.0, 11.0, 11.0, -12.0, -12.0, -66.0, -66.0, -192.0, -192.0, 255.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 8.0, 8.0, 11.0, 11.0, -12.0, -12.0, -66.0, -66.0, -192.0,
+                    -192.0, 255.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1496,11 +2036,27 @@ static C40: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 5.0, 5.0, 5.0, 8.0, 8.0, 8.0, 11.0, 11.0, 11.0, -12.0, -12.0, -12.0, -66.0, -66.0, -66.0, -192.0, -192.0, -192.0, 255.0, 255.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 5.0, 5.0, 5.0, 8.0, 8.0, 8.0, 11.0, 11.0, 11.0, -12.0,
+                    -12.0, -12.0, -66.0, -66.0, -66.0, -192.0, -192.0, -192.0, 255.0, 255.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1512,11 +2068,27 @@ static C41: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 5.0, 5.0, 5.0, 8.0, 8.0, 8.0, 11.0, 11.0, 11.0, -12.0, -12.0, -12.0, -66.0, -66.0, -66.0, -192.0, -192.0, -192.0, 255.0, 255.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 5.0, 5.0, 5.0, 8.0, 8.0, 8.0, 11.0, 11.0, 11.0, -12.0,
+                    -12.0, -12.0, -66.0, -66.0, -66.0, -192.0, -192.0, -192.0, 255.0, 255.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1528,11 +2100,28 @@ static C42: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 5.0, 5.0, 5.0, 5.0, 8.0, 8.0, 8.0, 8.0, 11.0, 11.0, 11.0, 11.0, -12.0, -12.0, -12.0, -12.0, -66.0, -66.0, -66.0, -66.0, -192.0, -192.0, -192.0, -192.0, 255.0, 255.0, 255.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 5.0, 5.0, 5.0, 5.0, 8.0, 8.0, 8.0, 8.0,
+                    11.0, 11.0, 11.0, 11.0, -12.0, -12.0, -12.0, -12.0, -66.0, -66.0, -66.0, -66.0, -192.0, -192.0,
+                    -192.0, -192.0, 255.0, 255.0, 255.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1544,11 +2133,28 @@ static C43: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 5.0, 5.0, 5.0, 5.0, 8.0, 8.0, 8.0, 8.0, 11.0, 11.0, 11.0, 11.0, -12.0, -12.0, -12.0, -12.0, -66.0, -66.0, -66.0, -66.0, -192.0, -192.0, -192.0, -192.0, 255.0, 255.0, 255.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 5.0, 5.0, 5.0, 5.0, 8.0, 8.0, 8.0, 8.0,
+                    11.0, 11.0, 11.0, 11.0, -12.0, -12.0, -12.0, -12.0, -66.0, -66.0, -66.0, -66.0, -192.0, -192.0,
+                    -192.0, -192.0, 255.0, 255.0, 255.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1560,11 +2166,26 @@ static C44: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 2, 2, 5, 5, 8, 8, 11, 11, -12, -12, -66, -66, -192, -192, 255, 255]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 1, 1, 2, 2, 5, 5, 8, 8, 11, 11, -12, -12, -66, -66, -192, -192, 255, 255,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1576,11 +2197,26 @@ static C45: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 2, 2, 5, 5, 8, 8, 11, 11, -12, -12, -66, -66, -192, -192, 255, 255]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 1, 1, 2, 2, 5, 5, 8, 8, 11, 11, -12, -12, -66, -66, -192, -192, 255, 255,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1592,11 +2228,27 @@ static C46: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 2, 2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, -12, -12, -12, -66, -66, -66, -192, -192, -192, 255, 255, 255]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 1, 1, 1, 2, 2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, -12, -12, -12, -66, -66, -66, -192, -192,
+                    -192, 255, 255, 255,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1608,11 +2260,27 @@ static C47: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 2, 2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, -12, -12, -12, -66, -66, -66, -192, -192, -192, 255, 255, 255]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 1, 1, 1, 2, 2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, -12, -12, -12, -66, -66, -66, -192, -192,
+                    -192, 255, 255, 255,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1624,11 +2292,27 @@ static C48: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 5, 5, 5, 5, 8, 8, 8, 8, 11, 11, 11, 11, -12, -12, -12, -12, -66, -66, -66, -66, -192, -192, -192, -192, 255, 255, 255, 255]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 5, 5, 5, 5, 8, 8, 8, 8, 11, 11, 11, 11, -12, -12, -12, -12,
+                    -66, -66, -66, -66, -192, -192, -192, -192, 255, 255, 255, 255,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1640,11 +2324,27 @@ static C49: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 5, 5, 5, 5, 8, 8, 8, 8, 11, 11, 11, 11, -12, -12, -12, -12, -66, -66, -66, -66, -192, -192, -192, -192, 255, 255, 255, 255]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 5, 5, 5, 5, 8, 8, 8, 8, 11, 11, 11, 11, -12, -12, -12, -12,
+                    -66, -66, -66, -66, -192, -192, -192, -192, 255, 255, 255, 255,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1656,11 +2356,24 @@ static C50: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1672,11 +2385,24 @@ static C51: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1688,11 +2414,26 @@ static C52: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1704,11 +2445,26 @@ static C53: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1720,11 +2476,27 @@ static C54: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                    1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1736,11 +2508,27 @@ static C55: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                    1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1752,11 +2540,24 @@ static C56: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1768,11 +2569,24 @@ static C57: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1784,11 +2598,24 @@ static C58: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 1.0, 1.0, 0.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1800,11 +2627,24 @@ static C59: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 1.0, 1.0, 0.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1816,11 +2656,24 @@ static C60: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1832,11 +2685,24 @@ static C61: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1848,11 +2714,24 @@ static C62: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1864,11 +2743,24 @@ static C63: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1880,11 +2772,24 @@ static C64: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1896,11 +2801,24 @@ static C65: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1912,11 +2830,24 @@ static C66: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1928,11 +2859,24 @@ static C67: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1944,11 +2888,24 @@ static C68: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1960,11 +2917,24 @@ static C69: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1976,11 +2946,24 @@ static C70: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -1992,11 +2975,24 @@ static C71: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2008,11 +3004,24 @@ static C72: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2024,11 +3033,24 @@ static C73: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2089,7 +3111,10 @@ static G74_CHILDREN: [Node; 54] = [
     Node::Case(&C73),
 ];
 
-static G74: Group = Group { name: r#"scalar_to_vector"#, children: &G74_CHILDREN };
+static G74: Group = Group {
+    name: r#"scalar_to_vector"#,
+    children: &G74_CHILDREN,
+};
 
 static C75: Case = Case {
     name: r#"vec2_to_float_vertex"#,
@@ -2099,11 +3124,24 @@ static C75: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2115,11 +3153,24 @@ static C76: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2131,11 +3182,24 @@ static C77: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2147,11 +3211,24 @@ static C78: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2163,11 +3240,24 @@ static C79: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2179,11 +3269,24 @@ static C80: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2195,11 +3298,40 @@ static C81: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2211,11 +3343,40 @@ static C82: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2227,11 +3388,40 @@ static C83: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2243,11 +3433,40 @@ static C84: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2259,11 +3478,40 @@ static C85: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2275,11 +3523,40 @@ static C86: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2291,11 +3568,45 @@ static C87: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2307,11 +3618,45 @@ static C88: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, -0.5, -32.0, -0.75]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2323,11 +3668,45 @@ static C89: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2339,11 +3718,45 @@ static C90: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2355,11 +3768,45 @@ static C91: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2371,11 +3818,45 @@ static C92: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2387,11 +3868,24 @@ static C93: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2403,11 +3897,24 @@ static C94: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2419,11 +3926,24 @@ static C95: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2435,11 +3955,24 @@ static C96: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2451,11 +3984,24 @@ static C97: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2467,11 +4013,24 @@ static C98: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2483,11 +4042,24 @@ static C99: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2499,11 +4071,24 @@ static C100: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2515,11 +4100,24 @@ static C101: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2531,11 +4129,24 @@ static C102: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2547,11 +4158,24 @@ static C103: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2563,11 +4187,24 @@ static C104: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2579,11 +4216,24 @@ static C105: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2595,11 +4245,24 @@ static C106: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 1.0, 0.0, -32.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2611,11 +4274,24 @@ static C107: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2627,11 +4303,24 @@ static C108: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, -32, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, -32, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2643,11 +4332,24 @@ static C109: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2659,11 +4361,24 @@ static C110: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2675,11 +4390,24 @@ static C111: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2691,11 +4419,24 @@ static C112: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2707,11 +4448,24 @@ static C113: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2723,11 +4477,24 @@ static C114: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2739,11 +4506,24 @@ static C115: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2755,11 +4535,24 @@ static C116: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2771,11 +4564,24 @@ static C117: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2787,11 +4593,24 @@ static C118: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2803,11 +4622,24 @@ static C119: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2819,11 +4651,24 @@ static C120: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2835,11 +4680,24 @@ static C121: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2851,11 +4709,24 @@ static C122: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2867,11 +4738,24 @@ static C123: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2883,11 +4767,24 @@ static C124: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Float, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S0)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S0)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2899,11 +4796,24 @@ static C125: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2915,11 +4825,24 @@ static C126: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Int, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S1)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S1)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2931,11 +4854,24 @@ static C127: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -2947,11 +4883,24 @@ static C128: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::Bool, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S2)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S2)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3012,7 +4961,10 @@ static G129_CHILDREN: [Node; 54] = [
     Node::Case(&C128),
 ];
 
-static G129: Group = Group { name: r#"vector_to_scalar"#, children: &G129_CHILDREN };
+static G129: Group = Group {
+    name: r#"vector_to_scalar"#,
+    children: &G129_CHILDREN,
+};
 
 static C130: Case = Case {
     name: r#"vec2_to_vec3_vertex"#,
@@ -3026,7 +4978,12 @@ static C130: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S12)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S12)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3042,7 +4999,12 @@ static C131: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S12)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S12)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3058,7 +5020,12 @@ static C132: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S13)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S13)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3074,7 +5041,12 @@ static C133: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S13)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S13)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3090,7 +5062,12 @@ static C134: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S14)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S14)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3106,7 +5083,12 @@ static C135: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S14)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S14)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3122,7 +5104,12 @@ static C136: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S15)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S15)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3138,7 +5125,12 @@ static C137: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S15)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S15)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3154,7 +5146,12 @@ static C138: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S16)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S16)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3170,7 +5167,12 @@ static C139: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S16)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S16)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3186,7 +5188,12 @@ static C140: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S17)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S17)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3202,7 +5209,12 @@ static C141: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S17)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S17)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3218,7 +5230,12 @@ static C142: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S18)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S18)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3234,7 +5251,12 @@ static C143: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S18)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S18)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3250,7 +5272,12 @@ static C144: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S19)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S19)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3266,7 +5293,12 @@ static C145: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S19)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S19)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3282,7 +5314,12 @@ static C146: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S20)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S20)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3298,7 +5335,12 @@ static C147: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S20)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S20)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3314,7 +5356,12 @@ static C148: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S21)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S21)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3330,7 +5377,12 @@ static C149: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S21)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S21)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3346,7 +5398,12 @@ static C150: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S22)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S22)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3362,7 +5419,12 @@ static C151: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S22)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S22)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3378,7 +5440,12 @@ static C152: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S23)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S23)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3394,7 +5461,12 @@ static C153: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S23)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S23)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3410,7 +5482,12 @@ static C154: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S24)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S24)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3426,7 +5503,12 @@ static C155: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S24)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S24)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3442,7 +5524,12 @@ static C156: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S25)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S25)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3458,7 +5545,12 @@ static C157: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S25)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S25)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3474,7 +5566,12 @@ static C158: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S26)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S26)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3490,7 +5587,12 @@ static C159: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S26)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S26)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3506,7 +5608,12 @@ static C160: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S27)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S27)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3522,7 +5629,12 @@ static C161: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S27)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S27)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3538,7 +5650,12 @@ static C162: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S28)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S28)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3554,7 +5671,12 @@ static C163: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S28)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S28)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3570,7 +5692,12 @@ static C164: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S29)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S29)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3586,7 +5713,12 @@ static C165: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S29)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S29)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3602,7 +5734,12 @@ static C166: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S30)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S30)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3618,7 +5755,12 @@ static C167: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S30)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S30)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3634,7 +5776,12 @@ static C168: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S31)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S31)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3650,7 +5797,12 @@ static C169: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S31)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S31)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3666,7 +5818,12 @@ static C170: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S32)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S32)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3682,7 +5839,12 @@ static C171: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S32)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S32)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3698,7 +5860,12 @@ static C172: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S33)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S33)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3714,7 +5881,12 @@ static C173: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S33)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S33)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3730,7 +5902,12 @@ static C174: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S34)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S34)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3746,7 +5923,12 @@ static C175: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S34)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S34)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3762,7 +5944,12 @@ static C176: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S35)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S35)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3778,7 +5965,12 @@ static C177: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S35)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S35)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3794,7 +5986,12 @@ static C178: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S36)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S36)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3810,7 +6007,12 @@ static C179: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S36)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S36)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3826,7 +6028,12 @@ static C180: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S37)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S37)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3842,7 +6049,12 @@ static C181: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S37)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S37)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3858,7 +6070,12 @@ static C182: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S38)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S38)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3874,7 +6091,12 @@ static C183: Case = Case {
             outputs: &[],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S38)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S38)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3935,7 +6157,10 @@ static G184_CHILDREN: [Node; 54] = [
     Node::Case(&C183),
 ];
 
-static G184: Group = Group { name: r#"vector_illegal"#, children: &G184_CHILDREN };
+static G184: Group = Group {
+    name: r#"vector_illegal"#,
+    children: &G184_CHILDREN,
+};
 
 static C185: Case = Case {
     name: r#"vec4_to_vec4_vertex"#,
@@ -3945,11 +6170,66 @@ static C185: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3961,11 +6241,66 @@ static C186: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3977,11 +6312,61 @@ static C187: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -3993,11 +6378,61 @@ static C188: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4009,11 +6444,45 @@ static C189: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4025,11 +6494,45 @@ static C190: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4041,11 +6544,45 @@ static C191: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4057,11 +6594,45 @@ static C192: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4073,11 +6644,45 @@ static C193: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4089,11 +6694,45 @@ static C194: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4105,11 +6744,45 @@ static C195: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4121,11 +6794,45 @@ static C196: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4137,11 +6844,45 @@ static C197: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4153,11 +6894,45 @@ static C198: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4169,11 +6944,45 @@ static C199: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4185,11 +6994,45 @@ static C200: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4201,11 +7044,45 @@ static C201: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4217,11 +7094,45 @@ static C202: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 0.825, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4233,11 +7144,27 @@ static C203: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0,
+                    0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4249,11 +7176,27 @@ static C204: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0,
+                    0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4265,11 +7208,26 @@ static C205: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4281,11 +7239,26 @@ static C206: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4297,11 +7270,24 @@ static C207: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4313,11 +7299,24 @@ static C208: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4329,11 +7328,24 @@ static C209: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4345,11 +7357,24 @@ static C210: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4361,11 +7386,24 @@ static C211: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4377,11 +7415,24 @@ static C212: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4393,11 +7444,24 @@ static C213: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4409,11 +7473,24 @@ static C214: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4425,11 +7502,24 @@ static C215: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4441,11 +7531,24 @@ static C216: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4457,11 +7560,24 @@ static C217: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4473,11 +7589,24 @@ static C218: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4489,11 +7618,24 @@ static C219: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4505,11 +7647,24 @@ static C220: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, -32, 64, -51, 24, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4521,11 +7676,26 @@ static C221: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4537,11 +7707,26 @@ static C222: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S5)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S5)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4553,11 +7738,26 @@ static C223: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4569,11 +7769,26 @@ static C224: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4585,11 +7800,24 @@ static C225: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4601,11 +7829,24 @@ static C226: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4617,11 +7858,24 @@ static C227: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4633,11 +7887,24 @@ static C228: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S8)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S8)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4649,11 +7916,24 @@ static C229: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4665,11 +7945,24 @@ static C230: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4681,11 +7974,24 @@ static C231: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4697,11 +8003,24 @@ static C232: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4713,11 +8032,24 @@ static C233: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4729,11 +8061,24 @@ static C234: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S11)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S11)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4745,11 +8090,24 @@ static C235: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4761,11 +8119,24 @@ static C236: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4777,11 +8148,24 @@ static C237: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4793,11 +8177,24 @@ static C238: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4809,11 +8206,56 @@ static C239: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4825,11 +8267,56 @@ static C240: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4841,11 +8328,40 @@ static C241: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4857,11 +8373,40 @@ static C242: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4873,11 +8418,40 @@ static C243: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4889,11 +8463,40 @@ static C244: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4905,11 +8508,40 @@ static C245: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4921,11 +8553,40 @@ static C246: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4937,11 +8598,40 @@ static C247: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4953,11 +8643,40 @@ static C248: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4969,11 +8688,40 @@ static C249: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -4985,11 +8733,40 @@ static C250: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -0.75, -0.032258064, 0.05263158]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5001,11 +8778,26 @@ static C251: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5017,11 +8809,26 @@ static C252: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5033,11 +8840,24 @@ static C253: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5049,11 +8869,24 @@ static C254: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5065,11 +8898,24 @@ static C255: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5081,11 +8927,24 @@ static C256: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5097,11 +8956,24 @@ static C257: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5113,11 +8985,24 @@ static C258: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5129,11 +9014,24 @@ static C259: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5145,11 +9043,24 @@ static C260: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5161,11 +9072,24 @@ static C261: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5177,11 +9101,24 @@ static C262: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5193,11 +9130,26 @@ static C263: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5209,11 +9161,26 @@ static C264: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S4)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S4)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5225,11 +9192,24 @@ static C265: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5241,11 +9221,24 @@ static C266: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5257,11 +9250,24 @@ static C267: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5273,11 +9279,24 @@ static C268: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S7)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S7)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5289,11 +9308,24 @@ static C269: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5305,11 +9337,24 @@ static C270: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5321,11 +9366,24 @@ static C271: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5337,11 +9395,24 @@ static C272: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S10)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S10)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5353,11 +9424,24 @@ static C273: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5369,11 +9453,24 @@ static C274: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5385,11 +9482,24 @@ static C275: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5401,11 +9511,24 @@ static C276: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5417,11 +9540,24 @@ static C277: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5433,11 +9569,24 @@ static C278: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5449,11 +9598,24 @@ static C279: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5465,11 +9627,24 @@ static C280: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5481,11 +9656,24 @@ static C281: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5497,11 +9685,24 @@ static C282: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 1.0, 1.0, 0.0, -2.0, -32.0, 64.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5513,11 +9714,24 @@ static C283: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5529,11 +9743,24 @@ static C284: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5545,11 +9772,24 @@ static C285: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5561,11 +9801,24 @@ static C286: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, -2, -32, 64, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 1, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5577,11 +9830,24 @@ static C287: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5593,11 +9859,24 @@ static C288: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S3)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S3)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5609,11 +9888,24 @@ static C289: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5625,11 +9917,24 @@ static C290: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S6)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S6)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5641,11 +9946,24 @@ static C291: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5657,11 +9975,24 @@ static C292: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
+            inputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S9)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S9)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5776,7 +10107,10 @@ static G293_CHILDREN: [Node; 108] = [
     Node::Case(&C292),
 ];
 
-static G293: Group = Group { name: r#"vector_to_vector"#, children: &G293_CHILDREN };
+static G293: Group = Group {
+    name: r#"vector_to_vector"#,
+    children: &G293_CHILDREN,
+};
 
 static C294: Case = Case {
     name: r#"float_to_mat4_vertex"#,
@@ -5786,11 +10120,32 @@ static C294: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0,
+                    0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0,
+                    0.0, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0,
+                    -0.5, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25,
+                    -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125,
+                    36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5802,11 +10157,32 @@ static C295: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0,
+                    0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0,
+                    0.0, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, 0.0,
+                    -0.5, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, 0.0, -8.25,
+                    -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 0.0, -20.125,
+                    36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 0.0, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5818,11 +10194,29 @@ static C296: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, -0.5, -8.25, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, -8.25, -20.125, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0,
+                    0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0,
+                    0.0, -0.5, 0.0, 0.0, 0.0, -0.5, -8.25, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, -8.25, -20.125, 0.0,
+                    0.0, 0.0, -20.125, 0.0, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5834,11 +10228,29 @@ static C297: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0, 0.0, -0.5, 0.0, 0.0, 0.0, -0.5, -8.25, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, -8.25, -20.125, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0,
+                    0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 0.0, 3.5, 0.0, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0,
+                    0.0, -0.5, 0.0, 0.0, 0.0, -0.5, -8.25, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, -8.25, -20.125, 0.0,
+                    0.0, 0.0, -20.125, 0.0, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5850,11 +10262,27 @@ static C298: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0, -0.5, -8.25, 0.0, 0.0, -8.25, -20.125, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0,
+                    -0.5, -8.25, 0.0, 0.0, -8.25, -20.125, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5866,11 +10294,27 @@ static C299: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0, -0.5, -8.25, 0.0, 0.0, -8.25, -20.125, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 36.8125]) }],
+            inputs: &[Value {
+                data_type: DataType::Float,
+                name: r#"in0"#,
+                elements: Elements::Float(&[0.0, 1.0, 2.0, 3.5, -0.5, -8.25, -20.125, 36.8125]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 2.0, 3.5, 0.0, 0.0, 3.5, -0.5, 0.0, 0.0,
+                    -0.5, -8.25, 0.0, 0.0, -8.25, -20.125, 0.0, 0.0, -20.125, 36.8125, 0.0, 0.0, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5882,11 +10326,34 @@ static C300: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0,
+                    0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0,
+                    0.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0,
+                    11.0, 0.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, -12.0, 0.0,
+                    0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, 0.0,
+                    0.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, 0.0, 0.0,
+                    -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0,
+                    0.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5898,11 +10365,34 @@ static C301: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0,
+                    0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0,
+                    0.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 8.0,
+                    11.0, 0.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 0.0, 11.0, -12.0, 0.0,
+                    0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, 0.0,
+                    0.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, 0.0, 0.0,
+                    -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 0.0, 0.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0,
+                    0.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 0.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5914,11 +10404,30 @@ static C302: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 8.0, 11.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, 0.0, -192.0, 0.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0,
+                    0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 0.0,
+                    8.0, 0.0, 0.0, 0.0, 8.0, 11.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 0.0,
+                    -12.0, 0.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0,
+                    0.0, -192.0, 0.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5930,11 +10439,30 @@ static C303: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, 0.0, 8.0, 11.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 0.0, -12.0, 0.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, 0.0, -192.0, 0.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0,
+                    0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 0.0,
+                    8.0, 0.0, 0.0, 0.0, 8.0, 11.0, 0.0, 0.0, 0.0, 11.0, 0.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 0.0,
+                    -12.0, 0.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0,
+                    0.0, -192.0, 0.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 0.0, 255.0, 0.0, 0.0, 0.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5946,11 +10474,28 @@ static C304: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 8.0, 11.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 8.0,
+                    11.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, -192.0,
+                    255.0, 0.0, 0.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5962,11 +10507,28 @@ static C305: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 8.0, 11.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, -192.0, 255.0, 0.0, 0.0, 255.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Int,
+                name: r#"in0"#,
+                elements: Elements::Int(&[0, 1, 2, 5, 8, 11, -12, -66, -192, 255]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 2.0, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 5.0, 8.0, 0.0, 0.0, 8.0,
+                    11.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, -12.0, -66.0, 0.0, 0.0, -66.0, -192.0, 0.0, 0.0, -192.0,
+                    255.0, 0.0, 0.0, 255.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5978,11 +10540,27 @@ static C306: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -5994,11 +10572,27 @@ static C307: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6010,11 +10604,26 @@ static C308: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6026,11 +10635,26 @@ static C309: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6042,11 +10666,24 @@ static C310: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6058,11 +10695,24 @@ static C311: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]) }],
+            inputs: &[Value {
+                data_type: DataType::Bool,
+                name: r#"in0"#,
+                elements: Elements::Int(&[1, 0]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6087,7 +10737,10 @@ static G312_CHILDREN: [Node; 18] = [
     Node::Case(&C311),
 ];
 
-static G312: Group = Group { name: r#"scalar_to_matrix"#, children: &G312_CHILDREN };
+static G312: Group = Group {
+    name: r#"scalar_to_matrix"#,
+    children: &G312_CHILDREN,
+};
 
 static C313: Case = Case {
     name: r#"mat4_to_mat4_vertex"#,
@@ -6097,11 +10750,90 @@ static C313: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, -6.725, 12.5, 0.020833334, 0.0625, -0.5, -0.75, -8.425, 0.03125, -0.0125, 9.975, -6.542, 0.015625, 9.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, -6.725, 12.5, 0.020833334, 0.0625, -0.5, -0.75, -8.425, 0.03125, -0.0125, 9.975, -6.542, 0.015625, 9.975]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    -6.725,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.5,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                    -0.0125,
+                    9.975,
+                    -6.542,
+                    0.015625,
+                    9.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    -6.725,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.5,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                    -0.0125,
+                    9.975,
+                    -6.542,
+                    0.015625,
+                    9.975,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6113,11 +10845,90 @@ static C314: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, -6.725, 12.5, 0.020833334, 0.0625, -0.5, -0.75, -8.425, 0.03125, -0.0125, 9.975, -6.542, 0.015625, 9.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, -6.725, 12.5, 0.020833334, 0.0625, -0.5, -0.75, -8.425, 0.03125, -0.0125, 9.975, -6.542, 0.015625, 9.975]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    -6.725,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.5,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                    -0.0125,
+                    9.975,
+                    -6.542,
+                    0.015625,
+                    9.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    -6.725,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.5,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                    -0.0125,
+                    9.975,
+                    -6.542,
+                    0.015625,
+                    9.975,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6129,11 +10940,76 @@ static C315: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, -6.725, 12.5, 0.020833334, 0.0625, -0.5, -0.75, -8.425, 0.03125, -0.0125, 9.975, -6.542, 0.015625, 9.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.020833334, 0.0625, -0.75, -8.425, 0.03125]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    -6.725,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.5,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                    -0.0125,
+                    9.975,
+                    -6.542,
+                    0.015625,
+                    9.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6145,11 +11021,76 @@ static C316: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, -6.725, 12.5, 0.020833334, 0.0625, -0.5, -0.75, -8.425, 0.03125, -0.0125, 9.975, -6.542, 0.015625, 9.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.020833334, 0.0625, -0.75, -8.425, 0.03125]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    -6.725,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.5,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                    -0.0125,
+                    9.975,
+                    -6.542,
+                    0.015625,
+                    9.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6161,11 +11102,57 @@ static C317: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, -6.725, 12.5, 0.020833334, 0.0625, -0.5, -0.75, -8.425, 0.03125, -0.0125, 9.975, -6.542, 0.015625, 9.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, 32.0, 12.5, 0.020833334]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    -6.725,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.5,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                    -0.0125,
+                    9.975,
+                    -6.542,
+                    0.015625,
+                    9.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, 32.0, 12.5, 0.020833334]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6177,11 +11164,57 @@ static C318: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat4, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, -6.725, 12.5, 0.020833334, 0.0625, -0.5, -0.75, -8.425, 0.03125, -0.0125, 9.975, -6.542, 0.015625, 9.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, 32.0, 12.5, 0.020833334]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    6.5,
+                    32.0,
+                    0.125,
+                    -6.725,
+                    12.5,
+                    0.020833334,
+                    0.0625,
+                    -0.5,
+                    -0.75,
+                    -8.425,
+                    0.03125,
+                    -0.0125,
+                    9.975,
+                    -6.542,
+                    0.015625,
+                    9.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, 32.0, 12.5, 0.020833334]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6193,11 +11226,30 @@ static C319: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75, 0.015625, 0.03125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 0.0, 12.5, 0.03125, 0.0625, 0.0, -0.75, 0.015625, 0.03125, 0.0, 0.0, 0.0, 0.0, 1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75,
+                    0.015625, 0.03125,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125,
+                    0.0, 12.5, 0.03125, 0.0625, 0.0, -0.75, 0.015625, 0.03125, 0.0, 0.0, 0.0, 0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6209,11 +11261,30 @@ static C320: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75, 0.015625, 0.03125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 0.0, 12.5, 0.03125, 0.0625, 0.0, -0.75, 0.015625, 0.03125, 0.0, 0.0, 0.0, 0.0, 1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75,
+                    0.015625, 0.03125,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125,
+                    0.0, 12.5, 0.03125, 0.0625, 0.0, -0.75, 0.015625, 0.03125, 0.0, 0.0, 0.0, 0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6225,11 +11296,30 @@ static C321: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75, 0.015625, 0.03125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75, 0.015625, 0.03125]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75,
+                    0.015625, 0.03125,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75,
+                    0.015625, 0.03125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6241,11 +11331,30 @@ static C322: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75, 0.015625, 0.03125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75, 0.015625, 0.03125]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75,
+                    0.015625, 0.03125,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75,
+                    0.015625, 0.03125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6257,11 +11366,27 @@ static C323: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75, 0.015625, 0.03125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, 32.0, 12.5, 0.03125]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75,
+                    0.015625, 0.03125,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, 32.0, 12.5, 0.03125]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6273,11 +11398,27 @@ static C324: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat3, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75, 0.015625, 0.03125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, 32.0, 12.5, 0.03125]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, 32.0, 0.125, 12.5, 0.03125, 0.0625, -0.75,
+                    0.015625, 0.03125,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, 32.0, 12.5, 0.03125]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6289,11 +11430,34 @@ static C325: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0, 0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 8.0, -24.0, 0.0, 0.0, 16.0, -16.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.125, 0.03125, 0.0, 0.0, 0.0625, 0.015625, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, -18.725, -0.0125, 0.0, 0.0, -0.5, 19.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0,
+                    0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0,
+                    0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 0.0, 12.5,
+                    9.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 8.0, -24.0, 0.0, 0.0, 16.0, -16.0, 0.0,
+                    0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.125, 0.03125, 0.0, 0.0, 0.0625, 0.015625, 0.0, 0.0,
+                    0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, -18.725, -0.0125, 0.0, 0.0, -0.5, 19.975, 0.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6305,11 +11469,34 @@ static C326: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0, 0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 8.0, -24.0, 0.0, 0.0, 16.0, -16.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.125, 0.03125, 0.0, 0.0, 0.0625, 0.015625, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, -18.725, -0.0125, 0.0, 0.0, -0.5, 19.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0,
+                    0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0,
+                    0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 0.0, 12.5,
+                    9.975, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 8.0, -24.0, 0.0, 0.0, 16.0, -16.0, 0.0,
+                    0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.125, 0.03125, 0.0, 0.0, 0.0625, 0.015625, 0.0, 0.0,
+                    0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, -18.725, -0.0125, 0.0, 0.0, -0.5, 19.975, 0.0, 0.0, 0.0,
+                    0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S39)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S39)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6321,11 +11508,32 @@ static C327: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0, 0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 1.0, 8.0, -24.0, 0.0, 16.0, -16.0, 0.0, 0.0, 0.0, 1.0, 0.125, 0.03125, 0.0, 0.0625, 0.015625, 0.0, 0.0, 0.0, 1.0, -18.725, -0.0125, 0.0, -0.5, 19.975, 0.0, 0.0, 0.0, 1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0,
+                    0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 1.0, 6.5,
+                    -0.75, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 1.0, 8.0, -24.0, 0.0, 16.0, -16.0, 0.0, 0.0, 0.0, 1.0,
+                    0.125, 0.03125, 0.0, 0.0625, 0.015625, 0.0, 0.0, 0.0, 1.0, -18.725, -0.0125, 0.0, -0.5, 19.975,
+                    0.0, 0.0, 0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6337,11 +11545,32 @@ static C328: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0, 0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 1.0, 8.0, -24.0, 0.0, 16.0, -16.0, 0.0, 0.0, 0.0, 1.0, 0.125, 0.03125, 0.0, 0.0625, 0.015625, 0.0, 0.0, 0.0, 1.0, -18.725, -0.0125, 0.0, -0.5, 19.975, 0.0, 0.0, 0.0, 1.0]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0,
+                    0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.5, -0.75, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 1.0, 6.5,
+                    -0.75, 0.0, 12.5, 9.975, 0.0, 0.0, 0.0, 1.0, 8.0, -24.0, 0.0, 16.0, -16.0, 0.0, 0.0, 0.0, 1.0,
+                    0.125, 0.03125, 0.0, 0.0625, 0.015625, 0.0, 0.0, 0.0, 1.0, -18.725, -0.0125, 0.0, -0.5, 19.975,
+                    0.0, 0.0, 0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S40)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S40)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6353,11 +11582,30 @@ static C329: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0, 0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0, 0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0,
+                    0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0,
+                    0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6369,11 +11617,30 @@ static C330: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatMat2, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0, 0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0, 0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975]) }],
+            inputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"in0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0,
+                    0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975,
+                ]),
+            }],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, 1.0, 6.5, -0.75, 12.5, 9.975, 6.5, -0.75, 12.5, 9.975, 8.0, -24.0, 16.0, -16.0,
+                    0.125, 0.03125, 0.0625, 0.015625, -18.725, -0.0125, -0.5, 19.975,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S41)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S41)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6398,7 +11665,10 @@ static G331_CHILDREN: [Node; 18] = [
     Node::Case(&C330),
 ];
 
-static G331: Group = Group { name: r#"matrix_to_matrix"#, children: &G331_CHILDREN };
+static G331: Group = Group {
+    name: r#"matrix_to_matrix"#,
+    children: &G331_CHILDREN,
+};
 
 static C332: Case = Case {
     name: r#"vec2_vec2_to_vec4_vertex"#,
@@ -6408,11 +11678,52 @@ static C332: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]) }, Value { data_type: DataType::FloatVec2, name: r#"in1"#, elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, -32.0, 64.0, 1.0, 1.25, 1.0, 1.25, 0.0, 0.5, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064, -0.75, -0.032258064]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.5,
+                    -2.25,
+                    -32.0,
+                    64.0,
+                    -32.0,
+                    64.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.5,
+                    0.0,
+                    0.5,
+                    -0.5,
+                    -2.25,
+                    -0.75,
+                    -0.032258064,
+                    -0.75,
+                    -0.032258064,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6424,11 +11735,52 @@ static C333: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]) }, Value { data_type: DataType::FloatVec2, name: r#"in1"#, elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, -32.0, 64.0, 1.0, 1.25, 1.0, 1.25, 0.0, 0.5, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064, -0.75, -0.032258064]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.5,
+                    -2.25,
+                    -32.0,
+                    64.0,
+                    -32.0,
+                    64.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.5,
+                    0.0,
+                    0.5,
+                    -0.5,
+                    -2.25,
+                    -0.75,
+                    -0.032258064,
+                    -0.75,
+                    -0.032258064,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6440,11 +11792,31 @@ static C334: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]) }, Value { data_type: DataType::FloatVec2, name: r#"in1"#, elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, -2, -32, 64, -32, 64, 1, 1, 1, 1, 0, 0, 0, 0, 0, -2, 0, 0, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, -2, -32, 64, -32, 64, 1, 1, 1, 1, 0, 0, 0, 0, 0, -2, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6456,11 +11828,31 @@ static C335: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]) }, Value { data_type: DataType::FloatVec2, name: r#"in1"#, elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, -2, -32, 64, -32, 64, 1, 1, 1, 1, 0, 0, 0, 0, 0, -2, 0, 0, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, -2, -32, 64, -32, 64, 1, 1, 1, 1, 0, 0, 0, 0, 0, -2, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6472,11 +11864,31 @@ static C336: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]) }, Value { data_type: DataType::FloatVec2, name: r#"in1"#, elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6488,11 +11900,31 @@ static C337: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]) }, Value { data_type: DataType::FloatVec2, name: r#"in1"#, elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, -32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25, -0.75, -0.032258064]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6504,11 +11936,33 @@ static C338: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6520,11 +11974,33 @@ static C339: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6536,11 +12012,31 @@ static C340: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6552,11 +12048,31 @@ static C341: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6568,11 +12084,31 @@ static C342: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6584,11 +12120,31 @@ static C343: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6600,11 +12156,45 @@ static C344: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 3.5, 3.5, 0.0, 36.8125, 36.8125, 36.8125, -0.5, -8.25, -8.25, 1.0, -8.25, 2.0, 1.0, -8.25, 3.5, 3.5, 2.0, 2.0, -20.125, 1.0, 0.0, 0.0, 36.8125, -20.125, -20.125, -0.5, 2.0, -0.5, -0.5, -20.125]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 3.5, 3.5, 0.0, 36.8125, 36.8125, 36.8125, -0.5, -8.25, -8.25, 1.0, -8.25, 2.0, 1.0,
+                    -8.25, 3.5, 3.5, 2.0, 2.0, -20.125, 1.0, 0.0, 0.0, 36.8125, -20.125, -20.125, -0.5, 2.0, -0.5,
+                    -0.5, -20.125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6616,11 +12206,45 @@ static C345: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 3.5, 3.5, 0.0, 36.8125, 36.8125, 36.8125, -0.5, -8.25, -8.25, 1.0, -8.25, 2.0, 1.0, -8.25, 3.5, 3.5, 2.0, 2.0, -20.125, 1.0, 0.0, 0.0, 36.8125, -20.125, -20.125, -0.5, 2.0, -0.5, -0.5, -20.125]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 3.5, 3.5, 0.0, 36.8125, 36.8125, 36.8125, -0.5, -8.25, -8.25, 1.0, -8.25, 2.0, 1.0,
+                    -8.25, 3.5, 3.5, 2.0, 2.0, -20.125, 1.0, 0.0, 0.0, 36.8125, -20.125, -20.125, -0.5, 2.0, -0.5,
+                    -0.5, -20.125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6632,11 +12256,44 @@ static C346: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 3, 3, 0, 36, 36, 36, 0, -8, -8, 1, -8, 2, 1, -8, 3, 3, 2, 2, -20, 1, 0, 0, 36, -20, -20, 0, 2, 0, 0, -20]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 3, 3, 0, 36, 36, 36, 0, -8, -8, 1, -8, 2, 1, -8, 3, 3, 2, 2, -20, 1, 0, 0, 36, -20, -20, 0,
+                    2, 0, 0, -20,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6648,11 +12305,44 @@ static C347: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 3, 3, 0, 36, 36, 36, 0, -8, -8, 1, -8, 2, 1, -8, 3, 3, 2, 2, -20, 1, 0, 0, 36, -20, -20, 0, 2, 0, 0, -20]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 3, 3, 0, 36, 36, 36, 0, -8, -8, 1, -8, 2, 1, -8, 3, 3, 2, 2, -20, 1, 0, 0, 36, -20, -20, 0,
+                    2, 0, 0, -20,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6664,11 +12354,43 @@ static C348: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6680,11 +12402,43 @@ static C349: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, 0.0, -0.5, -8.25, 3.5, -20.125, 36.8125, 2.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 36.8125, -8.25, 2.0, 3.5, 1.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[3.5, 36.8125, -8.25, 1.0, 2.0, 0.0, -20.125, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[3.5, 36.8125, 1.0, -8.25, 2.0, 0.0, -0.5, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6696,11 +12450,45 @@ static C350: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]) }, Value { data_type: DataType::Int, name: r#"in3"#, elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-12.0, 2.0, 11.0, -192.0, -66.0, 5.0, 255.0, -66.0, 2.0, -66.0, 5.0, 8.0, 5.0, 11.0, 8.0, -12.0, 8.0, -192.0, 2.0, 1.0, -192.0, 8.0, -192.0, 2.0, 255.0, -12.0, -12.0, 0.0, 1.0, 1.0, -66.0, 255.0, 0.0, 255.0, 1.0, 5.0, 11.0, 0.0, 0.0, 11.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -12.0, 2.0, 11.0, -192.0, -66.0, 5.0, 255.0, -66.0, 2.0, -66.0, 5.0, 8.0, 5.0, 11.0, 8.0, -12.0,
+                    8.0, -192.0, 2.0, 1.0, -192.0, 8.0, -192.0, 2.0, 255.0, -12.0, -12.0, 0.0, 1.0, 1.0, -66.0, 255.0,
+                    0.0, 255.0, 1.0, 5.0, 11.0, 0.0, 0.0, 11.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6712,11 +12500,45 @@ static C351: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]) }, Value { data_type: DataType::Int, name: r#"in3"#, elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-12.0, 2.0, 11.0, -192.0, -66.0, 5.0, 255.0, -66.0, 2.0, -66.0, 5.0, 8.0, 5.0, 11.0, 8.0, -12.0, 8.0, -192.0, 2.0, 1.0, -192.0, 8.0, -192.0, 2.0, 255.0, -12.0, -12.0, 0.0, 1.0, 1.0, -66.0, 255.0, 0.0, 255.0, 1.0, 5.0, 11.0, 0.0, 0.0, 11.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -12.0, 2.0, 11.0, -192.0, -66.0, 5.0, 255.0, -66.0, 2.0, -66.0, 5.0, 8.0, 5.0, 11.0, 8.0, -12.0,
+                    8.0, -192.0, 2.0, 1.0, -192.0, 8.0, -192.0, 2.0, 255.0, -12.0, -12.0, 0.0, 1.0, 1.0, -66.0, 255.0,
+                    0.0, 255.0, 1.0, 5.0, 11.0, 0.0, 0.0, 11.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6728,11 +12550,44 @@ static C352: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]) }, Value { data_type: DataType::Int, name: r#"in3"#, elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-12, 2, 11, -192, -66, 5, 255, -66, 2, -66, 5, 8, 5, 11, 8, -12, 8, -192, 2, 1, -192, 8, -192, 2, 255, -12, -12, 0, 1, 1, -66, 255, 0, 255, 1, 5, 11, 0, 0, 11]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    -12, 2, 11, -192, -66, 5, 255, -66, 2, -66, 5, 8, 5, 11, 8, -12, 8, -192, 2, 1, -192, 8, -192, 2,
+                    255, -12, -12, 0, 1, 1, -66, 255, 0, 255, 1, 5, 11, 0, 0, 11,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6744,11 +12599,44 @@ static C353: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]) }, Value { data_type: DataType::Int, name: r#"in3"#, elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-12, 2, 11, -192, -66, 5, 255, -66, 2, -66, 5, 8, 5, 11, 8, -12, 8, -192, 2, 1, -192, 8, -192, 2, 255, -12, -12, 0, 1, 1, -66, 255, 0, 255, 1, 5, 11, 0, 0, 11]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    -12, 2, 11, -192, -66, 5, 255, -66, 2, -66, 5, 8, 5, 11, 8, -12, 8, -192, 2, 1, -192, 8, -192, 2,
+                    255, -12, -12, 0, 1, 1, -66, 255, 0, 255, 1, 5, 11, 0, 0, 11,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6760,11 +12648,44 @@ static C354: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]) }, Value { data_type: DataType::Int, name: r#"in3"#, elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0,
+                    1, 1, 1, 1, 0, 0, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6776,11 +12697,44 @@ static C355: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]) }, Value { data_type: DataType::Int, name: r#"in3"#, elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-12, -66, 2, 5, 8, -192, 255, 1, 0, 11]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 5, -66, 11, -192, 8, -12, 1, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[11, 255, 5, 8, 2, -192, -12, -66, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[-192, -66, 8, -12, 1, 2, 0, 255, 5, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0,
+                    1, 1, 1, 1, 0, 0, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6792,11 +12746,41 @@ static C356: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6808,11 +12792,41 @@ static C357: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6824,11 +12838,41 @@ static C358: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 0, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6840,11 +12884,41 @@ static C359: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 0, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6856,11 +12930,41 @@ static C360: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 0, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6872,11 +12976,41 @@ static C361: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 0, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6888,11 +13022,45 @@ static C362: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, -192.0, 1.0, 1.0, 2.0, -12.0, 1.0, 1.0, 1.0, 2.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 36.8125, 255.0, 1.0, 0.0, -8.25, 8.0, 0.0, 1.0, -0.5, 0.0, 0.0, 0.0, 3.5, 5.0, 0.0, 1.0, -20.125, 11.0, 1.0, 0.0, 0.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 1.0, -192.0, 1.0, 1.0, 2.0, -12.0, 1.0, 1.0, 1.0, 2.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0,
+                    36.8125, 255.0, 1.0, 0.0, -8.25, 8.0, 0.0, 1.0, -0.5, 0.0, 0.0, 0.0, 3.5, 5.0, 0.0, 1.0, -20.125,
+                    11.0, 1.0, 0.0, 0.0, 1.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6904,11 +13072,45 @@ static C363: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, -192.0, 1.0, 1.0, 2.0, -12.0, 1.0, 1.0, 1.0, 2.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0, 36.8125, 255.0, 1.0, 0.0, -8.25, 8.0, 0.0, 1.0, -0.5, 0.0, 0.0, 0.0, 3.5, 5.0, 0.0, 1.0, -20.125, 11.0, 1.0, 0.0, 0.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 1.0, -192.0, 1.0, 1.0, 2.0, -12.0, 1.0, 1.0, 1.0, 2.0, 0.0, 0.0, 0.0, -66.0, 0.0, 0.0,
+                    36.8125, 255.0, 1.0, 0.0, -8.25, 8.0, 0.0, 1.0, -0.5, 0.0, 0.0, 0.0, 3.5, 5.0, 0.0, 1.0, -20.125,
+                    11.0, 1.0, 0.0, 0.0, 1.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S45)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S45)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6920,11 +13122,44 @@ static C364: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, -192, 1, 1, 2, -12, 1, 1, 1, 2, 0, 0, 0, -66, 0, 0, 36, 255, 1, 0, -8, 8, 0, 1, 0, 0, 0, 0, 3, 5, 0, 1, -20, 11, 1, 0, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, -192, 1, 1, 2, -12, 1, 1, 1, 2, 0, 0, 0, -66, 0, 0, 36, 255, 1, 0, -8, 8, 0, 1, 0, 0, 0, 0,
+                    3, 5, 0, 1, -20, 11, 1, 0, 0, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6936,11 +13171,44 @@ static C365: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, -192, 1, 1, 2, -12, 1, 1, 1, 2, 0, 0, 0, -66, 0, 0, 36, 255, 1, 0, -8, 8, 0, 1, 0, 0, 0, 0, 3, 5, 0, 1, -20, 11, 1, 0, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, -192, 1, 1, 2, -12, 1, 1, 1, 2, 0, 0, 0, -66, 0, 0, 36, 255, 1, 0, -8, 8, 0, 1, 0, 0, 0, 0,
+                    3, 5, 0, 1, -20, 11, 1, 0, 0, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S46)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S46)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6952,11 +13220,44 @@ static C366: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1,
+                    1, 1, 1, 0, 0, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6968,11 +13269,44 @@ static C367: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[1.0, 2.0, 1.0, 0.0, 36.8125, -8.25, -0.5, 3.5, -20.125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, 2, -66, 255, 8, 0, 5, 11, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1,
+                    1, 1, 1, 0, 0, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S47)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S47)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -6984,11 +13318,52 @@ static C368: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.0, 0.0, 0.5, 0.0, -2.0, -32.0, 64.0, -32.0, 64.0, 1.0, 1.25, 0.0, 0.0, -0.75, -0.032258064, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.0,
+                    -2.0,
+                    -32.0,
+                    64.0,
+                    -32.0,
+                    64.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.0,
+                    -0.75,
+                    -0.032258064,
+                    1.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7000,11 +13375,52 @@ static C369: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.0, 0.0, 0.5, 0.0, -2.0, -32.0, 64.0, -32.0, 64.0, 1.0, 1.25, 0.0, 0.0, -0.75, -0.032258064, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.0,
+                    -2.0,
+                    -32.0,
+                    64.0,
+                    -32.0,
+                    64.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.0,
+                    -0.75,
+                    -0.032258064,
+                    1.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7016,11 +13432,31 @@ static C370: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, -2, 0, 0, 0, 0, 0, -2, -32, 64, -32, 64, 1, 1, 0, 0, 0, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, -2, 0, 0, 0, 0, 0, -2, -32, 64, -32, 64, 1, 1, 0, 0, 0, 0, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7032,11 +13468,31 @@ static C371: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, -2, 0, 0, 0, 0, 0, -2, -32, 64, -32, 64, 1, 1, 0, 0, 0, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, -2, 0, 0, 0, 0, 0, -2, -32, 64, -32, 64, 1, 1, 0, 0, 0, 0, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7048,11 +13504,31 @@ static C372: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7064,11 +13540,31 @@ static C373: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -2.25, 0.0, 0.5, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, -32, 64, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7080,11 +13576,52 @@ static C374: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-32.0, 64.0, 0.0, 0.0, -0.5, -2.25, 1.0, 0.0, 1.0, 1.25, 1.0, 1.0, -0.75, -0.032258064, 0.0, 1.0, 0.0, 0.5, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -32.0,
+                    64.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    1.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    1.0,
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.5,
+                    0.0,
+                    0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7096,11 +13633,52 @@ static C375: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-32.0, 64.0, 0.0, 0.0, -0.5, -2.25, 1.0, 0.0, 1.0, 1.25, 1.0, 1.0, -0.75, -0.032258064, 0.0, 1.0, 0.0, 0.5, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -32.0,
+                    64.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    1.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    1.0,
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.5,
+                    0.0,
+                    0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7112,11 +13690,31 @@ static C376: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-32, 64, 0, 0, 0, -2, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-32, 64, 0, 0, 0, -2, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7128,11 +13726,31 @@ static C377: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-32, 64, 0, 0, 0, -2, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[-32, 64, 0, 0, 0, -2, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7144,11 +13762,31 @@ static C378: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7160,11 +13798,31 @@ static C379: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, 0.0, 0.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7176,11 +13834,34 @@ static C380: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, -0.5, 0.0, 1.0, 0.0, 3.5, 0.0, 1.0, 0.0, 36.8125, 1.0, 1.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0,
+                    0.0, -0.5, 0.0, 1.0, 0.0, 3.5, 0.0, 1.0, 0.0, 36.8125, 1.0, 1.0, 1.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7192,11 +13873,34 @@ static C381: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, -0.5, 0.0, 1.0, 0.0, 3.5, 0.0, 1.0, 0.0, 36.8125, 1.0, 1.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 0.0, -8.25, 0.0, 0.0, 0.0, -20.125, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0,
+                    0.0, -0.5, 0.0, 1.0, 0.0, 3.5, 0.0, 1.0, 0.0, 36.8125, 1.0, 1.0, 1.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7208,11 +13912,33 @@ static C382: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, -8, 0, 0, 0, -20, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 0, 1, 0, 36, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 0, -8, 0, 0, 0, -20, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 0, 1, 0, 36, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7224,11 +13950,33 @@ static C383: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, -8, 0, 0, 0, -20, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 0, 1, 0, 36, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 0, -8, 0, 0, 0, -20, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 3, 0, 1, 0, 36, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7240,11 +13988,33 @@ static C384: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7256,11 +14026,33 @@ static C385: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, -20.125, 2.0, 0.0, -0.5, 3.5, 36.8125, 1.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7272,11 +14064,89 @@ static C386: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.05263158, 0.0, 0.0, 0.5, 0.75, 2.0, -0.5, -2.25, -4.875, 36.8125, 0.0, 0.5, 0.75, 3.5, 1.0, 1.25, 1.125, 1.0, -0.5, -2.25, -4.875, -0.5, -32.0, 64.0, -51.0, -8.25, 1.0, 1.25, 1.125, -20.125]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    2.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    36.8125,
+                    0.0,
+                    0.5,
+                    0.75,
+                    3.5,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -0.5,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -8.25,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -20.125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7288,11 +14158,89 @@ static C387: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.05263158, 0.0, 0.0, 0.5, 0.75, 2.0, -0.5, -2.25, -4.875, 36.8125, 0.0, 0.5, 0.75, 3.5, 1.0, 1.25, 1.125, 1.0, -0.5, -2.25, -4.875, -0.5, -32.0, 64.0, -51.0, -8.25, 1.0, 1.25, 1.125, -20.125]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    2.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    36.8125,
+                    0.0,
+                    0.5,
+                    0.75,
+                    3.5,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -0.5,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -8.25,
+                    1.0,
+                    1.25,
+                    1.125,
+                    -20.125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S42)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S42)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7304,11 +14252,59 @@ static C388: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 0, 0, 0, 2, 0, -2, -4, 36, 0, 0, 0, 3, 1, 1, 1, 1, 0, -2, -4, 0, -32, 64, -51, -8, 1, 1, 1, -20]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 0, 0, 0, 2, 0, -2, -4, 36, 0, 0, 0, 3, 1, 1, 1, 1, 0, -2, -4, 0, -32, 64, -51, -8, 1,
+                    1, 1, -20,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7320,11 +14316,59 @@ static C389: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 0, 0, 0, 0, 2, 0, -2, -4, 36, 0, 0, 0, 3, 1, 1, 1, 1, 0, -2, -4, 0, -32, 64, -51, -8, 1, 1, 1, -20]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 0, 0, 0, 0, 0, 2, 0, -2, -4, 36, 0, 0, 0, 3, 1, 1, 1, 1, 0, -2, -4, 0, -32, 64, -51, -8, 1,
+                    1, 1, -20,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S43)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S43)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7336,11 +14380,58 @@ static C390: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7352,11 +14443,58 @@ static C391: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 36.8125, 3.5, 1.0, -0.5, -8.25, -20.125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S44)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S44)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7368,11 +14506,40 @@ static C392: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-66.0, 0.0, 0.0, 8.0, 8.0, 0.0, 0.0, 2.0, -192.0, -32.0, 64.0, 11.0, 255.0, -32.0, 64.0, -192.0, 5.0, 1.0, 1.0, 255.0, -12.0, 0.0, 0.0, -12.0, 0.0, 1.0, 1.0, 0.0, 2.0, 0.0, -2.0, -66.0, 1.0, 0.0, -2.0, 1.0, 11.0, 0.0, 0.0, 5.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -66.0, 0.0, 0.0, 8.0, 8.0, 0.0, 0.0, 2.0, -192.0, -32.0, 64.0, 11.0, 255.0, -32.0, 64.0, -192.0,
+                    5.0, 1.0, 1.0, 255.0, -12.0, 0.0, 0.0, -12.0, 0.0, 1.0, 1.0, 0.0, 2.0, 0.0, -2.0, -66.0, 1.0, 0.0,
+                    -2.0, 1.0, 11.0, 0.0, 0.0, 5.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S48)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S48)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7384,11 +14551,40 @@ static C393: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[-66.0, 0.0, 0.0, 8.0, 8.0, 0.0, 0.0, 2.0, -192.0, -32.0, 64.0, 11.0, 255.0, -32.0, 64.0, -192.0, 5.0, 1.0, 1.0, 255.0, -12.0, 0.0, 0.0, -12.0, 0.0, 1.0, 1.0, 0.0, 2.0, 0.0, -2.0, -66.0, 1.0, 0.0, -2.0, 1.0, 11.0, 0.0, 0.0, 5.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -66.0, 0.0, 0.0, 8.0, 8.0, 0.0, 0.0, 2.0, -192.0, -32.0, 64.0, 11.0, 255.0, -32.0, 64.0, -192.0,
+                    5.0, 1.0, 1.0, 255.0, -12.0, 0.0, 0.0, -12.0, 0.0, 1.0, 1.0, 0.0, 2.0, 0.0, -2.0, -66.0, 1.0, 0.0,
+                    -2.0, 1.0, 11.0, 0.0, 0.0, 5.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S48)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S48)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7400,11 +14596,39 @@ static C394: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-66, 0, 0, 8, 8, 0, 0, 2, -192, -32, 64, 11, 255, -32, 64, -192, 5, 1, 1, 255, -12, 0, 0, -12, 0, 1, 1, 0, 2, 0, -2, -66, 1, 0, -2, 1, 11, 0, 0, 5]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    -66, 0, 0, 8, 8, 0, 0, 2, -192, -32, 64, 11, 255, -32, 64, -192, 5, 1, 1, 255, -12, 0, 0, -12, 0,
+                    1, 1, 0, 2, 0, -2, -66, 1, 0, -2, 1, 11, 0, 0, 5,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S49)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S49)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7416,11 +14640,39 @@ static C395: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[-66, 0, 0, 8, 8, 0, 0, 2, -192, -32, 64, 11, 255, -32, 64, -192, 5, 1, 1, 255, -12, 0, 0, -12, 0, 1, 1, 0, 2, 0, -2, -66, 1, 0, -2, 1, 11, 0, 0, 5]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    -66, 0, 0, 8, 8, 0, 0, 2, -192, -32, 64, 11, 255, -32, 64, -192, 5, 1, 1, 255, -12, 0, 0, -12, 0,
+                    1, 1, 0, 2, 0, -2, -66, 1, 0, -2, 1, 11, 0, 0, 5,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S49)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S49)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7432,11 +14684,39 @@ static C396: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1,
+                    0, 1, 1, 1, 0, 0, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S50)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S50)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7448,11 +14728,39 @@ static C397: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-66, 8, -192, 255, 5, -12, 0, 2, 1, 11]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -32, 64, 1, 1, 0, 0, 1, 1, 0, -2, 0, -2, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[8, 2, 11, -192, 255, -12, 0, -66, 1, 5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1,
+                    0, 1, 1, 1, 0, 0, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S50)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S50)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7464,11 +14772,39 @@ static C398: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 2.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.5, -32.0, 64.0, 1.0, -8.25, 1.0, 1.0, 0.0, 36.8125, 0.0, -2.0, 0.0, -20.125, 0.0, -2.0, 0.0, 1.0, 1.0, 1.0, 0.0, -0.5, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 2.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.5, -32.0, 64.0, 1.0, -8.25, 1.0, 1.0, 0.0, 36.8125,
+                    0.0, -2.0, 0.0, -20.125, 0.0, -2.0, 0.0, 1.0, 1.0, 1.0, 0.0, -0.5, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S48)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S48)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7480,11 +14816,39 @@ static C399: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec4, name: r#"out0"#, elements: Elements::Float(&[1.0, 2.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.5, -32.0, 64.0, 1.0, -8.25, 1.0, 1.0, 0.0, 36.8125, 0.0, -2.0, 0.0, -20.125, 0.0, -2.0, 0.0, 1.0, 1.0, 1.0, 0.0, -0.5, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 2.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.5, -32.0, 64.0, 1.0, -8.25, 1.0, 1.0, 0.0, 36.8125,
+                    0.0, -2.0, 0.0, -20.125, 0.0, -2.0, 0.0, 1.0, 1.0, 1.0, 0.0, -0.5, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S48)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S48)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7496,11 +14860,39 @@ static C400: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 2, 0, 0, 1, 0, 0, 0, 1, 3, -32, 64, 1, -8, 1, 1, 0, 36, 0, -2, 0, -20, 0, -2, 0, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 2, 0, 0, 1, 0, 0, 0, 1, 3, -32, 64, 1, -8, 1, 1, 0, 36, 0, -2, 0, -20, 0, -2, 0, 1, 1, 1, 0, 0,
+                    0, 0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S49)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S49)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7512,11 +14904,39 @@ static C401: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec4, name: r#"out0"#, elements: Elements::Int(&[1, 2, 0, 0, 1, 0, 0, 0, 1, 3, -32, 64, 1, -8, 1, 1, 0, 36, 0, -2, 0, -20, 0, -2, 0, 1, 1, 1, 0, 0, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 2, 0, 0, 1, 0, 0, 0, 1, 3, -32, 64, 1, -8, 1, 1, 0, 36, 0, -2, 0, -20, 0, -2, 0, 1, 1, 1, 0, 0,
+                    0, 0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S49)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S49)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7528,11 +14948,38 @@ static C402: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S50)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S50)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7544,11 +14991,38 @@ static C403: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec4, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 0.0, 3.5, -8.25, 36.8125, -20.125, 1.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, 1, 1, 0, -2, 0, -2, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec4,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S50)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S50)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7560,11 +15034,39 @@ static C404: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[3.5, -0.5, 0.0, 2.0, 1.0, 1.0, -20.125, 2.0, 3.5, -8.25, -20.125, -8.25, 36.8125, 0.0, -0.5, 1.0, -8.25, 36.8125, 0.0, 36.8125, -20.125, -0.5, 3.5, 2.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    3.5, -0.5, 0.0, 2.0, 1.0, 1.0, -20.125, 2.0, 3.5, -8.25, -20.125, -8.25, 36.8125, 0.0, -0.5, 1.0,
+                    -8.25, 36.8125, 0.0, 36.8125, -20.125, -0.5, 3.5, 2.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7576,11 +15078,39 @@ static C405: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[3.5, -0.5, 0.0, 2.0, 1.0, 1.0, -20.125, 2.0, 3.5, -8.25, -20.125, -8.25, 36.8125, 0.0, -0.5, 1.0, -8.25, 36.8125, 0.0, 36.8125, -20.125, -0.5, 3.5, 2.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    3.5, -0.5, 0.0, 2.0, 1.0, 1.0, -20.125, 2.0, 3.5, -8.25, -20.125, -8.25, 36.8125, 0.0, -0.5, 1.0,
+                    -8.25, 36.8125, 0.0, 36.8125, -20.125, -0.5, 3.5, 2.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7592,11 +15122,38 @@ static C406: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[3, 0, 0, 2, 1, 1, -20, 2, 3, -8, -20, -8, 36, 0, 0, 1, -8, 36, 0, 36, -20, 0, 3, 2]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    3, 0, 0, 2, 1, 1, -20, 2, 3, -8, -20, -8, 36, 0, 0, 1, -8, 36, 0, 36, -20, 0, 3, 2,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7608,11 +15165,38 @@ static C407: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[3, 0, 0, 2, 1, 1, -20, 2, 3, -8, -20, -8, 36, 0, 0, 1, -8, 36, 0, 36, -20, 0, 3, 2]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    3, 0, 0, 2, 1, 1, -20, 2, 3, -8, -20, -8, 36, 0, 0, 1, -8, 36, 0, 36, -20, 0, 3, 2,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7624,11 +15208,36 @@ static C408: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7640,11 +15249,36 @@ static C409: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[3.5, 2.0, -20.125, -8.25, 36.8125, 1.0, 0.0, -0.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, 1.0, 2.0, -20.125, 0.0, -8.25, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[0.0, 1.0, 3.5, -8.25, -0.5, 36.8125, -20.125, 2.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7656,11 +15290,39 @@ static C410: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 2.0, -192.0, 2.0, 8.0, -12.0, 1.0, 11.0, -66.0, 5.0, -12.0, 8.0, 255.0, -192.0, 1.0, 8.0, 1.0, 2.0, -66.0, -66.0, 5.0, 11.0, 5.0, 11.0, -12.0, 255.0, 255.0, -192.0, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 2.0, -192.0, 2.0, 8.0, -12.0, 1.0, 11.0, -66.0, 5.0, -12.0, 8.0, 255.0, -192.0, 1.0, 8.0, 1.0,
+                    2.0, -66.0, -66.0, 5.0, 11.0, 5.0, 11.0, -12.0, 255.0, 255.0, -192.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7672,11 +15334,39 @@ static C411: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 2.0, -192.0, 2.0, 8.0, -12.0, 1.0, 11.0, -66.0, 5.0, -12.0, 8.0, 255.0, -192.0, 1.0, 8.0, 1.0, 2.0, -66.0, -66.0, 5.0, 11.0, 5.0, 11.0, -12.0, 255.0, 255.0, -192.0, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 2.0, -192.0, 2.0, 8.0, -12.0, 1.0, 11.0, -66.0, 5.0, -12.0, 8.0, 255.0, -192.0, 1.0, 8.0, 1.0,
+                    2.0, -66.0, -66.0, 5.0, 11.0, 5.0, 11.0, -12.0, 255.0, 255.0, -192.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7688,11 +15378,39 @@ static C412: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 2, -192, 2, 8, -12, 1, 11, -66, 5, -12, 8, 255, -192, 1, 8, 1, 2, -66, -66, 5, 11, 5, 11, -12, 255, 255, -192, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 2, -192, 2, 8, -12, 1, 11, -66, 5, -12, 8, 255, -192, 1, 8, 1, 2, -66, -66, 5, 11, 5, 11, -12,
+                    255, 255, -192, 0, 0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7704,11 +15422,39 @@ static C413: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 2, -192, 2, 8, -12, 1, 11, -66, 5, -12, 8, 255, -192, 1, 8, 1, 2, -66, -66, 5, 11, 5, 11, -12, 255, 255, -192, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 2, -192, 2, 8, -12, 1, 11, -66, 5, -12, 8, 255, -192, 1, 8, 1, 2, -66, -66, 5, 11, 5, 11, -12,
+                    255, 255, -192, 0, 0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7720,11 +15466,38 @@ static C414: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7736,11 +15509,38 @@ static C415: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 2, 1, 5, 255, 8, -66, 11, -12, -192]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[2, 8, 11, -12, -192, 1, -66, 5, 255, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-192, -12, -66, 8, 1, 2, 5, 11, 255, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7752,11 +15552,36 @@ static C416: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7768,11 +15593,36 @@ static C417: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 1.0, 1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7784,11 +15634,36 @@ static C418: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7800,11 +15675,36 @@ static C419: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7816,11 +15716,36 @@ static C420: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7832,11 +15757,36 @@ static C421: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7848,11 +15798,39 @@ static C422: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, -12.0, 1.0, 2.0, -192.0, 0.0, 1.0, 2.0, 1.0, -0.5, 5.0, 0.0, -8.25, -66.0, 1.0, 3.5, 255.0, 0.0, -20.125, 11.0, 1.0, 1.0, 0.0, 0.0, 0.0, 8.0, 1.0, 36.8125, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, -12.0, 1.0, 2.0, -192.0, 0.0, 1.0, 2.0, 1.0, -0.5, 5.0, 0.0, -8.25, -66.0, 1.0, 3.5,
+                    255.0, 0.0, -20.125, 11.0, 1.0, 1.0, 0.0, 0.0, 0.0, 8.0, 1.0, 36.8125, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7864,11 +15842,39 @@ static C423: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, -12.0, 1.0, 2.0, -192.0, 0.0, 1.0, 2.0, 1.0, -0.5, 5.0, 0.0, -8.25, -66.0, 1.0, 3.5, 255.0, 0.0, -20.125, 11.0, 1.0, 1.0, 0.0, 0.0, 0.0, 8.0, 1.0, 36.8125, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, -12.0, 1.0, 2.0, -192.0, 0.0, 1.0, 2.0, 1.0, -0.5, 5.0, 0.0, -8.25, -66.0, 1.0, 3.5,
+                    255.0, 0.0, -20.125, 11.0, 1.0, 1.0, 0.0, 0.0, 0.0, 8.0, 1.0, 36.8125, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S51)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S51)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7880,11 +15886,39 @@ static C424: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, -12, 1, 2, -192, 0, 1, 2, 1, 0, 5, 0, -8, -66, 1, 3, 255, 0, -20, 11, 1, 1, 0, 0, 0, 8, 1, 36, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, -12, 1, 2, -192, 0, 1, 2, 1, 0, 5, 0, -8, -66, 1, 3, 255, 0, -20, 11, 1, 1, 0, 0, 0, 8, 1,
+                    36, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7896,11 +15930,39 @@ static C425: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, -12, 1, 2, -192, 0, 1, 2, 1, 0, 5, 0, -8, -66, 1, 3, 255, 0, -20, 11, 1, 1, 0, 0, 0, 8, 1, 36, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, -12, 1, 2, -192, 0, 1, 2, 1, 0, 5, 0, -8, -66, 1, 3, 255, 0, -20, 11, 1, 1, 0, 0, 0, 8, 1,
+                    36, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S52)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S52)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7912,11 +15974,38 @@ static C426: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7928,11 +16017,38 @@ static C427: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 2.0, 1.0, -0.5, -8.25, 3.5, -20.125, 1.0, 0.0, 36.8125]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-12, -192, 2, 5, -66, 255, 11, 0, 8, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S53)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S53)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7944,11 +16060,47 @@ static C428: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.0, 1.0, 1.25, 1.0, -0.5, -2.25, 0.0, 0.0, 0.5, 1.0, -32.0, 64.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7960,11 +16112,47 @@ static C429: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[-0.75, -0.032258064, 0.0, 1.0, 1.25, 1.0, -0.5, -2.25, 0.0, 0.0, 0.5, 1.0, -32.0, 64.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7976,11 +16164,31 @@ static C430: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, 0, 0, 0, 1, -32, 64, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, 0, 0, 0, 1, -32, 64, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -7992,11 +16200,31 @@ static C431: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, 0, 0, 0, 1, -32, 64, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, 0, 0, 0, 1, -32, 64, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8008,11 +16236,31 @@ static C432: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S56)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S56)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8024,11 +16272,31 @@ static C433: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, -0.5, -2.25, 0.0, 0.5, -32.0, 64.0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S56)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S56)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8040,11 +16308,34 @@ static C434: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 2.0, 0.0, 0.0, 36.8125, 1.0, 0.0, 0.0, 0.0, 1.0, -20.125, 0.0, 0.0, 1.0, 0.0, 1.0, -0.5, 0.0, 0.0, -8.25, 1.0, 1.0, 3.5]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 2.0, 0.0, 0.0, 36.8125, 1.0, 0.0, 0.0, 0.0, 1.0, -20.125, 0.0, 0.0, 1.0, 0.0, 1.0, -0.5,
+                    0.0, 0.0, -8.25, 1.0, 1.0, 3.5,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8056,11 +16347,34 @@ static C435: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 2.0, 0.0, 0.0, 36.8125, 1.0, 0.0, 0.0, 0.0, 1.0, -20.125, 0.0, 0.0, 1.0, 0.0, 1.0, -0.5, 0.0, 0.0, -8.25, 1.0, 1.0, 3.5]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 2.0, 0.0, 0.0, 36.8125, 1.0, 0.0, 0.0, 0.0, 1.0, -20.125, 0.0, 0.0, 1.0, 0.0, 1.0, -0.5,
+                    0.0, 0.0, -8.25, 1.0, 1.0, 3.5,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8072,11 +16386,33 @@ static C436: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 2, 0, 0, 36, 1, 0, 0, 0, 1, -20, 0, 0, 1, 0, 1, 0, 0, 0, -8, 1, 1, 3]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 2, 0, 0, 36, 1, 0, 0, 0, 1, -20, 0, 0, 1, 0, 1, 0, 0, 0, -8, 1, 1, 3,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8088,11 +16424,33 @@ static C437: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 2, 0, 0, 36, 1, 0, 0, 0, 1, -20, 0, 0, 1, 0, 1, 0, 0, 0, -8, 1, 1, 3]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    1, 0, 2, 0, 0, 36, 1, 0, 0, 0, 1, -20, 0, 0, 1, 0, 1, 0, 0, 0, -8, 1, 1, 3,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8104,11 +16462,31 @@ static C438: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S56)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S56)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8120,11 +16498,31 @@ static C439: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[2.0, 36.8125, 0.0, -20.125, 1.0, -0.5, -8.25, 3.5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S56)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S56)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8136,11 +16534,34 @@ static C440: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, 0.0, 1.0, 255.0, 1.0, 1.0, 1.0, 0.0, 0.0, 2.0, 0.0, 0.0, 8.0, 0.0, 0.0, 11.0, 1.0, 1.0, -192.0, 1.0, 0.0, 5.0, 1.0, 0.0, -12.0, 0.0, 0.0, -66.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 1.0, 0.0, 0.0, 1.0, 255.0, 1.0, 1.0, 1.0, 0.0, 0.0, 2.0, 0.0, 0.0, 8.0, 0.0, 0.0, 11.0, 1.0,
+                    1.0, -192.0, 1.0, 0.0, 5.0, 1.0, 0.0, -12.0, 0.0, 0.0, -66.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8152,11 +16573,34 @@ static C441: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, 0.0, 1.0, 255.0, 1.0, 1.0, 1.0, 0.0, 0.0, 2.0, 0.0, 0.0, 8.0, 0.0, 0.0, 11.0, 1.0, 1.0, -192.0, 1.0, 0.0, 5.0, 1.0, 0.0, -12.0, 0.0, 0.0, -66.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 1.0, 0.0, 0.0, 1.0, 255.0, 1.0, 1.0, 1.0, 0.0, 0.0, 2.0, 0.0, 0.0, 8.0, 0.0, 0.0, 11.0, 1.0,
+                    1.0, -192.0, 1.0, 0.0, 5.0, 1.0, 0.0, -12.0, 0.0, 0.0, -66.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8168,11 +16612,33 @@ static C442: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 0, 1, 255, 1, 1, 1, 0, 0, 2, 0, 0, 8, 0, 0, 11, 1, 1, -192, 1, 0, 5, 1, 0, -12, 0, 0, -66]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 1, 0, 0, 1, 255, 1, 1, 1, 0, 0, 2, 0, 0, 8, 0, 0, 11, 1, 1, -192, 1, 0, 5, 1, 0, -12, 0, 0, -66,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8184,11 +16650,33 @@ static C443: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 0, 1, 255, 1, 1, 1, 0, 0, 2, 0, 0, 8, 0, 0, 11, 1, 1, -192, 1, 0, 5, 1, 0, -12, 0, 0, -66]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 1, 0, 0, 1, 255, 1, 1, 1, 0, 0, 2, 0, 0, 8, 0, 0, 11, 1, 1, -192, 1, 0, 5, 1, 0, -12, 0, 0, -66,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8200,11 +16688,33 @@ static C444: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S56)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S56)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8216,11 +16726,33 @@ static C445: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 255, 1, 2, 8, 11, -192, 5, -12, -66]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S56)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S56)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8232,11 +16764,33 @@ static C446: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 0.0, -2.0, 0.0, 0.0, 0.0, 1.0, -32.0, 64.0, 1.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 0.0, -2.0, 0.0, 0.0, 0.0, 1.0, -32.0, 64.0, 1.0, 1.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8248,11 +16802,33 @@ static C447: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec3, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 1.0, 0.0, -2.0, 0.0, 0.0, 0.0, 1.0, -32.0, 64.0, 1.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 1.0, 0.0, -2.0, 0.0, 0.0, 0.0, 1.0, -32.0, 64.0, 1.0, 1.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S54)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S54)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8264,11 +16840,31 @@ static C448: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 0, -2, 0, 0, 0, 1, -32, 64, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 0, -2, 0, 0, 0, 1, -32, 64, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8280,11 +16876,31 @@ static C449: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 0, -2, 0, 0, 0, 1, -32, 64, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 0, -2, 0, 0, 0, 1, -32, 64, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S55)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S55)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8296,11 +16912,31 @@ static C450: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S56)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S56)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8312,11 +16948,31 @@ static C451: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec3, name: r#"out0"#, elements: Elements::Int(&[0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec3,
+                name: r#"out0"#,
+                elements: Elements::Int(&[0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S56)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S56)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8328,11 +16984,34 @@ static C452: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[2.0, 3.5, 3.5, -20.125, -8.25, -0.5, -0.5, 2.0, 0.0, 1.0, -20.125, 0.0, 36.8125, 36.8125, 1.0, -8.25]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    2.0, 3.5, 3.5, -20.125, -8.25, -0.5, -0.5, 2.0, 0.0, 1.0, -20.125, 0.0, 36.8125, 36.8125, 1.0,
+                    -8.25,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8344,11 +17023,34 @@ static C453: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[2.0, 3.5, 3.5, -20.125, -8.25, -0.5, -0.5, 2.0, 0.0, 1.0, -20.125, 0.0, 36.8125, 36.8125, 1.0, -8.25]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    2.0, 3.5, 3.5, -20.125, -8.25, -0.5, -0.5, 2.0, 0.0, 1.0, -20.125, 0.0, 36.8125, 36.8125, 1.0,
+                    -8.25,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8360,11 +17062,31 @@ static C454: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[2, 3, 3, -20, -8, 0, 0, 2, 0, 1, -20, 0, 36, 36, 1, -8]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[2, 3, 3, -20, -8, 0, 0, 2, 0, 1, -20, 0, 36, 36, 1, -8]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8376,11 +17098,31 @@ static C455: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[2, 3, 3, -20, -8, 0, 0, 2, 0, 1, -20, 0, 36, 36, 1, -8]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[2, 3, 3, -20, -8, 0, 0, 2, 0, 1, -20, 0, 36, 36, 1, -8]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8392,11 +17134,31 @@ static C456: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8408,11 +17170,31 @@ static C457: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, 3.5, -8.25, -0.5, 0.0, -20.125, 36.8125, 1.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[3.5, -20.125, -0.5, 2.0, 1.0, 0.0, 36.8125, -8.25]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8424,11 +17206,34 @@ static C458: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[8.0, -66.0, 255.0, 2.0, -192.0, 255.0, 2.0, 8.0, 0.0, -12.0, 1.0, 5.0, -12.0, -192.0, 11.0, 0.0, -66.0, 1.0, 5.0, 11.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    8.0, -66.0, 255.0, 2.0, -192.0, 255.0, 2.0, 8.0, 0.0, -12.0, 1.0, 5.0, -12.0, -192.0, 11.0, 0.0,
+                    -66.0, 1.0, 5.0, 11.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8440,11 +17245,34 @@ static C459: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[8.0, -66.0, 255.0, 2.0, -192.0, 255.0, 2.0, 8.0, 0.0, -12.0, 1.0, 5.0, -12.0, -192.0, 11.0, 0.0, -66.0, 1.0, 5.0, 11.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    8.0, -66.0, 255.0, 2.0, -192.0, 255.0, 2.0, 8.0, 0.0, -12.0, 1.0, 5.0, -12.0, -192.0, 11.0, 0.0,
+                    -66.0, 1.0, 5.0, 11.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8456,11 +17284,33 @@ static C460: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[8, -66, 255, 2, -192, 255, 2, 8, 0, -12, 1, 5, -12, -192, 11, 0, -66, 1, 5, 11]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    8, -66, 255, 2, -192, 255, 2, 8, 0, -12, 1, 5, -12, -192, 11, 0, -66, 1, 5, 11,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8472,11 +17322,33 @@ static C461: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[8, -66, 255, 2, -192, 255, 2, 8, 0, -12, 1, 5, -12, -192, 11, 0, -66, 1, 5, 11]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[
+                    8, -66, 255, 2, -192, 255, 2, 8, 0, -12, 1, 5, -12, -192, 11, 0, -66, 1, 5, 11,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8488,11 +17360,31 @@ static C462: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8504,11 +17396,31 @@ static C463: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, -192, 2, 0, 1, -12, 11, -66, 5]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-66, 2, 255, 8, -12, 5, -192, 0, 1, 11]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8520,11 +17432,31 @@ static C464: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8536,11 +17468,31 @@ static C465: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[1.0, 1.0, 0.0, 0.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8552,11 +17504,31 @@ static C466: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8568,11 +17540,31 @@ static C467: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8584,11 +17576,31 @@ static C468: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8600,11 +17612,31 @@ static C469: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 0, 0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 0, 0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8616,11 +17648,34 @@ static C470: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, -192.0, -0.5, -66.0, -20.125, 255.0, 0.0, 1.0, 3.5, 2.0, -8.25, 0.0, 36.8125, -12.0, 2.0, 5.0, 1.0, 11.0, 0.0, 8.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, -192.0, -0.5, -66.0, -20.125, 255.0, 0.0, 1.0, 3.5, 2.0, -8.25, 0.0, 36.8125, -12.0, 2.0, 5.0,
+                    1.0, 11.0, 0.0, 8.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8632,11 +17687,34 @@ static C471: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[1.0, -192.0, -0.5, -66.0, -20.125, 255.0, 0.0, 1.0, 3.5, 2.0, -8.25, 0.0, 36.8125, -12.0, 2.0, 5.0, 1.0, 11.0, 0.0, 8.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, -192.0, -0.5, -66.0, -20.125, 255.0, 0.0, 1.0, 3.5, 2.0, -8.25, 0.0, 36.8125, -12.0, 2.0, 5.0,
+                    1.0, 11.0, 0.0, 8.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8648,11 +17726,31 @@ static C472: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, -192, 0, -66, -20, 255, 0, 1, 3, 2, -8, 0, 36, -12, 2, 5, 1, 11, 0, 8]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, -192, 0, -66, -20, 255, 0, 1, 3, 2, -8, 0, 36, -12, 2, 5, 1, 11, 0, 8]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8664,11 +17762,31 @@ static C473: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[1, -192, 0, -66, -20, 255, 0, 1, 3, 2, -8, 0, 36, -12, 2, 5, 1, 11, 0, 8]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, -192, 0, -66, -20, 255, 0, 1, 3, 2, -8, 0, 36, -12, 2, 5, 1, 11, 0, 8]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8680,11 +17798,31 @@ static C474: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8696,11 +17834,31 @@ static C475: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[1.0, -0.5, -20.125, 0.0, 3.5, -8.25, 36.8125, 2.0, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-192, -66, 255, 1, 2, 0, -12, 5, 11, 8]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8712,11 +17870,33 @@ static C476: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[2.0, 1.0, -20.125, 0.0, 0.0, 0.0, 1.0, 0.0, -8.25, 1.0, -0.5, 1.0, 36.8125, 0.0, 3.5, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    2.0, 1.0, -20.125, 0.0, 0.0, 0.0, 1.0, 0.0, -8.25, 1.0, -0.5, 1.0, 36.8125, 0.0, 3.5, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8728,11 +17908,33 @@ static C477: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[2.0, 1.0, -20.125, 0.0, 0.0, 0.0, 1.0, 0.0, -8.25, 1.0, -0.5, 1.0, 36.8125, 0.0, 3.5, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    2.0, 1.0, -20.125, 0.0, 0.0, 0.0, 1.0, 0.0, -8.25, 1.0, -0.5, 1.0, 36.8125, 0.0, 3.5, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8744,11 +17946,31 @@ static C478: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[2, 1, -20, 0, 0, 0, 1, 0, -8, 1, 0, 1, 36, 0, 3, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[2, 1, -20, 0, 0, 0, 1, 0, -8, 1, 0, 1, 36, 0, 3, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8760,11 +17982,31 @@ static C479: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[2, 1, -20, 0, 0, 0, 1, 0, -8, 1, 0, 1, 36, 0, 3, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[2, 1, -20, 0, 0, 0, 1, 0, -8, 1, 0, 1, 36, 0, 3, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8776,11 +18018,31 @@ static C480: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8792,11 +18054,31 @@ static C481: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[2.0, -20.125, 0.0, 1.0, -8.25, -0.5, 36.8125, 3.5]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 1, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8808,11 +18090,34 @@ static C482: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[8.0, 1.0, 255.0, 0.0, 11.0, 1.0, -66.0, 0.0, 0.0, 1.0, -192.0, 0.0, -12.0, 0.0, 1.0, 1.0, 5.0, 0.0, 2.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    8.0, 1.0, 255.0, 0.0, 11.0, 1.0, -66.0, 0.0, 0.0, 1.0, -192.0, 0.0, -12.0, 0.0, 1.0, 1.0, 5.0, 0.0,
+                    2.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8824,11 +18129,34 @@ static C483: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatVec2, name: r#"out0"#, elements: Elements::Float(&[8.0, 1.0, 255.0, 0.0, 11.0, 1.0, -66.0, 0.0, 0.0, 1.0, -192.0, 0.0, -12.0, 0.0, 1.0, 1.0, 5.0, 0.0, 2.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatVec2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    8.0, 1.0, 255.0, 0.0, 11.0, 1.0, -66.0, 0.0, 0.0, 1.0, -192.0, 0.0, -12.0, 0.0, 1.0, 1.0, 5.0, 0.0,
+                    2.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S57)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S57)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8840,11 +18168,31 @@ static C484: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[8, 1, 255, 0, 11, 1, -66, 0, 0, 1, -192, 0, -12, 0, 1, 1, 5, 0, 2, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[8, 1, 255, 0, 11, 1, -66, 0, 0, 1, -192, 0, -12, 0, 1, 1, 5, 0, 2, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8856,11 +18204,31 @@ static C485: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::IntVec2, name: r#"out0"#, elements: Elements::Int(&[8, 1, 255, 0, 11, 1, -66, 0, 0, 1, -192, 0, -12, 0, 1, 1, 5, 0, 2, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::IntVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[8, 1, 255, 0, 11, 1, -66, 0, 0, 1, -192, 0, -12, 0, 1, 1, 5, 0, 2, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S58)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S58)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8872,11 +18240,31 @@ static C486: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -8888,11 +18276,31 @@ static C487: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::BoolVec2, name: r#"out0"#, elements: Elements::Int(&[1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[8, 255, 11, -66, 0, -192, -12, 1, 5, 2]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::BoolVec2,
+                name: r#"out0"#,
+                elements: Elements::Int(&[1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S59)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S59)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9055,7 +18463,10 @@ static G488_CHILDREN: [Node; 156] = [
     Node::Case(&C487),
 ];
 
-static G488: Group = Group { name: r#"vector_combine"#, children: &G488_CHILDREN };
+static G488: Group = Group {
+    name: r#"vector_combine"#,
+    children: &G488_CHILDREN,
+};
 
 static C489: Case = Case {
     name: r#"vec2_vec2_to_mat2_vertex"#,
@@ -9065,11 +18476,52 @@ static C489: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -32.0, 64.0, -0.75, -0.032258064, -0.5, -2.25]) }, Value { data_type: DataType::FloatVec2, name: r#"in1"#, elements: Elements::Float(&[-0.5, -2.25, -0.75, -0.032258064, -32.0, 64.0, 0.0, 0.5, 1.0, 1.25]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, -32.0, 64.0, -32.0, 64.0, -0.75, -0.032258064, 0.0, 0.5, -0.5, -2.25, 1.0, 1.25]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -32.0, 64.0, -0.75, -0.032258064, -0.5, -2.25]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, -2.25, -0.75, -0.032258064, -32.0, 64.0, 0.0, 0.5, 1.0, 1.25]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    -0.5,
+                    -2.25,
+                    1.0,
+                    1.25,
+                    -0.75,
+                    -0.032258064,
+                    -32.0,
+                    64.0,
+                    -32.0,
+                    64.0,
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    0.5,
+                    -0.5,
+                    -2.25,
+                    1.0,
+                    1.25,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9081,11 +18533,52 @@ static C490: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -32.0, 64.0, -0.75, -0.032258064, -0.5, -2.25]) }, Value { data_type: DataType::FloatVec2, name: r#"in1"#, elements: Elements::Float(&[-0.5, -2.25, -0.75, -0.032258064, -32.0, 64.0, 0.0, 0.5, 1.0, 1.25]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, -0.5, -2.25, 1.0, 1.25, -0.75, -0.032258064, -32.0, 64.0, -32.0, 64.0, -0.75, -0.032258064, 0.0, 0.5, -0.5, -2.25, 1.0, 1.25]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[0.0, 0.5, 1.0, 1.25, -32.0, 64.0, -0.75, -0.032258064, -0.5, -2.25]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, -2.25, -0.75, -0.032258064, -32.0, 64.0, 0.0, 0.5, 1.0, 1.25]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    -0.5,
+                    -2.25,
+                    1.0,
+                    1.25,
+                    -0.75,
+                    -0.032258064,
+                    -32.0,
+                    64.0,
+                    -32.0,
+                    64.0,
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    0.5,
+                    -0.5,
+                    -2.25,
+                    1.0,
+                    1.25,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9097,11 +18590,33 @@ static C491: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9113,11 +18628,33 @@ static C492: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec2, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 0, 0, 1, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 1, 0, 0, 0, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9129,11 +18666,45 @@ static C493: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, -0.5, -20.125, 2.0, 36.8125, 1.0, 3.5, -8.25]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, 2.0, -0.5, -20.125, 3.5, 1.0, 36.8125, 0.0]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[36.8125, -8.25, 3.5, 2.0, -0.5, -20.125, 1.0, 0.0]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[36.8125, 0.0, 2.0, 3.5, -8.25, -0.5, -20.125, 1.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, -8.25, 36.8125, 36.8125, -0.5, 2.0, -8.25, 0.0, -20.125, -0.5, 3.5, 2.0, 2.0, -20.125, 2.0, 3.5, 36.8125, 3.5, -0.5, -8.25, 1.0, 1.0, -20.125, -0.5, 3.5, 36.8125, 1.0, -20.125, -8.25, 0.0, 0.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[0.0, -0.5, -20.125, 2.0, 36.8125, 1.0, 3.5, -8.25]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, 2.0, -0.5, -20.125, 3.5, 1.0, 36.8125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[36.8125, -8.25, 3.5, 2.0, -0.5, -20.125, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[36.8125, 0.0, 2.0, 3.5, -8.25, -0.5, -20.125, 1.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, -8.25, 36.8125, 36.8125, -0.5, 2.0, -8.25, 0.0, -20.125, -0.5, 3.5, 2.0, 2.0, -20.125, 2.0,
+                    3.5, 36.8125, 3.5, -0.5, -8.25, 1.0, 1.0, -20.125, -0.5, 3.5, 36.8125, 1.0, -20.125, -8.25, 0.0,
+                    0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9145,11 +18716,45 @@ static C494: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[0.0, -0.5, -20.125, 2.0, 36.8125, 1.0, 3.5, -8.25]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, 2.0, -0.5, -20.125, 3.5, 1.0, 36.8125, 0.0]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[36.8125, -8.25, 3.5, 2.0, -0.5, -20.125, 1.0, 0.0]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[36.8125, 0.0, 2.0, 3.5, -8.25, -0.5, -20.125, 1.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, -8.25, 36.8125, 36.8125, -0.5, 2.0, -8.25, 0.0, -20.125, -0.5, 3.5, 2.0, 2.0, -20.125, 2.0, 3.5, 36.8125, 3.5, -0.5, -8.25, 1.0, 1.0, -20.125, -0.5, 3.5, 36.8125, 1.0, -20.125, -8.25, 0.0, 0.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[0.0, -0.5, -20.125, 2.0, 36.8125, 1.0, 3.5, -8.25]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, 2.0, -0.5, -20.125, 3.5, 1.0, 36.8125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[36.8125, -8.25, 3.5, 2.0, -0.5, -20.125, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[36.8125, 0.0, 2.0, 3.5, -8.25, -0.5, -20.125, 1.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, -8.25, 36.8125, 36.8125, -0.5, 2.0, -8.25, 0.0, -20.125, -0.5, 3.5, 2.0, 2.0, -20.125, 2.0,
+                    3.5, 36.8125, 3.5, -0.5, -8.25, 1.0, 1.0, -20.125, -0.5, 3.5, 36.8125, 1.0, -20.125, -8.25, 0.0,
+                    0.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9161,11 +18766,45 @@ static C495: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[2, 0, -66, 8, 1, 255, 5, -12, 11, -192]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-192, 2, 5, -12, -66, 255, 8, 1, 11, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[2, 11, -192, 255, 1, 5, 0, -12, 8, -66]) }, Value { data_type: DataType::Int, name: r#"in3"#, elements: Elements::Int(&[255, 0, 11, -66, 2, 8, -192, 1, -12, 5]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[2.0, -192.0, 2.0, 255.0, 0.0, 2.0, 11.0, 0.0, -66.0, 5.0, -192.0, 11.0, 8.0, -12.0, 255.0, -66.0, 1.0, -66.0, 1.0, 2.0, 255.0, 255.0, 5.0, 8.0, 5.0, 8.0, 0.0, -192.0, -12.0, 1.0, -12.0, 1.0, 11.0, 11.0, 8.0, -12.0, -192.0, 0.0, -66.0, 5.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[2, 0, -66, 8, 1, 255, 5, -12, 11, -192]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-192, 2, 5, -12, -66, 255, 8, 1, 11, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[2, 11, -192, 255, 1, 5, 0, -12, 8, -66]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[255, 0, 11, -66, 2, 8, -192, 1, -12, 5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    2.0, -192.0, 2.0, 255.0, 0.0, 2.0, 11.0, 0.0, -66.0, 5.0, -192.0, 11.0, 8.0, -12.0, 255.0, -66.0,
+                    1.0, -66.0, 1.0, 2.0, 255.0, 255.0, 5.0, 8.0, 5.0, 8.0, 0.0, -192.0, -12.0, 1.0, -12.0, 1.0, 11.0,
+                    11.0, 8.0, -12.0, -192.0, 0.0, -66.0, 5.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9177,11 +18816,45 @@ static C496: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[2, 0, -66, 8, 1, 255, 5, -12, 11, -192]) }, Value { data_type: DataType::Int, name: r#"in1"#, elements: Elements::Int(&[-192, 2, 5, -12, -66, 255, 8, 1, 11, 0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[2, 11, -192, 255, 1, 5, 0, -12, 8, -66]) }, Value { data_type: DataType::Int, name: r#"in3"#, elements: Elements::Int(&[255, 0, 11, -66, 2, 8, -192, 1, -12, 5]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[2.0, -192.0, 2.0, 255.0, 0.0, 2.0, 11.0, 0.0, -66.0, 5.0, -192.0, 11.0, 8.0, -12.0, 255.0, -66.0, 1.0, -66.0, 1.0, 2.0, 255.0, 255.0, 5.0, 8.0, 5.0, 8.0, 0.0, -192.0, -12.0, 1.0, -12.0, 1.0, 11.0, 11.0, 8.0, -12.0, -192.0, 0.0, -66.0, 5.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[2, 0, -66, 8, 1, 255, 5, -12, 11, -192]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-192, 2, 5, -12, -66, 255, 8, 1, 11, 0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[2, 11, -192, 255, 1, 5, 0, -12, 8, -66]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[255, 0, 11, -66, 2, 8, -192, 1, -12, 5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    2.0, -192.0, 2.0, 255.0, 0.0, 2.0, 11.0, 0.0, -66.0, 5.0, -192.0, 11.0, 8.0, -12.0, 255.0, -66.0,
+                    1.0, -66.0, 1.0, 2.0, 255.0, 255.0, 5.0, 8.0, 5.0, 8.0, 0.0, -192.0, -12.0, 1.0, -12.0, 1.0, 11.0,
+                    11.0, 8.0, -12.0, -192.0, 0.0, -66.0, 5.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9193,11 +18866,41 @@ static C497: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9209,11 +18912,41 @@ static C498: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in1"#, elements: Elements::Int(&[0, 1]) }, Value { data_type: DataType::Bool, name: r#"in2"#, elements: Elements::Int(&[1, 0]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9225,11 +18958,45 @@ static C499: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 1, 0, 0, 1, 1, 1, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-0.5, -20.125, 3.5, 2.0, 1.0, 0.0, 0.0, 1.0, 36.8125, -8.25]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-66, -192, 5, 255, 0, -12, 11, 1, 2, 8]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 0, 1, 0, 0, 0, 1, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, -0.5, -66.0, 1.0, 1.0, -20.125, -192.0, 0.0, 1.0, 3.5, 5.0, 1.0, 0.0, 2.0, 255.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, -12.0, 0.0, 1.0, 0.0, 11.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 36.8125, 2.0, 1.0, 0.0, -8.25, 8.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 1, 0, 0, 1, 1, 1, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, -20.125, 3.5, 2.0, 1.0, 0.0, 0.0, 1.0, 36.8125, -8.25]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-66, -192, 5, 255, 0, -12, 11, 1, 2, 8]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 0, 0, 1, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, -0.5, -66.0, 1.0, 1.0, -20.125, -192.0, 0.0, 1.0, 3.5, 5.0, 1.0, 0.0, 2.0, 255.0, 0.0, 0.0,
+                    1.0, 0.0, 0.0, 1.0, 0.0, -12.0, 0.0, 1.0, 0.0, 11.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 36.8125, 2.0,
+                    1.0, 0.0, -8.25, 8.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9241,11 +19008,45 @@ static C500: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 1, 1, 0, 0, 1, 1, 1, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-0.5, -20.125, 3.5, 2.0, 1.0, 0.0, 0.0, 1.0, 36.8125, -8.25]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[-66, -192, 5, 255, 0, -12, 11, 1, 2, 8]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 0, 1, 0, 0, 0, 1, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, -0.5, -66.0, 1.0, 1.0, -20.125, -192.0, 0.0, 1.0, 3.5, 5.0, 1.0, 0.0, 2.0, 255.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, -12.0, 0.0, 1.0, 0.0, 11.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 36.8125, 2.0, 1.0, 0.0, -8.25, 8.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 1, 0, 0, 1, 1, 1, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-0.5, -20.125, 3.5, 2.0, 1.0, 0.0, 0.0, 1.0, 36.8125, -8.25]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[-66, -192, 5, 255, 0, -12, 11, 1, 2, 8]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 0, 0, 1, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, -0.5, -66.0, 1.0, 1.0, -20.125, -192.0, 0.0, 1.0, 3.5, 5.0, 1.0, 0.0, 2.0, 255.0, 0.0, 0.0,
+                    1.0, 0.0, 0.0, 1.0, 0.0, -12.0, 0.0, 1.0, 0.0, 11.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 36.8125, 2.0,
+                    1.0, 0.0, -8.25, 8.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S61)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S61)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9257,11 +19058,52 @@ static C501: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, -32.0, 64.0, -0.5, -2.25, -0.75, -0.032258064, 1.0, 1.25]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[-32, 64, 0, 0, 0, -2, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, -32.0, 64.0, -32.0, 64.0, 0.0, 0.0, -0.5, -2.25, 0.0, -2.0, -0.75, -0.032258064, 0.0, 0.0, 1.0, 1.25, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[0.0, 0.5, -32.0, 64.0, -0.5, -2.25, -0.75, -0.032258064, 1.0, 1.25]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-32, 64, 0, 0, 0, -2, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    -32.0,
+                    64.0,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    -2.0,
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9273,11 +19115,52 @@ static C502: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, -32.0, 64.0, -0.5, -2.25, -0.75, -0.032258064, 1.0, 1.25]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[-32, 64, 0, 0, 0, -2, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, -32.0, 64.0, -32.0, 64.0, 0.0, 0.0, -0.5, -2.25, 0.0, -2.0, -0.75, -0.032258064, 0.0, 0.0, 1.0, 1.25, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[0.0, 0.5, -32.0, 64.0, -0.5, -2.25, -0.75, -0.032258064, 1.0, 1.25]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-32, 64, 0, 0, 0, -2, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    -32.0,
+                    64.0,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    -2.0,
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9289,11 +19172,52 @@ static C503: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, -0.75, -0.032258064, 1.0, 1.25, 0.0, 0.5]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[0, 1, 0, 0, 1, 0, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[-32.0, 64.0, 0.0, 1.0, -0.5, -2.25, 0.0, 0.0, -0.75, -0.032258064, 1.0, 0.0, 1.0, 1.25, 0.0, 0.0, 0.0, 0.5, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, -0.75, -0.032258064, 1.0, 1.25, 0.0, 0.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1, 0, 0, 1, 0, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -32.0,
+                    64.0,
+                    0.0,
+                    1.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    -0.75,
+                    -0.032258064,
+                    1.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9305,11 +19229,52 @@ static C504: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, -0.75, -0.032258064, 1.0, 1.25, 0.0, 0.5]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[0, 1, 0, 0, 1, 0, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[-32.0, 64.0, 0.0, 1.0, -0.5, -2.25, 0.0, 0.0, -0.75, -0.032258064, 1.0, 0.0, 1.0, 1.25, 0.0, 0.0, 0.0, 0.5, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-32.0, 64.0, -0.5, -2.25, -0.75, -0.032258064, 1.0, 1.25, 0.0, 0.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 1, 0, 0, 1, 0, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -32.0,
+                    64.0,
+                    0.0,
+                    1.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    -0.75,
+                    -0.032258064,
+                    1.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9321,11 +19286,34 @@ static C505: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-20.125, -0.5, 3.5, -8.25, 0.0, 1.0, 2.0, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, -20.125, 1.0, 1.0, 1.0, -0.5, 0.0, 0.0, 0.0, 3.5, 1.0, 0.0, 0.0, -8.25, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 36.8125]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-20.125, -0.5, 3.5, -8.25, 0.0, 1.0, 2.0, 36.8125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 1.0, 0.0, -20.125, 1.0, 1.0, 1.0, -0.5, 0.0, 0.0, 0.0, 3.5, 1.0, 0.0, 0.0, -8.25, 0.0, 1.0,
+                    0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9337,11 +19325,34 @@ static C506: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec3, name: r#"in0"#, elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-20.125, -0.5, 3.5, -8.25, 0.0, 1.0, 2.0, 36.8125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 1.0, 0.0, -20.125, 1.0, 1.0, 1.0, -0.5, 0.0, 0.0, 0.0, 3.5, 1.0, 0.0, 0.0, -8.25, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 36.8125]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-20.125, -0.5, 3.5, -8.25, 0.0, 1.0, 2.0, 36.8125]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 1.0, 0.0, -20.125, 1.0, 1.0, 1.0, -0.5, 0.0, 0.0, 0.0, 3.5, 1.0, 0.0, 0.0, -8.25, 0.0, 1.0,
+                    0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 36.8125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9353,11 +19364,89 @@ static C507: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.75, -0.032258064, 0.05263158, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75, -32.0, 64.0, -51.0, -0.5, -2.25, -4.875, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, 36.8125, -0.5, -20.125, 1.0, 2.0, 0.0, 3.5]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, -8.25, 1.0, 1.25, 1.125, 36.8125, -0.75, -0.032258064, 0.05263158, -0.5, -0.5, -2.25, -4.875, -20.125, 0.0, 0.5, 0.75, 1.0, -32.0, 64.0, -51.0, 2.0, -0.5, -2.25, -4.875, 0.0, 1.0, 1.25, 1.125, 3.5]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        0.0,
+                        0.5,
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, 36.8125, -0.5, -20.125, 1.0, 2.0, 0.0, 3.5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    -8.25,
+                    1.0,
+                    1.25,
+                    1.125,
+                    36.8125,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    -0.5,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -20.125,
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    2.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    3.5,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9369,11 +19458,89 @@ static C508: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, 1.0, 1.25, 1.125, -0.75, -0.032258064, 0.05263158, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75, -32.0, 64.0, -51.0, -0.5, -2.25, -4.875, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[-8.25, 36.8125, -0.5, -20.125, 1.0, 2.0, 0.0, 3.5]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.5, 0.75, -8.25, 1.0, 1.25, 1.125, 36.8125, -0.75, -0.032258064, 0.05263158, -0.5, -0.5, -2.25, -4.875, -20.125, 0.0, 0.5, 0.75, 1.0, -32.0, 64.0, -51.0, 2.0, -0.5, -2.25, -4.875, 0.0, 1.0, 1.25, 1.125, 3.5]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        0.0,
+                        0.5,
+                        0.75,
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[-8.25, 36.8125, -0.5, -20.125, 1.0, 2.0, 0.0, 3.5]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    0.5,
+                    0.75,
+                    -8.25,
+                    1.0,
+                    1.25,
+                    1.125,
+                    36.8125,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    -0.5,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -20.125,
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    2.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    3.5,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S60)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S60)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9385,11 +19552,40 @@ static C509: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-66, 255, 8, 0, 5, -12, 1, -192, 2, 11]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, -2, 0, 0, -32, 64, 1, 1, 0, 0, 0, 0, -32, 64, 0, -2, 0, 0, 1, 1]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[0, -12, 8, -66, 11, 5, 255, 2, 1, -192]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[-66.0, 0.0, -2.0, 0.0, 255.0, 0.0, 0.0, -12.0, 8.0, -32.0, 64.0, 8.0, 0.0, 1.0, 1.0, -66.0, 5.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 5.0, 1.0, -32.0, 64.0, 255.0, -192.0, 0.0, -2.0, 2.0, 2.0, 0.0, 0.0, 1.0, 11.0, 1.0, 1.0, -192.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-66, 255, 8, 0, 5, -12, 1, -192, 2, 11]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, -2, 0, 0, -32, 64, 1, 1, 0, 0, 0, 0, -32, 64, 0, -2, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, -12, 8, -66, 11, 5, 255, 2, 1, -192]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -66.0, 0.0, -2.0, 0.0, 255.0, 0.0, 0.0, -12.0, 8.0, -32.0, 64.0, 8.0, 0.0, 1.0, 1.0, -66.0, 5.0,
+                    0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 5.0, 1.0, -32.0, 64.0, 255.0, -192.0, 0.0, -2.0, 2.0, 2.0, 0.0,
+                    0.0, 1.0, 11.0, 1.0, 1.0, -192.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S62)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S62)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9401,11 +19597,40 @@ static C510: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Int, name: r#"in0"#, elements: Elements::Int(&[-66, 255, 8, 0, 5, -12, 1, -192, 2, 11]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[0, -2, 0, 0, -32, 64, 1, 1, 0, 0, 0, 0, -32, 64, 0, -2, 0, 0, 1, 1]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[0, -12, 8, -66, 11, 5, 255, 2, 1, -192]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[-66.0, 0.0, -2.0, 0.0, 255.0, 0.0, 0.0, -12.0, 8.0, -32.0, 64.0, 8.0, 0.0, 1.0, 1.0, -66.0, 5.0, 0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 5.0, 1.0, -32.0, 64.0, 255.0, -192.0, 0.0, -2.0, 2.0, 2.0, 0.0, 0.0, 1.0, 11.0, 1.0, 1.0, -192.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[-66, 255, 8, 0, 5, -12, 1, -192, 2, 11]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, -2, 0, 0, -32, 64, 1, 1, 0, 0, 0, 0, -32, 64, 0, -2, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, -12, 8, -66, 11, 5, 255, 2, 1, -192]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -66.0, 0.0, -2.0, 0.0, 255.0, 0.0, 0.0, -12.0, 8.0, -32.0, 64.0, 8.0, 0.0, 1.0, 1.0, -66.0, 5.0,
+                    0.0, 0.0, 11.0, -12.0, 0.0, 0.0, 5.0, 1.0, -32.0, 64.0, 255.0, -192.0, 0.0, -2.0, 2.0, 2.0, 0.0,
+                    0.0, 1.0, 11.0, 1.0, 1.0, -192.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S62)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S62)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9417,11 +19642,39 @@ static C511: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 0, 1, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 1.0, 2.0, -0.5, 3.5, -20.125, 36.8125, -8.25]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[1, 1, 1, 1, 0, -2, 0, 0, -32, 64, 0, -2, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 0.0, -2.0, 0.0, -0.5, 0.0, 0.0, 1.0, 3.5, -32.0, 64.0, 0.0, -20.125, 0.0, -2.0, 0.0, 36.8125, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 1, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 1.0, 2.0, -0.5, 3.5, -20.125, 36.8125, -8.25]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, -2, 0, 0, -32, 64, 0, -2, 0, 0, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 0.0, -2.0, 0.0, -0.5, 0.0, 0.0, 1.0, 3.5, -32.0,
+                    64.0, 0.0, -20.125, 0.0, -2.0, 0.0, 36.8125, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S62)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S62)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9433,11 +19686,39 @@ static C512: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 1, 1, 0, 1, 0, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[0.0, 1.0, 2.0, -0.5, 3.5, -20.125, 36.8125, -8.25]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[1, 1, 1, 1, 0, -2, 0, 0, -32, 64, 0, -2, 0, 0, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat2, name: r#"out0"#, elements: Elements::Float(&[1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 0.0, -2.0, 0.0, -0.5, 0.0, 0.0, 1.0, 3.5, -32.0, 64.0, 0.0, -20.125, 0.0, -2.0, 0.0, 36.8125, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 1, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[0.0, 1.0, 2.0, -0.5, 3.5, -20.125, 36.8125, -8.25]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, -2, 0, 0, -32, 64, 0, -2, 0, 0, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat2,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 0.0, -2.0, 0.0, -0.5, 0.0, 0.0, 1.0, 3.5, -32.0,
+                    64.0, 0.0, -20.125, 0.0, -2.0, 0.0, 36.8125, 0.0, 0.0, 0.0, -8.25, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S62)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S62)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9449,11 +19730,130 @@ static C513: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[1.0, 1.25, 1.125, -0.75, -0.032258064, 0.05263158, -32.0, 64.0, -51.0, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75]) }, Value { data_type: DataType::FloatVec3, name: r#"in1"#, elements: Elements::Float(&[-0.5, -2.25, -4.875, -0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::FloatVec3, name: r#"in2"#, elements: Elements::Float(&[-0.5, -2.25, -4.875, 0.0, 0.5, 0.75, -0.75, -0.032258064, 0.05263158, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -0.5, -2.25, -4.875, -0.75, -0.032258064, 0.05263158, -0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -32.0, 64.0, -51.0, 0.0, 0.5, 0.75, -0.75, -0.032258064, 0.05263158, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -32.0, 64.0, -51.0, 0.0, 0.5, 0.75, 1.0, 1.25, 1.125, 1.0, 1.25, 1.125]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.0,
+                    0.5,
+                    0.75,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.0,
+                    1.25,
+                    1.125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S63)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S63)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9465,11 +19865,130 @@ static C514: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec3, name: r#"in0"#, elements: Elements::Float(&[1.0, 1.25, 1.125, -0.75, -0.032258064, 0.05263158, -32.0, 64.0, -51.0, -0.5, -2.25, -4.875, 0.0, 0.5, 0.75]) }, Value { data_type: DataType::FloatVec3, name: r#"in1"#, elements: Elements::Float(&[-0.5, -2.25, -4.875, -0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }, Value { data_type: DataType::FloatVec3, name: r#"in2"#, elements: Elements::Float(&[-0.5, -2.25, -4.875, 0.0, 0.5, 0.75, -0.75, -0.032258064, 0.05263158, -32.0, 64.0, -51.0, 1.0, 1.25, 1.125]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.25, 1.125, -0.5, -2.25, -4.875, -0.5, -2.25, -4.875, -0.75, -0.032258064, 0.05263158, -0.75, -0.032258064, 0.05263158, 0.0, 0.5, 0.75, -32.0, 64.0, -51.0, 0.0, 0.5, 0.75, -0.75, -0.032258064, 0.05263158, -0.5, -2.25, -4.875, -32.0, 64.0, -51.0, -32.0, 64.0, -51.0, 0.0, 0.5, 0.75, 1.0, 1.25, 1.125, 1.0, 1.25, 1.125]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        1.0,
+                        1.25,
+                        1.125,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec3,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        0.0,
+                        0.5,
+                        0.75,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                    ]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    1.25,
+                    1.125,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.0,
+                    0.5,
+                    0.75,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.0,
+                    1.25,
+                    1.125,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S63)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S63)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9481,11 +20000,40 @@ static C515: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, -2, -4, 1, 1, 1, -32, 64, -51, 0, 0, 0, 0, 0, 0]) }, Value { data_type: DataType::IntVec3, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }, Value { data_type: DataType::IntVec3, name: r#"in2"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 0, 0, 0, -32, 64, -51, 0, -2, -4]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.0, -2.0, -4.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 0.0, -2.0, -4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, -2, -4, 1, 1, 1, -32, 64, -51, 0, 0, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 0, 0, 0, -32, 64, -51, 0, -2, -4]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, -2.0, -4.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, -32.0,
+                    64.0, -51.0, 0.0, -2.0, -4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, -32.0, 64.0, -51.0,
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S63)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S63)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9497,11 +20045,40 @@ static C516: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec3, name: r#"in0"#, elements: Elements::Int(&[0, -2, -4, 1, 1, 1, -32, 64, -51, 0, 0, 0, 0, 0, 0]) }, Value { data_type: DataType::IntVec3, name: r#"in1"#, elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]) }, Value { data_type: DataType::IntVec3, name: r#"in2"#, elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 0, 0, 0, -32, 64, -51, 0, -2, -4]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.0, -2.0, -4.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 0.0, -2.0, -4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, -32.0, 64.0, -51.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, -2, -4, 1, 1, 1, -32, 64, -51, 0, 0, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, 0, 0, 1, 1, 1, 0, -2, -4, -32, 64, -51, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 1, 1, 0, 0, 0, 0, 0, 0, -32, 64, -51, 0, -2, -4]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, -2.0, -4.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, -32.0,
+                    64.0, -51.0, 0.0, -2.0, -4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, -32.0, 64.0, -51.0,
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S63)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S63)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9513,11 +20090,168 @@ static C517: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, 0.0, 0.5, -32.0, 64.0, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[-32, 64, 0, -2, 1, 1, 0, 0, 0, 0, 0, -2, -32, 64, 0, 0, 1, 1, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[-20.125, -8.25, 3.5, 1.0, 1.0, -0.5, 2.0, 0.0, 36.8125, 0.0]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[0.0, -0.5, 1.0, -20.125, 36.8125, 0.0, -8.25, 2.0, 3.5, 1.0]) }, Value { data_type: DataType::Int, name: r#"in4"#, elements: Elements::Int(&[2, 11, 1, 0, 8, 5, -66, 255, -192, -12]) }, Value { data_type: DataType::Bool, name: r#"in5"#, elements: Elements::Int(&[0, 1, 1, 0, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::Bool, name: r#"in6"#, elements: Elements::Int(&[0, 1, 0, 0, 1, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[-0.75, -0.032258064, -32.0, 64.0, -20.125, 0.0, 2.0, 0.0, 0.0, 1.0, 1.25, 0.0, -2.0, -8.25, -0.5, 11.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 3.5, 1.0, 1.0, 1.0, 0.0, -32.0, 64.0, 0.0, 0.0, 1.0, -20.125, 0.0, 0.0, 0.0, -0.5, -2.25, 0.0, 0.0, 1.0, 36.8125, 8.0, 0.0, 1.0, -32.0, 64.0, 0.0, -2.0, -0.5, 0.0, 5.0, 1.0, 1.0, -0.75, -0.032258064, -32.0, 64.0, 2.0, -8.25, -66.0, 0.0, 1.0, 1.0, 1.25, 0.0, 0.0, 0.0, 2.0, 255.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 36.8125, 3.5, -192.0, 0.0, 0.0, -0.5, -2.25, 0.0, 0.0, 0.0, 1.0, -12.0, 1.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -0.75,
+                        -0.032258064,
+                        1.0,
+                        1.25,
+                        0.0,
+                        0.5,
+                        -32.0,
+                        64.0,
+                        -0.5,
+                        -2.25,
+                        -32.0,
+                        64.0,
+                        -0.75,
+                        -0.032258064,
+                        1.0,
+                        1.25,
+                        0.0,
+                        0.5,
+                        -0.5,
+                        -2.25,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-32, 64, 0, -2, 1, 1, 0, 0, 0, 0, 0, -2, -32, 64, 0, 0, 1, 1, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[-20.125, -8.25, 3.5, 1.0, 1.0, -0.5, 2.0, 0.0, 36.8125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[0.0, -0.5, 1.0, -20.125, 36.8125, 0.0, -8.25, 2.0, 3.5, 1.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[2, 11, 1, 0, 8, 5, -66, 255, -192, -12]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in5"#,
+                    elements: Elements::Int(&[0, 1, 1, 0, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in6"#,
+                    elements: Elements::Int(&[0, 1, 0, 0, 1, 1, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.75,
+                    -0.032258064,
+                    -32.0,
+                    64.0,
+                    -20.125,
+                    0.0,
+                    2.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    -2.0,
+                    -8.25,
+                    -0.5,
+                    11.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    1.0,
+                    3.5,
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -20.125,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    1.0,
+                    36.8125,
+                    8.0,
+                    0.0,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    -2.0,
+                    -0.5,
+                    0.0,
+                    5.0,
+                    1.0,
+                    1.0,
+                    -0.75,
+                    -0.032258064,
+                    -32.0,
+                    64.0,
+                    2.0,
+                    -8.25,
+                    -66.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    2.0,
+                    255.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    1.0,
+                    36.8125,
+                    3.5,
+                    -192.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -12.0,
+                    1.0,
+                    0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S64)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S64)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9529,11 +20263,168 @@ static C518: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec2, name: r#"in0"#, elements: Elements::Float(&[-0.75, -0.032258064, 1.0, 1.25, 0.0, 0.5, -32.0, 64.0, -0.5, -2.25, -32.0, 64.0, -0.75, -0.032258064, 1.0, 1.25, 0.0, 0.5, -0.5, -2.25]) }, Value { data_type: DataType::IntVec2, name: r#"in1"#, elements: Elements::Int(&[-32, 64, 0, -2, 1, 1, 0, 0, 0, 0, 0, -2, -32, 64, 0, 0, 1, 1, 0, 0]) }, Value { data_type: DataType::Float, name: r#"in2"#, elements: Elements::Float(&[-20.125, -8.25, 3.5, 1.0, 1.0, -0.5, 2.0, 0.0, 36.8125, 0.0]) }, Value { data_type: DataType::Float, name: r#"in3"#, elements: Elements::Float(&[0.0, -0.5, 1.0, -20.125, 36.8125, 0.0, -8.25, 2.0, 3.5, 1.0]) }, Value { data_type: DataType::Int, name: r#"in4"#, elements: Elements::Int(&[2, 11, 1, 0, 8, 5, -66, 255, -192, -12]) }, Value { data_type: DataType::Bool, name: r#"in5"#, elements: Elements::Int(&[0, 1, 1, 0, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::Bool, name: r#"in6"#, elements: Elements::Int(&[0, 1, 0, 0, 1, 1, 1, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[-0.75, -0.032258064, -32.0, 64.0, -20.125, 0.0, 2.0, 0.0, 0.0, 1.0, 1.25, 0.0, -2.0, -8.25, -0.5, 11.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 3.5, 1.0, 1.0, 1.0, 0.0, -32.0, 64.0, 0.0, 0.0, 1.0, -20.125, 0.0, 0.0, 0.0, -0.5, -2.25, 0.0, 0.0, 1.0, 36.8125, 8.0, 0.0, 1.0, -32.0, 64.0, 0.0, -2.0, -0.5, 0.0, 5.0, 1.0, 1.0, -0.75, -0.032258064, -32.0, 64.0, 2.0, -8.25, -66.0, 0.0, 1.0, 1.0, 1.25, 0.0, 0.0, 0.0, 2.0, 255.0, 1.0, 1.0, 0.0, 0.5, 1.0, 1.0, 36.8125, 3.5, -192.0, 0.0, 0.0, -0.5, -2.25, 0.0, 0.0, 0.0, 1.0, -12.0, 1.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -0.75,
+                        -0.032258064,
+                        1.0,
+                        1.25,
+                        0.0,
+                        0.5,
+                        -32.0,
+                        64.0,
+                        -0.5,
+                        -2.25,
+                        -32.0,
+                        64.0,
+                        -0.75,
+                        -0.032258064,
+                        1.0,
+                        1.25,
+                        0.0,
+                        0.5,
+                        -0.5,
+                        -2.25,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[-32, 64, 0, -2, 1, 1, 0, 0, 0, 0, 0, -2, -32, 64, 0, 0, 1, 1, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[-20.125, -8.25, 3.5, 1.0, 1.0, -0.5, 2.0, 0.0, 36.8125, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[0.0, -0.5, 1.0, -20.125, 36.8125, 0.0, -8.25, 2.0, 3.5, 1.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[2, 11, 1, 0, 8, 5, -66, 255, -192, -12]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in5"#,
+                    elements: Elements::Int(&[0, 1, 1, 0, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in6"#,
+                    elements: Elements::Int(&[0, 1, 0, 0, 1, 1, 1, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.75,
+                    -0.032258064,
+                    -32.0,
+                    64.0,
+                    -20.125,
+                    0.0,
+                    2.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    -2.0,
+                    -8.25,
+                    -0.5,
+                    11.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    1.0,
+                    3.5,
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -20.125,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    1.0,
+                    36.8125,
+                    8.0,
+                    0.0,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    -2.0,
+                    -0.5,
+                    0.0,
+                    5.0,
+                    1.0,
+                    1.0,
+                    -0.75,
+                    -0.032258064,
+                    -32.0,
+                    64.0,
+                    2.0,
+                    -8.25,
+                    -66.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    2.0,
+                    255.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    1.0,
+                    36.8125,
+                    3.5,
+                    -192.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -12.0,
+                    1.0,
+                    0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S64)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S64)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9545,11 +20436,168 @@ static C519: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 0, 0, 1, 1, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[3.5, -20.125, 36.8125, 0.0, 2.0, -8.25, 1.0, -0.5, 1.0, 0.0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[255, -192, 11, 0, 8, 5, -66, 2, -12, 1]) }, Value { data_type: DataType::FloatVec2, name: r#"in3"#, elements: Elements::Float(&[0.0, 0.5, 0.0, 0.5, -0.5, -2.25, 1.0, 1.25, -0.5, -2.25, -0.75, -0.032258064, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064, -32.0, 64.0]) }, Value { data_type: DataType::Bool, name: r#"in4"#, elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in5"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1]) }, Value { data_type: DataType::Float, name: r#"in6"#, elements: Elements::Float(&[0.0, 36.8125, 3.5, -0.5, -8.25, 1.0, 0.0, 1.0, -20.125, 2.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.0, 3.5, 255.0, 0.0, 0.5, 1.0, 0.0, 0.0, 0.0, 0.0, -20.125, -192.0, 0.0, 0.5, 1.0, 0.0, 0.0, 36.8125, 0.0, 36.8125, 11.0, -0.5, -2.25, 0.0, 1.0, 1.0, 3.5, 1.0, 0.0, 0.0, 1.0, 1.25, 0.0, 0.0, 1.0, -0.5, 0.0, 2.0, 8.0, -0.5, -2.25, 0.0, 1.0, 1.0, -8.25, 0.0, -8.25, 5.0, -0.75, -0.032258064, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, -66.0, -32.0, 64.0, 0.0, 1.0, 0.0, 0.0, 1.0, -0.5, 2.0, 1.0, 1.25, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, -12.0, -0.75, -0.032258064, 0.0, 0.0, 0.0, -20.125, 1.0, 0.0, 1.0, -32.0, 64.0, 1.0, 0.0, 1.0, 2.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 0, 1, 0, 0, 1, 1, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[3.5, -20.125, 36.8125, 0.0, 2.0, -8.25, 1.0, -0.5, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[255, -192, 11, 0, 8, 5, -66, 2, -12, 1]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[
+                        0.0,
+                        0.5,
+                        0.0,
+                        0.5,
+                        -0.5,
+                        -2.25,
+                        1.0,
+                        1.25,
+                        -0.5,
+                        -2.25,
+                        -0.75,
+                        -0.032258064,
+                        -32.0,
+                        64.0,
+                        1.0,
+                        1.25,
+                        -0.75,
+                        -0.032258064,
+                        -32.0,
+                        64.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in5"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in6"#,
+                    elements: Elements::Float(&[0.0, 36.8125, 3.5, -0.5, -8.25, 1.0, 0.0, 1.0, -20.125, 2.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    3.5,
+                    255.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -20.125,
+                    -192.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    0.0,
+                    0.0,
+                    36.8125,
+                    0.0,
+                    36.8125,
+                    11.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    1.0,
+                    1.0,
+                    3.5,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -0.5,
+                    0.0,
+                    2.0,
+                    8.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    1.0,
+                    1.0,
+                    -8.25,
+                    0.0,
+                    -8.25,
+                    5.0,
+                    -0.75,
+                    -0.032258064,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    -66.0,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -0.5,
+                    2.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    1.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    -12.0,
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -20.125,
+                    1.0,
+                    0.0,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    1.0,
+                    0.0,
+                    1.0,
+                    2.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S64)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S64)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9561,11 +20609,168 @@ static C520: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 1, 0, 0, 1, 1, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in1"#, elements: Elements::Float(&[3.5, -20.125, 36.8125, 0.0, 2.0, -8.25, 1.0, -0.5, 1.0, 0.0]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[255, -192, 11, 0, 8, 5, -66, 2, -12, 1]) }, Value { data_type: DataType::FloatVec2, name: r#"in3"#, elements: Elements::Float(&[0.0, 0.5, 0.0, 0.5, -0.5, -2.25, 1.0, 1.25, -0.5, -2.25, -0.75, -0.032258064, -32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064, -32.0, 64.0]) }, Value { data_type: DataType::Bool, name: r#"in4"#, elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 1, 0, 1]) }, Value { data_type: DataType::BoolVec2, name: r#"in5"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1]) }, Value { data_type: DataType::Float, name: r#"in6"#, elements: Elements::Float(&[0.0, 36.8125, 3.5, -0.5, -8.25, 1.0, 0.0, 1.0, -20.125, 2.0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[0.0, 3.5, 255.0, 0.0, 0.5, 1.0, 0.0, 0.0, 0.0, 0.0, -20.125, -192.0, 0.0, 0.5, 1.0, 0.0, 0.0, 36.8125, 0.0, 36.8125, 11.0, -0.5, -2.25, 0.0, 1.0, 1.0, 3.5, 1.0, 0.0, 0.0, 1.0, 1.25, 0.0, 0.0, 1.0, -0.5, 0.0, 2.0, 8.0, -0.5, -2.25, 0.0, 1.0, 1.0, -8.25, 0.0, -8.25, 5.0, -0.75, -0.032258064, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, -66.0, -32.0, 64.0, 0.0, 1.0, 0.0, 0.0, 1.0, -0.5, 2.0, 1.0, 1.25, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, -12.0, -0.75, -0.032258064, 0.0, 0.0, 0.0, -20.125, 1.0, 0.0, 1.0, -32.0, 64.0, 1.0, 0.0, 1.0, 2.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 0, 1, 0, 0, 1, 1, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[3.5, -20.125, 36.8125, 0.0, 2.0, -8.25, 1.0, -0.5, 1.0, 0.0]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[255, -192, 11, 0, 8, 5, -66, 2, -12, 1]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[
+                        0.0,
+                        0.5,
+                        0.0,
+                        0.5,
+                        -0.5,
+                        -2.25,
+                        1.0,
+                        1.25,
+                        -0.5,
+                        -2.25,
+                        -0.75,
+                        -0.032258064,
+                        -32.0,
+                        64.0,
+                        1.0,
+                        1.25,
+                        -0.75,
+                        -0.032258064,
+                        -32.0,
+                        64.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 1, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in5"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in6"#,
+                    elements: Elements::Float(&[0.0, 36.8125, 3.5, -0.5, -8.25, 1.0, 0.0, 1.0, -20.125, 2.0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0,
+                    3.5,
+                    255.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -20.125,
+                    -192.0,
+                    0.0,
+                    0.5,
+                    1.0,
+                    0.0,
+                    0.0,
+                    36.8125,
+                    0.0,
+                    36.8125,
+                    11.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    1.0,
+                    1.0,
+                    3.5,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -0.5,
+                    0.0,
+                    2.0,
+                    8.0,
+                    -0.5,
+                    -2.25,
+                    0.0,
+                    1.0,
+                    1.0,
+                    -8.25,
+                    0.0,
+                    -8.25,
+                    5.0,
+                    -0.75,
+                    -0.032258064,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    -66.0,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -0.5,
+                    2.0,
+                    1.0,
+                    1.25,
+                    1.0,
+                    1.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    -12.0,
+                    -0.75,
+                    -0.032258064,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -20.125,
+                    1.0,
+                    0.0,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    1.0,
+                    0.0,
+                    1.0,
+                    2.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S64)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S64)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9577,11 +20782,178 @@ static C521: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 1, 0]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[2, -66, 1, 8, -12, 0, 5, 11, 255, -192]) }, Value { data_type: DataType::FloatVec4, name: r#"in3"#, elements: Elements::Float(&[1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 1.25, 1.125, 1.75, -0.75, -0.032258064, 0.05263158, 0.25, -32.0, 64.0, -51.0, 24.0, 0.0, 0.5, 0.75, 0.825, 0.0, 0.5, 0.75, 0.825, -32.0, 64.0, -51.0, 24.0, -0.5, -2.25, -4.875, 9.0]) }, Value { data_type: DataType::Bool, name: r#"in4"#, elements: Elements::Int(&[0, 0, 1, 1, 1, 0, 1, 0, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 2.0, 1.0, 1.25, 1.125, 1.75, 0.0, 0.0, 0.0, 0.0, -66.0, -0.5, -2.25, -4.875, 9.0, 0.0, 0.0, 0.0, 1.0, 1.0, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 0.0, 0.0, 0.0, 8.0, 1.0, 1.25, 1.125, 1.75, 1.0, 0.0, 0.0, 0.0, -12.0, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 1.0, 1.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 0.0, 1.0, 0.0, 0.0, 5.0, 0.0, 0.5, 0.75, 0.825, 1.0, 1.0, 1.0, 1.0, 11.0, 0.0, 0.5, 0.75, 0.825, 0.0, 1.0, 1.0, 0.0, 255.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 1.0, -192.0, -0.5, -2.25, -4.875, 9.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[2, -66, 1, 8, -12, 0, 5, 11, 255, -192]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[0, 0, 1, 1, 1, 0, 1, 0, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    1.0,
+                    1.0,
+                    2.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -66.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    8.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -12.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    5.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    11.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    0.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    255.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -192.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S65)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S65)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9593,11 +20965,178 @@ static C522: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Bool, name: r#"in0"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 1, 0]) }, Value { data_type: DataType::BoolVec2, name: r#"in1"#, elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1]) }, Value { data_type: DataType::Int, name: r#"in2"#, elements: Elements::Int(&[2, -66, 1, 8, -12, 0, 5, 11, 255, -192]) }, Value { data_type: DataType::FloatVec4, name: r#"in3"#, elements: Elements::Float(&[1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 1.25, 1.125, 1.75, -0.75, -0.032258064, 0.05263158, 0.25, -32.0, 64.0, -51.0, 24.0, 0.0, 0.5, 0.75, 0.825, 0.0, 0.5, 0.75, 0.825, -32.0, 64.0, -51.0, 24.0, -0.5, -2.25, -4.875, 9.0]) }, Value { data_type: DataType::Bool, name: r#"in4"#, elements: Elements::Int(&[0, 0, 1, 1, 1, 0, 1, 0, 0, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[1.0, 1.0, 1.0, 2.0, 1.0, 1.25, 1.125, 1.75, 0.0, 0.0, 0.0, 0.0, -66.0, -0.5, -2.25, -4.875, 9.0, 0.0, 0.0, 0.0, 1.0, 1.0, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 0.0, 0.0, 0.0, 8.0, 1.0, 1.25, 1.125, 1.75, 1.0, 0.0, 0.0, 0.0, -12.0, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 1.0, 1.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 0.0, 1.0, 0.0, 0.0, 5.0, 0.0, 0.5, 0.75, 0.825, 1.0, 1.0, 1.0, 1.0, 11.0, 0.0, 0.5, 0.75, 0.825, 0.0, 1.0, 1.0, 0.0, 255.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 1.0, -192.0, -0.5, -2.25, -4.875, 9.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 1, 1, 1, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::BoolVec2,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Int,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[2, -66, 1, 8, -12, 0, 5, 11, 255, -192]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[0, 0, 1, 1, 1, 0, 1, 0, 0, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    1.0,
+                    1.0,
+                    1.0,
+                    2.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -66.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    8.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -12.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    5.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    11.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    0.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    255.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -192.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S65)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S65)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9609,11 +21148,53 @@ static C523: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[-0.5, 36.8125, 1.0, 0.0, -20.125, 2.0, -8.25, 3.5]) }, Value { data_type: DataType::BoolVec4, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[1, 1, 0, 0, 0, 0, 0, -2, 0, -2, 0, 0, 1, 1, -32, 64]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1]) }, Value { data_type: DataType::Bool, name: r#"in4"#, elements: Elements::Int(&[0, 1, 0, 1, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[-0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -2.0, 0.0, 1.0, -20.125, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, 1.0, 0.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, -8.25, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 3.5, 0.0, 1.0, 0.0, 0.0, -32.0, 64.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, 36.8125, 1.0, 0.0, -20.125, 2.0, -8.25, 3.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[
+                        1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 0, 0, 0, -2, 0, -2, 0, 0, 1, 1, -32, 64]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0,
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -2.0, 0.0, 1.0, -20.125, 1.0,
+                    1.0, 1.0, 1.0, 0.0, -2.0, 1.0, 0.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, -8.25, 1.0, 0.0,
+                    0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 3.5, 0.0, 1.0, 0.0, 0.0, -32.0, 64.0, 1.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S65)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S65)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9625,11 +21206,53 @@ static C524: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[-0.5, 36.8125, 1.0, 0.0, -20.125, 2.0, -8.25, 3.5]) }, Value { data_type: DataType::BoolVec4, name: r#"in1"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0]) }, Value { data_type: DataType::IntVec2, name: r#"in2"#, elements: Elements::Int(&[1, 1, 0, 0, 0, 0, 0, -2, 0, -2, 0, 0, 1, 1, -32, 64]) }, Value { data_type: DataType::Bool, name: r#"in3"#, elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1]) }, Value { data_type: DataType::Bool, name: r#"in4"#, elements: Elements::Int(&[0, 1, 0, 1, 0, 0, 1, 1]) }],
-            outputs: &[Value { data_type: DataType::FloatMat3, name: r#"out0"#, elements: Elements::Float(&[-0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -2.0, 0.0, 1.0, -20.125, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, 1.0, 0.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, -8.25, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 3.5, 0.0, 1.0, 0.0, 0.0, -32.0, 64.0, 1.0, 1.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, 36.8125, 1.0, 0.0, -20.125, 2.0, -8.25, 3.5]),
+                },
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[
+                        1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 1, 0, 0, 0, 0, 0, -2, 0, -2, 0, 0, 1, 1, -32, 64]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 0, 1, 0, 1, 0, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::Bool,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[0, 1, 0, 1, 0, 0, 1, 1]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat3,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 36.8125, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0,
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -2.0, 0.0, 1.0, -20.125, 1.0,
+                    1.0, 1.0, 1.0, 0.0, -2.0, 1.0, 0.0, 2.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, -8.25, 1.0, 0.0,
+                    0.0, 1.0, 1.0, 1.0, 0.0, 1.0, 3.5, 0.0, 1.0, 0.0, 0.0, -32.0, 64.0, 1.0, 1.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S65)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S65)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9641,11 +21264,206 @@ static C525: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25, -0.5, -2.25, -4.875, 9.0, 1.0, 1.25, 1.125, 1.75, 0.0, 0.5, 0.75, 0.825]) }, Value { data_type: DataType::FloatVec4, name: r#"in1"#, elements: Elements::Float(&[1.0, 1.25, 1.125, 1.75, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25, -0.5, -2.25, -4.875, 9.0, 0.0, 0.5, 0.75, 0.825]) }, Value { data_type: DataType::FloatVec4, name: r#"in2"#, elements: Elements::Float(&[-32.0, 64.0, -51.0, 24.0, 0.0, 0.5, 0.75, 0.825, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0]) }, Value { data_type: DataType::FloatVec4, name: r#"in3"#, elements: Elements::Float(&[-0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, 1.0, 1.25, 1.125, 1.75, -0.75, -0.032258064, 0.05263158, 0.25, 0.0, 0.5, 0.75, 0.825]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[-32.0, 64.0, -51.0, 24.0, 1.0, 1.25, 1.125, 1.75, -32.0, 64.0, -51.0, 24.0, -0.5, -2.25, -4.875, 9.0, -0.75, -0.032258064, 0.05263158, 0.25, -32.0, 64.0, -51.0, 24.0, 0.0, 0.5, 0.75, 0.825, -32.0, 64.0, -51.0, 24.0, -0.5, -2.25, -4.875, 9.0, -0.75, -0.032258064, 0.05263158, 0.25, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 1.25, 1.125, 1.75, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, 1.0, 1.25, 1.125, 1.75, -0.75, -0.032258064, 0.05263158, 0.25, 0.0, 0.5, 0.75, 0.825, 0.0, 0.5, 0.75, 0.825, -0.5, -2.25, -4.875, 9.0, 0.0, 0.5, 0.75, 0.825]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                    ]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S66)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S66)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9657,11 +21475,206 @@ static C526: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::FloatVec4, name: r#"in0"#, elements: Elements::Float(&[-32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25, -0.5, -2.25, -4.875, 9.0, 1.0, 1.25, 1.125, 1.75, 0.0, 0.5, 0.75, 0.825]) }, Value { data_type: DataType::FloatVec4, name: r#"in1"#, elements: Elements::Float(&[1.0, 1.25, 1.125, 1.75, -32.0, 64.0, -51.0, 24.0, -0.75, -0.032258064, 0.05263158, 0.25, -0.5, -2.25, -4.875, 9.0, 0.0, 0.5, 0.75, 0.825]) }, Value { data_type: DataType::FloatVec4, name: r#"in2"#, elements: Elements::Float(&[-32.0, 64.0, -51.0, 24.0, 0.0, 0.5, 0.75, 0.825, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0]) }, Value { data_type: DataType::FloatVec4, name: r#"in3"#, elements: Elements::Float(&[-0.5, -2.25, -4.875, 9.0, -32.0, 64.0, -51.0, 24.0, 1.0, 1.25, 1.125, 1.75, -0.75, -0.032258064, 0.05263158, 0.25, 0.0, 0.5, 0.75, 0.825]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[-32.0, 64.0, -51.0, 24.0, 1.0, 1.25, 1.125, 1.75, -32.0, 64.0, -51.0, 24.0, -0.5, -2.25, -4.875, 9.0, -0.75, -0.032258064, 0.05263158, 0.25, -32.0, 64.0, -51.0, 24.0, 0.0, 0.5, 0.75, 0.825, -32.0, 64.0, -51.0, 24.0, -0.5, -2.25, -4.875, 9.0, -0.75, -0.032258064, 0.05263158, 0.25, -0.75, -0.032258064, 0.05263158, 0.25, 1.0, 1.25, 1.125, 1.75, 1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, 1.0, 1.25, 1.125, 1.75, -0.75, -0.032258064, 0.05263158, 0.25, 0.0, 0.5, 0.75, 0.825, 0.0, 0.5, 0.75, 0.825, -0.5, -2.25, -4.875, 9.0, 0.0, 0.5, 0.75, 0.825]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in1"#,
+                    elements: Elements::Float(&[
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in2"#,
+                    elements: Elements::Float(&[
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                    ]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S66)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S66)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9673,11 +21686,47 @@ static C527: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -51, 24, 1, 1, 1, 1, 0, -2, -4, 9, 0, 0, 0, 0]) }, Value { data_type: DataType::IntVec4, name: r#"in1"#, elements: Elements::Int(&[0, -2, -4, 9, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, -32, 64, -51, 24]) }, Value { data_type: DataType::IntVec4, name: r#"in2"#, elements: Elements::Int(&[0, 0, 0, 0, 0, -2, -4, 9, 1, 1, 1, 1, -32, 64, -51, 24, 0, 0, 0, 0]) }, Value { data_type: DataType::IntVec4, name: r#"in3"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, 0, 0, 0, 0, -32, 64, -51, 24]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0, 9.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, 0.0, -2.0, -4.0, 9.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -51, 24, 1, 1, 1, 1, 0, -2, -4, 9, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, -2, -4, 9, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, -32, 64, -51, 24]),
+                },
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, 0, -2, -4, 9, 1, 1, 1, 1, -32, 64, -51, 24, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, 0, 0, 0, 0, -32, 64, -51, 24]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0, 9.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0,
+                    -51.0, 24.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0,
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, 0.0, -2.0, -4.0, 9.0, 0.0, 0.0, 0.0, 0.0,
+                    -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 0.0,
+                    0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S66)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S66)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9689,11 +21738,47 @@ static C528: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::IntVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -51, 24, 1, 1, 1, 1, 0, -2, -4, 9, 0, 0, 0, 0]) }, Value { data_type: DataType::IntVec4, name: r#"in1"#, elements: Elements::Int(&[0, -2, -4, 9, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, -32, 64, -51, 24]) }, Value { data_type: DataType::IntVec4, name: r#"in2"#, elements: Elements::Int(&[0, 0, 0, 0, 0, -2, -4, 9, 1, 1, 1, 1, -32, 64, -51, 24, 0, 0, 0, 0]) }, Value { data_type: DataType::IntVec4, name: r#"in3"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, 0, 0, 0, 0, -32, 64, -51, 24]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0, 9.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, 0.0, -2.0, -4.0, 9.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, -32, 64, -51, 24, 1, 1, 1, 1, 0, -2, -4, 9, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[0, -2, -4, 9, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, -32, 64, -51, 24]),
+                },
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, 0, -2, -4, 9, 1, 1, 1, 1, -32, 64, -51, 24, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::IntVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 0, -2, -4, 9, 0, 0, 0, 0, -32, 64, -51, 24]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0, 9.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0,
+                    -51.0, 24.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0,
+                    0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, -2.0, -4.0, 9.0, 0.0, -2.0, -4.0, 9.0, 0.0, 0.0, 0.0, 0.0,
+                    -32.0, 64.0, -51.0, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0, 0.0,
+                    0.0, 0.0, 0.0, -32.0, 64.0, -51.0, 24.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S66)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S66)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9705,11 +21790,46 @@ static C529: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1]) }, Value { data_type: DataType::BoolVec4, name: r#"in1"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0]) }, Value { data_type: DataType::BoolVec4, name: r#"in2"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0]) }, Value { data_type: DataType::BoolVec4, name: r#"in3"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0,
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0,
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S66)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S66)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9721,11 +21841,46 @@ static C530: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::BoolVec4, name: r#"in0"#, elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1]) }, Value { data_type: DataType::BoolVec4, name: r#"in1"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0]) }, Value { data_type: DataType::BoolVec4, name: r#"in2"#, elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0]) }, Value { data_type: DataType::BoolVec4, name: r#"in3"#, elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in0"#,
+                    elements: Elements::Int(&[0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1]),
+                },
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0]),
+                },
+                Value {
+                    data_type: DataType::BoolVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Int(&[1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+                    0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0,
+                    0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0,
+                    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S66)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S66)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9737,11 +21892,237 @@ static C531: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[-0.5, -20.125, 1.0, 2.0, 3.5, 36.8125, -8.25, 0.0]) }, Value { data_type: DataType::IntVec3, name: r#"in1"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 0, 0, 0, -32, 64, -51, 0, 0, 0, 0, -2, -4, 0, 0, 0, 0, -2, -4]) }, Value { data_type: DataType::BoolVec3, name: r#"in2"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0]) }, Value { data_type: DataType::FloatVec4, name: r#"in3"#, elements: Elements::Float(&[1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, 0.0, 0.5, 0.75, 0.825, 0.0, 0.5, 0.75, 0.825, -32.0, 64.0, -51.0, 24.0, 1.0, 1.25, 1.125, 1.75, -0.75, -0.032258064, 0.05263158, 0.25, -0.5, -2.25, -4.875, 9.0]) }, Value { data_type: DataType::IntVec2, name: r#"in4"#, elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1, 0, -2, 0, 0, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in5"#, elements: Elements::Float(&[3.5, -20.125, -8.25, 0.0, 36.8125, -0.5, 1.0, 2.0]) }, Value { data_type: DataType::FloatVec2, name: r#"in6"#, elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064, -0.5, -2.25, 1.0, 1.25, 0.0, 0.5, 0.0, 0.5, -0.5, -2.25]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[-0.5, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.25, 1.125, 1.75, 0.0, 0.0, 3.5, -32.0, 64.0, -20.125, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, -0.5, -2.25, -4.875, 9.0, 0.0, -2.0, -20.125, 1.0, 1.25, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.75, 0.825, 0.0, 0.0, -8.25, -0.75, -0.032258064, 2.0, -32.0, 64.0, -51.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.75, 0.825, -32.0, 64.0, 0.0, -0.5, -2.25, 3.5, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, -32.0, 64.0, -51.0, 24.0, 1.0, 1.0, 36.8125, 1.0, 1.25, 36.8125, 0.0, -2.0, -4.0, 1.0, 0.0, 0.0, 1.0, 1.25, 1.125, 1.75, 0.0, -2.0, -0.5, 0.0, 0.5, -8.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.75, -0.032258064, 0.05263158, 0.25, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0, 0.0, -2.0, -4.0, 0.0, 1.0, 0.0, -0.5, -2.25, -4.875, 9.0, 1.0, 1.0, 2.0, -0.5, -2.25]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -20.125, 1.0, 2.0, 3.5, 36.8125, -8.25, 0.0]),
+                },
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[
+                        1, 1, 1, 1, 1, 1, 0, 0, 0, -32, 64, -51, 0, 0, 0, 0, -2, -4, 0, 0, 0, 0, -2, -4,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1, 0, -2, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in5"#,
+                    elements: Elements::Float(&[3.5, -20.125, -8.25, 0.0, 36.8125, -0.5, 1.0, 2.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in6"#,
+                    elements: Elements::Float(&[
+                        -32.0,
+                        64.0,
+                        1.0,
+                        1.25,
+                        -0.75,
+                        -0.032258064,
+                        -0.5,
+                        -2.25,
+                        1.0,
+                        1.25,
+                        0.0,
+                        0.5,
+                        0.0,
+                        0.5,
+                        -0.5,
+                        -2.25,
+                    ]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.5,
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    0.0,
+                    0.0,
+                    3.5,
+                    -32.0,
+                    64.0,
+                    -20.125,
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    0.0,
+                    -2.0,
+                    -20.125,
+                    1.0,
+                    1.25,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    0.0,
+                    0.0,
+                    -8.25,
+                    -0.75,
+                    -0.032258064,
+                    2.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    3.5,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    1.0,
+                    1.0,
+                    36.8125,
+                    1.0,
+                    1.25,
+                    36.8125,
+                    0.0,
+                    -2.0,
+                    -4.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    0.0,
+                    -2.0,
+                    -0.5,
+                    0.0,
+                    0.5,
+                    -8.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.5,
+                    0.0,
+                    0.0,
+                    -2.0,
+                    -4.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    1.0,
+                    1.0,
+                    2.0,
+                    -0.5,
+                    -2.25,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Vertex, S67)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Vertex, S67)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9753,11 +22134,237 @@ static C532: Case = Case {
         target_version: GlslVersion::Es100,
         required_caps: &[],
         values: ValueBlock {
-            inputs: &[Value { data_type: DataType::Float, name: r#"in0"#, elements: Elements::Float(&[-0.5, -20.125, 1.0, 2.0, 3.5, 36.8125, -8.25, 0.0]) }, Value { data_type: DataType::IntVec3, name: r#"in1"#, elements: Elements::Int(&[1, 1, 1, 1, 1, 1, 0, 0, 0, -32, 64, -51, 0, 0, 0, 0, -2, -4, 0, 0, 0, 0, -2, -4]) }, Value { data_type: DataType::BoolVec3, name: r#"in2"#, elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0]) }, Value { data_type: DataType::FloatVec4, name: r#"in3"#, elements: Elements::Float(&[1.0, 1.25, 1.125, 1.75, -0.5, -2.25, -4.875, 9.0, 0.0, 0.5, 0.75, 0.825, 0.0, 0.5, 0.75, 0.825, -32.0, 64.0, -51.0, 24.0, 1.0, 1.25, 1.125, 1.75, -0.75, -0.032258064, 0.05263158, 0.25, -0.5, -2.25, -4.875, 9.0]) }, Value { data_type: DataType::IntVec2, name: r#"in4"#, elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1, 0, -2, 0, 0, 1, 1]) }, Value { data_type: DataType::Float, name: r#"in5"#, elements: Elements::Float(&[3.5, -20.125, -8.25, 0.0, 36.8125, -0.5, 1.0, 2.0]) }, Value { data_type: DataType::FloatVec2, name: r#"in6"#, elements: Elements::Float(&[-32.0, 64.0, 1.0, 1.25, -0.75, -0.032258064, -0.5, -2.25, 1.0, 1.25, 0.0, 0.5, 0.0, 0.5, -0.5, -2.25]) }],
-            outputs: &[Value { data_type: DataType::FloatMat4, name: r#"out0"#, elements: Elements::Float(&[-0.5, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.25, 1.125, 1.75, 0.0, 0.0, 3.5, -32.0, 64.0, -20.125, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, -0.5, -2.25, -4.875, 9.0, 0.0, -2.0, -20.125, 1.0, 1.25, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.75, 0.825, 0.0, 0.0, -8.25, -0.75, -0.032258064, 2.0, -32.0, 64.0, -51.0, 0.0, 1.0, 0.0, 0.0, 0.5, 0.75, 0.825, -32.0, 64.0, 0.0, -0.5, -2.25, 3.5, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, -32.0, 64.0, -51.0, 24.0, 1.0, 1.0, 36.8125, 1.0, 1.25, 36.8125, 0.0, -2.0, -4.0, 1.0, 0.0, 0.0, 1.0, 1.25, 1.125, 1.75, 0.0, -2.0, -0.5, 0.0, 0.5, -8.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.75, -0.032258064, 0.05263158, 0.25, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0, 0.0, -2.0, -4.0, 0.0, 1.0, 0.0, -0.5, -2.25, -4.875, 9.0, 1.0, 1.0, 2.0, -0.5, -2.25]) }],
+            inputs: &[
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in0"#,
+                    elements: Elements::Float(&[-0.5, -20.125, 1.0, 2.0, 3.5, 36.8125, -8.25, 0.0]),
+                },
+                Value {
+                    data_type: DataType::IntVec3,
+                    name: r#"in1"#,
+                    elements: Elements::Int(&[
+                        1, 1, 1, 1, 1, 1, 0, 0, 0, -32, 64, -51, 0, 0, 0, 0, -2, -4, 0, 0, 0, 0, -2, -4,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::BoolVec3,
+                    name: r#"in2"#,
+                    elements: Elements::Int(&[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec4,
+                    name: r#"in3"#,
+                    elements: Elements::Float(&[
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        0.0,
+                        0.5,
+                        0.75,
+                        0.825,
+                        -32.0,
+                        64.0,
+                        -51.0,
+                        24.0,
+                        1.0,
+                        1.25,
+                        1.125,
+                        1.75,
+                        -0.75,
+                        -0.032258064,
+                        0.05263158,
+                        0.25,
+                        -0.5,
+                        -2.25,
+                        -4.875,
+                        9.0,
+                    ]),
+                },
+                Value {
+                    data_type: DataType::IntVec2,
+                    name: r#"in4"#,
+                    elements: Elements::Int(&[0, 0, 0, -2, 0, 0, -32, 64, 1, 1, 0, -2, 0, 0, 1, 1]),
+                },
+                Value {
+                    data_type: DataType::Float,
+                    name: r#"in5"#,
+                    elements: Elements::Float(&[3.5, -20.125, -8.25, 0.0, 36.8125, -0.5, 1.0, 2.0]),
+                },
+                Value {
+                    data_type: DataType::FloatVec2,
+                    name: r#"in6"#,
+                    elements: Elements::Float(&[
+                        -32.0,
+                        64.0,
+                        1.0,
+                        1.25,
+                        -0.75,
+                        -0.032258064,
+                        -0.5,
+                        -2.25,
+                        1.0,
+                        1.25,
+                        0.0,
+                        0.5,
+                        0.0,
+                        0.5,
+                        -0.5,
+                        -2.25,
+                    ]),
+                },
+            ],
+            outputs: &[Value {
+                data_type: DataType::FloatMat4,
+                name: r#"out0"#,
+                elements: Elements::Float(&[
+                    -0.5,
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    0.0,
+                    0.0,
+                    3.5,
+                    -32.0,
+                    64.0,
+                    -20.125,
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    0.0,
+                    -2.0,
+                    -20.125,
+                    1.0,
+                    1.25,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    0.0,
+                    0.0,
+                    -8.25,
+                    -0.75,
+                    -0.032258064,
+                    2.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.75,
+                    0.825,
+                    -32.0,
+                    64.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    3.5,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                    -32.0,
+                    64.0,
+                    -51.0,
+                    24.0,
+                    1.0,
+                    1.0,
+                    36.8125,
+                    1.0,
+                    1.25,
+                    36.8125,
+                    0.0,
+                    -2.0,
+                    -4.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    1.25,
+                    1.125,
+                    1.75,
+                    0.0,
+                    -2.0,
+                    -0.5,
+                    0.0,
+                    0.5,
+                    -8.25,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.75,
+                    -0.032258064,
+                    0.05263158,
+                    0.25,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.5,
+                    0.0,
+                    0.0,
+                    -2.0,
+                    -4.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    -0.5,
+                    -2.25,
+                    -4.875,
+                    9.0,
+                    1.0,
+                    1.0,
+                    2.0,
+                    -0.5,
+                    -2.25,
+                ]),
+            }],
             uniforms: &[],
         },
-        programs: &[ProgramSpec { sources: &[(ShaderType::Fragment, S67)], required_extensions: &[], active_stages: 0x0, separable: false }],
+        programs: &[ProgramSpec {
+            sources: &[(ShaderType::Fragment, S67)],
+            required_extensions: &[],
+            active_stages: 0x0,
+            separable: false,
+        }],
     },
 };
 
@@ -9808,7 +22415,10 @@ static G533_CHILDREN: [Node; 44] = [
     Node::Case(&C532),
 ];
 
-static G533: Group = Group { name: r#"matrix_combine"#, children: &G533_CHILDREN };
+static G533: Group = Group {
+    name: r#"matrix_combine"#,
+    children: &G533_CHILDREN,
+};
 
 static ROOT_CHILDREN: [Node; 9] = [
     Node::Group(&G19),
@@ -9822,4 +22432,7 @@ static ROOT_CHILDREN: [Node; 9] = [
     Node::Group(&G533),
 ];
 
-pub static ROOT: Group = Group { name: r#"gles2"#, children: &ROOT_CHILDREN };
+pub static ROOT: Group = Group {
+    name: r#"gles2"#,
+    children: &ROOT_CHILDREN,
+};

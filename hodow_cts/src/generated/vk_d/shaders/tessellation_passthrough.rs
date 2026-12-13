@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::geometry_passthrough_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_passthrough.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_passthrough.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_passthrough.glsl")
+} else {
+    ""
+};
 
 static SPV_PASSTHROUGH_GEOMETRY_TRIANGLES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 230);
 static SPV_PASSTHROUGH_GEOMETRY_TRIANGLES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 230, 100);

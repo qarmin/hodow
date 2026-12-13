@@ -4,16 +4,18 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_cvtepu32lo_pd_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_cvtepu32lo_pd(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512d_to_f64_array(_mm512_cvtepu32lo_pd(create__m512i_from_i32_array([
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+        ])));
         check_float_array_equality(&result, &[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_cvtepu32lo_pd(create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -30,7 +32,11 @@ pub(super) fn test_x86_avx512f_mm512_cvtepu32lo_pd() -> Result<Verdict, String> 
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(create__m512d_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24])));
+        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(
+            create__m512d_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]),
+            create__mmask8_from(0b01010101),
+            create__m512i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]),
+        ));
         check_float_array_equality(&result, &[9.0, 2.0, 11.0, 4.0, 13.0, 6.0, 15.0, 8.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_cvtepu32lo_pd(create__m512d_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -47,7 +53,11 @@ pub(super) fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd() -> Result<Verdict, Str
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(create__m512d_from([0.0f64, -1.0f64, 2.0f64, -3.0f64, 4.0f64, -5.0f64, 6.0f64, -7.0f64]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(
+            create__m512d_from([0.0f64, -1.0f64, 2.0f64, -3.0f64, 4.0f64, -5.0f64, 6.0f64, -7.0f64]),
+            create__mmask8_from(0b01010101),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+        ));
         check_float_array_equality(&result, &[1.0, -1.0, 3.0, -3.0, 5.0, -5.0, 7.0, -7.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_cvtepu32lo_pd(create__m512d_from([0.0f64, -1.0f64, 2.0f64, -3.0f64, 4.0f64, -5.0f64, 6.0f64, -7.0f64]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -64,7 +74,13 @@ pub(super) fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_normal2() -> Result<Verd
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(create__m512d_from([100.0f64, 200.0f64, 300.0f64, 400.0f64, 500.0f64, 600.0f64, 700.0f64, 800.0f64]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(
+            create__m512d_from([
+                100.0f64, 200.0f64, 300.0f64, 400.0f64, 500.0f64, 600.0f64, 700.0f64, 800.0f64,
+            ]),
+            create__mmask8_from(0b01010101),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+        ));
         check_float_array_equality(&result, &[1.0, 200.0, 3.0, 400.0, 5.0, 600.0, 7.0, 800.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_cvtepu32lo_pd(create__m512d_from([100.0f64, 200.0f64, 300.0f64, 400.0f64, 500.0f64, 600.0f64, 700.0f64, 800.0f64]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +97,20 @@ pub(super) fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_normal3() -> Result<Verd
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(create__m512d_from([f64::MIN, f64::MIN, f64::MIN, f64::MIN, f64::MIN, f64::MIN, f64::MIN, f64::MIN]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(
+            create__m512d_from([
+                f64::MIN,
+                f64::MIN,
+                f64::MIN,
+                f64::MIN,
+                f64::MIN,
+                f64::MIN,
+                f64::MIN,
+                f64::MIN,
+            ]),
+            create__mmask8_from(0b01010101),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+        ));
         check_float_array_equality(&result, &[1.0, -1.7976931348623157e308, 3.0, -1.7976931348623157e308, 5.0, -1.7976931348623157e308, 7.0, -1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_cvtepu32lo_pd(create__m512d_from([f64::MIN, f64::MIN, f64::MIN, f64::MIN, f64::MIN, f64::MIN, f64::MIN, f64::MIN]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -98,7 +127,20 @@ pub(super) fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_min() -> Result
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(create__m512d_from([f64::MAX, f64::MAX, f64::MAX, f64::MAX, f64::MAX, f64::MAX, f64::MAX, f64::MAX]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(
+            create__m512d_from([
+                f64::MAX,
+                f64::MAX,
+                f64::MAX,
+                f64::MAX,
+                f64::MAX,
+                f64::MAX,
+                f64::MAX,
+                f64::MAX,
+            ]),
+            create__mmask8_from(0b01010101),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+        ));
         check_float_array_equality(&result, &[1.0, 1.7976931348623157e308, 3.0, 1.7976931348623157e308, 5.0, 1.7976931348623157e308, 7.0, 1.7976931348623157e308]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_cvtepu32lo_pd(create__m512d_from([f64::MAX, f64::MAX, f64::MAX, f64::MAX, f64::MAX, f64::MAX, f64::MAX, f64::MAX]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -115,7 +157,11 @@ pub(super) fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_max() -> Result
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(create__m512d_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(
+            create__m512d_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+            create__mmask8_from(0b01010101),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+        ));
         check_float_array_equality(&result, &[1.0, 0.0, 3.0, 0.0, 5.0, 0.0, 7.0, 0.0]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_cvtepu32lo_pd(create__m512d_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,7 +178,20 @@ pub(super) fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_zero() -> Resul
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(create__m512d_from([f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(
+            create__m512d_from([
+                f64::NAN,
+                f64::NAN,
+                f64::NAN,
+                f64::NAN,
+                f64::NAN,
+                f64::NAN,
+                f64::NAN,
+                f64::NAN,
+            ]),
+            create__mmask8_from(0b01010101),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+        ));
         check_float_array_equality(&result, &[1.0, f64::NAN, 3.0, f64::NAN, 5.0, f64::NAN, 7.0, f64::NAN]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_cvtepu32lo_pd(create__m512d_from([f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -149,7 +208,20 @@ pub(super) fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_allones() -> Re
 #[target_feature(enable = "avx512f")]
 fn test_x86_avx512f_mm512_mask_cvtepu32lo_pd_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(create__m512d_from([f64::INFINITY, f64::NEG_INFINITY, -0.0, f64::MIN_POSITIVE / 2.0, f64::INFINITY, f64::NEG_INFINITY, -0.0, f64::MIN_POSITIVE / 2.0]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])));
+        let result = unpack__m512d_to_f64_array(_mm512_mask_cvtepu32lo_pd(
+            create__m512d_from([
+                f64::INFINITY,
+                f64::NEG_INFINITY,
+                -0.0,
+                f64::MIN_POSITIVE / 2.0,
+                f64::INFINITY,
+                f64::NEG_INFINITY,
+                -0.0,
+                f64::MIN_POSITIVE / 2.0,
+            ]),
+            create__mmask8_from(0b01010101),
+            create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+        ));
         check_float_array_equality(&result, &[1.0, -f64::INFINITY, 3.0, 1.1125369292536007e-308, 5.0, -f64::INFINITY, 7.0, 1.1125369292536007e-308]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_cvtepu32lo_pd(create__m512d_from([f64::INFINITY, f64::NEG_INFINITY, -0.0, f64::MIN_POSITIVE / 2.0, f64::INFINITY, f64::NEG_INFINITY, -0.0, f64::MIN_POSITIVE / 2.0]), create__mmask8_from(0b01010101), create__m512i_from_i32_array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]))"))?;
 
         crate::cpu::fuzz(&mut || {

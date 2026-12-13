@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::misaligned_cube_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_misaligned_cube.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_misaligned_cube.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_misaligned_cube.glsl")
+} else {
+    ""
+};
 
 static SPV_MISALIGNED_CUBE_PROGRAMS_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 668);
 static PROGRAMS_MISALIGNED_CUBE_PROGRAMS: [ProgramBinary; 1] = [ProgramBinary {

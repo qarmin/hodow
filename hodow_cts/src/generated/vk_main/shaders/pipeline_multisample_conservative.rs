@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::multisample_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_multisample_conservative.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_multisample_conservative.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_multisample_conservative.glsl")
+} else {
+    ""
+};
 
 static SPV_CONSERVATIVE_PDC0_MIN0_FC0_S0_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_CONSERVATIVE_PDC0_MIN0_FC0_S0_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 173, 117);

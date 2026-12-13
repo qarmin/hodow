@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec12_u16_shift.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec12_u16_shift.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec12_u16_shift.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT8_GEOM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT8_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 449, 873);
@@ -36,7 +40,8 @@ pub static TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT8_GEOM: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT8_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 1730, 886);
+static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 1730, 886);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -86,7 +91,8 @@ pub static TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT16_GEOM: TypeGraphicsCase = T
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT16_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 3475, 872);
+static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 3475, 872);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -136,7 +142,8 @@ pub static TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT32_GEOM: TypeGraphicsCase = T
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT32_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 5210, 876);
+static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 5210, 876);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -186,7 +193,8 @@ pub static TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT64_GEOM: TypeGraphicsCase = T
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT64_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 6959, 886);
+static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 6959, 886);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -236,7 +244,8 @@ pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_GEOM: TypeGraphicsCase =
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 8718, 886);
+static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 8718, 886);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -286,7 +295,8 @@ pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_GEOM: TypeGraphicsCase 
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 10463, 872);
+static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 10463, 872);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -305,11 +315,14 @@ static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZER
     },
 ];
 
-pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_GEOM: TypeGraphicsCase = TypeGraphicsCase {
-    name: "vec12/u16/shift_right_arithmetic_shift16_test_high_part_zero_geom",
-    spec: "vec=12;ty=u16;op=asr;seed=193506081;skip=1265;w1=16;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=300;bool=0;spv=OpShiftRightArithmetic",
-    programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_GEOM),
-};
+pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_GEOM: TypeGraphicsCase =
+    TypeGraphicsCase {
+        name: "vec12/u16/shift_right_arithmetic_shift16_test_high_part_zero_geom",
+        spec: "vec=12;ty=u16;op=asr;seed=193506081;skip=1265;w1=16;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=300;bool=0;spv=OpShiftRightArithmetic",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_GEOM,
+        ),
+    };
 
 static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 11335, 863);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_GEOM: [ProgramBinary; 3] = [
@@ -336,7 +349,8 @@ pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_GEOM: TypeGraphicsCase 
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 12198, 876);
+static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 12198, 876);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -355,11 +369,14 @@ static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZER
     },
 ];
 
-pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_GEOM: TypeGraphicsCase = TypeGraphicsCase {
-    name: "vec12/u16/shift_right_arithmetic_shift32_test_high_part_zero_geom",
-    spec: "vec=12;ty=u16;op=asr;seed=193506081;skip=1375;w1=32;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=300;bool=0;spv=OpShiftRightArithmetic",
-    programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_GEOM),
-};
+pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_GEOM: TypeGraphicsCase =
+    TypeGraphicsCase {
+        name: "vec12/u16/shift_right_arithmetic_shift32_test_high_part_zero_geom",
+        spec: "vec=12;ty=u16;op=asr;seed=193506081;skip=1375;w1=32;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=300;bool=0;spv=OpShiftRightArithmetic",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_GEOM,
+        ),
+    };
 
 static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 13074, 873);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_GEOM: [ProgramBinary; 3] = [
@@ -386,7 +403,8 @@ pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_GEOM: TypeGraphicsCase 
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 13947, 886);
+static SPV_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 13947, 886);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -405,11 +423,14 @@ static PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZER
     },
 ];
 
-pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_GEOM: TypeGraphicsCase = TypeGraphicsCase {
-    name: "vec12/u16/shift_right_arithmetic_shift64_test_high_part_zero_geom",
-    spec: "vec=12;ty=u16;op=asr;seed=193506081;skip=1485;w1=64;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=300;bool=0;spv=OpShiftRightArithmetic",
-    programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_GEOM),
-};
+pub static TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_GEOM: TypeGraphicsCase =
+    TypeGraphicsCase {
+        name: "vec12/u16/shift_right_arithmetic_shift64_test_high_part_zero_geom",
+        spec: "vec=12;ty=u16;op=asr;seed=193506081;skip=1485;w1=64;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=300;bool=0;spv=OpShiftRightArithmetic",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TYPE_VEC12_U16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_GEOM,
+        ),
+    };
 
 static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT8_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 14833, 873);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT8_GEOM: [ProgramBinary; 3] = [
@@ -436,7 +457,8 @@ pub static TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT8_GEOM: TypeGraphicsCase = Typ
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT8_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 15706, 886);
+static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 15706, 886);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -486,7 +508,8 @@ pub static TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT16_GEOM: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT16_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 17451, 872);
+static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 17451, 872);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -536,7 +559,8 @@ pub static TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT32_GEOM: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT32_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 19186, 876);
+static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 19186, 876);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",
@@ -586,7 +610,8 @@ pub static TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT64_GEOM: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT64_GEOM),
 };
 
-static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 20935, 886);
+static SPV_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_GEOM_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 20935, 886);
 static PROGRAMS_TYPE_VEC12_U16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_GEOM: [ProgramBinary; 3] = [
     ProgramBinary {
         name: "vert",

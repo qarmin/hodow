@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::spirv_assembly::opundef_buffer_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv_assembly_opundef_buffer.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv_assembly_opundef_buffer.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv_assembly_opundef_buffer.glsl")
+} else {
+    ""
+};
 
 static SPV_OPUNDEF_BUFFER_STORAGE_OPUNDEF: &[u32] = spirv_words(SPIRV_BLOB, 0, 100);
 static PROGRAMS_OPUNDEF_BUFFER_STORAGE: [ProgramBinary; 1] = [ProgramBinary {

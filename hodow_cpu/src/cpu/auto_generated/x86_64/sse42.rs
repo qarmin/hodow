@@ -1,11 +1,11 @@
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "sse4.2")]
 fn test_x86_64_sse42_mm_crc32_u64_impl() -> Result<Verdict, String> {
@@ -24,7 +24,6 @@ pub(super) fn test_x86_64_sse42_mm_crc32_u64() -> Result<Verdict, String> {
     unsafe { test_x86_64_sse42_mm_crc32_u64_impl() }
 }
 
-
 use crate::cpu::{ExtensionTest, TestFunction};
 
 #[allow(non_camel_case_types)]
@@ -36,8 +35,6 @@ impl ExtensionTest for SSE42 {
     }
 
     fn get_tests() -> &'static [(TestFunction, &'static str)] {
-        &[
-            (test_x86_64_sse42_mm_crc32_u64, "test_x86_64_sse42_mm_crc32_u64"),
-        ]
+        &[(test_x86_64_sse42_mm_crc32_u64, "test_x86_64_sse42_mm_crc32_u64")]
     }
 }

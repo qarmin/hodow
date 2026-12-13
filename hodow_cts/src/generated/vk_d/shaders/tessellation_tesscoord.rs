@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tessellation::coordinates_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tessellation_tesscoord.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tessellation_tesscoord.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tessellation_tesscoord.glsl")
+} else {
+    ""
+};
 
 static SPV_TESSCOORD_TRIANGLES_EQUAL_SPACING_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 42);
 static SPV_TESSCOORD_TRIANGLES_EQUAL_SPACING_TESC: &[u32] = spirv_words(SPIRV_BLOB, 42, 419);

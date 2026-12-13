@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::primitive_restart_mix_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_primitive_restart_mix.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_primitive_restart_mix.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_primitive_restart_mix.glsl")
+} else {
+    ""
+};
 
 static SPV_RESTART_MIX_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 210);
 static SPV_RESTART_MIX_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 210, 95);

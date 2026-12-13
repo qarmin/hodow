@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("stable_triangle_array_nested_loop.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("stable_triangle_array_nested_loop.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("stable_triangle_array_nested_loop.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_STABLE_TRIANGLE_ARRAY_NESTED_LOOP_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_STABLE_TRIANGLE_ARRAY_NESTED_LOOP_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 1028);

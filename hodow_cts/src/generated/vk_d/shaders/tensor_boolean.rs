@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tensor::boolean_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tensor_boolean.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tensor_boolean.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tensor_boolean.glsl")
+} else {
+    ""
+};
 
 static SPV_B1_AND_0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 355);
 static PROGRAMS_B1_AND_0: [ProgramBinary; 1] = [ProgramBinary {
@@ -487,7 +491,8 @@ pub static B6_XOR_1: SharedProgram = SharedProgram {
 };
 
 pub static ALL_SHARED_PROGRAM: [&SharedProgram; 40] = [
-    &B1_AND_0, &B1_AND_1, &B1_OR_0, &B1_OR_1, &B1_NOT_0, &B1_NOT_1, &B1_XOR_0, &B1_XOR_1, &B2_AND_0, &B2_AND_1, &B2_OR_0, &B2_OR_1, &B2_NOT_0, &B2_NOT_1, &B2_XOR_0, &B2_XOR_1,
-    &B3_AND_0, &B3_AND_1, &B3_OR_0, &B3_OR_1, &B3_NOT_0, &B3_NOT_1, &B3_XOR_0, &B3_XOR_1, &B4_AND_0, &B4_AND_1, &B4_OR_0, &B4_OR_1, &B4_NOT_0, &B4_NOT_1, &B4_XOR_0, &B4_XOR_1,
-    &B6_AND_0, &B6_AND_1, &B6_OR_0, &B6_OR_1, &B6_NOT_0, &B6_NOT_1, &B6_XOR_0, &B6_XOR_1,
+    &B1_AND_0, &B1_AND_1, &B1_OR_0, &B1_OR_1, &B1_NOT_0, &B1_NOT_1, &B1_XOR_0, &B1_XOR_1, &B2_AND_0, &B2_AND_1,
+    &B2_OR_0, &B2_OR_1, &B2_NOT_0, &B2_NOT_1, &B2_XOR_0, &B2_XOR_1, &B3_AND_0, &B3_AND_1, &B3_OR_0, &B3_OR_1,
+    &B3_NOT_0, &B3_NOT_1, &B3_XOR_0, &B3_XOR_1, &B4_AND_0, &B4_AND_1, &B4_OR_0, &B4_OR_1, &B4_NOT_0, &B4_NOT_1,
+    &B4_XOR_0, &B4_XOR_1, &B6_AND_0, &B6_AND_1, &B6_OR_0, &B6_OR_1, &B6_NOT_0, &B6_NOT_1, &B6_XOR_0, &B6_XOR_1,
 ];

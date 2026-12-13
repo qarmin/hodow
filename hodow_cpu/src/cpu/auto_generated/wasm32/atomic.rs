@@ -1,9 +1,9 @@
 use std::arch::wasm32::*;
 
 #[allow(unused_imports)]
-use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
 use crate::cpu::Verdict;
+#[allow(unused_imports)]
+use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
 
 pub(super) fn test_wasm32_atomic_memory_atomic_wait32() -> Result<Verdict, String> {
     unsafe {
@@ -43,7 +43,6 @@ pub(super) fn test_wasm32_atomic_memory_atomic_notify() -> Result<Verdict, Strin
     }
 }
 
-
 use crate::cpu::{ExtensionTest, TestFunction};
 
 #[allow(non_camel_case_types)]
@@ -56,9 +55,18 @@ impl ExtensionTest for ATOMIC {
 
     fn get_tests() -> &'static [(TestFunction, &'static str)] {
         &[
-            (test_wasm32_atomic_memory_atomic_wait32, "test_wasm32_atomic_memory_atomic_wait32"),
-            (test_wasm32_atomic_memory_atomic_wait64, "test_wasm32_atomic_memory_atomic_wait64"),
-            (test_wasm32_atomic_memory_atomic_notify, "test_wasm32_atomic_memory_atomic_notify"),
+            (
+                test_wasm32_atomic_memory_atomic_wait32,
+                "test_wasm32_atomic_memory_atomic_wait32",
+            ),
+            (
+                test_wasm32_atomic_memory_atomic_wait64,
+                "test_wasm32_atomic_memory_atomic_wait64",
+            ),
+            (
+                test_wasm32_atomic_memory_atomic_notify,
+                "test_wasm32_atomic_memory_atomic_notify",
+            ),
         ]
     }
 }

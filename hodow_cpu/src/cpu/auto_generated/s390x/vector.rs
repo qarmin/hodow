@@ -376,18 +376,33 @@ impl ExtensionTest for VECTOR {
             (test_s390x_vector_vec_gfmsum, "test_s390x_vector_vec_gfmsum"),
             (test_s390x_vector_vec_gfmsum_accum, "test_s390x_vector_vec_gfmsum_accum"),
             (test_s390x_vector_vec_gfmsum_128, "test_s390x_vector_vec_gfmsum_128"),
-            (test_s390x_vector_vec_gfmsum_accum_128, "test_s390x_vector_vec_gfmsum_accum_128"),
+            (
+                test_s390x_vector_vec_gfmsum_accum_128,
+                "test_s390x_vector_vec_gfmsum_accum_128",
+            ),
             (test_s390x_vector_vec_bperm_u128, "test_s390x_vector_vec_bperm_u128"),
-            (test_s390x_vector_vec_gather_element, "test_s390x_vector_vec_gather_element"),
+            (
+                test_s390x_vector_vec_gather_element,
+                "test_s390x_vector_vec_gather_element",
+            ),
             (test_s390x_vector_vec_sel, "test_s390x_vector_vec_sel"),
-            (test_s390x_vector_vec_fp_test_data_class, "test_s390x_vector_vec_fp_test_data_class"),
+            (
+                test_s390x_vector_vec_fp_test_data_class,
+                "test_s390x_vector_vec_fp_test_data_class",
+            ),
             (test_s390x_vector_vec_all_nan, "test_s390x_vector_vec_all_nan"),
             (test_s390x_vector_vec_all_numeric, "test_s390x_vector_vec_all_numeric"),
             (test_s390x_vector_vec_any_nan, "test_s390x_vector_vec_any_nan"),
             (test_s390x_vector_vec_any_numeric, "test_s390x_vector_vec_any_numeric"),
             (test_s390x_vector_vec_test_mask, "test_s390x_vector_vec_test_mask"),
-            (test_s390x_vector_vec_search_string_cc, "test_s390x_vector_vec_search_string_cc"),
-            (test_s390x_vector_vec_search_string_until_zero_cc, "test_s390x_vector_vec_search_string_until_zero_cc"),
+            (
+                test_s390x_vector_vec_search_string_cc,
+                "test_s390x_vector_vec_search_string_cc",
+            ),
+            (
+                test_s390x_vector_vec_search_string_until_zero_cc,
+                "test_s390x_vector_vec_search_string_until_zero_cc",
+            ),
             (test_s390x_vector_vec_doublee, "test_s390x_vector_vec_doublee"),
             (test_s390x_vector_vec_floate, "test_s390x_vector_vec_floate"),
             (test_s390x_vector_vec_float, "test_s390x_vector_vec_float"),
@@ -395,8 +410,14 @@ impl ExtensionTest for VECTOR {
             (test_s390x_vector_vec_extend_s64, "test_s390x_vector_vec_extend_s64"),
             (test_s390x_vector_vec_signed, "test_s390x_vector_vec_signed"),
             (test_s390x_vector_vec_unsigned, "test_s390x_vector_vec_unsigned"),
-            (test_s390x_vector_vec_cp_until_zero, "test_s390x_vector_vec_cp_until_zero"),
-            (test_s390x_vector_vec_cp_until_zero_cc, "test_s390x_vector_vec_cp_until_zero_cc"),
+            (
+                test_s390x_vector_vec_cp_until_zero,
+                "test_s390x_vector_vec_cp_until_zero",
+            ),
+            (
+                test_s390x_vector_vec_cp_until_zero_cc,
+                "test_s390x_vector_vec_cp_until_zero_cc",
+            ),
             (test_s390x_vector_vec_msum_u128, "test_s390x_vector_vec_msum_u128"),
             (test_s390x_vector_vec_sld, "test_s390x_vector_vec_sld"),
             (test_s390x_vector_vec_sldw, "test_s390x_vector_vec_sldw"),
@@ -409,11 +430,26 @@ impl ExtensionTest for VECTOR {
             (test_s390x_vector_vec_cmprg_cc, "test_s390x_vector_vec_cmprg_cc"),
             (test_s390x_vector_vec_cmpnrg_cc, "test_s390x_vector_vec_cmpnrg_cc"),
             (test_s390x_vector_vec_cmprg_idx_cc, "test_s390x_vector_vec_cmprg_idx_cc"),
-            (test_s390x_vector_vec_cmpnrg_idx_cc, "test_s390x_vector_vec_cmpnrg_idx_cc"),
-            (test_s390x_vector_vec_cmprg_or_0_idx, "test_s390x_vector_vec_cmprg_or_0_idx"),
-            (test_s390x_vector_vec_cmpnrg_or_0_idx, "test_s390x_vector_vec_cmpnrg_or_0_idx"),
-            (test_s390x_vector_vec_cmprg_or_0_idx_cc, "test_s390x_vector_vec_cmprg_or_0_idx_cc"),
-            (test_s390x_vector_vec_cmpnrg_or_0_idx_cc, "test_s390x_vector_vec_cmpnrg_or_0_idx_cc"),
+            (
+                test_s390x_vector_vec_cmpnrg_idx_cc,
+                "test_s390x_vector_vec_cmpnrg_idx_cc",
+            ),
+            (
+                test_s390x_vector_vec_cmprg_or_0_idx,
+                "test_s390x_vector_vec_cmprg_or_0_idx",
+            ),
+            (
+                test_s390x_vector_vec_cmpnrg_or_0_idx,
+                "test_s390x_vector_vec_cmpnrg_or_0_idx",
+            ),
+            (
+                test_s390x_vector_vec_cmprg_or_0_idx_cc,
+                "test_s390x_vector_vec_cmprg_or_0_idx_cc",
+            ),
+            (
+                test_s390x_vector_vec_cmpnrg_or_0_idx_cc,
+                "test_s390x_vector_vec_cmpnrg_or_0_idx_cc",
+            ),
             (test_s390x_vector_vec_cmpeq, "test_s390x_vector_vec_cmpeq"),
             (test_s390x_vector_vec_cmpne, "test_s390x_vector_vec_cmpne"),
             (test_s390x_vector_vec_cmpgt, "test_s390x_vector_vec_cmpgt"),
@@ -424,10 +460,22 @@ impl ExtensionTest for VECTOR {
             (test_s390x_vector_vec_cmpne_idx, "test_s390x_vector_vec_cmpne_idx"),
             (test_s390x_vector_vec_cmpeq_idx_cc, "test_s390x_vector_vec_cmpeq_idx_cc"),
             (test_s390x_vector_vec_cmpne_idx_cc, "test_s390x_vector_vec_cmpne_idx_cc"),
-            (test_s390x_vector_vec_cmpeq_or_0_idx, "test_s390x_vector_vec_cmpeq_or_0_idx"),
-            (test_s390x_vector_vec_cmpne_or_0_idx, "test_s390x_vector_vec_cmpne_or_0_idx"),
-            (test_s390x_vector_vec_cmpeq_or_0_idx_cc, "test_s390x_vector_vec_cmpeq_or_0_idx_cc"),
-            (test_s390x_vector_vec_cmpne_or_0_idx_cc, "test_s390x_vector_vec_cmpne_or_0_idx_cc"),
+            (
+                test_s390x_vector_vec_cmpeq_or_0_idx,
+                "test_s390x_vector_vec_cmpeq_or_0_idx",
+            ),
+            (
+                test_s390x_vector_vec_cmpne_or_0_idx,
+                "test_s390x_vector_vec_cmpne_or_0_idx",
+            ),
+            (
+                test_s390x_vector_vec_cmpeq_or_0_idx_cc,
+                "test_s390x_vector_vec_cmpeq_or_0_idx_cc",
+            ),
+            (
+                test_s390x_vector_vec_cmpne_or_0_idx_cc,
+                "test_s390x_vector_vec_cmpne_or_0_idx_cc",
+            ),
             (test_s390x_vector_vec_all_eq, "test_s390x_vector_vec_all_eq"),
             (test_s390x_vector_vec_all_ne, "test_s390x_vector_vec_all_ne"),
             (test_s390x_vector_vec_any_eq, "test_s390x_vector_vec_any_eq"),
@@ -450,13 +498,31 @@ impl ExtensionTest for VECTOR {
             (test_s390x_vector_vec_any_nge, "test_s390x_vector_vec_any_nge"),
             (test_s390x_vector_vec_extract, "test_s390x_vector_vec_extract"),
             (test_s390x_vector_vec_insert, "test_s390x_vector_vec_insert"),
-            (test_s390x_vector_vec_insert_and_zero, "test_s390x_vector_vec_insert_and_zero"),
+            (
+                test_s390x_vector_vec_insert_and_zero,
+                "test_s390x_vector_vec_insert_and_zero",
+            ),
             (test_s390x_vector_vec_promote, "test_s390x_vector_vec_promote"),
-            (test_s390x_vector_vec_extend_to_fp32_hi, "test_s390x_vector_vec_extend_to_fp32_hi"),
-            (test_s390x_vector_vec_extend_to_fp32_lo, "test_s390x_vector_vec_extend_to_fp32_lo"),
-            (test_s390x_vector_vec_convert_to_fp16, "test_s390x_vector_vec_convert_to_fp16"),
-            (test_s390x_vector_vec_convert_from_fp16, "test_s390x_vector_vec_convert_from_fp16"),
-            (test_s390x_vector_vec_round_from_fp32, "test_s390x_vector_vec_round_from_fp32"),
+            (
+                test_s390x_vector_vec_extend_to_fp32_hi,
+                "test_s390x_vector_vec_extend_to_fp32_hi",
+            ),
+            (
+                test_s390x_vector_vec_extend_to_fp32_lo,
+                "test_s390x_vector_vec_extend_to_fp32_lo",
+            ),
+            (
+                test_s390x_vector_vec_convert_to_fp16,
+                "test_s390x_vector_vec_convert_to_fp16",
+            ),
+            (
+                test_s390x_vector_vec_convert_from_fp16,
+                "test_s390x_vector_vec_convert_from_fp16",
+            ),
+            (
+                test_s390x_vector_vec_round_from_fp32,
+                "test_s390x_vector_vec_round_from_fp32",
+            ),
         ]
     }
 }

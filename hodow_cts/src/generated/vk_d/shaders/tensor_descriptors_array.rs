@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tensor::descriptors_array_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tensor_descriptors_array.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tensor_descriptors_array.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tensor_descriptors_array.glsl")
+} else {
+    ""
+};
 
 static SPV_DA_R64_UINT_COMP8: &[u32] = spirv_words(SPIRV_BLOB, 0, 826);
 static SPV_DA_R64_UINT_COMP6: &[u32] = spirv_words(SPIRV_BLOB, 826, 826);
@@ -171,4 +175,13 @@ pub static DA_R8_SINT: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_DA_R8_SINT),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 8] = [&DA_R64_UINT, &DA_R64_SINT, &DA_R32_UINT, &DA_R32_SINT, &DA_R16_UINT, &DA_R16_SINT, &DA_R8_UINT, &DA_R8_SINT];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 8] = [
+    &DA_R64_UINT,
+    &DA_R64_SINT,
+    &DA_R32_UINT,
+    &DA_R32_SINT,
+    &DA_R16_UINT,
+    &DA_R16_SINT,
+    &DA_R8_UINT,
+    &DA_R8_SINT,
+];

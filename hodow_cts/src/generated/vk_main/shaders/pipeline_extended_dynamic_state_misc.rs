@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::extended_dynamic_state_misc_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_extended_dynamic_state_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_extended_dynamic_state_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_extended_dynamic_state_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_SAMPLE_SHADING_DYNAMIC_SAMPLE_COUNT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 284);
 static SPV_SAMPLE_SHADING_DYNAMIC_SAMPLE_COUNT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 284, 218);

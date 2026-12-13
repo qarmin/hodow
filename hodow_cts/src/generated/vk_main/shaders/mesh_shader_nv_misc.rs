@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::misc_nv_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_nv_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_nv_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_nv_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_NV_MISC_COMPLEX_TASK_DATA_TASK: &[u32] = spirv_words(SPIRV_BLOB, 0, 677);
 static SPV_NV_MISC_COMPLEX_TASK_DATA_MESH: &[u32] = spirv_words(SPIRV_BLOB, 677, 1804);

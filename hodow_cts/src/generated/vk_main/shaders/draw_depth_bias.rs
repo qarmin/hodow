@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::depth_bias_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_depth_bias.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_depth_bias.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_depth_bias.glsl")
+} else {
+    ""
+};
 
 static SPV_DEPTH_BIAS_PLAIN_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 245);
 static SPV_DEPTH_BIAS_PLAIN_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 245, 94);

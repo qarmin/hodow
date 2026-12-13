@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::compute_push_index_heap_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_push_index_heap.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_push_index_heap.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_push_index_heap.glsl")
+} else {
+    ""
+};
 
 static SPV_PUSH_INDEX_HEAP_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 150);
 static PROGRAMS_PUSH_INDEX_HEAP: [ProgramBinary; 1] = [ProgramBinary {

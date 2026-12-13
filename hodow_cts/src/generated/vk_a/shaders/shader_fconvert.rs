@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::glsl::fconvert_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("shader_fconvert.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("shader_fconvert.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("shader_fconvert.glsl")
+} else {
+    ""
+};
 
 static SPV_FE5M2_TO_FE4M3_SIZE_1_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 301);
 static PROGRAMS_FE5M2_TO_FE4M3_SIZE_1: [ProgramBinary; 1] = [ProgramBinary {

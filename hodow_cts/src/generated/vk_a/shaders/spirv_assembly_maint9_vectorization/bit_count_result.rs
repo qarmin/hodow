@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::maint9_vectorization_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("bit_count_result.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("bit_count_result.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("bit_count_result.glsl")
+} else {
+    ""
+};
 
 static SPV_M9V_BIT_COUNT_RESULT_S8U_BASE_S8U_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 349);
 static PROGRAMS_M9V_BIT_COUNT_RESULT_S8U_BASE_S8U: [ProgramBinary; 1] = [ProgramBinary {

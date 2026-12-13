@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_loop_global_counter_increment_iterator_select_uniform.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_loop_global_counter_increment_iterator_select_uniform.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_loop_global_counter_increment_iterator_select_uniform.glsl")
 } else {
@@ -14,7 +16,8 @@ static GLSL_BLOB: &str = if KEEP_GLSL {
 };
 
 static SPV_GFZ_COV_LOOP_GLOBAL_COUNTER_INCREMENT_ITERATOR_SELECT_UNIFORM_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_LOOP_GLOBAL_COUNTER_INCREMENT_ITERATOR_SELECT_UNIFORM_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 825);
+static SPV_GFZ_COV_LOOP_GLOBAL_COUNTER_INCREMENT_ITERATOR_SELECT_UNIFORM_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 825);
 static PROGRAMS_GFZ_COV_LOOP_GLOBAL_COUNTER_INCREMENT_ITERATOR_SELECT_UNIFORM: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

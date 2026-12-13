@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec3_u16_mul.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec3_u16_mul.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec3_u16_mul.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC3_U16_MUL_UDIV_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 685);
 static SPV_TYPE_VEC3_U16_MUL_UDIV_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 685, 408);

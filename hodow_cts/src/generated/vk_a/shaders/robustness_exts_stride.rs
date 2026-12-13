@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::robustness::exts_stride_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("robustness_exts_stride.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("robustness_exts_stride.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("robustness_exts_stride.glsl")
+} else {
+    ""
+};
 
 static SPV_RX_OUT_OF_BOUNDS_STRIDE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 196);
 static SPV_RX_OUT_OF_BOUNDS_STRIDE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 196, 88);

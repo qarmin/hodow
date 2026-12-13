@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::primitive_restart_index_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_primitive_restart_index.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_primitive_restart_index.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_primitive_restart_index.glsl")
+} else {
+    ""
+};
 
 static SPV_RESTART_INDEX_DEFAULT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 158);
 static SPV_RESTART_INDEX_DEFAULT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 158, 125);

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("indexing_input_struct_opaccesschain.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("indexing_input_struct_opaccesschain.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("indexing_input_struct_opaccesschain.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_INDEXING_INPUT_STRUCT_OPACCESSCHAIN_U16_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 391);
 static PROGRAMS_SPVASM_INDEXING_INPUT_STRUCT_OPACCESSCHAIN_U16: [ProgramBinary; 1] = [ProgramBinary {

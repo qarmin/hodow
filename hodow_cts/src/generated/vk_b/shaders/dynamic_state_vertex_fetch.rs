@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dynamic_state::base_class::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dynamic_state_vertex_fetch.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dynamic_state_vertex_fetch.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dynamic_state_vertex_fetch.glsl")
+} else {
+    ""
+};
 
 static SPV_VERTEX_FETCH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 161);
 static SPV_VERTEX_FETCH_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 161, 95);
@@ -112,4 +116,10 @@ pub static VERTEX_FETCH_LINES_MESH: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_VERTEX_FETCH_LINES_MESH),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 5] = [&VERTEX_FETCH, &VIEWPORT_ARRAY, &VERTEX_FETCH_MESH, &VIEWPORT_ARRAY_MESH, &VERTEX_FETCH_LINES_MESH];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 5] = [
+    &VERTEX_FETCH,
+    &VIEWPORT_ARRAY,
+    &VERTEX_FETCH_MESH,
+    &VIEWPORT_ARRAY_MESH,
+    &VERTEX_FETCH_LINES_MESH,
+];

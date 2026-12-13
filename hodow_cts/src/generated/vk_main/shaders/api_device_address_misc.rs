@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::device_address_misc_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_device_address_misc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_device_address_misc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_device_address_misc.glsl")
+} else {
+    ""
+};
 
 static SPV_MEMORY_RANGE_BARRIER_COMP0: &[u32] = spirv_words(SPIRV_BLOB, 0, 188);
 static SPV_MEMORY_RANGE_BARRIER_COMP1: &[u32] = spirv_words(SPIRV_BLOB, 188, 187);

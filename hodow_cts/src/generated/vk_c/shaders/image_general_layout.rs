@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::general_layout_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_general_layout.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_general_layout.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_general_layout.glsl")
+} else {
+    ""
+};
 
 static SPV_GENERAL_LAYOUT_ASTC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 291);
 static SPV_GENERAL_LAYOUT_ASTC_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 291, 142);

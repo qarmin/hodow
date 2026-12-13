@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::multisample_resolve_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_ms_resolve.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_ms_resolve.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_ms_resolve.glsl")
+} else {
+    ""
+};
 
 static SPV_MS_RESOLVE_PROGRAMS_QUAD_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 216);
 static SPV_MS_RESOLVE_PROGRAMS_GEOM_3: &[u32] = spirv_words(SPIRV_BLOB, 216, 343);

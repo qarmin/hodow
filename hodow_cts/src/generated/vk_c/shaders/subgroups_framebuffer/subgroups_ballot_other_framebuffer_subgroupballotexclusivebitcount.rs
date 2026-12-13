@@ -6,28 +6,35 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_framebuffer_subgroupballotexclusivebitcount.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_other_framebuffer_subgroupballotexclusivebitcount.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_framebuffer_subgroupballotexclusivebitcount.glsl")
 } else {
     ""
 };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 1036);
-static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 0, 1351),
-}];
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 1036);
+static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 1351),
+    }];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotexclusivebitcount_vertex",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=vert;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotexclusivebitcount_vertex",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=vert;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_VERTEX),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 1036, 1166);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 2202, 1186);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1036, 1166);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 2202, 1186);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +48,19 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotexclusivebitcount_tess_eval",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tese;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotexclusivebitcount_tess_eval",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tese;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 3388, 1223);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 4611, 1256);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 3388, 1223);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4611, 1256);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +74,19 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotexclusivebitcount_tess_control",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tesc;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotexclusivebitcount_tess_control",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=tesc;inputs=",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 5867, 1112);
-static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 6979, 1136);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 5867, 1112);
+static SPV_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 6979, 1136);
 static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,8 +100,9 @@ static PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOM
     },
 ];
 
-pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/ballot_other/framebuffer/subgroupballotexclusivebitcount_geometry",
-    spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=geom;inputs=",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY),
-};
+pub static SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/ballot_other/framebuffer/subgroupballotexclusivebitcount_geometry",
+        spec: "feature=ballot;type=u32;comps=1;rss=0;check=0xf;req=;stage=geom;inputs=",
+        programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_OTHER_FRAMEBUFFER_SUBGROUPBALLOTEXCLUSIVEBITCOUNT_GEOMETRY),
+    };

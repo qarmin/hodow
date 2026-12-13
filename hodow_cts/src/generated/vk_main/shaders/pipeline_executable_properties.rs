@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::executable_properties_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_executable_properties.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_executable_properties.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_executable_properties.glsl")
+} else {
+    ""
+};
 
 static SPV_EXECUTABLE_PROPERTIES_VERT_FRAG_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 173);
 static SPV_EXECUTABLE_PROPERTIES_VERT_FRAG_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 173, 95);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::graphics_misc_tg_pc_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_graphics_misc_tg_pc.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_graphics_misc_tg_pc.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_graphics_misc_tg_pc.glsl")
+} else {
+    ""
+};
 
 static SPV_TG_PC_TESS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 125);
 static SPV_TG_PC_TESS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 125, 94);

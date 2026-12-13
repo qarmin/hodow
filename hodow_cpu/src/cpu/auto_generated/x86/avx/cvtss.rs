@@ -4,17 +4,22 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtss_f32_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtss_f32(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]));
-        check_float_equality(result, 1.0).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtss_f32(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]))"))?;
+        check_float_equality(result, 1.0).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_cvtss_f32(create__m256_from([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtss_f32(create_random__m256());
@@ -30,7 +35,9 @@ pub(super) fn test_x86_avx_mm256_cvtss_f32() -> Result<Verdict, String> {
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtss_f32_normal2_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm256_cvtss_f32(create__m256_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32]));
+        let result = _mm256_cvtss_f32(create__m256_from([
+            0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32,
+        ]));
         check_float_equality(result, 0.0).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtss_f32(create__m256_from([0.0f32, -1.0f32, 2.0f32, -3.0f32, 4.0f32, -5.0f32, 6.0f32, -7.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -47,7 +54,9 @@ pub(super) fn test_x86_avx_mm256_cvtss_f32_normal2() -> Result<Verdict, String> 
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtss_f32_normal3_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm256_cvtss_f32(create__m256_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32]));
+        let result = _mm256_cvtss_f32(create__m256_from([
+            100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32,
+        ]));
         check_float_equality(result, 100.0).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtss_f32(create__m256_from([100.0f32, 200.0f32, 300.0f32, 400.0f32, 500.0f32, 600.0f32, 700.0f32, 800.0f32]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -64,7 +73,16 @@ pub(super) fn test_x86_avx_mm256_cvtss_f32_normal3() -> Result<Verdict, String> 
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtss_f32_boundary_min_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm256_cvtss_f32(create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]));
+        let result = _mm256_cvtss_f32(create__m256_from([
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+            f32::MIN,
+        ]));
         check_float_equality(result, -3.4028235e38).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtss_f32(create__m256_from([f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN, f32::MIN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -81,7 +99,16 @@ pub(super) fn test_x86_avx_mm256_cvtss_f32_boundary_min() -> Result<Verdict, Str
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtss_f32_boundary_max_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm256_cvtss_f32(create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]));
+        let result = _mm256_cvtss_f32(create__m256_from([
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+            f32::MAX,
+        ]));
         check_float_equality(result, 3.4028235e38).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtss_f32(create__m256_from([f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX, f32::MAX]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -99,7 +126,12 @@ pub(super) fn test_x86_avx_mm256_cvtss_f32_boundary_max() -> Result<Verdict, Str
 fn test_x86_avx_mm256_cvtss_f32_boundary_zero_impl() -> Result<Verdict, String> {
     unsafe {
         let result = _mm256_cvtss_f32(create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]));
-        check_float_equality(result, 0.0).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtss_f32(create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))"))?;
+        check_float_equality(result, 0.0).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_cvtss_f32(create__m256_from([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = _mm256_cvtss_f32(create_random__m256());
@@ -115,7 +147,16 @@ pub(super) fn test_x86_avx_mm256_cvtss_f32_boundary_zero() -> Result<Verdict, St
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtss_f32_boundary_allones_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm256_cvtss_f32(create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]));
+        let result = _mm256_cvtss_f32(create__m256_from([
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+            f32::NAN,
+        ]));
         check_float_equality(result, f32::NAN).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtss_f32(create__m256_from([f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN, f32::NAN]))"))?;
 
         crate::cpu::fuzz(&mut || {
@@ -132,7 +173,16 @@ pub(super) fn test_x86_avx_mm256_cvtss_f32_boundary_allones() -> Result<Verdict,
 #[target_feature(enable = "avx")]
 fn test_x86_avx_mm256_cvtss_f32_boundary_mixed_impl() -> Result<Verdict, String> {
     unsafe {
-        let result = _mm256_cvtss_f32(create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]));
+        let result = _mm256_cvtss_f32(create__m256_from([
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+            f32::INFINITY,
+            f32::NEG_INFINITY,
+            -0.0,
+            f32::MIN_POSITIVE / 2.0,
+        ]));
         check_float_equality(result, f32::INFINITY).map_err(|e| crate::cpu::with_call(e, "_mm256_cvtss_f32(create__m256_from([f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0, f32::INFINITY, f32::NEG_INFINITY, -0.0, f32::MIN_POSITIVE / 2.0]))"))?;
 
         crate::cpu::fuzz(&mut || {

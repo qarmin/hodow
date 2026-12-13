@@ -4,17 +4,17 @@ use std::arch::x86::*;
 use std::arch::x86_64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::x86::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask32_from(0x55555555u32);
@@ -22,7 +22,18 @@ fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_impl() -> Result<Verdict
         _mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -33,17 +44,31 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16() -> Result<V
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_normal2_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m512i_from_i16_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]);
+        let a = create__m512i_from_i16_array([
+            0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6,
+            -7,
+        ]);
         _mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -54,17 +79,32 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_normal2() -> 
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_normal3_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m512i_from_i16_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200]);
+        let a = create__m512i_from_i16_array([
+            100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900,
+            2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200,
+        ]);
         _mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[100, 300, 500, 700, 900, 1100, 1300, 1500, 1700, 1900, 2100, 2300, 2500, 2700, 2900, 3100, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                100, 300, 500, 700, 900, 1100, 1300, 1500, 1700, 1900, 2100, 2300, 2500, 2700, 2900, 3100, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -75,17 +115,62 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_normal3() -> 
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_min_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m512i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]);
+        let a = create__m512i_from_i16_array([
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+        ]);
         _mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768,
+                -32768, -32768, -32768, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -96,17 +181,62 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_min(
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_max_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m512i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]);
+        let a = create__m512i_from_i16_array([
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+        ]);
         _mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767,
+                32767, 32767, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -117,17 +247,30 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_max(
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_zero_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m512i_from_i16_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+        let a = create__m512i_from_i16_array([
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ]);
         _mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -138,17 +281,32 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_zero
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_allones_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m512i_from_i16_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]);
+        let a = create__m512i_from_i16_array([
+            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+            -1, -1, -1, -1, -1,
+        ]);
         _mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -159,17 +317,62 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_allo
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_mixed_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m512i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]);
+        let a = create__m512i_from_i16_array([
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+        ]);
         _mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-32768, 0, -32768, 0, -32768, 0, -32768, 0, -32768, 0, -32768, 0, -32768, 0, -32768, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -32768, 0, -32768, 0, -32768, 0, -32768, 0, -32768, 0, -32768, 0, -32768, 0, -32768, 0, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm512_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -180,12 +383,12 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi16_boundary_mixe
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask16_from(0b0101010101010101);
@@ -193,7 +396,18 @@ fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_impl() -> Result<Verdict
         _mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[2, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                2, 3, 4, 5, 6, 7, 8, 9, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -204,12 +418,12 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16() -> Result<V
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_normal2_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask16_from(0b0101010101010101);
@@ -217,7 +431,18 @@ fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_normal2_impl() -> Result
         _mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -228,20 +453,34 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_normal2() -> 
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_normal3_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask16_from(0b0101010101010101);
-        let a = create__m256i_from_i16_array([100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600]);
+        let a = create__m256i_from_i16_array([
+            100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600,
+        ]);
         _mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[100, 300, 500, 700, 900, 1100, 1300, 1500, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                100, 300, 500, 700, 900, 1100, 1300, 1500, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -252,20 +491,49 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_normal3() -> 
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_min_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask16_from(0b0101010101010101);
-        let a = create__m256i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]);
+        let a = create__m256i_from_i16_array([
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+        ]);
         _mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -32768, -32768, -32768, -32768, -32768, -32768, -32768, -32768, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -276,20 +544,49 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_min(
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_max_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask16_from(0b0101010101010101);
-        let a = create__m256i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]);
+        let a = create__m256i_from_i16_array([
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+        ]);
         _mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -300,12 +597,12 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_max(
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_zero_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask16_from(0b0101010101010101);
@@ -313,7 +610,18 @@ fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_zero_impl() -> 
         _mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -324,12 +632,12 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_zero
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_allones_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask16_from(0b0101010101010101);
@@ -337,7 +645,18 @@ fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_allones_impl() 
         _mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -348,20 +667,49 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_allo
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_mixed_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask16_from(0b0101010101010101);
-        let a = create__m256i_from_i16_array([i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1, i16::MIN, i16::MAX, 0, -1]);
+        let a = create__m256i_from_i16_array([
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+            i16::MIN,
+            i16::MAX,
+            0,
+            -1,
+        ]);
         _mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-32768, 0, -32768, 0, -32768, 0, -32768, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -32768, 0, -32768, 0, -32768, 0, -32768, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "_mm256_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)",
+            )
+        })?;
         Ok(Verdict::Checked)
     }
 }
@@ -372,12 +720,12 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi16_boundary_mixe
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask8_from(0b01010101);
@@ -385,7 +733,13 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_impl() -> Result<Verdict, S
         _mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[2, 3, 4, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                2, 3, 4, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -396,12 +750,12 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16() -> Result<Verd
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_normal2_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask8_from(0b01010101);
@@ -409,7 +763,13 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_normal2_impl() -> Result<Ve
         _mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -420,12 +780,12 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_normal2() -> Res
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_normal3_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask8_from(0b01010101);
@@ -433,7 +793,13 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_normal3_impl() -> Result<Ve
         _mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[100, 300, 500, 700, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                100, 300, 500, 700, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -444,20 +810,36 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_normal3() -> Res
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_min_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask8_from(0b01010101);
-        let a = create__m128i_from_i16_array([i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN, i16::MIN]);
+        let a = create__m128i_from_i16_array([
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+            i16::MIN,
+        ]);
         _mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-32768, -32768, -32768, -32768, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -32768, -32768, -32768, -32768, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -468,20 +850,36 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_min() -
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_max_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask8_from(0b01010101);
-        let a = create__m128i_from_i16_array([i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX, i16::MAX]);
+        let a = create__m128i_from_i16_array([
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+            i16::MAX,
+        ]);
         _mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[32767, 32767, 32767, 32767, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                32767, 32767, 32767, 32767, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -492,12 +890,12 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_max() -
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_zero_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask8_from(0b01010101);
@@ -505,7 +903,13 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_zero_impl() -> Res
         _mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -516,12 +920,12 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_zero() 
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_allones_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask8_from(0b01010101);
@@ -529,7 +933,13 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_allones_impl() -> 
         _mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -540,12 +950,12 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_allones
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_mixed_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i16; 32]);
         let k = create__mmask8_from(0b01010101);
@@ -553,7 +963,14 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_mixed_impl() -> Re
         _mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i16; 32]>());
-        check_array_equality(&result, &[-32768, 0, -32768, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -32768, 0, -32768, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi16(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -564,9 +981,9 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi16_boundary_mixed()
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask64_from(0x5555555555555555u64);
@@ -574,7 +991,14 @@ fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_impl() -> Result<Verdict,
         _mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 10, 0, 11, 0, 12, 0, 13, 0, 14, 0, 15, 0, 16, 0, 17, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 10, 0, 11, 0, 12, 0, 13, 0, 14, 0, 15, 0, 16, 0, 17, 0,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -585,17 +1009,28 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8() -> Result<Ve
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_normal2_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask64_from(0x5555555555555555u64);
-        let a = create__m512i_from_i8_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]);
+        let a = create__m512i_from_i8_array([
+            0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6,
+            -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4,
+            -5, 6, -7,
+        ]);
         _mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -606,17 +1041,29 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_normal2() -> R
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_normal3_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask64_from(0x5555555555555555u64);
-        let a = create__m512i_from_i8_array([100, -56, 44, -112, -12, 88, -68, 32, -124, -24, 76, -80, 20, 120, -36, 64, -92, 8, 108, -48, 52, -104, -4, 96, -60, 40, -116, -16, 84, -72, 28, -128, -28, 72, -84, 16, 116, -40, 60, -96, 4, 104, -52, 48, -108, -8, 92, -64, 36, -120, -20, 80, -76, 24, 124, -32, 68, -88, 12, 112, -44, 56, -100, 0]);
+        let a = create__m512i_from_i8_array([
+            100, -56, 44, -112, -12, 88, -68, 32, -124, -24, 76, -80, 20, 120, -36, 64, -92, 8, 108, -48, 52, -104, -4,
+            96, -60, 40, -116, -16, 84, -72, 28, -128, -28, 72, -84, 16, 116, -40, 60, -96, 4, 104, -52, 48, -108, -8,
+            92, -64, 36, -120, -20, 80, -76, 24, 124, -32, 68, -88, 12, 112, -44, 56, -100, 0,
+        ]);
         _mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[100, 44, -12, -68, -124, 76, 20, -36, -92, 108, 52, -4, -60, -116, 84, 28, -28, -84, 116, 60, 4, -52, -108, 92, 36, -20, -76, 124, 68, 12, -44, -100, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                100, 44, -12, -68, -124, 76, 20, -36, -92, 108, 52, -4, -60, -116, 84, 28, -28, -84, 116, 60, 4, -52,
+                -108, 92, 36, -20, -76, 124, 68, 12, -44, -100, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -627,17 +1074,90 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_normal3() -> R
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_min_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask64_from(0x5555555555555555u64);
-        let a = create__m512i_from_i8_array([i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN]);
+        let a = create__m512i_from_i8_array([
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+        ]);
         _mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128,
+                -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -648,17 +1168,90 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_min()
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_max_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask64_from(0x5555555555555555u64);
-        let a = create__m512i_from_i8_array([i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX]);
+        let a = create__m512i_from_i8_array([
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+        ]);
         _mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
+                127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -669,17 +1262,27 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_max()
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_zero_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask64_from(0x5555555555555555u64);
-        let a = create__m512i_from_i8_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+        let a = create__m512i_from_i8_array([
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ]);
         _mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -690,17 +1293,29 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_zero(
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_allones_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask64_from(0x5555555555555555u64);
-        let a = create__m512i_from_i8_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]);
+        let a = create__m512i_from_i8_array([
+            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+        ]);
         _mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+                -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -711,17 +1326,90 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_allon
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_mixed_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask64_from(0x5555555555555555u64);
-        let a = create__m512i_from_i8_array([i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1]);
+        let a = create__m512i_from_i8_array([
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+        ]);
         _mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0,
+                -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm512_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -732,12 +1420,12 @@ pub(super) fn test_x86_avx512vbmi2_mm512_mask_compressstoreu_epi8_boundary_mixed
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask32_from(0x55555555u32);
@@ -745,7 +1433,14 @@ fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_impl() -> Result<Verdict,
         _mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                2, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 9, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -756,20 +1451,30 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8() -> Result<Ve
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_normal2_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m256i_from_i8_array([0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7]);
+        let a = create__m256i_from_i8_array([
+            0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6, -7, 0, -1, 2, -3, 4, -5, 6,
+            -7,
+        ]);
         _mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -780,20 +1485,31 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_normal2() -> R
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_normal3_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m256i_from_i8_array([100, -56, 44, -112, -12, 88, -68, 32, -124, -24, 76, -80, 20, 120, -36, 64, -92, 8, 108, -48, 52, -104, -4, 96, -60, 40, -116, -16, 84, -72, 28, -128]);
+        let a = create__m256i_from_i8_array([
+            100, -56, 44, -112, -12, 88, -68, 32, -124, -24, 76, -80, 20, 120, -36, 64, -92, 8, 108, -48, 52, -104, -4,
+            96, -60, 40, -116, -16, 84, -72, 28, -128,
+        ]);
         _mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[100, 44, -12, -68, -124, 76, 20, -36, -92, 108, 52, -4, -60, -116, 84, 28, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                100, 44, -12, -68, -124, 76, 20, -36, -92, 108, 52, -4, -60, -116, 84, 28, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -804,20 +1520,61 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_normal3() -> R
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_min_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m256i_from_i8_array([i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN]);
+        let a = create__m256i_from_i8_array([
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+        ]);
         _mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, -128, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -828,20 +1585,61 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_min()
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_max_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m256i_from_i8_array([i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX]);
+        let a = create__m256i_from_i8_array([
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+        ]);
         _mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -852,20 +1650,29 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_max()
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_zero_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m256i_from_i8_array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+        let a = create__m256i_from_i8_array([
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ]);
         _mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -876,20 +1683,31 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_zero(
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_allones_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m256i_from_i8_array([-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]);
+        let a = create__m256i_from_i8_array([
+            -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+            -1, -1, -1, -1, -1,
+        ]);
         _mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -900,20 +1718,61 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_allon
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_mixed_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask32_from(0x55555555u32);
-        let a = create__m256i_from_i8_array([i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1]);
+        let a = create__m256i_from_i8_array([
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+        ]);
         _mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, -128, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm256_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -924,12 +1783,12 @@ pub(super) fn test_x86_avx512vbmi2_mm256_mask_compressstoreu_epi8_boundary_mixed
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask16_from(0b0101010101010101);
@@ -937,7 +1796,14 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_impl() -> Result<Verdict, St
         _mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[2, 0, 3, 0, 4, 0, 5, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                2, 0, 3, 0, 4, 0, 5, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -948,12 +1814,12 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8() -> Result<Verdi
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_normal2_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask16_from(0b0101010101010101);
@@ -961,7 +1827,14 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_normal2_impl() -> Result<Ver
         _mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 2, 4, 6, 0, 2, 4, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -972,20 +1845,29 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_normal2() -> Resu
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_normal3_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask16_from(0b0101010101010101);
-        let a = create__m128i_from_i8_array([100, -56, 44, -112, -12, 88, -68, 32, -124, -24, 76, -80, 20, 120, -36, 64]);
+        let a = create__m128i_from_i8_array([
+            100, -56, 44, -112, -12, 88, -68, 32, -124, -24, 76, -80, 20, 120, -36, 64,
+        ]);
         _mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[100, 44, -12, -68, -124, 76, 20, -36, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                100, 44, -12, -68, -124, 76, 20, -36, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -996,20 +1878,45 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_normal3() -> Resu
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_min_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask16_from(0b0101010101010101);
-        let a = create__m128i_from_i8_array([i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN, i8::MIN]);
+        let a = create__m128i_from_i8_array([
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+            i8::MIN,
+        ]);
         _mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-128, -128, -128, -128, -128, -128, -128, -128, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -128, -128, -128, -128, -128, -128, -128, -128, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -1020,20 +1927,45 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_min() ->
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_max_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask16_from(0b0101010101010101);
-        let a = create__m128i_from_i8_array([i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX, i8::MAX]);
+        let a = create__m128i_from_i8_array([
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+            i8::MAX,
+        ]);
         _mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[127, 127, 127, 127, 127, 127, 127, 127, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                127, 127, 127, 127, 127, 127, 127, 127, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -1044,12 +1976,12 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_max() ->
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_zero_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask16_from(0b0101010101010101);
@@ -1057,7 +1989,14 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_zero_impl() -> Resu
         _mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -1068,12 +2007,12 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_zero() -
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_allones_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask16_from(0b0101010101010101);
@@ -1081,7 +2020,14 @@ fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_allones_impl() -> R
         _mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }
@@ -1092,20 +2038,44 @@ pub(super) fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_allones(
 
 #[target_feature(enable = "avx512vbmi2")]
 fn test_x86_avx512vbmi2_mm_mask_compressstoreu_epi8_boundary_mixed_impl() -> Result<Verdict, String> {
-        if cfg!(miri) {
-            return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
-        }
-        if !(std::arch::is_x86_feature_detected!("avx512vl")) {
-            return Ok(Verdict::Skipped("avx512vl not present"));
-        }
+    if cfg!(miri) {
+        return Ok(Verdict::Skipped("miri cannot execute this intrinsic"));
+    }
+    if !(std::arch::is_x86_feature_detected!("avx512vl")) {
+        return Ok(Verdict::Skipped("avx512vl not present"));
+    }
     unsafe {
         let mut ptr_base_addr = crate::cpu::common::Aligned64([1i8; 64]);
         let k = create__mmask16_from(0b0101010101010101);
-        let a = create__m128i_from_i8_array([i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1, i8::MIN, i8::MAX, 0, -1]);
+        let a = create__m128i_from_i8_array([
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+            i8::MIN,
+            i8::MAX,
+            0,
+            -1,
+        ]);
         _mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a);
         let _ = core::hint::black_box(&mut ptr_base_addr);
         let result = core::ptr::read(ptr_base_addr.0.as_ptr().cast::<[i8; 64]>());
-        check_array_equality(&result, &[-128, 0, -128, 0, -128, 0, -128, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]).map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
+        check_array_equality(
+            &result,
+            &[
+                -128, 0, -128, 0, -128, 0, -128, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            ],
+        )
+        .map_err(|e| crate::cpu::with_call(e, "_mm_mask_compressstoreu_epi8(ptr_base_addr.0.as_mut_ptr(), k, a)"))?;
         Ok(Verdict::Checked)
     }
 }

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::draw::shader_draw_parameters_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("draw_shader_draw_parameters.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("draw_shader_draw_parameters.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("draw_shader_draw_parameters.glsl")
+} else {
+    ""
+};
 
 static SPV_SHADER_DRAW_PARAMETERS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 640);
 static SPV_SHADER_DRAW_PARAMETERS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 640, 95);

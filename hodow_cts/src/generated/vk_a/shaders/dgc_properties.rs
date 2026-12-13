@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dgc::property_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dgc_properties.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dgc_properties.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dgc_properties.glsl")
+} else {
+    ""
+};
 
 static SPV_PROP_PC_ARRAY_15_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 281);
 static PROGRAMS_PROP_PC_ARRAY_15: [ProgramBinary; 1] = [ProgramBinary {
@@ -59,4 +63,5 @@ pub static PROP_PC_INDEX: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_PROP_PC_INDEX),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&PROP_PC_ARRAY_15, &PROP_PC_ARRAY_31, &PROP_PC_BYTES, &PROP_PC_INDEX];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] =
+    [&PROP_PC_ARRAY_15, &PROP_PC_ARRAY_31, &PROP_PC_BYTES, &PROP_PC_INDEX];

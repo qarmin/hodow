@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_undefined_shift_left_index_array_with_return_value.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_undefined_shift_left_index_array_with_return_value.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_undefined_shift_left_index_array_with_return_value.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FUNCTION_UNDEFINED_SHIFT_LEFT_INDEX_ARRAY_WITH_RETURN_VALUE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FUNCTION_UNDEFINED_SHIFT_LEFT_INDEX_ARRAY_WITH_RETURN_VALUE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 388);
+static SPV_GFZ_COV_FUNCTION_UNDEFINED_SHIFT_LEFT_INDEX_ARRAY_WITH_RETURN_VALUE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FUNCTION_UNDEFINED_SHIFT_LEFT_INDEX_ARRAY_WITH_RETURN_VALUE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 388);
 static PROGRAMS_GFZ_COV_FUNCTION_UNDEFINED_SHIFT_LEFT_INDEX_ARRAY_WITH_RETURN_VALUE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

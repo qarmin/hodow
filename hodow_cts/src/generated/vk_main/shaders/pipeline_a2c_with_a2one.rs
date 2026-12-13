@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::a2c_with_a2one_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_a2c_with_a2one.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_a2c_with_a2one.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_a2c_with_a2one.glsl")
+} else {
+    ""
+};
 
 static SPV_A2C_A2ONE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 282);
 static SPV_A2C_A2ONE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 282, 136);

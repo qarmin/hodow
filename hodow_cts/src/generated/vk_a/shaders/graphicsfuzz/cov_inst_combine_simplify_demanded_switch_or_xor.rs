@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_inst_combine_simplify_demanded_switch_or_xor.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("cov_inst_combine_simplify_demanded_switch_or_xor.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_inst_combine_simplify_demanded_switch_or_xor.glsl")
 } else {

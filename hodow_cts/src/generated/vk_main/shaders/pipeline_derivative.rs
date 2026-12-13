@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::derivative_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_derivative.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_derivative.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_derivative.glsl")
+} else {
+    ""
+};
 
 static SPV_DERIVATIVE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 70);
 static PROGRAMS_DERIVATIVE: [ProgramBinary; 1] = [ProgramBinary {

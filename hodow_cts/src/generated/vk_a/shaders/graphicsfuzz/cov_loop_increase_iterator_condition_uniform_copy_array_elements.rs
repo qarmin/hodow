@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_loop_increase_iterator_condition_uniform_copy_array_elements.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_loop_increase_iterator_condition_uniform_copy_array_elements.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_loop_increase_iterator_condition_uniform_copy_array_elements.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_LOOP_INCREASE_ITERATOR_CONDITION_UNIFORM_COPY_ARRAY_ELEMENTS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_LOOP_INCREASE_ITERATOR_CONDITION_UNIFORM_COPY_ARRAY_ELEMENTS_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 672);
+static SPV_GFZ_COV_LOOP_INCREASE_ITERATOR_CONDITION_UNIFORM_COPY_ARRAY_ELEMENTS_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_LOOP_INCREASE_ITERATOR_CONDITION_UNIFORM_COPY_ARRAY_ELEMENTS_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 672);
 static PROGRAMS_GFZ_COV_LOOP_INCREASE_ITERATOR_CONDITION_UNIFORM_COPY_ARRAY_ELEMENTS: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

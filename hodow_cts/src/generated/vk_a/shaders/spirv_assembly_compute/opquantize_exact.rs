@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opquantize_exact.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opquantize_exact.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opquantize_exact.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPQUANTIZE_EXACT_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 177);
 static PROGRAMS_SPVASM_OPQUANTIZE_EXACT: [ProgramBinary; 1] = [ProgramBinary {

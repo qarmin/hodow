@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::smoke_triangle_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_smoke_triangle.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_smoke_triangle.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_smoke_triangle.glsl")
+} else {
+    ""
+};
 
 static SPV_SMOKE_TRIANGLE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 139);
 static SPV_SMOKE_TRIANGLE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 139, 90);
@@ -71,4 +75,5 @@ pub static SMOKE_TRIANGLE_ASM_NO_OPNAME: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SMOKE_TRIANGLE_ASM_NO_OPNAME),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&SMOKE_TRIANGLE, &SMOKE_TRIANGLE_ASM, &SMOKE_TRIANGLE_ASM_NO_OPNAME];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] =
+    [&SMOKE_TRIANGLE, &SMOKE_TRIANGLE_ASM, &SMOKE_TRIANGLE_ASM_NO_OPNAME];

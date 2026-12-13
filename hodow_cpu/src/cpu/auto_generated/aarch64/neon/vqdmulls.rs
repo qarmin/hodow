@@ -1,18 +1,20 @@
 use std::arch::aarch64::*;
 
 #[allow(unused_imports)]
+use crate::cpu::Verdict;
+#[allow(unused_imports)]
 use crate::cpu::common::arm::*;
 #[allow(unused_imports)]
 use crate::cpu::common::sve::*;
 #[allow(unused_imports)]
 use crate::cpu::common::{check_array_equality, check_float_array_equality, check_float_equality, check_int_equality};
-#[allow(unused_imports)]
-use crate::cpu::Verdict;
 
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([2, 3, 4, 5]));
-        check_int_equality(result, 4).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([2, 3, 4, 5]))"))?;
+        check_int_equality(result, 4).map_err(|e| {
+            crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([2, 3, 4, 5]))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<0>(rand::random::<i32>(), create_random_int32x4_t());
@@ -24,7 +26,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32() -> Result<Verdict, String> 
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_normal2() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([0, -1, 2, -3]));
-        check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([0, -1, 2, -3]))"))?;
+        check_int_equality(result, 0).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([0, -1, 2, -3]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<0>(rand::random::<i32>(), create_random_int32x4_t());
@@ -36,7 +43,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_normal2() -> Result<Verdict, 
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_normal3() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([100, 200, 300, 400]));
-        check_int_equality(result, 200).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([100, 200, 300, 400]))"))?;
+        check_int_equality(result, 200).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([100, 200, 300, 400]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<0>(rand::random::<i32>(), create_random_int32x4_t());
@@ -48,7 +60,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_normal3() -> Result<Verdict, 
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_min() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN]));
-        check_int_equality(result, -4294967296).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))"))?;
+        check_int_equality(result, -4294967296).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MIN, i32::MIN, i32::MIN, i32::MIN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<0>(rand::random::<i32>(), create_random_int32x4_t());
@@ -60,7 +77,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_min() -> Result<Verd
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_max() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX]));
-        check_int_equality(result, 4294967294).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))"))?;
+        check_int_equality(result, 4294967294).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MAX, i32::MAX, i32::MAX, i32::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<0>(rand::random::<i32>(), create_random_int32x4_t());
@@ -72,7 +94,9 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_max() -> Result<Verd
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_zero() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([0, 0, 0, 0]));
-        check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([0, 0, 0, 0]))"))?;
+        check_int_equality(result, 0).map_err(|e| {
+            crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([0, 0, 0, 0]))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<0>(rand::random::<i32>(), create_random_int32x4_t());
@@ -84,7 +108,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_zero() -> Result<Ver
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_allones() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([-1, -1, -1, -1]));
-        check_int_equality(result, -2).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([-1, -1, -1, -1]))"))?;
+        check_int_equality(result, -2).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([-1, -1, -1, -1]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<0>(rand::random::<i32>(), create_random_int32x4_t());
@@ -96,7 +125,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_allones() -> Result<
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MIN, i32::MAX, 0, -1]));
-        check_int_equality(result, -4294967296).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MIN, i32::MAX, 0, -1]))"))?;
+        check_int_equality(result, -4294967296).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_laneq_s32::<0>(1i32, create_int32x4_t_from([i32::MIN, i32::MAX, 0, -1]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<0>(rand::random::<i32>(), create_random_int32x4_t());
@@ -108,7 +142,9 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_boundary_mixed() -> Result<Ve
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_imm_1() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<1>(1i32, create_int32x4_t_from([2, 3, 4, 5]));
-        check_int_equality(result, 6).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<1>(1i32, create_int32x4_t_from([2, 3, 4, 5]))"))?;
+        check_int_equality(result, 6).map_err(|e| {
+            crate::cpu::with_call(e, "vqdmulls_laneq_s32::<1>(1i32, create_int32x4_t_from([2, 3, 4, 5]))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<1>(rand::random::<i32>(), create_random_int32x4_t());
@@ -120,7 +156,9 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_imm_1() -> Result<Verdict, St
 pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_imm_3() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_laneq_s32::<3>(1i32, create_int32x4_t_from([2, 3, 4, 5]));
-        check_int_equality(result, 10).map_err(|e| crate::cpu::with_call(e, "vqdmulls_laneq_s32::<3>(1i32, create_int32x4_t_from([2, 3, 4, 5]))"))?;
+        check_int_equality(result, 10).map_err(|e| {
+            crate::cpu::with_call(e, "vqdmulls_laneq_s32::<3>(1i32, create_int32x4_t_from([2, 3, 4, 5]))")
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_laneq_s32::<3>(rand::random::<i32>(), create_random_int32x4_t());
@@ -132,7 +170,8 @@ pub(super) fn test_aarch64_neon_vqdmulls_laneq_s32_imm_3() -> Result<Verdict, St
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([2, 3]));
-        check_int_equality(result, 4).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([2, 3]))"))?;
+        check_int_equality(result, 4)
+            .map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([2, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<0>(rand::random::<i32>(), create_random_int32x2_t());
@@ -144,7 +183,8 @@ pub(super) fn test_aarch64_neon_vqdmulls_lane_s32() -> Result<Verdict, String> {
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_normal2() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([0, -1]));
-        check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([0, -1]))"))?;
+        check_int_equality(result, 0)
+            .map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([0, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<0>(rand::random::<i32>(), create_random_int32x2_t());
@@ -156,7 +196,8 @@ pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_normal2() -> Result<Verdict, S
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_normal3() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([100, 200]));
-        check_int_equality(result, 200).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([100, 200]))"))?;
+        check_int_equality(result, 200)
+            .map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([100, 200]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<0>(rand::random::<i32>(), create_random_int32x2_t());
@@ -168,7 +209,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_normal3() -> Result<Verdict, S
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_min() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MIN, i32::MIN]));
-        check_int_equality(result, -4294967296).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MIN, i32::MIN]))"))?;
+        check_int_equality(result, -4294967296).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MIN, i32::MIN]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<0>(rand::random::<i32>(), create_random_int32x2_t());
@@ -180,7 +226,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_min() -> Result<Verdi
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_max() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MAX, i32::MAX]));
-        check_int_equality(result, 4294967294).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MAX, i32::MAX]))"))?;
+        check_int_equality(result, 4294967294).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MAX, i32::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<0>(rand::random::<i32>(), create_random_int32x2_t());
@@ -192,7 +243,8 @@ pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_max() -> Result<Verdi
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_zero() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([0, 0]));
-        check_int_equality(result, 0).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([0, 0]))"))?;
+        check_int_equality(result, 0)
+            .map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([0, 0]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<0>(rand::random::<i32>(), create_random_int32x2_t());
@@ -204,7 +256,8 @@ pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_zero() -> Result<Verd
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_allones() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([-1, -1]));
-        check_int_equality(result, -2).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([-1, -1]))"))?;
+        check_int_equality(result, -2)
+            .map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([-1, -1]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<0>(rand::random::<i32>(), create_random_int32x2_t());
@@ -216,7 +269,12 @@ pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_allones() -> Result<V
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_mixed() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MIN, i32::MAX]));
-        check_int_equality(result, -4294967296).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MIN, i32::MAX]))"))?;
+        check_int_equality(result, -4294967296).map_err(|e| {
+            crate::cpu::with_call(
+                e,
+                "vqdmulls_lane_s32::<0>(1i32, create_int32x2_t_from([i32::MIN, i32::MAX]))",
+            )
+        })?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<0>(rand::random::<i32>(), create_random_int32x2_t());
@@ -228,7 +286,8 @@ pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_boundary_mixed() -> Result<Ver
 pub(super) fn test_aarch64_neon_vqdmulls_lane_s32_imm_1() -> Result<Verdict, String> {
     unsafe {
         let result = vqdmulls_lane_s32::<1>(1i32, create_int32x2_t_from([2, 3]));
-        check_int_equality(result, 6).map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<1>(1i32, create_int32x2_t_from([2, 3]))"))?;
+        check_int_equality(result, 6)
+            .map_err(|e| crate::cpu::with_call(e, "vqdmulls_lane_s32::<1>(1i32, create_int32x2_t_from([2, 3]))"))?;
 
         crate::cpu::fuzz(&mut || {
             let _ = vqdmulls_lane_s32::<1>(rand::random::<i32>(), create_random_int32x2_t());

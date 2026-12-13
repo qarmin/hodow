@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::sample_locations_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_multisample_sample_locations.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_multisample_sample_locations.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_multisample_sample_locations.glsl")
+} else {
+    ""
+};
 
 static SPV_SAMPLE_LOCATIONS_VERIFY_LOCATION_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_SAMPLE_LOCATIONS_VERIFY_LOCATION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 126, 446);
@@ -71,4 +75,8 @@ pub static SAMPLE_LOCATIONS_DRAW: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SAMPLE_LOCATIONS_DRAW),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&SAMPLE_LOCATIONS_VERIFY_LOCATION, &SAMPLE_LOCATIONS_VERIFY_INTERPOLATION, &SAMPLE_LOCATIONS_DRAW];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &SAMPLE_LOCATIONS_VERIFY_LOCATION,
+    &SAMPLE_LOCATIONS_VERIFY_INTERPOLATION,
+    &SAMPLE_LOCATIONS_DRAW,
+];

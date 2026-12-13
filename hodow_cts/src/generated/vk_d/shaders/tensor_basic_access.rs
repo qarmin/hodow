@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tensor::basic_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tensor_basic_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tensor_basic_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tensor_basic_access.glsl")
+} else {
+    ""
+};
 
 static SPV_BA_R64_UINT_R1_READ: &[u32] = spirv_words(SPIRV_BLOB, 0, 377);
 static SPV_BA_R64_UINT_R1_WRITE: &[u32] = spirv_words(SPIRV_BLOB, 377, 377);

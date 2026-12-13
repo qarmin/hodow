@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv1p4_nonwritable_function.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv1p4_nonwritable_function.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv1p4_nonwritable_function.glsl")
+} else {
+    ""
+};
 
 static SPV_AMBER_SPIRV1P4_NONWRITABLE_FUNCTION_2_NONWRITABLE_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 291);
 static PROGRAMS_AMBER_SPIRV1P4_NONWRITABLE_FUNCTION_2_NONWRITABLE: [ProgramBinary; 1] = [ProgramBinary {

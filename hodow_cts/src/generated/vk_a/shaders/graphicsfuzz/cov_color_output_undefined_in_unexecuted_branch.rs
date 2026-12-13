@@ -6,7 +6,8 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_color_output_undefined_in_unexecuted_branch.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> =
+    &SpirvBlob(*include_bytes!("cov_color_output_undefined_in_unexecuted_branch.spv"));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_color_output_undefined_in_unexecuted_branch.glsl")
 } else {

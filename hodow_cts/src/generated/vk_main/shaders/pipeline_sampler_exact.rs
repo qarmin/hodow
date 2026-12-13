@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::sampler_exact_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_sampler_exact.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_sampler_exact.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_sampler_exact.glsl")
+} else {
+    ""
+};
 
 static SPV_EXACT_GFX_F_0_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 320);
 static SPV_EXACT_GFX_F_0_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 320, 142);

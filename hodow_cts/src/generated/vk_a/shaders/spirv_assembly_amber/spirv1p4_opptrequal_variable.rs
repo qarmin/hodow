@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("spirv1p4_opptrequal_variable.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("spirv1p4_opptrequal_variable.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("spirv1p4_opptrequal_variable.glsl")
+} else {
+    ""
+};
 
 static SPV_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_SSBO_2_EQUAL_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 353);
 static PROGRAMS_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_SSBO_2_EQUAL: [ProgramBinary; 1] = [ProgramBinary {
@@ -51,7 +55,8 @@ pub static AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_SSBO_EQUAL: AmberCase = A
     programs: BinaryCollection::new(&PROGRAMS_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_SSBO_EQUAL),
 };
 
-static SPV_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_SSBO_EQUAL_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 658, 273);
+static SPV_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_SSBO_EQUAL_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 658, 273);
 static PROGRAMS_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_SSBO_EQUAL: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_SSBO_EQUAL_COMPUTE,
@@ -72,7 +77,8 @@ pub static AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_SSBO_EQUAL: AmberCas
     programs: BinaryCollection::new(&PROGRAMS_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_SSBO_EQUAL),
 };
 
-static SPV_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_WG_EQUAL_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 931, 232);
+static SPV_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_WG_EQUAL_COMPUTE: &[u32] =
+    spirv_words(SPIRV_BLOB, 931, 232);
 static PROGRAMS_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_WG_EQUAL: [ProgramBinary; 1] = [ProgramBinary {
     name: "compute",
     spirv: SPV_AMBER_SPIRV1P4_OPPTREQUAL_VARIABLE_POINTERS_VARS_WG_EQUAL_COMPUTE,

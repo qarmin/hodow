@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::blend_operation_advanced_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_blend_operation_advanced.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_blend_operation_advanced.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_blend_operation_advanced.glsl")
+} else {
+    ""
+};
 
 static SPV_BLEND_ADVANCED_ATTACHMENTS_1_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 139);
 static SPV_BLEND_ADVANCED_ATTACHMENTS_1_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 139, 125);

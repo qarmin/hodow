@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::sparse_resources::buffer_sparse_residency_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("sparse_resources_buffer_residency.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("sparse_resources_buffer_residency.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("sparse_resources_buffer_residency.glsl")
+} else {
+    ""
+};
 
 static SPV_SPARSE_RESIDENCY_COPY_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 378);
 static PROGRAMS_SPARSE_RESIDENCY_COPY: [ProgramBinary; 1] = [ProgramBinary {
@@ -47,4 +51,8 @@ pub static SPARSE_RESIDENCY_VERIFY_PARTIAL: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SPARSE_RESIDENCY_VERIFY_PARTIAL),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [&SPARSE_RESIDENCY_COPY, &SPARSE_RESIDENCY_VERIFY_NONE, &SPARSE_RESIDENCY_VERIFY_PARTIAL];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 3] = [
+    &SPARSE_RESIDENCY_COPY,
+    &SPARSE_RESIDENCY_VERIFY_NONE,
+    &SPARSE_RESIDENCY_VERIFY_PARTIAL,
+];

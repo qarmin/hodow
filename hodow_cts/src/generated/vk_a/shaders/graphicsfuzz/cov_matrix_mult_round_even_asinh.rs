@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_matrix_mult_round_even_asinh.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_matrix_mult_round_even_asinh.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_matrix_mult_round_even_asinh.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_MATRIX_MULT_ROUND_EVEN_ASINH_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_MATRIX_MULT_ROUND_EVEN_ASINH_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 545);

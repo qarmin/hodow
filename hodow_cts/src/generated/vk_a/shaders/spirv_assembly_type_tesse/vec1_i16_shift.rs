@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::type_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("vec1_i16_shift.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("vec1_i16_shift.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("vec1_i16_shift.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TESSE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 449);
 static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TESSE_TESSC: &[u32] = spirv_words(SPIRV_BLOB, 449, 599);
@@ -42,7 +46,8 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TESSE: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 2410, 967);
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 2410, 967);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -102,7 +107,8 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TESSE: TypeGraphicsCase = T
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 4317, 953);
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 4317, 953);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -162,7 +168,8 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TESSE: TypeGraphicsCase = T
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 6214, 957);
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 6214, 957);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -222,7 +229,8 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TESSE: TypeGraphicsCase = T
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 8125, 967);
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 8125, 967);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -282,7 +290,8 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TESSE: TypeGraphicsCase =
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 10046, 967);
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 10046, 967);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT8_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -342,7 +351,8 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TESSE: TypeGraphicsCase 
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 11953, 953);
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 11953, 953);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -366,11 +376,14 @@ static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO
     },
 ];
 
-pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_TESSE: TypeGraphicsCase = TypeGraphicsCase {
-    name: "vec1/i16/shift_right_arithmetic_shift16_test_high_part_zero_tesse",
-    spec: "vec=1;ty=i16;op=asr;seed=193493013;skip=148;w1=16;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=100;bool=0;spv=OpShiftRightArithmetic",
-    programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_TESSE),
-};
+pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_TESSE: TypeGraphicsCase =
+    TypeGraphicsCase {
+        name: "vec1/i16/shift_right_arithmetic_shift16_test_high_part_zero_tesse",
+        spec: "vec=1;ty=i16;op=asr;seed=193493013;skip=148;w1=16;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=100;bool=0;spv=OpShiftRightArithmetic",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT16_TEST_HIGH_PART_ZERO_TESSE,
+        ),
+    };
 
 static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 12906, 944);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TESSE: [ProgramBinary; 4] = [
@@ -402,7 +415,8 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TESSE: TypeGraphicsCase 
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 13850, 957);
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 13850, 957);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -426,11 +440,14 @@ static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO
     },
 ];
 
-pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_TESSE: TypeGraphicsCase = TypeGraphicsCase {
-    name: "vec1/i16/shift_right_arithmetic_shift32_test_high_part_zero_tesse",
-    spec: "vec=1;ty=i16;op=asr;seed=193493013;skip=156;w1=32;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=100;bool=0;spv=OpShiftRightArithmetic",
-    programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_TESSE),
-};
+pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_TESSE: TypeGraphicsCase =
+    TypeGraphicsCase {
+        name: "vec1/i16/shift_right_arithmetic_shift32_test_high_part_zero_tesse",
+        spec: "vec=1;ty=i16;op=asr;seed=193493013;skip=156;w1=32;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=100;bool=0;spv=OpShiftRightArithmetic",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT32_TEST_HIGH_PART_ZERO_TESSE,
+        ),
+    };
 
 static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 14807, 954);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TESSE: [ProgramBinary; 4] = [
@@ -462,7 +479,8 @@ pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TESSE: TypeGraphicsCase 
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 15761, 967);
+static SPV_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 15761, 967);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -486,11 +504,14 @@ static PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO
     },
 ];
 
-pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_TESSE: TypeGraphicsCase = TypeGraphicsCase {
-    name: "vec1/i16/shift_right_arithmetic_shift64_test_high_part_zero_tesse",
-    spec: "vec=1;ty=i16;op=asr;seed=193493013;skip=164;w1=64;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=100;bool=0;spv=OpShiftRightArithmetic",
-    programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_TESSE),
-};
+pub static TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_TESSE: TypeGraphicsCase =
+    TypeGraphicsCase {
+        name: "vec1/i16/shift_right_arithmetic_shift64_test_high_part_zero_tesse",
+        spec: "vec=1;ty=i16;op=asr;seed=193493013;skip=164;w1=64;w2=0;vg=1;hp=1;rng=bit_width;filt=none;n=100;bool=0;spv=OpShiftRightArithmetic",
+        programs: BinaryCollection::new(
+            &PROGRAMS_TYPE_VEC1_I16_SHIFT_RIGHT_ARITHMETIC_SHIFT64_TEST_HIGH_PART_ZERO_TESSE,
+        ),
+    };
 
 static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 16728, 954);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TESSE: [ProgramBinary; 4] = [
@@ -522,7 +543,8 @@ pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TESSE: TypeGraphicsCase = Typ
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 17682, 967);
+static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 17682, 967);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT8_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -582,7 +604,8 @@ pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TESSE: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 19589, 953);
+static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 19589, 953);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT16_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -642,7 +665,8 @@ pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TESSE: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 21486, 957);
+static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 21486, 957);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT32_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",
@@ -702,7 +726,8 @@ pub static TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TESSE: TypeGraphicsCase = Ty
     programs: BinaryCollection::new(&PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TESSE),
 };
 
-static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] = spirv_words(SPIRV_BLOB, 23397, 967);
+static SPV_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_TESSE_TESSE: &[u32] =
+    spirv_words(SPIRV_BLOB, 23397, 967);
 static PROGRAMS_TYPE_VEC1_I16_SHIFT_LEFT_LOGICAL_SHIFT64_TEST_HIGH_PART_ZERO_TESSE: [ProgramBinary; 4] = [
     ProgramBinary {
         name: "vert",

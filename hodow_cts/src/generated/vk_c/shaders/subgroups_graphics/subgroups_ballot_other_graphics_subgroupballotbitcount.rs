@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_graphics_subgroupballotbitcount.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_other_graphics_subgroupballotbitcount.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_graphics_subgroupballotbitcount.glsl")
 } else {
@@ -17,11 +19,14 @@ static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_VERT: &[u32] = spirv_
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_TESC: &[u32] = spirv_words(SPIRV_BLOB, 1045, 1144);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_TESE: &[u32] = spirv_words(SPIRV_BLOB, 2189, 1165);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_GEOMETRY_LINES: &[u32] = spirv_words(SPIRV_BLOB, 3354, 1055);
-static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 4409, 1051);
+static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_GEOMETRY_POINTS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4409, 1051);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 5460, 1177);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 6637, 1189);
-static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 7826, 1083);
-static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 8909, 1079);
+static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7826, 1083);
+static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8909, 1079);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 9988, 784);
 static PROGRAMS_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTBITCOUNT: [ProgramBinary; 10] = [
     ProgramBinary {

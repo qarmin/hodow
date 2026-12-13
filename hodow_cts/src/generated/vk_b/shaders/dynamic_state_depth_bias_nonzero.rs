@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::dynamic_state::rs_state_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("dynamic_state_depth_bias_nonzero.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("dynamic_state_depth_bias_nonzero.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("dynamic_state_depth_bias_nonzero.glsl")
+} else {
+    ""
+};
 
 static SPV_DEPTH_BIAS_NONZERO_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 342);
 static SPV_DEPTH_BIAS_NONZERO_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 342, 290);

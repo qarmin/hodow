@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::tensor::dimension_query_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("tensor_dimension_query.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("tensor_dimension_query.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("tensor_dimension_query.glsl")
+} else {
+    ""
+};
 
 static SPV_Q1_R64_UINT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 203);
 static PROGRAMS_Q1_R64_UINT: [ProgramBinary; 1] = [ProgramBinary {

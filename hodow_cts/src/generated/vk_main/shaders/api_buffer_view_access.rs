@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::buffer_view_access_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_buffer_view_access.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_buffer_view_access.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_buffer_view_access.glsl")
+} else {
+    ""
+};
 
 static SPV_BV_UNIFORM_FLOAT_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 482);
 static PROGRAMS_BV_UNIFORM_FLOAT: [ProgramBinary; 1] = [ProgramBinary {

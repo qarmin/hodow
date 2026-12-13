@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::basic_compute_extra_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_basic_extra.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_basic_extra.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_basic_extra.glsl")
+} else {
+    ""
+};
 
 static SPV_CONCURRENT_COMPUTE_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 498);
 static PROGRAMS_CONCURRENT_COMPUTE: [ProgramBinary; 1] = [ProgramBinary {
@@ -160,7 +164,8 @@ pub static ALL_COPY_SSBO_BOUNDS_CASE: [&CopySsboBoundsCase; 1] = [&COPY_SSBO_BOU
 
 pub static ALL_READ_UNBOUND_SSBO_CASE: [&ReadUnboundSsboCase; 1] = [&READ_UNBOUND_SSBO];
 
-pub static ALL_IMAGE_ATOMIC_OP_CASE: [&ImageAtomicOpCase; 2] = [&IMAGE_ATOMIC_OP_LOCAL_SIZE_1, &IMAGE_ATOMIC_OP_LOCAL_SIZE_8];
+pub static ALL_IMAGE_ATOMIC_OP_CASE: [&ImageAtomicOpCase; 2] =
+    [&IMAGE_ATOMIC_OP_LOCAL_SIZE_1, &IMAGE_ATOMIC_OP_LOCAL_SIZE_8];
 
 pub static ALL_IMAGE_BARRIER_CASE: [&ImageBarrierCase; 2] = [&IMAGE_BARRIER_SINGLE, &IMAGE_BARRIER_MULTIPLE];
 

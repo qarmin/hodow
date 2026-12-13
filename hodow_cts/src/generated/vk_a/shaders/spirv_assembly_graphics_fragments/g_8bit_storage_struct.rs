@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::graphics_fragments_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("g_8bit_storage_struct.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("g_8bit_storage_struct.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("g_8bit_storage_struct.glsl")
+} else {
+    ""
+};
 
 static SPV_GFX_8BIT_STORAGE_STRUCT_MIXED_TYPES_STORAGE_BUFFER_VERT_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 1371);
 static SPV_GFX_8BIT_STORAGE_STRUCT_MIXED_TYPES_STORAGE_BUFFER_VERT_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 1371, 408);

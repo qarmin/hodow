@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_function_loop_modify_ivec_components_infinite_loop_never_executed.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_function_loop_modify_ivec_components_infinite_loop_never_executed.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_function_loop_modify_ivec_components_infinite_loop_never_executed.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 575);
+static SPV_GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 575);
 static PROGRAMS_GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",
@@ -28,11 +32,14 @@ static PROGRAMS_GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER
     },
 ];
 
-pub static GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED: GraphicsFuzzCase = GraphicsFuzzCase {
-    name: "cov-function-loop-modify-ivec-components-infinite-loop-never-executed",
-    passes: "32,32,0,0,0,255/0:u:0000000000000000000000000000000001000000000000000000000000000000;1:u:00000000/",
-    expects: "0,0,0,32,32,255,0,0,255,1",
-    histograms: "",
-    features: "",
-    programs: BinaryCollection::new(&PROGRAMS_GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED),
-};
+pub static GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED: GraphicsFuzzCase =
+    GraphicsFuzzCase {
+        name: "cov-function-loop-modify-ivec-components-infinite-loop-never-executed",
+        passes: "32,32,0,0,0,255/0:u:0000000000000000000000000000000001000000000000000000000000000000;1:u:00000000/",
+        expects: "0,0,0,32,32,255,0,0,255,1",
+        histograms: "",
+        features: "",
+        programs: BinaryCollection::new(
+            &PROGRAMS_GFZ_COV_FUNCTION_LOOP_MODIFY_IVEC_COMPONENTS_INFINITE_LOOP_NEVER_EXECUTED,
+        ),
+    };

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::image::texel_view_compatible_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("image_texel_view_compatible.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("image_texel_view_compatible.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("image_texel_view_compatible.glsl")
+} else {
+    ""
+};
 
 static SPV_C_IMAGE_LOAD_R16G16B16A16_UNORM_1D_0_0_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 219);
 static SPV_C_IMAGE_LOAD_R16G16B16A16_UNORM_1D_0_0_DECOMPRESS: &[u32] = spirv_words(SPIRV_BLOB, 219, 455);

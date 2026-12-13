@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::mesh_shader::builtin_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("mesh_shader_builtin.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("mesh_shader_builtin.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("mesh_shader_builtin.glsl")
+} else {
+    ""
+};
 
 static SPV_BUILTIN_POSITION_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 335);
 static SPV_BUILTIN_POSITION_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 335, 88);

@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("ldexp_ldexp.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("ldexp_ldexp.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("ldexp_ldexp.glsl")
+} else {
+    ""
+};
 
 static SPV_AMBER_LDEXP_LDEXP_F16VEC2_I16VEC2_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 499);
 static PROGRAMS_AMBER_LDEXP_LDEXP_F16VEC2_I16VEC2: [ProgramBinary; 1] = [ProgramBinary {

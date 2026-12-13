@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_peephole_optimizer_target_instr_info_for_if_if_if.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_peephole_optimizer_target_instr_info_for_if_if_if.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_peephole_optimizer_target_instr_info_for_if_if_if.glsl")
 } else {

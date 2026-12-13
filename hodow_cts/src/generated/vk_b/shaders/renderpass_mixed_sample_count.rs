@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::renderpass::mixed_sample_count_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("renderpass_mixed_sample_count.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("renderpass_mixed_sample_count.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("renderpass_mixed_sample_count.glsl")
+} else {
+    ""
+};
 
 static SPV_MIXED_SAMPLE_COUNT_DRAW_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 391);
 static SPV_MIXED_SAMPLE_COUNT_DRAW_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 391, 124);

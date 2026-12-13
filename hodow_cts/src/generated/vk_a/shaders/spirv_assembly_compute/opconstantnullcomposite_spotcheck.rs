@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::spirv_assembly::instruction_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("opconstantnullcomposite_spotcheck.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("opconstantnullcomposite_spotcheck.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("opconstantnullcomposite_spotcheck.glsl")
+} else {
+    ""
+};
 
 static SPV_SPVASM_OPCONSTANTNULLCOMPOSITE_SPOTCHECK_COMPUTE: &[u32] = spirv_words(SPIRV_BLOB, 0, 310);
 static PROGRAMS_SPVASM_OPCONSTANTNULLCOMPOSITE_SPOTCHECK: [ProgramBinary; 1] = [ProgramBinary {

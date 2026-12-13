@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::sparse_resources::shader_intrinsics_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("si_implicit.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("si_implicit.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("si_implicit.glsl")
+} else {
+    ""
+};
 
 static SPV_SI_IMPLICIT_2D_R64I_N_FRAGMENT_SHADER: &[u32] = spirv_words(SPIRV_BLOB, 0, 442);
 static PROGRAMS_SI_IMPLICIT_2D_R64I_N: [ProgramBinary; 1] = [ProgramBinary {

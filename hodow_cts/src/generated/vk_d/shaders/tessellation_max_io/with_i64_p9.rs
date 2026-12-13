@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::tessellation::max_io_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("with_i64_p9.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("with_i64_p9.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("with_i64_p9.glsl")
+} else {
+    ""
+};
 
 static SPV_MAX_IO_WITH_I64_P9_TCS_VERT_WRITES_TES_READS_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 255);
 static SPV_MAX_IO_WITH_I64_P9_TCS_VERT_WRITES_TES_READS_TESC: &[u32] = spirv_words(SPIRV_BLOB, 255, 2554);

@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_global_loop_counter_select_one_or_zero_never_greater_than_one.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_global_loop_counter_select_one_or_zero_never_greater_than_one.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_global_loop_counter_select_one_or_zero_never_greater_than_one.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_GLOBAL_LOOP_COUNTER_SELECT_ONE_OR_ZERO_NEVER_GREATER_THAN_ONE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_GLOBAL_LOOP_COUNTER_SELECT_ONE_OR_ZERO_NEVER_GREATER_THAN_ONE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 477);
+static SPV_GFZ_COV_GLOBAL_LOOP_COUNTER_SELECT_ONE_OR_ZERO_NEVER_GREATER_THAN_ONE_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_GLOBAL_LOOP_COUNTER_SELECT_ONE_OR_ZERO_NEVER_GREATER_THAN_ONE_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 477);
 static PROGRAMS_GFZ_COV_GLOBAL_LOOP_COUNTER_SELECT_ONE_OR_ZERO_NEVER_GREATER_THAN_ONE: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

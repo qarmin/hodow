@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::logic_op_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_logic_op.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_logic_op.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_logic_op.glsl")
+} else {
+    ""
+};
 
 static SPV_LOGIC_OP_COLOR_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 261);
 static SPV_LOGIC_OP_COLOR_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 261, 128);

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::robustness::variable_pointers_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("robustness_variable_pointers.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("robustness_variable_pointers.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("robustness_variable_pointers.glsl")
+} else {
+    ""
+};
 
 static SPV_VP_VERTEX_VEC4_S32_R_VERTEX: &[u32] = spirv_words(SPIRV_BLOB, 0, 446);
 static SPV_VP_VERTEX_VEC4_S32_R_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 446, 93);

@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_large_loop_break_early_condition_iterator_divided.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_large_loop_break_early_condition_iterator_divided.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_large_loop_break_early_condition_iterator_divided.glsl")
 } else {

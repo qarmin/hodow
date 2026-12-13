@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_apfloat_negative_step_func.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_apfloat_negative_step_func.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_apfloat_negative_step_func.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_APFLOAT_NEGATIVE_STEP_FUNC_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_APFLOAT_NEGATIVE_STEP_FUNC_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 434);

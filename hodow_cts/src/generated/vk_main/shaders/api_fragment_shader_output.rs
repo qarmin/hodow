@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::api::fragment_shader_output_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("api_fragment_shader_output.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("api_fragment_shader_output.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("api_fragment_shader_output.glsl")
+} else {
+    ""
+};
 
 static SPV_FSO_K0_FFSU_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 213);
 static SPV_FSO_K0_FFSU_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 213, 177);

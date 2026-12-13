@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::fragment_ops::early_fragment_samplemask_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("fragment_ops_early_fragment_samplemask.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("fragment_ops_early_fragment_samplemask.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("fragment_ops_early_fragment_samplemask.glsl")
+} else {
+    ""
+};
 
 static SPV_SM_EARLY_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 126);
 static SPV_SM_EARLY_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 126, 209);
@@ -88,4 +92,9 @@ pub static SM_EARLY_AND_LATE_REPLACING: SharedProgram = SharedProgram {
     programs: BinaryCollection::new(&PROGRAMS_SM_EARLY_AND_LATE_REPLACING),
 };
 
-pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [&SM_EARLY, &SM_NO_EARLY, &SM_EARLY_AND_LATE, &SM_EARLY_AND_LATE_REPLACING];
+pub static ALL_SHARED_PROGRAM: [&SharedProgram; 4] = [
+    &SM_EARLY,
+    &SM_NO_EARLY,
+    &SM_EARLY_AND_LATE,
+    &SM_EARLY_AND_LATE_REPLACING,
+];

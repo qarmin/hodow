@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_loop_returns_behind_true_and_false.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("cov_loop_returns_behind_true_and_false.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("cov_loop_returns_behind_true_and_false.glsl")
+} else {
+    ""
+};
 
 static SPV_GFZ_COV_LOOP_RETURNS_BEHIND_TRUE_AND_FALSE_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
 static SPV_GFZ_COV_LOOP_RETURNS_BEHIND_TRUE_AND_FALSE_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 425);

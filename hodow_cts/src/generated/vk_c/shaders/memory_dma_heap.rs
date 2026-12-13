@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::memory::dma_heap_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("memory_dma_heap.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("memory_dma_heap.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("memory_dma_heap.glsl")
+} else {
+    ""
+};
 
 static SPV_DMA_HEAP_PROGRAMS_DMA_HEAP_MEMORY_WRITE: &[u32] = spirv_words(SPIRV_BLOB, 0, 273);
 static SPV_DMA_HEAP_PROGRAMS_DMA_HEAP_MEMORY_READ: &[u32] = spirv_words(SPIRV_BLOB, 273, 273);

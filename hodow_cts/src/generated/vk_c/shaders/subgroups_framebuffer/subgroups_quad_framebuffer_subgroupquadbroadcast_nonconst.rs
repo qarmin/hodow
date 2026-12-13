@@ -6,28 +6,35 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::framebuffer_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_quad_framebuffer_subgroupquadbroadcast_nonconst.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_quad_framebuffer_subgroupquadbroadcast_nonconst.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_quad_framebuffer_subgroupquadbroadcast_nonconst.glsl")
 } else {
     ""
 };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 1058);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 0, 1459),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 1058);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 0, 1459),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int8_t_vertex",
-    spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int8_t_vertex",
+        spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 1058, 1192);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 2250, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 1058, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 2250, 1212);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -41,14 +48,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int8_t_tess_eval",
-    spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int8_t_tess_eval",
+        spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 3462, 1245);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 4707, 1278);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 3462, 1245);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 4707, 1278);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -62,14 +72,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int8_t_tess_control",
-    spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int8_t_tess_control",
+        spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 5985, 1134);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 7119, 1158);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 5985, 1134);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 7119, 1158);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -83,27 +98,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int8_t_geometry",
-    spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int8_t_geometry",
+        spec: "feature=quad;type=i8;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT8_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 8277, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 10757, 1459),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 8277, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 10757, 1459),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec2_vertex",
-    spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec2_vertex",
+        spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 9355, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 10567, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 9355, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 10567, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -117,14 +138,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec2_tess_eval",
-    spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec2_tess_eval",
+        spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 11799, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 13064, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 11799, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 13064, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -138,14 +162,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec2_tess_control",
-    spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec2_tess_control",
+        spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 14362, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 15516, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 14362, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 15516, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -159,27 +188,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec2_geometry",
-    spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec2_geometry",
+        spec: "feature=quad;type=i8;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 16694, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 21514, 1459),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 16694, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 21514, 1459),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec3_vertex",
-    spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec3_vertex",
+        spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 17772, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 18984, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 17772, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 18984, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -193,14 +228,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec3_tess_eval",
-    spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec3_tess_eval",
+        spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 20216, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 21481, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 20216, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 21481, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -214,14 +252,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec3_tess_control",
-    spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec3_tess_control",
+        spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 22779, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 23933, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 22779, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 23933, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -235,27 +278,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec3_geometry",
-    spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec3_geometry",
+        spec: "feature=quad;type=i8;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 25111, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 32271, 1459),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 25111, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 32271, 1459),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec4_vertex",
-    spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec4_vertex",
+        spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 26189, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 27401, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 26189, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 27401, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -269,14 +318,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec4_tess_eval",
-    spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec4_tess_eval",
+        spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 28633, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 29898, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 28633, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 29898, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -290,14 +342,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec4_tess_control",
-    spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec4_tess_control",
+        spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 31196, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 32350, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 31196, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 32350, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -311,27 +368,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec4_geometry",
-    spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i8vec4_geometry",
+        spec: "feature=quad;type=i8;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I8VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 33528, 1092);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 43028, 1542),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 33528, 1092);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 43028, 1542),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int8_t_vertex",
-    spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int8_t_vertex",
+        spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_VERTEX,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 34620, 1226);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 35846, 1246);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 34620, 1226);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 35846, 1246);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -345,14 +410,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int8_t_tess_eval",
-    spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int8_t_tess_eval",
+        spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 37092, 1279);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 38371, 1312);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 37092, 1279);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 38371, 1312);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -366,14 +436,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int8_t_tess_control",
-    spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int8_t_tess_control",
+        spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 39683, 1168);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 40851, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 39683, 1168);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 40851, 1192);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -387,27 +462,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_G
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int8_t_geometry",
-    spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int8_t_geometry",
+        spec: "feature=quad;type=i8;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT8_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 42043, 1058);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 54366, 1463),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 42043, 1058);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 54366, 1463),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint8_t_vertex",
-    spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint8_t_vertex",
+        spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 43101, 1192);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 44293, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 43101, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 44293, 1212);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -421,14 +504,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint8_t_tess_eval",
-    spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint8_t_tess_eval",
+        spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 45505, 1245);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 46750, 1278);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 45505, 1245);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 46750, 1278);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -442,14 +528,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint8_t_tess_control",
-    spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint8_t_tess_control",
+        spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 48028, 1134);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 49162, 1158);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 48028, 1134);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 49162, 1158);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -463,27 +554,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint8_t_geometry",
-    spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint8_t_geometry",
+        spec: "feature=quad;type=u8;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT8_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 50320, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 65151, 1459),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 50320, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 65151, 1459),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec2_vertex",
-    spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec2_vertex",
+        spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 51398, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 52610, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 51398, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 52610, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -497,14 +594,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec2_tess_eval",
-    spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec2_tess_eval",
+        spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 53842, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 55107, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 53842, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 55107, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -518,14 +618,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec2_tess_control",
-    spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec2_tess_control",
+        spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 56405, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 57559, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 56405, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 57559, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -539,27 +644,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec2_geometry",
-    spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec2_geometry",
+        spec: "feature=quad;type=u8;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 58737, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 75908, 1459),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 58737, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 75908, 1459),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec3_vertex",
-    spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec3_vertex",
+        spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 59815, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 61027, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 59815, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 61027, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -573,14 +684,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec3_tess_eval",
-    spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec3_tess_eval",
+        spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 62259, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 63524, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 62259, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 63524, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -594,14 +708,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec3_tess_control",
-    spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec3_tess_control",
+        spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 64822, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 65976, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 64822, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 65976, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -615,27 +734,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec3_geometry",
-    spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec3_geometry",
+        spec: "feature=quad;type=u8;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 67154, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 86665, 1459),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 67154, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 86665, 1459),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec4_vertex",
-    spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec4_vertex",
+        spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 68232, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 69444, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 68232, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 69444, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -649,14 +774,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec4_tess_eval",
-    spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec4_tess_eval",
+        spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 70676, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 71941, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 70676, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 71941, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -670,14 +798,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec4_tess_control",
-    spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec4_tess_control",
+        spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 73239, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 74393, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 73239, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 74393, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -691,27 +824,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec4_geometry",
-    spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u8vec4_geometry",
+        spec: "feature=quad;type=u8;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U8VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 75571, 1092);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 97422, 1546),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 75571, 1092);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 97422, 1546),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint8_t_vertex",
-    spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint8_t_vertex",
+        spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_VERTEX,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 76663, 1226);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 77889, 1246);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 76663, 1226);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 77889, 1246);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -725,14 +866,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint8_t_tess_eval",
-    spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint8_t_tess_eval",
+        spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 79135, 1279);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 80414, 1312);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 79135, 1279);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 80414, 1312);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -746,14 +892,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint8_t_tess_control",
-    spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint8_t_tess_control",
+        spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 81726, 1168);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 82894, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 81726, 1168);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 82894, 1192);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -767,27 +918,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint8_t_geometry",
-    spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint8_t_geometry",
+        spec: "feature=quad;type=u8;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u8:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT8_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 84086, 1058);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 108788, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 84086, 1058);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 108788, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int16_t_vertex",
-    spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int16_t_vertex",
+        spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 85144, 1192);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 86336, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 85144, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 86336, 1212);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -801,14 +960,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int16_t_tess_eval",
-    spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int16_t_tess_eval",
+        spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 87548, 1245);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 88793, 1278);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 87548, 1245);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 88793, 1278);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -822,14 +984,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int16_t_tess_control",
-    spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int16_t_tess_control",
+        spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 90071, 1134);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 91205, 1158);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 90071, 1134);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 91205, 1158);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -843,27 +1010,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int16_t_geometry",
-    spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int16_t_geometry",
+        spec: "feature=quad;type=i16;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT16_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 92363, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 119580, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 92363, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 119580, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec2_vertex",
-    spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec2_vertex",
+        spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 93441, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 94653, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 93441, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 94653, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -877,14 +1050,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec2_tess_eval",
-    spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec2_tess_eval",
+        spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 95885, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 97150, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 95885, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 97150, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -898,14 +1074,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec2_tess_control",
-    spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec2_tess_control",
+        spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 98448, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 99602, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 98448, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 99602, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -919,27 +1100,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec2_geometry",
-    spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec2_geometry",
+        spec: "feature=quad;type=i16;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 100780, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 130372, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 100780, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 130372, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec3_vertex",
-    spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec3_vertex",
+        spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 101858, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 103070, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 101858, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 103070, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -953,14 +1140,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec3_tess_eval",
-    spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec3_tess_eval",
+        spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 104302, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 105567, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 104302, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 105567, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -974,14 +1164,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec3_tess_control",
-    spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec3_tess_control",
+        spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 106865, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 108019, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 106865, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 108019, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -995,27 +1190,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec3_geometry",
-    spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec3_geometry",
+        spec: "feature=quad;type=i16;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 109197, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 141164, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 109197, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 141164, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec4_vertex",
-    spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec4_vertex",
+        spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 110275, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 111487, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 110275, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 111487, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1029,14 +1230,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec4_tess_eval",
-    spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec4_tess_eval",
+        spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 112719, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 113984, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 112719, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 113984, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1050,14 +1254,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec4_tess_control",
-    spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec4_tess_control",
+        spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 115282, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 116436, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 115282, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 116436, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1071,27 +1280,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec4_geometry",
-    spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i16vec4_geometry",
+        spec: "feature=quad;type=i16;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I16VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 117614, 1092);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 151956, 1547),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 117614, 1092);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 151956, 1547),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int16_t_vertex",
-    spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int16_t_vertex",
+        spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_VERTEX,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 118706, 1226);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 119932, 1246);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 118706, 1226);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 119932, 1246);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1105,14 +1322,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int16_t_tess_eval",
-    spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int16_t_tess_eval",
+        spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 121178, 1279);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 122457, 1312);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 121178, 1279);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 122457, 1312);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1126,14 +1348,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int16_t_tess_control",
-    spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int16_t_tess_control",
+        spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 123769, 1168);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 124937, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 123769, 1168);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 124937, 1192);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1147,27 +1374,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int16_t_geometry",
-    spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int16_t_geometry",
+        spec: "feature=quad;type=i16;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT16_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 126129, 1058);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 163329, 1468),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 126129, 1058);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 163329, 1468),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint16_t_vertex",
-    spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint16_t_vertex",
+        spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 127187, 1192);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 128379, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 127187, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 128379, 1212);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1181,14 +1416,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint16_t_tess_eval",
-    spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint16_t_tess_eval",
+        spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 129591, 1245);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 130836, 1278);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 129591, 1245);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 130836, 1278);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1202,14 +1442,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint16_t_tess_control",
-    spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint16_t_tess_control",
+        spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 132114, 1134);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 133248, 1158);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 132114, 1134);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 133248, 1158);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1223,27 +1468,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOM
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint16_t_geometry",
-    spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint16_t_geometry",
+        spec: "feature=quad;type=u16;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT16_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 134406, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 174149, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 134406, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 174149, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec2_vertex",
-    spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec2_vertex",
+        spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 135484, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 136696, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 135484, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 136696, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1257,14 +1508,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec2_tess_eval",
-    spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec2_tess_eval",
+        spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 137928, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 139193, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 137928, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 139193, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1278,14 +1532,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec2_tess_control",
-    spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec2_tess_control",
+        spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 140491, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 141645, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 140491, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 141645, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1299,27 +1558,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec2_geometry",
-    spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec2_geometry",
+        spec: "feature=quad;type=u16;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 142823, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 184941, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 142823, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 184941, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec3_vertex",
-    spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec3_vertex",
+        spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 143901, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 145113, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 143901, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 145113, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1333,14 +1598,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec3_tess_eval",
-    spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec3_tess_eval",
+        spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 146345, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 147610, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 146345, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 147610, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1354,14 +1622,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec3_tess_control",
-    spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec3_tess_control",
+        spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 148908, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 150062, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 148908, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 150062, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1375,27 +1648,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec3_geometry",
-    spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec3_geometry",
+        spec: "feature=quad;type=u16;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 151240, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 195733, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 151240, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 195733, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec4_vertex",
-    spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec4_vertex",
+        spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 152318, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 153530, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 152318, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 153530, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1409,14 +1688,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec4_tess_eval",
-    spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec4_tess_eval",
+        spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 154762, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 156027, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 154762, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 156027, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1430,14 +1712,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec4_tess_control",
-    spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec4_tess_control",
+        spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 157325, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 158479, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 157325, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 158479, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1451,27 +1738,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec4_geometry",
-    spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u16vec4_geometry",
+        spec: "feature=quad;type=u16;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U16VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 159657, 1092);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 206525, 1551),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 159657, 1092);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 206525, 1551),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint16_t_vertex",
-    spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint16_t_vertex",
+        spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_VERTEX,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 160749, 1226);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 161975, 1246);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 160749, 1226);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 161975, 1246);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1485,14 +1780,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint16_t_tess_eval",
-    spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint16_t_tess_eval",
+        spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 163221, 1279);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 164500, 1312);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 163221, 1279);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 164500, 1312);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1506,14 +1806,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint16_t_tess_control",
-    spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint16_t_tess_control",
+        spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 165812, 1168);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 166980, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 165812, 1168);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 166980, 1192);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1527,27 +1832,34 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint16_t_geometry",
-    spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint16_t_geometry",
+        spec: "feature=quad;type=u16;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT16_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 168172, 1021);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 168172, 1021);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 217926, 1384),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int_vertex",
-    spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int_vertex",
+        spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 169193, 1155);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 170348, 1175);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 169193, 1155);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 170348, 1175);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1561,14 +1873,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int_tess_eval",
-    spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int_tess_eval",
+        spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 171523, 1208);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 172731, 1241);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 171523, 1208);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 172731, 1241);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1582,14 +1897,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONT
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int_tess_control",
-    spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int_tess_control",
+        spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 173972, 1097);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 175069, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 173972, 1097);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 175069, 1121);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1603,27 +1921,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY:
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int_geometry",
-    spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int_geometry",
+        spec: "feature=quad;type=i32;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 176190, 1045);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 176190, 1045);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 228158, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec2_vertex",
-    spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec2_vertex",
+        spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 177235, 1179);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 178414, 1199);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 177235, 1179);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 178414, 1199);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1637,14 +1960,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec2_tess_eval",
-    spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec2_tess_eval",
+        spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 179613, 1232);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 180845, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 179613, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 180845, 1265);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1658,14 +1984,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec2_tess_control",
-    spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec2_tess_control",
+        spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 182110, 1121);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 183231, 1145);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 182110, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 183231, 1145);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1679,27 +2010,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec2_geometry",
-    spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec2_geometry",
+        spec: "feature=quad;type=i32;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 184376, 1045);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 184376, 1045);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 238446, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec3_vertex",
-    spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec3_vertex",
+        spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 185421, 1179);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 186600, 1199);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 185421, 1179);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 186600, 1199);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1713,14 +2049,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec3_tess_eval",
-    spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec3_tess_eval",
+        spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 187799, 1232);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 189031, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 187799, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 189031, 1265);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1734,14 +2073,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec3_tess_control",
-    spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec3_tess_control",
+        spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 190296, 1121);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 191417, 1145);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 190296, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 191417, 1145);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1755,27 +2099,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec3_geometry",
-    spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec3_geometry",
+        spec: "feature=quad;type=i32;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 192562, 1045);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 192562, 1045);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 248734, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec4_vertex",
-    spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec4_vertex",
+        spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 193607, 1179);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 194786, 1199);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 193607, 1179);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 194786, 1199);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1789,14 +2138,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec4_tess_eval",
-    spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec4_tess_eval",
+        spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 195985, 1232);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 197217, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 195985, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 197217, 1265);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1810,14 +2162,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec4_tess_control",
-    spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec4_tess_control",
+        spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 198482, 1121);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 199603, 1145);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 198482, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 199603, 1145);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1831,27 +2188,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec4_geometry",
-    spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_ivec4_geometry",
+        spec: "feature=quad;type=i32;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_IVEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 200748, 1059);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 259022, 1467),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 200748, 1059);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 259022, 1467),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int_vertex",
-    spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int_vertex",
+        spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 201807, 1193);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 203000, 1213);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 201807, 1193);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 203000, 1213);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1865,14 +2228,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int_tess_eval",
-    spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int_tess_eval",
+        spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 204213, 1246);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 205459, 1279);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 204213, 1246);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 205459, 1279);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1886,14 +2254,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int_tess_control",
-    spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int_tess_control",
+        spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 206738, 1135);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 207873, 1159);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 206738, 1135);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 207873, 1159);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1907,27 +2280,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOM
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int_geometry",
-    spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int_geometry",
+        spec: "feature=quad;type=i32;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 209032, 1021);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 209032, 1021);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 269835, 1388),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint_vertex",
-    spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint_vertex",
+        spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 210053, 1155);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 211208, 1175);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 210053, 1155);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 211208, 1175);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -1941,14 +2319,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVA
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint_tess_eval",
-    spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint_tess_eval",
+        spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 212383, 1208);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 213591, 1241);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 212383, 1208);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 213591, 1241);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -1962,14 +2343,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CON
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint_tess_control",
-    spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint_tess_control",
+        spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 214832, 1097);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 215929, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 214832, 1097);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 215929, 1121);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -1983,27 +2367,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint_geometry",
-    spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint_geometry",
+        spec: "feature=quad;type=u32;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 217050, 1045);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 217050, 1045);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 280095, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec2_vertex",
-    spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec2_vertex",
+        spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 218095, 1179);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 219274, 1199);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 218095, 1179);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 219274, 1199);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2017,14 +2406,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec2_tess_eval",
-    spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec2_tess_eval",
+        spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 220473, 1232);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 221705, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 220473, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 221705, 1265);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2038,14 +2430,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec2_tess_control",
-    spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec2_tess_control",
+        spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 222970, 1121);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 224091, 1145);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 222970, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 224091, 1145);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2059,27 +2456,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec2_geometry",
-    spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec2_geometry",
+        spec: "feature=quad;type=u32;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 225236, 1045);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 225236, 1045);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 290383, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec3_vertex",
-    spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec3_vertex",
+        spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 226281, 1179);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 227460, 1199);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 226281, 1179);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 227460, 1199);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2093,14 +2495,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec3_tess_eval",
-    spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec3_tess_eval",
+        spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 228659, 1232);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 229891, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 228659, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 229891, 1265);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2114,14 +2519,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec3_tess_control",
-    spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec3_tess_control",
+        spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 231156, 1121);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 232277, 1145);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 231156, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 232277, 1145);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2135,27 +2545,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec3_geometry",
-    spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec3_geometry",
+        spec: "feature=quad;type=u32;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 233422, 1037);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 233422, 1037);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 300671, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec4_vertex",
-    spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec4_vertex",
+        spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 234459, 1171);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 235630, 1191);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 234459, 1171);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 235630, 1191);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2169,14 +2584,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec4_tess_eval",
-    spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec4_tess_eval",
+        spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 236821, 1224);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 238045, 1257);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 236821, 1224);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 238045, 1257);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2190,14 +2608,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec4_tess_control",
-    spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec4_tess_control",
+        spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 239302, 1113);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 240415, 1137);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 239302, 1113);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 240415, 1137);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2211,27 +2634,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec4_geometry",
-    spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uvec4_geometry",
+        spec: "feature=quad;type=u32;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UVEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 241552, 1059);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 310959, 1471),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 241552, 1059);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 310959, 1471),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint_vertex",
-    spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint_vertex",
+        spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 242611, 1193);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 243804, 1213);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 242611, 1193);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 243804, 1213);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2245,14 +2674,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TES
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint_tess_eval",
-    spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint_tess_eval",
+        spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 245017, 1246);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 246263, 1279);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 245017, 1246);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 246263, 1279);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2266,14 +2700,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TES
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint_tess_control",
-    spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint_tess_control",
+        spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 247542, 1135);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 248677, 1159);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 247542, 1135);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 248677, 1159);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2287,27 +2726,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint_geometry",
-    spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint_geometry",
+        spec: "feature=quad;type=u32;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 249836, 1056);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 321800, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 249836, 1056);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 321800, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int64_t_vertex",
-    spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int64_t_vertex",
+        spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 250892, 1190);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 252082, 1210);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 250892, 1190);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 252082, 1210);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2321,14 +2768,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int64_t_tess_eval",
-    spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int64_t_tess_eval",
+        spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 253292, 1243);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 254535, 1276);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 253292, 1243);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 254535, 1276);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2342,14 +2792,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int64_t_tess_control",
-    spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int64_t_tess_control",
+        spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 255811, 1132);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 256943, 1156);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 255811, 1132);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 256943, 1156);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2363,27 +2818,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int64_t_geometry",
-    spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_int64_t_geometry",
+        spec: "feature=quad;type=i64;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_INT64_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 258099, 1076);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 332592, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 258099, 1076);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 332592, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec2_vertex",
-    spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec2_vertex",
+        spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 259175, 1210);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 260385, 1230);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 259175, 1210);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 260385, 1230);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2397,14 +2858,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec2_tess_eval",
-    spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec2_tess_eval",
+        spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 261615, 1263);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 262878, 1296);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 261615, 1263);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 262878, 1296);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2418,14 +2882,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec2_tess_control",
-    spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec2_tess_control",
+        spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 264174, 1152);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 265326, 1176);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 264174, 1152);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 265326, 1176);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2439,27 +2908,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec2_geometry",
-    spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec2_geometry",
+        spec: "feature=quad;type=i64;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 266502, 1076);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 343384, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 266502, 1076);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 343384, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec3_vertex",
-    spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec3_vertex",
+        spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 267578, 1210);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 268788, 1230);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 267578, 1210);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 268788, 1230);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2473,14 +2948,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec3_tess_eval",
-    spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec3_tess_eval",
+        spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 270018, 1263);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 271281, 1296);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 270018, 1263);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 271281, 1296);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2494,14 +2972,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec3_tess_control",
-    spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec3_tess_control",
+        spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 272577, 1152);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 273729, 1176);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 272577, 1152);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 273729, 1176);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2515,27 +2998,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec3_geometry",
-    spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec3_geometry",
+        spec: "feature=quad;type=i64;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 274905, 1076);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 354176, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 274905, 1076);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 354176, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec4_vertex",
-    spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec4_vertex",
+        spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 275981, 1210);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 277191, 1230);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 275981, 1210);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 277191, 1230);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2549,14 +3038,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec4_tess_eval",
-    spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec4_tess_eval",
+        spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 278421, 1263);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 279684, 1296);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 278421, 1263);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 279684, 1296);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2570,14 +3062,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec4_tess_control",
-    spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec4_tess_control",
+        spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 280980, 1152);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 282132, 1176);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 280980, 1152);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 282132, 1176);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2591,27 +3088,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec4_geometry",
-    spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_i64vec4_geometry",
+        spec: "feature=quad;type=i64;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_I64VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 283308, 1090);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 364968, 1547),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 283308, 1090);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 364968, 1547),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int64_t_vertex",
-    spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int64_t_vertex",
+        spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_VERTEX,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 284398, 1224);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 285622, 1244);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 284398, 1224);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 285622, 1244);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2625,14 +3130,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int64_t_tess_eval",
-    spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int64_t_tess_eval",
+        spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 286866, 1277);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 288143, 1310);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 286866, 1277);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 288143, 1310);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2646,14 +3156,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int64_t_tess_control",
-    spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int64_t_tess_control",
+        spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 289453, 1166);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 290619, 1190);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 289453, 1166);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 290619, 1190);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2667,27 +3182,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int64_t_geometry",
-    spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_int64_t_geometry",
+        spec: "feature=quad;type=i64;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:i64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_INT64_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 291809, 1056);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 376341, 1468),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 291809, 1056);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 376341, 1468),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint64_t_vertex",
-    spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint64_t_vertex",
+        spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 292865, 1190);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 294055, 1210);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 292865, 1190);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 294055, 1210);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2701,14 +3224,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint64_t_tess_eval",
-    spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint64_t_tess_eval",
+        spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 295265, 1243);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 296508, 1276);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 295265, 1243);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 296508, 1276);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2722,14 +3250,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint64_t_tess_control",
-    spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint64_t_tess_control",
+        spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 297784, 1132);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 298916, 1156);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 297784, 1132);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 298916, 1156);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2743,27 +3276,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOM
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint64_t_geometry",
-    spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_uint64_t_geometry",
+        spec: "feature=quad;type=u64;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_UINT64_T_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 300072, 1076);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 387161, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 300072, 1076);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 387161, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec2_vertex",
-    spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec2_vertex",
+        spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 301148, 1210);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 302358, 1230);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 301148, 1210);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 302358, 1230);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2777,14 +3316,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec2_tess_eval",
-    spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec2_tess_eval",
+        spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 303588, 1263);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 304851, 1296);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 303588, 1263);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 304851, 1296);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2798,14 +3340,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec2_tess_control",
-    spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec2_tess_control",
+        spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 306147, 1152);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 307299, 1176);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 306147, 1152);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 307299, 1176);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2819,27 +3366,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec2_geometry",
-    spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec2_geometry",
+        spec: "feature=quad;type=u64;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 308475, 1076);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 397953, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 308475, 1076);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 397953, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec3_vertex",
-    spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec3_vertex",
+        spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 309551, 1210);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 310761, 1230);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 309551, 1210);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 310761, 1230);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2853,14 +3406,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec3_tess_eval",
-    spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec3_tess_eval",
+        spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 311991, 1263);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 313254, 1296);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 311991, 1263);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 313254, 1296);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2874,14 +3430,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec3_tess_control",
-    spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec3_tess_control",
+        spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 314550, 1152);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 315702, 1176);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 314550, 1152);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 315702, 1176);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2895,27 +3456,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec3_geometry",
-    spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec3_geometry",
+        spec: "feature=quad;type=u64;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 316878, 1076);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 408745, 1464),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 316878, 1076);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 408745, 1464),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec4_vertex",
-    spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec4_vertex",
+        spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 317954, 1210);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 319164, 1230);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 317954, 1210);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 319164, 1230);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -2929,14 +3496,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec4_tess_eval",
-    spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec4_tess_eval",
+        spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 320394, 1263);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 321657, 1296);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 320394, 1263);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 321657, 1296);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -2950,14 +3520,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec4_tess_control",
-    spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec4_tess_control",
+        spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 322953, 1152);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 324105, 1176);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 322953, 1152);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 324105, 1176);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -2971,27 +3546,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec4_geometry",
-    spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_u64vec4_geometry",
+        spec: "feature=quad;type=u64;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_U64VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 325281, 1090);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 419537, 1551),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 325281, 1090);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 419537, 1551),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint64_t_vertex",
-    spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint64_t_vertex",
+        spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_VERTEX,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 326371, 1224);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 327595, 1244);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 326371, 1224);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 327595, 1244);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3005,14 +3588,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint64_t_tess_eval",
-    spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint64_t_tess_eval",
+        spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 328839, 1277);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 330116, 1310);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 328839, 1277);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 330116, 1310);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3026,14 +3614,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint64_t_tess_control",
-    spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint64_t_tess_control",
+        spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 331426, 1166);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 332592, 1190);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 331426, 1166);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 332592, 1190);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3047,27 +3640,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint64_t_geometry",
-    spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_uint64_t_geometry",
+        spec: "feature=quad;type=u64;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:u64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_UINT64_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 333782, 1058);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 430938, 1474),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 333782, 1058);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 430938, 1474),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float16_t_vertex",
-    spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float16_t_vertex",
+        spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 334840, 1192);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 336032, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 334840, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 336032, 1212);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3081,14 +3682,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TES
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float16_t_tess_eval",
-    spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float16_t_tess_eval",
+        spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 337244, 1245);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 338489, 1278);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 337244, 1245);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 338489, 1278);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3102,14 +3708,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TES
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float16_t_tess_control",
-    spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float16_t_tess_control",
+        spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 339767, 1134);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 340901, 1158);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 339767, 1134);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 340901, 1158);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3123,27 +3734,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float16_t_geometry",
-    spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float16_t_geometry",
+        spec: "feature=quad;type=f16;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT16_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 342059, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 441800, 1466),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 342059, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 441800, 1466),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec2_vertex",
-    spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec2_vertex",
+        spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 343137, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 344349, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 343137, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 344349, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3157,14 +3776,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec2_tess_eval",
-    spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec2_tess_eval",
+        spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 345581, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 346846, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 345581, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 346846, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3178,14 +3800,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec2_tess_control",
-    spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec2_tess_control",
+        spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 348144, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 349298, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 348144, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 349298, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3199,27 +3826,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec2_geometry",
-    spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec2_geometry",
+        spec: "feature=quad;type=f16;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 350476, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 452606, 1466),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 350476, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 452606, 1466),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec3_vertex",
-    spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec3_vertex",
+        spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 351554, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 352766, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 351554, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 352766, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3233,14 +3866,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec3_tess_eval",
-    spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec3_tess_eval",
+        spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 353998, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 355263, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 353998, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 355263, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3254,14 +3890,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec3_tess_control",
-    spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec3_tess_control",
+        spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 356561, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 357715, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 356561, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 357715, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3275,27 +3916,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec3_geometry",
-    spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec3_geometry",
+        spec: "feature=quad;type=f16;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 358893, 1078);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 463412, 1466),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 358893, 1078);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 463412, 1466),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec4_vertex",
-    spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec4_vertex",
+        spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 359971, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 361183, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 359971, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 361183, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3309,14 +3956,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec4_tess_eval",
-    spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec4_tess_eval",
+        spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 362415, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 363680, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 362415, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 363680, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3330,14 +3980,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec4_tess_control",
-    spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec4_tess_control",
+        spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 364978, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 366132, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 364978, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 366132, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3351,27 +4006,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOME
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec4_geometry",
-    spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_f16vec4_geometry",
+        spec: "feature=quad;type=f16;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_F16VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 367310, 1092);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 474218, 1557),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 367310, 1092);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 474218, 1557),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float16_t_vertex",
-    spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float16_t_vertex",
+        spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_VERTEX,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 368402, 1226);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 369628, 1246);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 368402, 1226);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 369628, 1246);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3385,14 +4048,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float16_t_tess_eval",
-    spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float16_t_tess_eval",
+        spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 370874, 1279);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 372153, 1312);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 370874, 1279);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 372153, 1312);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3406,14 +4074,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float16_t_tess_control",
-    spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float16_t_tess_control",
+        spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 373465, 1168);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 374633, 1192);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 373465, 1168);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 374633, 1192);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3427,27 +4100,34 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float16_t_geometry",
-    spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float16_t_geometry",
+        spec: "feature=quad;type=f16;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f16:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT16_T_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 375825, 1025);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 375825, 1025);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 485661, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float_vertex",
-    spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float_vertex",
+        spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 376850, 1159);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 378009, 1179);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 376850, 1159);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 378009, 1179);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3461,14 +4141,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float_tess_eval",
-    spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float_tess_eval",
+        spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 379188, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 380400, 1245);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 379188, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 380400, 1245);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3482,14 +4165,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float_tess_control",
-    spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float_tess_control",
+        spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 381645, 1101);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 382746, 1125);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 381645, 1101);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 382746, 1125);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3503,27 +4191,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float_geometry",
-    spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_float_geometry",
+        spec: "feature=quad;type=f32;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_FLOAT_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 383871, 1045);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 383871, 1045);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 495949, 1388),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec2_vertex",
-    spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec2_vertex",
+        spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 384916, 1179);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 386095, 1199);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 384916, 1179);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 386095, 1199);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3537,14 +4230,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVA
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec2_tess_eval",
-    spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec2_tess_eval",
+        spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 387294, 1232);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 388526, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 387294, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 388526, 1265);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3558,14 +4254,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CON
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec2_tess_control",
-    spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec2_tess_control",
+        spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 389791, 1121);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 390912, 1145);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 389791, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 390912, 1145);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3579,27 +4278,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec2_geometry",
-    spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec2_geometry",
+        spec: "feature=quad;type=f32;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 392057, 1045);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 392057, 1045);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 506209, 1388),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec3_vertex",
-    spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec3_vertex",
+        spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 393102, 1175);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 394277, 1195);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 393102, 1175);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 394277, 1195);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3613,14 +4317,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVA
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec3_tess_eval",
-    spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec3_tess_eval",
+        spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 395472, 1232);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 396704, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 395472, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 396704, 1265);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3634,14 +4341,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CON
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec3_tess_control",
-    spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec3_tess_control",
+        spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 397969, 1121);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 399090, 1145);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 397969, 1121);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 399090, 1145);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3655,27 +4365,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec3_geometry",
-    spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec3_geometry",
+        spec: "feature=quad;type=f32;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 400235, 1041);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 400235, 1041);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 516469, 1388),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec4_vertex",
-    spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec4_vertex",
+        spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 401276, 1175);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 402451, 1195);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 401276, 1175);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 402451, 1195);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3689,14 +4404,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVA
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec4_tess_eval",
-    spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec4_tess_eval",
+        spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 403646, 1228);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 404874, 1261);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 403646, 1228);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 404874, 1261);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3710,14 +4428,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CON
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec4_tess_control",
-    spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec4_tess_control",
+        spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 406135, 1117);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 407252, 1141);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 406135, 1117);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 407252, 1141);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3731,27 +4452,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec4_geometry",
-    spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec4_geometry",
+        spec: "feature=quad;type=f32;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 408393, 1059);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 526729, 1475),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 408393, 1059);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 526729, 1475),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float_vertex",
-    spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float_vertex",
+        spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 409452, 1193);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 410645, 1213);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 409452, 1193);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 410645, 1213);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3765,14 +4492,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TE
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float_tess_eval",
-    spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float_tess_eval",
+        spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 411858, 1246);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 413104, 1279);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 411858, 1246);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 413104, 1279);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3786,14 +4518,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TE
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float_tess_control",
-    spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float_tess_control",
+        spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 414383, 1135);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 415518, 1159);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 414383, 1135);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 415518, 1159);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3807,27 +4544,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GE
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float_geometry",
-    spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_float_geometry",
+        spec: "feature=quad;type=f32;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_FLOAT_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 416677, 1030);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 537598, 1396),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 416677, 1030);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 537598, 1396),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_double_vertex",
-    spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_double_vertex",
+        spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 417707, 1164);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 418871, 1184);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 417707, 1164);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 418871, 1184);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3841,14 +4586,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_E
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_double_tess_eval",
-    spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_double_tess_eval",
+        spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 420055, 1217);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 421272, 1250);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 420055, 1217);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 421272, 1250);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3862,14 +4610,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_C
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_double_tess_control",
-    spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_double_tess_control",
+        spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 422522, 1106);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 423628, 1130);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 422522, 1106);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 423628, 1130);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3883,27 +4636,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMET
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_double_geometry",
-    spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_double_geometry",
+        spec: "feature=quad;type=f64;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DOUBLE_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 424758, 1050);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 424758, 1050);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 547914, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec2_vertex",
-    spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec2_vertex",
+        spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 425808, 1184);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 426992, 1204);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 425808, 1184);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 426992, 1204);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3917,14 +4675,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec2_tess_eval",
-    spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec2_tess_eval",
+        spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 428196, 1237);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 429433, 1270);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 428196, 1237);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 429433, 1270);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -3938,14 +4699,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec2_tess_control",
-    spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec2_tess_control",
+        spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 430703, 1126);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 431829, 1150);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 430703, 1126);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 431829, 1150);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -3959,27 +4725,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec2_geometry",
-    spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec2_geometry",
+        spec: "feature=quad;type=f64;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 432979, 1050);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 432979, 1050);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 558202, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec3_vertex",
-    spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec3_vertex",
+        spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 434029, 1184);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 435213, 1204);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 434029, 1184);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 435213, 1204);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -3993,14 +4764,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec3_tess_eval",
-    spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec3_tess_eval",
+        spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 436417, 1237);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 437654, 1270);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 436417, 1237);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 437654, 1270);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4014,14 +4788,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec3_tess_control",
-    spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec3_tess_control",
+        spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 438924, 1126);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 440050, 1150);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 438924, 1126);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 440050, 1150);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4035,27 +4814,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec3_geometry",
-    spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec3_geometry",
+        spec: "feature=quad;type=f64;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 441200, 1050);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 441200, 1050);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 568490, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec4_vertex",
-    spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec4_vertex",
+        spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 442250, 1184);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 443434, 1204);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 442250, 1184);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 443434, 1204);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4069,14 +4853,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec4_tess_eval",
-    spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec4_tess_eval",
+        spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 444638, 1237);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 445875, 1270);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 444638, 1237);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 445875, 1270);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4090,14 +4877,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec4_tess_control",
-    spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec4_tess_control",
+        spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 447145, 1126);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 448271, 1150);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 447145, 1126);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 448271, 1150);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4111,27 +4903,35 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec4_geometry",
-    spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_dvec4_geometry",
+        spec: "feature=quad;type=f64;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_DVEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 449421, 1064);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 578778, 1479),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 449421, 1064);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 578778, 1479),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_double_vertex",
-    spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_double_vertex",
+        spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_VERTEX,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 450485, 1198);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 451683, 1218);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 450485, 1198);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 451683, 1218);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4145,14 +4945,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_double_tess_eval",
-    spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_double_tess_eval",
+        spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 452901, 1251);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 454152, 1284);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 452901, 1251);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 454152, 1284);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4166,14 +4971,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_T
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_double_tess_control",
-    spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_double_tess_control",
+        spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 455436, 1140);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 456576, 1164);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 455436, 1140);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 456576, 1164);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4187,27 +4997,34 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_G
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_double_geometry",
-    spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_double_geometry",
+        spec: "feature=quad;type=f64;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:f64:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_DOUBLE_GEOMETRY,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 457740, 1055);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 457740, 1055);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 589675, 1388),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bool_vertex",
-    spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bool_vertex",
+        spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 458795, 1189);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 459984, 1209);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 458795, 1189);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 459984, 1209);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4221,14 +5038,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVA
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bool_tess_eval",
-    spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bool_tess_eval",
+        spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 461193, 1242);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 462435, 1275);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 461193, 1242);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 462435, 1275);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4242,14 +5062,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CON
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bool_tess_control",
-    spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bool_tess_control",
+        spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_TESS_CONTROL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 463710, 1131);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 464841, 1155);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 463710, 1131);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 464841, 1155);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4263,27 +5086,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bool_geometry",
-    spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:1:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bool_geometry",
+        spec: "feature=quad;type=b32;comps=1;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:1:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BOOL_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 465996, 1080);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 465996, 1080);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 599935, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec2_vertex",
-    spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec2_vertex",
+        spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 467076, 1214);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 468290, 1234);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 467076, 1214);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 468290, 1234);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4297,14 +5125,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec2_tess_eval",
-    spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec2_tess_eval",
+        spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 469524, 1267);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 470791, 1300);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 469524, 1267);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 470791, 1300);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4318,14 +5149,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec2_tess_control",
-    spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec2_tess_control",
+        spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 472091, 1156);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 473247, 1180);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 472091, 1156);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 473247, 1180);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4339,27 +5175,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec2_geometry",
-    spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:2:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec2_geometry",
+        spec: "feature=quad;type=b32;comps=2;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:2:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC2_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 474427, 1081);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 474427, 1081);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 610223, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec3_vertex",
-    spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec3_vertex",
+        spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 475508, 1215);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 476723, 1235);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 475508, 1215);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 476723, 1235);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4373,14 +5214,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec3_tess_eval",
-    spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec3_tess_eval",
+        spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 477958, 1268);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 479226, 1301);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 477958, 1268);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 479226, 1301);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4394,14 +5238,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec3_tess_control",
-    spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec3_tess_control",
+        spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 480527, 1157);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 481684, 1181);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 480527, 1157);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 481684, 1181);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4415,27 +5264,32 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec3_geometry",
-    spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:3:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec3_geometry",
+        spec: "feature=quad;type=b32;comps=3;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:3:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC3_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 482865, 1078);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 482865, 1078);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
     name: "test_vert",
     spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_VERTEX_TEST_VERT,
     glsl: glsl_text(GLSL_BLOB, 620511, 1392),
 }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec4_vertex",
-    spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec4_vertex",
+        spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 483943, 1212);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 485155, 1232);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 483943, 1212);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 485155, 1232);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4449,14 +5303,17 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EV
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec4_tess_eval",
-    spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec4_tess_eval",
+        spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_EVAL),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 486387, 1265);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 487652, 1298);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 486387, 1265);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 487652, 1298);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4470,14 +5327,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec4_tess_control",
-    spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec4_tess_control",
+        spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 488950, 1154);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 490104, 1178);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 488950, 1154);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 490104, 1178);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4491,27 +5353,33 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETR
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec4_geometry",
-    spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_bvec4_geometry",
+        spec: "feature=quad;type=b32;comps=4;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:4:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_BVEC4_GEOMETRY),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX_TEST_VERT: &[u32] = spirv_words(SPIRV_BLOB, 491282, 1100);
-static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX: [ProgramBinary; 1] = [ProgramBinary {
-    name: "test_vert",
-    spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX_TEST_VERT,
-    glsl: glsl_text(GLSL_BLOB, 630799, 1471),
-}];
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX_TEST_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 491282, 1100);
+static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "test_vert",
+        spirv: SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX_TEST_VERT,
+        glsl: glsl_text(GLSL_BLOB, 630799, 1471),
+    }];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_bool_vertex",
-    spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_bool_vertex",
+        spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=dynid;stage=vert;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_VERTEX),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL_TEST_TESE: &[u32] = spirv_words(SPIRV_BLOB, 492382, 1234);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 493616, 1254);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL_TEST_TESE: &[u32] =
+    spirv_words(SPIRV_BLOB, 492382, 1234);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL_TEST_TESE_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 493616, 1254);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tese",
@@ -4525,14 +5393,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TES
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_bool_tess_eval",
-    spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_bool_tess_eval",
+        spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=dynid;stage=tese;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_EVAL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL_TEST_TESC: &[u32] = spirv_words(SPIRV_BLOB, 494870, 1287);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 496157, 1320);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL_TEST_TESC: &[u32] =
+    spirv_words(SPIRV_BLOB, 494870, 1287);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL_TEST_TESC_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 496157, 1320);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_tesc",
@@ -4546,14 +5419,19 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TES
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_bool_tess_control",
-    spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_bool_tess_control",
+        spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=dynid;stage=tesc;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_TESS_CONTROL,
+        ),
+    };
 
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY_TEST_GEOM: &[u32] = spirv_words(SPIRV_BLOB, 497477, 1176);
-static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] = spirv_words(SPIRV_BLOB, 498653, 1200);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY_TEST_GEOM: &[u32] =
+    spirv_words(SPIRV_BLOB, 497477, 1176);
+static SPV_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY_TEST_GEOM_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 498653, 1200);
 static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "test_geom",
@@ -4567,8 +5445,11 @@ static PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEO
     },
 ];
 
-pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY: SubgroupFramebufferCase = SubgroupFramebufferCase {
-    name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_bool_geometry",
-    spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:8:128:ubo",
-    programs: BinaryCollection::new(&PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY),
-};
+pub static SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY: SubgroupFramebufferCase =
+    SubgroupFramebufferCase {
+        name: "subgroups/quad/framebuffer/subgroupquadbroadcast_nonconst_vec8_bool_geometry",
+        spec: "feature=quad;type=b32;comps=8;rss=0;check=0x1;req=dynid;stage=geom;inputs=nonzero:std140:b32:8:128:ubo",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_QUAD_FRAMEBUFFER_SUBGROUPQUADBROADCAST_NONCONST_VEC8_BOOL_GEOMETRY,
+        ),
+    };

@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::compute::zero_initialize_types_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("compute_zero_initialize_types.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("compute_zero_initialize_types.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("compute_zero_initialize_types.glsl")
+} else {
+    ""
+};
 
 static SPV_TYPES_BOOL_COMP: &[u32] = spirv_words(SPIRV_BLOB, 0, 667);
 static PROGRAMS_TYPES_BOOL: [ProgramBinary; 1] = [ProgramBinary {

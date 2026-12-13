@@ -6,7 +6,9 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::graphics_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_other_graphics_subgroupballotfindlsb.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "subgroups_ballot_other_graphics_subgroupballotfindlsb.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("subgroups_ballot_other_graphics_subgroupballotfindlsb.glsl")
 } else {
@@ -20,8 +22,10 @@ static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_GEOMETRY_LINES: &[u32]
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_GEOMETRY_POINTS: &[u32] = spirv_words(SPIRV_BLOB, 4821, 1155);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_TESC_PS: &[u32] = spirv_words(SPIRV_BLOB, 5976, 1281);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_TESE_PS: &[u32] = spirv_words(SPIRV_BLOB, 7257, 1293);
-static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_GEOMETRY_LINES_PS: &[u32] = spirv_words(SPIRV_BLOB, 8550, 1183);
-static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_GEOMETRY_POINTS_PS: &[u32] = spirv_words(SPIRV_BLOB, 9733, 1183);
+static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_GEOMETRY_LINES_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 8550, 1183);
+static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_GEOMETRY_POINTS_PS: &[u32] =
+    spirv_words(SPIRV_BLOB, 9733, 1183);
 static SPV_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB_FRAGMENT: &[u32] = spirv_words(SPIRV_BLOB, 10916, 888);
 static PROGRAMS_SG_BALLOT_OTHER_GRAPHICS_SUBGROUPBALLOTFINDLSB: [ProgramBinary; 10] = [
     ProgramBinary {

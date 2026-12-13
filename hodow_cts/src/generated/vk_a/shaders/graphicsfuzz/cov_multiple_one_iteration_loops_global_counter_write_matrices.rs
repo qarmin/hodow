@@ -6,15 +6,19 @@
 use crate::generated::shaders::*;
 use crate::vkt::tests::graphicsfuzz::amber_tests::*;
 
-static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("cov_multiple_one_iteration_loops_global_counter_write_matrices.spv"));
+static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!(
+    "cov_multiple_one_iteration_loops_global_counter_write_matrices.spv"
+));
 static GLSL_BLOB: &str = if KEEP_GLSL {
     include_str!("cov_multiple_one_iteration_loops_global_counter_write_matrices.glsl")
 } else {
     ""
 };
 
-static SPV_GFZ_COV_MULTIPLE_ONE_ITERATION_LOOPS_GLOBAL_COUNTER_WRITE_MATRICES_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 277);
-static SPV_GFZ_COV_MULTIPLE_ONE_ITERATION_LOOPS_GLOBAL_COUNTER_WRITE_MATRICES_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 277, 3021);
+static SPV_GFZ_COV_MULTIPLE_ONE_ITERATION_LOOPS_GLOBAL_COUNTER_WRITE_MATRICES_VERT: &[u32] =
+    spirv_words(SPIRV_BLOB, 0, 277);
+static SPV_GFZ_COV_MULTIPLE_ONE_ITERATION_LOOPS_GLOBAL_COUNTER_WRITE_MATRICES_FRAG: &[u32] =
+    spirv_words(SPIRV_BLOB, 277, 3021);
 static PROGRAMS_GFZ_COV_MULTIPLE_ONE_ITERATION_LOOPS_GLOBAL_COUNTER_WRITE_MATRICES: [ProgramBinary; 2] = [
     ProgramBinary {
         name: "vert",

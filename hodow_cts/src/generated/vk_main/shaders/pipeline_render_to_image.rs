@@ -9,7 +9,11 @@ use super::*;
 use crate::vkt::tests::pipeline::render_to_image_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("pipeline_render_to_image.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("pipeline_render_to_image.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("pipeline_render_to_image.glsl")
+} else {
+    ""
+};
 
 static SPV_RTI_VEC4_VERT: &[u32] = spirv_words(SPIRV_BLOB, 0, 161);
 static SPV_RTI_VEC4_FRAG: &[u32] = spirv_words(SPIRV_BLOB, 161, 94);

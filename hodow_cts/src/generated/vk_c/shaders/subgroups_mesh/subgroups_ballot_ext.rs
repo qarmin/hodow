@@ -7,7 +7,11 @@ use crate::generated::shaders::*;
 use crate::vkt::tests::subgroups::mesh_tests::*;
 
 static SPIRV_BLOB: &SpirvBlob<[u8]> = &SpirvBlob(*include_bytes!("subgroups_ballot_ext.spv"));
-static GLSL_BLOB: &str = if KEEP_GLSL { include_str!("subgroups_ballot_ext.glsl") } else { "" };
+static GLSL_BLOB: &str = if KEEP_GLSL {
+    include_str!("subgroups_ballot_ext.glsl")
+} else {
+    ""
+};
 
 static SPV_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_MESH_MESH: &[u32] = spirv_words(SPIRV_BLOB, 0, 716);
 static PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_MESH: [ProgramBinary; 1] = [ProgramBinary {
@@ -22,17 +26,21 @@ pub static SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_MESH: SubgroupMeshCase
     programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_MESH),
 };
 
-static PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] = [ProgramBinary {
-    name: "mesh",
-    spirv: SPV_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_MESH_MESH,
-    glsl: glsl_text(GLSL_BLOB, 0, 1050),
-}];
+static PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_REQUIREDSUBGROUPSIZE_MESH: [ProgramBinary; 1] =
+    [ProgramBinary {
+        name: "mesh",
+        spirv: SPV_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_MESH_MESH,
+        glsl: glsl_text(GLSL_BLOB, 0, 1050),
+    }];
 
-pub static SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot/ext_shader_subgroup_ballot/mesh/mesh_requiredsubgroupsize_mesh",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0x7;req=arb;stage=mesh;inputs=nonzero:std430:u32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_REQUIREDSUBGROUPSIZE_MESH),
-};
+pub static SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_REQUIREDSUBGROUPSIZE_MESH: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot/ext_shader_subgroup_ballot/mesh/mesh_requiredsubgroupsize_mesh",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0x7;req=arb;stage=mesh;inputs=nonzero:std430:u32:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_MESH_REQUIREDSUBGROUPSIZE_MESH,
+        ),
+    };
 
 static SPV_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_TASK_TASK_TASK: &[u32] = spirv_words(SPIRV_BLOB, 716, 705);
 static SPV_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_TASK_TASK_MESH: &[u32] = spirv_words(SPIRV_BLOB, 1421, 100);
@@ -68,8 +76,11 @@ static PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_TASK_REQUIREDSUBGROUPS
     },
 ];
 
-pub static SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_TASK_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase = SubgroupMeshCase {
-    name: "subgroups/ballot/ext_shader_subgroup_ballot/mesh/task_requiredsubgroupsize_task",
-    spec: "feature=ballot;type=u32;comps=1;rss=1;check=0x7;req=arb;stage=task;inputs=nonzero:std430:u32:1:128",
-    programs: BinaryCollection::new(&PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_TASK_REQUIREDSUBGROUPSIZE_TASK),
-};
+pub static SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_TASK_REQUIREDSUBGROUPSIZE_TASK: SubgroupMeshCase =
+    SubgroupMeshCase {
+        name: "subgroups/ballot/ext_shader_subgroup_ballot/mesh/task_requiredsubgroupsize_task",
+        spec: "feature=ballot;type=u32;comps=1;rss=1;check=0x7;req=arb;stage=task;inputs=nonzero:std430:u32:1:128",
+        programs: BinaryCollection::new(
+            &PROGRAMS_SG_BALLOT_EXT_SHADER_SUBGROUP_BALLOT_MESH_TASK_REQUIREDSUBGROUPSIZE_TASK,
+        ),
+    };
