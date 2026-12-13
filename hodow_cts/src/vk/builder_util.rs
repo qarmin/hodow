@@ -233,7 +233,7 @@ impl DescriptorSetUpdateBuilder {
                 descriptor_count: 1,
                 descriptor_type: w.descriptor_type,
                 image_info: std::ptr::null(),
-                buffer_info: &w.buffer_info,
+                buffer_info: &raw const w.buffer_info,
                 texel_buffer_view: std::ptr::null(),
             })
             .collect();

@@ -166,7 +166,7 @@ impl SimpleAllocator {
         }
     }
 
-    /// `DmaHeapAllocator`: every allocation is a buffer of `/dev/dma_heap/system` imported as a DMA_BUF.
+    /// `DmaHeapAllocator`: every allocation is a buffer of `/dev/dma_heap/system` imported as a `DMA_BUF`.
     pub fn dma_heap(
         memory_properties: vk::PhysicalDeviceMemoryProperties,
         offset_params: Option<OffsetParams>,
@@ -521,7 +521,7 @@ mod dma_heap_sys {
         }
     }
 
-    /// `DmaHeapAllocator::isSupported` plus the open of the heap device, so a machine without one is NotSupported as upstream's
+    /// `DmaHeapAllocator::isSupported` plus the open of the heap device, so a machine without one is `NotSupported` as upstream's
     /// `allocateDmaHeapBuffer` reports it.
     pub fn dma_heap_available() -> bool {
         let fd = unsafe { open(c"/dev/dma_heap/system".as_ptr(), O_CLOEXEC) };
@@ -544,7 +544,7 @@ mod dma_heap_sys {
             fd_flags: (O_RDWR | O_CLOEXEC) as u32,
             heap_flags: 0,
         };
-        let result = unsafe { ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &mut data as *mut DmaHeapAllocationData) };
+        let result = unsafe { ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &raw mut data) };
         unsafe { close(heap_fd) };
         if result != 0 {
             return Err(TestError::NotSupported(
@@ -583,7 +583,7 @@ pub use dma_heap_sys::dma_heap_available;
 
 /// `vk::flushAlloc` - makes host writes visible to the device.
 ///
-/// Upstream skips the flush when the memory type is HOST_COHERENT. This does not:
+/// Upstream skips the flush when the memory type is `HOST_COHERENT`. This does not:
 /// `vkFlushMappedMemoryRanges` on coherent memory is explicitly allowed and is a
 /// no-op, and always issuing it keeps one code path instead of two.
 pub fn flush_alloc(device: &Device, alloc: &Allocation<'_>) -> Result<(), TestError> {

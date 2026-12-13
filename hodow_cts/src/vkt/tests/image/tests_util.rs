@@ -68,7 +68,7 @@ pub fn get_image_type_name(image_type: ImageType) -> &'static str {
 /// `getFormatPrefix`, for a format that has a texture format.
 pub fn get_format_prefix(format: vk::Format) -> &'static str {
     let image64 = format == vk::Format::R64_UINT || format == vk::Format::R64_SINT;
-    match map_vk_format(format).map(|f| f.channel_class()) {
+    match map_vk_format(format).map(hodow_cts_base::tcu::TextureFormat::channel_class) {
         Some(TextureChannelClass::UnsignedInteger) => {
             if image64 {
                 "u64"

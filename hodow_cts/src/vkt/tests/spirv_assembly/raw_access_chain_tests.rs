@@ -104,7 +104,7 @@ fn query_features<T: Default>(context: &Context<'_>) -> T {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     features
 }
@@ -225,7 +225,7 @@ fn build_data(p: &Params) -> Data {
     let output = vec![0xccu8; output_stride * LOCAL_SIZE];
     let mut expected = output.clone();
 
-    for byte in input.iter_mut() {
+    for byte in &mut input {
         *byte = random.get_uint8();
     }
 

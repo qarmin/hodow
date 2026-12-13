@@ -120,7 +120,7 @@ pub fn counter_growth(before: &[Interface], after: &[Interface]) -> Vec<(String,
 #[cfg(target_os = "linux")]
 pub fn interface_of(ip: IpAddr) -> Option<String> {
     let mut list: *mut libc::ifaddrs = std::ptr::null_mut();
-    if unsafe { libc::getifaddrs(&mut list) } != 0 {
+    if unsafe { libc::getifaddrs(&raw mut list) } != 0 {
         return None;
     }
     let mut found = None;

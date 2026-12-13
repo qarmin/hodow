@@ -41,10 +41,10 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 /// `VK_YCBCR_FORMAT_FIRST` .. `VK_YCBCR_FORMAT_LAST`, then the 444 two plane formats: the order `populateFormatGroup` registers them in.
 pub(super) fn ycbcr_formats() -> Vec<vk::Format> {
     let mut formats = Vec::new();
-    for raw in vk::Format::G8B8G8R8_422_UNORM.as_raw()..vk::Format::G16_B16_R16_3PLANE_444_UNORM.as_raw() + 1 {
+    for raw in vk::Format::G8B8G8R8_422_UNORM.as_raw()..=vk::Format::G16_B16_R16_3PLANE_444_UNORM.as_raw() {
         formats.push(vk::Format::from_raw(raw));
     }
-    for raw in vk::Format::G8_B8R8_2PLANE_444_UNORM.as_raw()..vk::Format::G16_B16R16_2PLANE_444_UNORM.as_raw() + 1 {
+    for raw in vk::Format::G8_B8R8_2PLANE_444_UNORM.as_raw()..=vk::Format::G16_B16R16_2PLANE_444_UNORM.as_raw() {
         formats.push(vk::Format::from_raw(raw));
     }
     formats
@@ -212,7 +212,7 @@ impl TestCase for FormatCase {
 
         match params.descriptor_type {
             ExecutorDescriptorMode::DescriptorBuffer => {
-                context.require_device_functionality("VK_EXT_descriptor_buffer")?
+                context.require_device_functionality("VK_EXT_descriptor_buffer")?;
             }
             ExecutorDescriptorMode::DescriptorHeap => context.require_device_functionality("VK_EXT_descriptor_heap")?,
             ExecutorDescriptorMode::DescriptorSet => {}
@@ -351,7 +351,7 @@ impl TestInstance for FormatInstance<'_> {
 
         let view_info = vk::ImageViewCreateInfo {
             s_type: vk::StructureType::IMAGE_VIEW_CREATE_INFO,
-            next: (&sampler_conversion_info as *const vk::SamplerYcbcrConversionInfo).cast(),
+            next: (&raw const sampler_conversion_info).cast(),
             flags: vk::ImageViewCreateFlags::empty(),
             image: *image,
             view_type: if array_layers > 1 {
@@ -376,7 +376,7 @@ impl TestInstance for FormatInstance<'_> {
 
         let sampler_info = vk::SamplerCreateInfo {
             s_type: vk::StructureType::SAMPLER_CREATE_INFO,
-            next: (&sampler_conversion_info as *const vk::SamplerYcbcrConversionInfo).cast(),
+            next: (&raw const sampler_conversion_info).cast(),
             flags: vk::SamplerCreateFlags::empty(),
             mag_filter: vk::Filter::NEAREST,
             min_filter: vk::Filter::NEAREST,
@@ -475,7 +475,7 @@ impl TestInstance for FormatInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                image_info: &image_info,
+                image_info: &raw const image_info,
                 buffer_info: std::ptr::null(),
                 texel_buffer_view: std::ptr::null(),
             };

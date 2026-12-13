@@ -55,7 +55,7 @@ fn make_case(program: &NonRobustBufferAccessProgram) -> Box<dyn TestCase> {
 /// `createNonRobustBufferAccessTests`
 pub fn create_non_robust_buffer_access_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("non_robust_buffer_access");
-    for program in ALL_NON_ROBUST_BUFFER_ACCESS_PROGRAM.iter() {
+    for program in &ALL_NON_ROBUST_BUFFER_ACCESS_PROGRAM {
         group.add_child(make_case(program));
     }
     group

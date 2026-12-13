@@ -10,6 +10,7 @@ UNIFORM_STRUCT_CASE cases (a struct written into a uniform buffer from the const
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_struct.py   (then `just cts-shaders`)
 """
+
 import re
 import struct
 from pathlib import Path
@@ -20,10 +21,27 @@ SRC = ROOT / "shaders" / "src" / "shader_render_struct"
 MANIFEST = ROOT / "shaders" / "manifest" / "shader_render_struct.toml"
 TABLE = ROOT / "src" / "vkt" / "tests" / "glsl" / "shader_render_struct_cases.rs"
 
-UNIFORM_VALUES = {"UI_ZERO": ("Int", 0), "UI_ONE": ("Int", 1), "UI_TWO": ("Int", 2), "UI_THREE": ("Int", 3), "UI_FOUR": ("Int", 4), "UI_FIVE": ("Int", 5), "UI_SIX": ("Int", 6),
-                  "UF_ZERO": ("Float", 0.0), "UF_ONE": ("Float", 1.0), "UF_TWO": ("Float", 2.0), "UF_THREE": ("Float", 3.0), "UF_FOUR": ("Float", 4.0), "UF_FIVE": ("Float", 5.0),
-                  "UF_SIX": ("Float", 6.0), "UF_HALF": ("Float", 1.0 / 2.0), "UF_THIRD": ("Float", 1.0 / 3.0), "UF_FOURTH": ("Float", 1.0 / 4.0), "UF_FIFTH": ("Float", 1.0 / 5.0),
-                  "UF_SIXTH": ("Float", 1.0 / 6.0)}
+UNIFORM_VALUES = {
+    "UI_ZERO": ("Int", 0),
+    "UI_ONE": ("Int", 1),
+    "UI_TWO": ("Int", 2),
+    "UI_THREE": ("Int", 3),
+    "UI_FOUR": ("Int", 4),
+    "UI_FIVE": ("Int", 5),
+    "UI_SIX": ("Int", 6),
+    "UF_ZERO": ("Float", 0.0),
+    "UF_ONE": ("Float", 1.0),
+    "UF_TWO": ("Float", 2.0),
+    "UF_THREE": ("Float", 3.0),
+    "UF_FOUR": ("Float", 4.0),
+    "UF_FIVE": ("Float", 5.0),
+    "UF_SIX": ("Float", 6.0),
+    "UF_HALF": ("Float", 1.0 / 2.0),
+    "UF_THIRD": ("Float", 1.0 / 3.0),
+    "UF_FOURTH": ("Float", 1.0 / 4.0),
+    "UF_FIFTH": ("Float", 1.0 / 5.0),
+    "UF_SIXTH": ("Float", 1.0 / 6.0),
+}
 
 DEFAULT_VERT = (
     "#version 310 es\nlayout(location = 0) in highp vec4 a_position;\nlayout(location = 1) in highp vec4 a_coords;\nlayout(location = 0) out mediump vec4 v_coords;\n\n"
@@ -32,9 +50,16 @@ DEFAULT_VERT = (
 DEFAULT_FRAG = "#version 310 es\nlayout(location = 0) in mediump vec4 v_color;\nlayout(location = 0) out mediump vec4 o_color;\n\nvoid main (void)\n{\n    o_color = v_color;\n}\n"
 VERTEX_PARAMS = {
     "HEADER": "#version 310 es\nlayout(location = 0) in highp vec4 a_position;\nlayout(location = 1) in highp vec4 a_coords;\nlayout(location = 0) out mediump vec4 v_color;",
-    "COORDS": "a_coords", "DST": "v_color", "ASSIGN_POS": "gl_Position = a_position;",
+    "COORDS": "a_coords",
+    "DST": "v_color",
+    "ASSIGN_POS": "gl_Position = a_position;",
 }
-FRAGMENT_PARAMS = {"HEADER": "#version 310 es\nlayout(location = 0) in mediump vec4 v_coords;\nlayout(location = 0) out mediump vec4 o_color;", "COORDS": "v_coords", "DST": "o_color", "ASSIGN_POS": ""}
+FRAGMENT_PARAMS = {
+    "HEADER": "#version 310 es\nlayout(location = 0) in mediump vec4 v_coords;\nlayout(location = 0) out mediump vec4 o_color;",
+    "COORDS": "v_coords",
+    "DST": "o_color",
+    "ASSIGN_POS": "",
+}
 
 
 CONST_COORDS = [0.125, 0.25, 0.5, 1.0]  # DEFAULT_CONST_COORDS of ShaderRenderCaseInstance
@@ -59,11 +84,15 @@ def vec4(*values):
 def nested_struct_pair(variant):
     """`S s[2]` of the nested struct array cases: float a; T b[3] {float a; vec4 b[2]}; int c, every member at the std140 offset the C++ padding gives it."""
     if variant == 0:
-        rows = [[(0.5, cc(0, 1), cc(2, 3)), (1.0 / 3.0, cc(2, 3), cc(0, 1)), (1.0 / 4.0, cc(0, 2), cc(1, 3))],
-                [(2.0, cc(0, 0), cc(1, 1)), (3.0, cc(2, 2), cc(3, 3)), (4.0, cc(1, 0), cc(3, 2))]]
+        rows = [
+            [(0.5, cc(0, 1), cc(2, 3)), (1.0 / 3.0, cc(2, 3), cc(0, 1)), (1.0 / 4.0, cc(0, 2), cc(1, 3))],
+            [(2.0, cc(0, 0), cc(1, 1)), (3.0, cc(2, 2), cc(3, 3)), (4.0, cc(1, 0), cc(3, 2))],
+        ]
     else:
-        rows = [[(0.5, cc(1, 0), cc(2, 0)), (1.0 / 3.0, cc(1, 1), cc(3, 1)), (1.0 / 4.0, cc(2, 1), cc(2, 1))],
-                [(2.0, cc(2, 0), cc(2, 1)), (3.0, cc(2, 2), cc(3, 3)), (4.0, cc(1, 0), cc(3, 2))]]
+        rows = [
+            [(0.5, cc(1, 0), cc(2, 0)), (1.0 / 3.0, cc(1, 1), cc(3, 1)), (1.0 / 4.0, cc(2, 1), cc(2, 1))],
+            [(2.0, cc(2, 0), cc(2, 1)), (3.0, cc(2, 2), cc(3, 3)), (4.0, cc(1, 0), cc(3, 2))],
+        ]
     data = b""
     for ndx, row in enumerate(rows):
         data += f32(CONST_COORDS[0] if ndx == 0 else CONST_COORDS[3], 0, 0, 0)
@@ -78,7 +107,13 @@ def struct_array_bytes(b_values):
 
 
 def padded_floats_struct():
-    return f32(CONST_COORDS[3], 0, 0, 0) + f32(CONST_COORDS[2], 0, 0, 0) + f32(CONST_COORDS[1], 0, 0, 0) + f32(CONST_COORDS[0], 0, 0, 0) + i32(1)
+    return (
+        f32(CONST_COORDS[3], 0, 0, 0)
+        + f32(CONST_COORDS[2], 0, 0, 0)
+        + f32(CONST_COORDS[1], 0, 0, 0)
+        + f32(CONST_COORDS[0], 0, 0, 0)
+        + i32(1)
+    )
 
 
 def equal_struct(b1):
@@ -147,9 +182,14 @@ def classify_eval(body):
     match = re.fullmatch(r"c\.color\.xyz\(\) = c\.coords\.swizzle\((\d), (\d), (\d)\);", body)
     if match:
         return f"StructEval::Swizzle({match.group(1)}, {match.group(2)}, {match.group(3)})"
-    if re.fullmatch(r"c\.color\.xyz\(\) = \(c\.coords\.swizzle\(0, 1, 2\) \+ c\.coords\.swizzle\(1, 2, 3\)\) \* 0\.5f;", body):
+    if re.fullmatch(
+        r"c\.color\.xyz\(\) = \(c\.coords\.swizzle\(0, 1, 2\) \+ c\.coords\.swizzle\(1, 2, 3\)\) \* 0\.5f;", body
+    ):
         return "StructEval::Blend"
-    if re.fullmatch(r"c\.color\.xyz\(\) = \(c\.constCoords\.swizzle\(0, 1, 2\) \+ c\.constCoords\.swizzle\(1, 2, 3\)\) \* 0\.5f;", body):
+    if re.fullmatch(
+        r"c\.color\.xyz\(\) = \(c\.constCoords\.swizzle\(0, 1, 2\) \+ c\.constCoords\.swizzle\(1, 2, 3\)\) \* 0\.5f;",
+        body,
+    ):
         return "StructEval::ConstBlend"
     match = re.fullmatch(r"c\.color\.xyz\(\) = c\.constCoords\.swizzle\((\d), (\d), (\d)\);", body)
     if match:
@@ -175,7 +215,9 @@ def main():
             runs = re.findall(r'(?:"(?:[^"\\]|\\.)*"\s*)+', args[1])
             literals = ["".join(re.findall(r'"((?:[^"\\]|\\.)*)"', run)) for run in runs]
             shader = "".join(decode(lit) + "\n" for lit in literals)
-            uniforms = [(int(b), UNIFORM_VALUES[t]) for b, t in re.findall(r"instance\.useUniform\((\d+)u, (\w+)\)", args[2])]
+            uniforms = [
+                (int(b), UNIFORM_VALUES[t]) for b, t in re.findall(r"instance\.useUniform\((\d+)u, (\w+)\)", args[2])
+            ]
             has_custom_data = "addUniform" in args[2] and group == "local"
             raw = []
             if group == "uniform":
@@ -209,20 +251,37 @@ def main():
         stub = has_custom_data
         if evaluator is None:
             evaluator = f'StructEval::Custom("{name}")'
-        uniform_literal = "&[" + ", ".join(f"({binding}, UniformValue::{kind}({value!r}{'_f32' if kind == 'Float' else ''}))" for binding, (kind, value) in uniforms)
+        uniform_literal = "&[" + ", ".join(
+            f"({binding}, UniformValue::{kind}({value!r}{'_f32' if kind == 'Float' else ''}))"
+            for binding, (kind, value) in uniforms
+        )
         for binding, data in raw:
             uniform_literal += f", ({binding}, UniformValue::Raw(&[{', '.join(str(byte) for byte in data)}]))"
         uniform_literal = "&[" + uniform_literal.removeprefix("&[").lstrip(", ") + "]"
-        table.append(f'    StructCaseData {{ group: "{group}", name: "{name}", eval: {evaluator}, uniforms: {uniform_literal}, stub: {str(stub).lower()} }},')
+        table.append(
+            f'    StructCaseData {{ group: "{group}", name: "{name}", eval: {evaluator}, uniforms: {uniform_literal}, stub: {str(stub).lower()} }},'
+        )
         if stub:
             continue
         for suffix, is_vertex in (("vertex", True), ("fragment", False)):
-            vtx, frag = (specialize(shader, VERTEX_PARAMS), DEFAULT_FRAG) if is_vertex else (DEFAULT_VERT, specialize(shader, FRAGMENT_PARAMS))
+            vtx, frag = (
+                (specialize(shader, VERTEX_PARAMS), DEFAULT_FRAG)
+                if is_vertex
+                else (DEFAULT_VERT, specialize(shader, FRAGMENT_PARAMS))
+            )
             key = f"sr_struct_{group}_{name}_{suffix}"
-            out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+            out += [
+                "[[case]]",
+                f'name = "{key}"',
+                f'rust_const = "{key.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+            ]
             for program_name, stage, source in (("vert", "vert", vtx), ("frag", "frag", frag)):
                 (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-                out.append(f'    {{ name = "{program_name}", template = "shader_render_struct/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+                out.append(
+                    f'    {{ name = "{program_name}", template = "shader_render_struct/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+                )
             out += ["]", ""]
             count += 1
     table.append("];")

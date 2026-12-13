@@ -616,7 +616,7 @@ fn get_images_incomplete_result_test(context: &Context<'_>) -> TestOutcome {
         (device.device.commands().get_swapchain_images_khr)(
             device.device.handle(),
             swapchain.swapchain,
-            &mut count,
+            &raw mut count,
             swapchain_images.as_mut_ptr(),
         )
     };
@@ -643,7 +643,7 @@ fn get_images_results_count_test(context: &Context<'_>) -> TestOutcome {
         (commands.get_swapchain_images_khr)(
             device.device.handle(),
             swapchain.swapchain,
-            &mut num_images,
+            &raw mut num_images,
             std::ptr::null_mut(),
         )
     };
@@ -662,7 +662,7 @@ fn get_images_results_count_test(context: &Context<'_>) -> TestOutcome {
             (commands.get_swapchain_images_khr)(
                 device.device.handle(),
                 swapchain.swapchain,
-                &mut num_images,
+                &raw mut num_images,
                 images.as_mut_ptr(),
             )
         };
@@ -720,7 +720,7 @@ fn destroy_old_swapchain_test(context: &Context<'_>) -> TestOutcome {
     Ok(TestStatus::pass("Destroying an old swapchain has no effect."))
 }
 
-fn create_fences<'a>(device: &'a Device, num_fences: usize) -> Result<Vec<Unique<'a, vk::Fence>>, TestError> {
+fn create_fences(device: &Device, num_fences: usize) -> Result<Vec<Unique<'_, vk::Fence>>, TestError> {
     (0..num_fences)
         .map(|_| {
             let info = vk::FenceCreateInfo::builder();
@@ -843,10 +843,10 @@ fn present_image_from_retired_swapchain_test(context: &Context<'_>) -> TestOutco
 
     let present_info = vk::PresentInfoKHR {
         wait_semaphore_count: 1,
-        wait_semaphores: &submit_semaphore,
+        wait_semaphores: &raw const submit_semaphore,
         swapchain_count: 1,
-        swapchains: &swapchain,
-        image_indices: &image_index,
+        swapchains: &raw const swapchain,
+        image_indices: &raw const image_index,
         ..Default::default()
     };
     match unsafe { device.queue_present_khr(queue, &present_info) } {
@@ -1063,7 +1063,7 @@ fn create_swapchain_simulate_oom_test(context: &Context<'_>, dimension: TestDime
                 let mut cur_params = *case;
                 cur_params.surface = surface.surface;
                 cur_params.queue_family_index_count = 1;
-                cur_params.queue_family_indices = &queue_family_index;
+                cur_params.queue_family_indices = &raw const queue_family_index;
 
                 // With concurrent sharing mode, at least two queues are needed: the case is skipped, as upstream does
                 if cur_params.image_sharing_mode == vk::SharingMode::CONCURRENT {
@@ -1148,7 +1148,7 @@ fn check_swapchain_private_data_support(context: &Context<'_>) -> Result<(), Tes
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     if private_data_features.private_data == vk::FALSE {
@@ -1655,7 +1655,7 @@ fn frame_boundary_headless_test(context: &Context<'_>) -> TestOutcome {
 struct FrameBoundaryHeadlessCase;
 
 impl TestCase for FrameBoundaryHeadlessCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "headless"
     }
 

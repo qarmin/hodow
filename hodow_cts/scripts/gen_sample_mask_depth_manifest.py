@@ -5,6 +5,7 @@
 which is the sample count, or for the fragment shading rate group four times that (minus half the sample count without post depth coverage).
 The vertex shader is the multisample `color.vert`.
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent

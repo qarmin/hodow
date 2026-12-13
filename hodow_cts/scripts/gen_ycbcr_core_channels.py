@@ -44,7 +44,11 @@ ROW = re.compile(r"\{\s*(\d+)\s*,\s*(unorm|snorm|uint|sint|sfloat|0)\s*,\s*(\d+)
 def main() -> int:
     text = SOURCE.read_text()
     start = text.index("PlanarFormatDescription getCorePlanarFormatDescription(VkFormat format)")
-    end = text.index("\nPlanarFormatDescription getPlanarFormatDescription", start) if "\nPlanarFormatDescription getPlanarFormatDescription" in text[start:] else len(text)
+    end = (
+        text.index("\nPlanarFormatDescription getPlanarFormatDescription", start)
+        if "\nPlanarFormatDescription getPlanarFormatDescription" in text[start:]
+        else len(text)
+    )
     body = text[start:end]
 
     lines = [
@@ -88,7 +92,9 @@ def main() -> int:
                 if kind != "unorm":
                     print(f"{name}: unexpected class {kind}", file=sys.stderr)
                     return 1
-                cells.append(f"Some(ChannelDesc {{ plane: {plane}, offset_bits: {offset}, size_bits: {size}, stride_bytes: {stride} }})")
+                cells.append(
+                    f"Some(ChannelDesc {{ plane: {plane}, offset_bits: {offset}, size_bits: {size}, stride_bytes: {stride} }})"
+                )
         lines.append(f"    (vk::Format::{name}, [{', '.join(cells)}]),")
     lines += ["];", ""]
     OUT.write_text("\n".join(lines))

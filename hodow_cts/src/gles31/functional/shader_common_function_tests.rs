@@ -67,7 +67,7 @@ use crate::tcu::{TestError, TestOutcome, TestStatus};
 /// `CommonFunctionCase::m_numValues`
 const NUM_VALUES: usize = 100;
 
-/// `getShaderTypeName` - upstream's own snake_case postfix table (`"tess_control"`, not
+/// `getShaderTypeName` - upstream's own `snake_case` postfix table (`"tess_control"`, not
 /// `ShaderType::as_str()`'s human-readable `"tessellation control"`, which is used
 /// elsewhere in this port only for logging).
 fn stage_name_postfix(stage: ShaderType) -> &'static str {
@@ -847,10 +847,10 @@ impl TestCase for FractCase {
             ^ ((self.precision as i32 as u32) << 4)
             ^ ((self.stage as i32 as u32) << 2)
             ^ self.vec_size as u32;
-        let specials: Vec<f32> = if self.precision != Precision::LowP {
-            special_half_integers(10, 5.5, self.precision)
-        } else {
+        let specials: Vec<f32> = if self.precision == Precision::LowP {
             Vec::new()
+        } else {
+            special_half_integers(10, 5.5, self.precision)
         };
         let in0 = generate_buggy_special_float_inputs(&specials, self.precision, vec_size, seed);
         let mut out0 = vec![0u8; in0.len()];
@@ -918,10 +918,10 @@ fn compare_modf(precision: Precision, in0: f32, out0: f32, out1: f32) -> bool {
     let ref_out1 = (in0 as i32) as f32;
     let ref_out0 = in0 - ref_out1;
 
-    let bits_lost = if precision != Precision::HighP {
-        num_bits_lost_in_op(in0, ref_out0)
-    } else {
+    let bits_lost = if precision == Precision::HighP {
         0
+    } else {
+        num_bits_lost_in_op(in0, ref_out0)
     };
     let max_ulp = max_ulp_diff_from_bits((mantissa_bits - bits_lost).max(0));
 
@@ -1059,10 +1059,10 @@ fn generate_nan_inf_inputs(func: NanInfFunc, precision: Precision, vec_size: usi
                 (is_nan, is_inf)
             }
         };
-        let mantissa: u32 = if !is_inf {
-            (1u32 << 22) | (rnd.get_uint32() & mantissa_mask)
-        } else {
+        let mantissa: u32 = if is_inf {
             0
+        } else {
+            (1u32 << 22) | (rnd.get_uint32() & mantissa_mask)
         };
         let exp: u32 = if !is_nan && !is_inf {
             rnd.get_uint32() & 0x7f
@@ -1490,13 +1490,13 @@ fn make_float_representable(f: f32, precision: Precision) -> f32 {
 /// by one to compensate.
 fn common_frexp(in0: f32) -> (f32, i32) {
     let fp_value = Float32::new(in0);
-    if !fp_value.is_zero() {
+    if fp_value.is_zero() {
+        (if fp_value.sign() < 0 { -0.0 } else { 0.0 }, 0)
+    } else {
         (
             Float32::construct(fp_value.sign(), -1, fp_value.mantissa()).as_float(),
             fp_value.exponent() + 1,
         )
-    } else {
-        (if fp_value.sign() < 0 { -0.0 } else { 0.0 }, 0)
     }
 }
 

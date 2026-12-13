@@ -277,7 +277,7 @@ fn pipeline_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -299,7 +299,7 @@ fn copy_to_output_buffers(device: &Device, cmd: vk::CommandBuffer, targets: &Col
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 buffer.get(),
                 &[copy_region],
-            )
+            );
         };
     }
 }
@@ -850,7 +850,7 @@ fn run_attachment_mapping(context: &Context<'_>, params: AttachmentMappingParams
                     .dst_set(set.get())
                     .dst_binding(i as u32)
                     .descriptor_type(descriptor_type)
-                    .image_info(&image_infos[i..i + 1])
+                    .image_info(&image_infos[i..=i])
                     .build()
             })
             .collect();
@@ -921,40 +921,39 @@ fn run_attachment_mapping(context: &Context<'_>, params: AttachmentMappingParams
 
     unsafe { device.cmd_begin_rendering(cmd, &rendering_info) };
 
-    match (&graphics_pipeline1, &descriptor_set) {
-        (Some(graphics_pipeline1), Some(descriptor_set)) => {
-            unsafe {
-                device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, graphics_pipeline0.get());
-                device.cmd_draw(cmd, 4, 1, 0, 0);
-            }
-            pipeline_barrier(
-                device,
-                cmd,
-                vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
-                vk::PipelineStageFlags::FRAGMENT_SHADER,
-                vk::DependencyFlags::BY_REGION,
-                &draw_image_barriers,
-            );
-
-            unsafe {
-                device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, graphics_pipeline1.get());
-                device.cmd_set_rendering_input_attachment_indices_khr(cmd, &rendering_input_attachment_index_info);
-                device.cmd_bind_descriptor_sets(
-                    cmd,
-                    vk::PipelineBindPoint::GRAPHICS,
-                    *pipeline_layout,
-                    0,
-                    &[descriptor_set.get()],
-                    &[] as &[u32],
-                );
-                device.cmd_draw(cmd, 4, 1, 0, 0);
-            }
+    if let (Some(graphics_pipeline1), Some(descriptor_set)) = (&graphics_pipeline1, &descriptor_set) {
+        unsafe {
+            device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, graphics_pipeline0.get());
+            device.cmd_draw(cmd, 4, 1, 0, 0);
         }
-        _ => unsafe {
+        pipeline_barrier(
+            device,
+            cmd,
+            vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
+            vk::PipelineStageFlags::FRAGMENT_SHADER,
+            vk::DependencyFlags::BY_REGION,
+            &draw_image_barriers,
+        );
+
+        unsafe {
+            device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, graphics_pipeline1.get());
+            device.cmd_set_rendering_input_attachment_indices_khr(cmd, &rendering_input_attachment_index_info);
+            device.cmd_bind_descriptor_sets(
+                cmd,
+                vk::PipelineBindPoint::GRAPHICS,
+                *pipeline_layout,
+                0,
+                &[descriptor_set.get()],
+                &[] as &[u32],
+            );
+            device.cmd_draw(cmd, 4, 1, 0, 0);
+        }
+    } else {
+        unsafe {
             device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, graphics_pipeline0.get());
             device.cmd_set_rendering_input_attachment_indices_khr(cmd, &rendering_input_attachment_index_info);
             device.cmd_draw(cmd, 4, 1, 0, 0);
-        },
+        }
     }
     unsafe { device.cmd_end_rendering(cmd) };
 

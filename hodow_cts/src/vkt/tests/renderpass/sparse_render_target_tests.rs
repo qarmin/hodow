@@ -157,11 +157,11 @@ fn program_for(name: &str) -> SparseRenderTargetProgram {
 }
 
 /// `createRenderPass` for the render pass and render pass 2 variants; dynamic rendering has none.
-fn create_render_pass<'a>(
-    device: &'a Device,
+fn create_render_pass(
+    device: &Device,
     format: vk::Format,
     rendering_type: RenderingType,
-) -> Result<Option<Unique<'a, vk::RenderPass>>, TestError> {
+) -> Result<Option<Unique<'_, vk::RenderPass>>, TestError> {
     let dst_attachment_ref = vk::AttachmentReference {
         attachment: 0,
         layout: vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
@@ -224,7 +224,7 @@ fn create_render_pass<'a>(
                 input_attachment_count: 0,
                 input_attachments: std::ptr::null(),
                 color_attachment_count: 1,
-                color_attachments: &reference,
+                color_attachments: &raw const reference,
                 resolve_attachments: std::ptr::null(),
                 depth_stencil_attachment: std::ptr::null(),
                 preserve_attachment_count: 0,
@@ -235,9 +235,9 @@ fn create_render_pass<'a>(
                 next: std::ptr::null(),
                 flags: vk::RenderPassCreateFlags::empty(),
                 attachment_count: 1,
-                attachments: &attachment,
+                attachments: &raw const attachment,
                 subpass_count: 1,
-                subpasses: &subpass,
+                subpasses: &raw const subpass,
                 dependency_count: 0,
                 dependencies: std::ptr::null(),
                 correlated_view_mask_count: 0,
@@ -277,7 +277,7 @@ fn begin_secondary_cmd_buffer(
     unsafe { device.begin_command_buffer(cmd_buffer, &begin_info) }.vk_check("vkBeginCommandBuffer")
 }
 
-/// `copyImageToBuffer` with the defaults the test relies on (colour aspect, one layer, from COLOR_ATTACHMENT_OPTIMAL).
+/// `copyImageToBuffer` with the defaults the test relies on (colour aspect, one layer, from `COLOR_ATTACHMENT_OPTIMAL`).
 fn copy_image_to_buffer(device: &Device, cmd_buffer: vk::CommandBuffer, image: vk::Image, buffer: vk::Buffer) {
     let image_barrier = vk::ImageMemoryBarrier::builder()
         .src_access_mask(vk::AccessFlags::COLOR_ATTACHMENT_WRITE)

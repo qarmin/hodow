@@ -165,7 +165,7 @@ impl Gate {
         set_fault(None);
 
         self.expect("a case that aborts is named as the culprit", || {
-            outcome.as_ref().map_err(|e| e.to_string())?;
+            outcome.as_ref().map_err(std::string::ToString::to_string)?;
             let finding = read_finding(&runner, 1)?;
             same("kind", &finding.kind, "crash")?;
             same("culprit", finding.culprit.as_deref().unwrap_or(""), &victim)?;
@@ -201,7 +201,7 @@ impl Gate {
         self.expect(
             "poisoning after one case kills the next one, and that is what is recorded",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 let finding = read_finding(&runner, 1)?;
                 same("culprit", finding.culprit.as_deref().unwrap_or(""), &expected_victim)?;
                 // Three reported before it - the trigger itself is healthy and passes.
@@ -245,7 +245,7 @@ impl Gate {
         set_fault(None);
 
         self.expect("a case that never returns is a timeout, distinct from a crash", || {
-            outcome.as_ref().map_err(|e| e.to_string())?;
+            outcome.as_ref().map_err(std::string::ToString::to_string)?;
             let finding = read_finding(&runner, 1)?;
             same("kind", &finding.kind, "timeout")?;
             same("culprit", finding.culprit.as_deref().unwrap_or(""), &victim)?;
@@ -297,7 +297,7 @@ impl Gate {
         self.expect(
             "a verdict reaches the supervisor while the group is still running",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 let Some(first) = first else {
                     return Err("no verdict arrived at all".to_string());
                 };
@@ -328,7 +328,7 @@ impl Gate {
         self.expect(
             "an in-flight group left by a dead machine becomes a finding a person tagged",
             || {
-                settled.as_ref().map_err(|e| e.to_string())?;
+                settled.as_ref().map_err(std::string::ToString::to_string)?;
                 let finding = read_finding(&runner, 1)?;
                 same("kind", &finding.kind, "machine-died")?;
                 same("severity", finding.severity.as_deref().unwrap_or(""), "gpu-hang")?;
@@ -373,7 +373,7 @@ impl Gate {
         self.expect(
             "`continue --last-was-fine` discards the in-flight group instead of blaming it",
             || {
-                settled.as_ref().map_err(|e| e.to_string())?;
+                settled.as_ref().map_err(std::string::ToString::to_string)?;
                 if runner.store().findings_dir().join("0001-machine-died").exists() {
                     return Err("a finding was recorded for a group the user said was not at fault".to_string());
                 }
@@ -412,7 +412,7 @@ impl Gate {
         self.expect(
             "a crash that always happens is recorded as reproducing every time",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 let finding = read_finding(&runner, 1)?;
                 if finding.repro.attempts != 3 || finding.repro.reproduced != 3 {
                     return Err(format!("expected 3/3, got {}", finding.repro.summary()));
@@ -452,7 +452,7 @@ impl Gate {
         self.expect(
             "a list that no longer misbehaves replays as 0/N, and is folded in",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 let campaign = runner.store().read_campaign().map_err(|e| e.to_string())?;
                 let report = super::triage::replay_finding(runner.store(), &campaign, 1, 4, false, |_| {})
                     .map_err(|e| e.to_string())?;
@@ -499,7 +499,7 @@ impl Gate {
         self.expect(
             "a case that fails in company but passes alone is recorded as order-dependent",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 let finding = read_finding(&runner, 1)?;
                 same("kind", &finding.kind, super::triage::ORDER_DEPENDENT_FAIL)?;
                 same("culprit", finding.culprit.as_deref().unwrap_or(""), &expected_victim)?;
@@ -544,7 +544,7 @@ impl Gate {
         self.expect(
             "a case that fails on its own too is not reported as order-dependent",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 if runner
                     .store()
                     .findings()
@@ -595,7 +595,7 @@ impl Gate {
         self.expect(
             "nineteen cases shrink to the trigger and its casualty, and the trigger is what gets excluded",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 let repro = read_lines(&runner, 1, "repro.txt")?;
                 if repro != vec![trigger.clone(), victim.clone()] {
                     return Err(format!("expected exactly [trigger, victim], got {repro:?}"));
@@ -666,9 +666,9 @@ impl Gate {
         self.expect(
             "a minimisation step that kills the machine counts as a reproduction, and the rest resumes",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
-                settled.as_ref().map_err(|e| e.to_string())?;
-                resumed.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
+                settled.as_ref().map_err(std::string::ToString::to_string)?;
+                resumed.as_ref().map_err(std::string::ToString::to_string)?;
 
                 let before = before.ok_or("the minimisation never wrote a state to resume from")?;
                 let after = after_death.ok_or("the state went missing")?;
@@ -719,7 +719,7 @@ impl Gate {
         self.expect(
             "a case that passes on the first pass and fails on the second is recorded as flaky",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 let flaky: Vec<Finding> = runner
                     .store()
                     .findings()
@@ -765,7 +765,7 @@ impl Gate {
         self.expect(
             "a crash under contention that reproduces on its own stays an ordinary finding",
             || {
-                outcome.as_ref().map_err(|e| e.to_string())?;
+                outcome.as_ref().map_err(std::string::ToString::to_string)?;
                 let finding = read_finding(&runner, 1)?;
                 if finding.severity.as_deref() == Some("race") {
                     return Err(
@@ -818,8 +818,8 @@ impl Gate {
         self.expect(
             "a case whose verdict moved between two sweeps is reported as drift",
             || {
-                first.as_ref().map_err(|e| e.to_string())?;
-                rest.as_ref().map_err(|e| e.to_string())?;
+                first.as_ref().map_err(std::string::ToString::to_string)?;
+                rest.as_ref().map_err(std::string::ToString::to_string)?;
 
                 let journal = std::fs::read_to_string(runner.store().journal_path()).map_err(|e| e.to_string())?;
                 if !journal.contains("\"event\":\"drift\"") {
@@ -852,7 +852,7 @@ impl Gate {
         let settled = runner.settle(Verdict::Reproduced(Severity::Unspecified));
 
         self.expect("settling moves past the group that was in flight", || {
-            settled.as_ref().map_err(|e| e.to_string())?;
+            settled.as_ref().map_err(std::string::ToString::to_string)?;
             let after = runner.state().apis[0].group;
             if after <= before {
                 return Err(format!("the cursor stayed at {after} - the same group would run again"));
@@ -876,8 +876,7 @@ impl Gate {
         } = scratch;
         let pool_size = super::pool::build(&[POOL_FILTER.to_string()], &[])
             .first()
-            .map(|p| p.names.len())
-            .unwrap_or(0);
+            .map_or(0, |p| p.names.len());
         if pool_size < 8 {
             self.n += 1;
             self.failed += 1;

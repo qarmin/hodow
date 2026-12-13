@@ -156,7 +156,7 @@ impl Layout {
         for structure in 0..STRUCT_ARRAY_SIZE {
             let base = structure * self.stride;
             let mut push = |start: usize, count: usize| {
-                offsets.extend((0..count).map(|component| base + start + component * self.element))
+                offsets.extend((0..count).map(|component| base + start + component * self.element));
             };
             push(0, 1);
             push(self.v2, 2);

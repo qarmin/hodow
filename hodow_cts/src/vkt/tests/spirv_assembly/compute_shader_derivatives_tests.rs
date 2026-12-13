@@ -292,7 +292,7 @@ fn fine_linear_expected(data_type: DataType, ndx: u32) -> (f32, f32, f32) {
             let exp_y = if n1 % 2 == 1 { 40.0 } else { 80.0 };
             let exp_f = if n1 % 4 == 1 {
                 50.0
-            } else if n1 % 4 == 0 {
+            } else if n1.is_multiple_of(4) {
                 130.0
             } else {
                 90.0
@@ -300,11 +300,15 @@ fn fine_linear_expected(data_type: DataType, ndx: u32) -> (f32, f32, f32) {
             (exp_x, exp_y, exp_f)
         }
         DataType::Vec2Float32 => {
-            let exp_x = if n1 % 8 > 0 && n1 % 8 < 5 { 10.0 } else { 50.0 };
-            let exp_y = if n1 % 4 == 1 || n1 % 4 == 2 { 40.0 } else { 80.0 };
-            let exp_f = if n1 % 8 > 0 && n1 % 8 < 3 {
+            let exp_x = if !n1.is_multiple_of(8) && n1 % 8 < 5 {
+                10.0
+            } else {
                 50.0
-            } else if n1 % 8 == 0 || n1 % 8 == 7 {
+            };
+            let exp_y = if n1 % 4 == 1 || n1 % 4 == 2 { 40.0 } else { 80.0 };
+            let exp_f = if !n1.is_multiple_of(8) && n1 % 8 < 3 {
+                50.0
+            } else if n1.is_multiple_of(8) || n1 % 8 == 7 {
                 130.0
             } else {
                 90.0
@@ -321,7 +325,7 @@ fn fine_linear_expected(data_type: DataType, ndx: u32) -> (f32, f32, f32) {
             } else {
                 90.0
             };
-            if n1 % 4 == 0 {
+            if n1.is_multiple_of(4) {
                 exp_x = 0.0;
                 exp_y = 0.0;
                 exp_f = 0.0;
@@ -329,9 +333,17 @@ fn fine_linear_expected(data_type: DataType, ndx: u32) -> (f32, f32, f32) {
             (exp_x, exp_y, exp_f)
         }
         DataType::Vec4Float32 => {
-            let exp_x = if n1 % 16 <= 8 && n1 % 16 != 0 { 10.0 } else { 50.0 };
-            let exp_y = if n1 % 8 <= 4 && n1 % 8 != 0 { 40.0 } else { 80.0 };
-            let exp_f = if n1 % 16 <= 4 && n1 % 16 != 0 {
+            let exp_x = if n1 % 16 <= 8 && !n1.is_multiple_of(16) {
+                10.0
+            } else {
+                50.0
+            };
+            let exp_y = if n1 % 8 <= 4 && !n1.is_multiple_of(8) {
+                40.0
+            } else {
+                80.0
+            };
+            let exp_f = if n1 % 16 <= 4 && !n1.is_multiple_of(16) {
                 50.0
             } else if n1 % 16 > 4 && n1 % 16 <= 12 {
                 90.0
@@ -515,7 +527,7 @@ fn check_result(params: &Params, buffers: &[BufferWithMemory<'_>]) -> bool {
                     if ndx % 2 == 0 {
                         params.mip_lvl as f32
                     } else {
-                        (lod_min + lod_max) / 2.0
+                        f32::midpoint(lod_min, lod_max)
                     }
                 })
                 .collect();
@@ -573,7 +585,7 @@ impl TestCase for ComputeShaderDerivativeCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 
@@ -596,7 +608,7 @@ impl TestCase for ComputeShaderDerivativeCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
 
@@ -642,7 +654,7 @@ impl TestCase for ComputeShaderDerivativeCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
 
@@ -739,7 +751,7 @@ impl ComputeShaderDerivativeInstance<'_> {
     }
 
     /// `createGraphicsPipeline`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn create_graphics_pipeline(
         &self,
         layout: vk::PipelineLayout,

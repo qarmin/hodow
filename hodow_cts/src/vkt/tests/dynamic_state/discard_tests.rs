@@ -345,7 +345,7 @@ impl TestInstance for DiscardTestInstance<'_> {
                 data.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 data_size,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -568,7 +568,7 @@ impl TestInstance for DiscardTestInstance<'_> {
                 vk::ImageLayout::GENERAL,
                 &clear_color,
                 &[make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1)],
-            )
+            );
         };
 
         let mem_barrier = make_memory_barrier(

@@ -3,6 +3,7 @@
 
 The text is taken verbatim from gl3cTransformFeedbackTests.cpp of the pinned upstream checkout (--src, default tmp/glcts-src), so the Rust constants cannot drift from the C++ literals. `--check` fails when the committed file differs from what this script would write.
 """
+
 import argparse
 import pathlib
 import re
@@ -11,7 +12,11 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 UPSTREAM = "external/openglcts/modules/gl/gl3cTransformFeedbackTests.cpp"
 OUT = ROOT / "hodow_cts/src/khr_gl/transform_feedback_tests/geometry_shaders.rs"
-NAMES = [("s_vertex_shader", "VERTEX_SHADER"), ("s_geometry_shader", "GEOMETRY_SHADER"), ("s_fragment_shader", "FRAGMENT_SHADER")]
+NAMES = [
+    ("s_vertex_shader", "VERTEX_SHADER"),
+    ("s_geometry_shader", "GEOMETRY_SHADER"),
+    ("s_fragment_shader", "FRAGMENT_SHADER"),
+]
 
 
 def rust_string(text):
@@ -33,7 +38,7 @@ def render(source):
         "",
     ]
     for cpp_name, rust_name in NAMES:
-        match = re.search(r"Geometry::" + cpp_name + r'\s*=\s*R"\((.*?)\)";', source, re.S)
+        match = re.search(r"Geometry::" + cpp_name + r'\s*=\s*R"\((.*?)\)";', source, re.DOTALL)
         if not match:
             sys.exit(f"{cpp_name} not found")
         out.append(f"pub(super) const {rust_name}: &str = {rust_string(match.group(1))};")

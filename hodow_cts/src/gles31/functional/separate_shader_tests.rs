@@ -492,7 +492,7 @@ fn create_single_shader_program<'gl>(
         let c_src = CString::new(src).expect("generated GLSL has no interior NUL");
         let ptr = c_src.as_ptr();
         // SAFETY: `ptr` is valid for the call's duration and names exactly one string.
-        let program_name = unsafe { gl.create_shader_programv(shader_type.gl_enum(), 1, &ptr) };
+        let program_name = unsafe { gl.create_shader_programv(shader_type.gl_enum(), 1, &raw const ptr) };
         // SAFETY: glGetError needs only a current context.
         let error = unsafe { gl.get_error() };
         if error != glw::GL_NO_ERROR || program_name == 0 {
@@ -502,7 +502,7 @@ fn create_single_shader_program<'gl>(
 
         let mut link_status: GLint = 0;
         // SAFETY: one integer of output, against the program name just returned.
-        unsafe { gl.get_programiv(program_name, glw::GL_LINK_STATUS, &mut link_status) };
+        unsafe { gl.get_programiv(program_name, glw::GL_LINK_STATUS, &raw mut link_status) };
         if link_status == 0 {
             case.fail("glCreateShaderProgram() failed at linking".to_string(), "Fail");
             // SAFETY: deletes the program this call just created.
@@ -554,7 +554,7 @@ fn is_pipeline_valid(gl: &glw::Functions, pipeline: GLuint) -> bool {
     // SAFETY: `pipeline` is a name this case owns.
     unsafe {
         gl.validate_program_pipeline(pipeline);
-        gl.get_program_pipelineiv(pipeline, glw::GL_VALIDATE_STATUS, &mut status);
+        gl.get_program_pipelineiv(pipeline, glw::GL_VALIDATE_STATUS, &raw mut status);
     }
     status != 0
 }
@@ -801,7 +801,7 @@ fn create_pipeline<'gl>(
                 pipeline.get(),
                 glw::GL_VERTEX_SHADER_BIT | glw::GL_FRAGMENT_SHADER_BIT,
                 name,
-            )
+            );
         };
     } else {
         let vtx_source = gen_vtx_shader_src(
@@ -816,7 +816,7 @@ fn create_pipeline<'gl>(
         // SAFETY: as above.
         unsafe {
             case.gl()
-                .use_program_stages(pipeline.get(), glw::GL_VERTEX_SHADER_BIT, name)
+                .use_program_stages(pipeline.get(), glw::GL_VERTEX_SHADER_BIT, name);
         };
 
         frg_prog = create_single_shader_program(case, params.use_create_helper, ShaderType::Fragment, &frg_source);
@@ -824,7 +824,7 @@ fn create_pipeline<'gl>(
         // SAFETY: as above.
         unsafe {
             case.gl()
-                .use_program_stages(pipeline.get(), glw::GL_FRAGMENT_SHADER_BIT, name)
+                .use_program_stages(pipeline.get(), glw::GL_FRAGMENT_SHADER_BIT, name);
         };
     }
 
@@ -839,7 +839,7 @@ fn create_pipeline<'gl>(
         // SAFETY: as above.
         unsafe {
             case.gl()
-                .use_program_stages(pipeline.get(), glw::GL_VERTEX_SHADER_BIT, name)
+                .use_program_stages(pipeline.get(), glw::GL_VERTEX_SHADER_BIT, name);
         };
     }
     if params.switch_frg {
@@ -849,7 +849,7 @@ fn create_pipeline<'gl>(
         // SAFETY: as above.
         unsafe {
             case.gl()
-                .use_program_stages(pipeline.get(), glw::GL_FRAGMENT_SHADER_BIT, name)
+                .use_program_stages(pipeline.get(), glw::GL_FRAGMENT_SHADER_BIT, name);
         };
     }
 
@@ -1142,7 +1142,7 @@ fn test_pipeline_query_programs(
     // SAFETY: `pipe_name` is this case's own pipeline; each query writes one integer.
     unsafe {
         case.gl()
-            .get_program_pipelineiv(pipe_name, glw::GL_VERTEX_SHADER, &mut query_vtx)
+            .get_program_pipelineiv(pipe_name, glw::GL_VERTEX_SHADER, &raw mut query_vtx);
     };
     #[expect(clippy::cast_sign_loss, reason = "a program name is never negative")]
     if query_vtx as GLuint != pipeline.vertex_program().program_name() {
@@ -1155,7 +1155,7 @@ fn test_pipeline_query_programs(
     // SAFETY: as above.
     unsafe {
         case.gl()
-            .get_program_pipelineiv(pipe_name, glw::GL_FRAGMENT_SHADER, &mut query_frg)
+            .get_program_pipelineiv(pipe_name, glw::GL_FRAGMENT_SHADER, &raw mut query_frg);
     };
     #[expect(clippy::cast_sign_loss, reason = "a program name is never negative")]
     if query_frg as GLuint != pipeline.fragment_program().program_name() {
@@ -1183,7 +1183,7 @@ fn test_pipeline_query_active(
     // SAFETY: `pipe_name` is this case's own pipeline; the query writes one integer.
     unsafe {
         case.gl()
-            .get_program_pipelineiv(pipe_name, glw::GL_ACTIVE_PROGRAM, &mut query_active)
+            .get_program_pipelineiv(pipe_name, glw::GL_ACTIVE_PROGRAM, &raw mut query_active);
     };
     if query_active != 0 {
         case.fail(
@@ -1198,7 +1198,7 @@ fn test_pipeline_query_active(
     // SAFETY: as above.
     unsafe {
         case.gl()
-            .get_program_pipelineiv(pipe_name, glw::GL_ACTIVE_PROGRAM, &mut query_active)
+            .get_program_pipelineiv(pipe_name, glw::GL_ACTIVE_PROGRAM, &raw mut query_active);
     };
     #[expect(clippy::cast_sign_loss, reason = "a program name is never negative")]
     if query_active as GLuint != new_active {
@@ -1286,7 +1286,7 @@ fn add_render_test(
     }
 
     add_api_case(group, name, move |case: &mut ApiCase<'_>| {
-        separate_shader_case(case, params, num_iterations, test_pipeline_rendering)
+        separate_shader_case(case, params, num_iterations, test_pipeline_rendering);
     });
     true
 }
@@ -1448,7 +1448,7 @@ fn interface_group() -> TestCaseGroup {
         }
 
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            separate_shader_case(case, params, NUM_ITERATIONS, test_pipeline_rendering)
+            separate_shader_case(case, params, NUM_ITERATIONS, test_pipeline_rendering);
         });
     }
 
@@ -1469,7 +1469,7 @@ fn random_group() -> TestCaseGroup {
         let params = gen_params(rnd.get_uint32());
         let name = i.to_string();
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            separate_shader_case(case, params, NUM_ITERATIONS, test_pipeline_rendering)
+            separate_shader_case(case, params, NUM_ITERATIONS, test_pipeline_rendering);
         });
     }
 
@@ -1483,16 +1483,16 @@ fn api_group() -> TestCaseGroup {
     params.use_uniform = true;
 
     add_api_case(&mut group, "current_program_priority", move |case: &mut ApiCase<'_>| {
-        separate_shader_case(case, params, 1, test_current_prog_priority)
+        separate_shader_case(case, params, 1, test_current_prog_priority);
     });
     add_api_case(&mut group, "active_program_uniform", move |case: &mut ApiCase<'_>| {
-        separate_shader_case(case, params, 1, test_active_program_uniform)
+        separate_shader_case(case, params, 1, test_active_program_uniform);
     });
     add_api_case(&mut group, "pipeline_programs", move |case: &mut ApiCase<'_>| {
-        separate_shader_case(case, params, 1, test_pipeline_query_programs)
+        separate_shader_case(case, params, 1, test_pipeline_query_programs);
     });
     add_api_case(&mut group, "pipeline_active", move |case: &mut ApiCase<'_>| {
-        separate_shader_case(case, params, 1, test_pipeline_query_active)
+        separate_shader_case(case, params, 1, test_pipeline_query_active);
     });
 
     group

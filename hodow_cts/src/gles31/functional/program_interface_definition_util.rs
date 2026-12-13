@@ -1555,17 +1555,17 @@ pub fn generate_program_interface_program_sources(program: &Program) -> ProgramS
         match shader.shader_type() {
             // make readInputs never be a compile time constant
             ShaderType::Vertex if !contains_user_defined_inputs => {
-                usage_buf.push_str("    retValue += vec4(float(gl_VertexID));\n")
+                usage_buf.push_str("    retValue += vec4(float(gl_VertexID));\n");
             }
             ShaderType::Fragment if !contains_user_defined_inputs => {
-                usage_buf.push_str("    retValue += gl_FragCoord;\n")
+                usage_buf.push_str("    retValue += gl_FragCoord;\n");
             }
             ShaderType::Compute if !contains_user_defined_inputs => {
-                usage_buf.push_str("    retValue += vec4(float(gl_NumWorkGroups.x));\n")
+                usage_buf.push_str("    retValue += vec4(float(gl_NumWorkGroups.x));\n");
             }
             // always use the previous stage's output values so that stage won't be optimized out
             ShaderType::Geometry | ShaderType::TessControl | ShaderType::TessEvaluation => {
-                usage_buf.push_str("    retValue += gl_in[0].gl_Position;\n")
+                usage_buf.push_str("    retValue += gl_in[0].gl_Position;\n");
             }
             _ => {}
         }

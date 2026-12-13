@@ -17,7 +17,12 @@ SRC_DIR = CRATE_DIR / "shaders" / "src" / "mesh_shader" / "nv_sync"
 MANIFEST = CRATE_DIR / "shaders" / "manifest" / "mesh_shader_nv_sync.toml"
 
 HOST, TRANSFER, TASK, MESH, FRAG = "host", "transfer", "task", "mesh", "frag"
-UNIFORM_BUFFER, STORAGE_BUFFER, STORAGE_IMAGE, SAMPLED_IMAGE = "uniform_buffer", "storage_buffer", "storage_image", "sampled_image"
+UNIFORM_BUFFER, STORAGE_BUFFER, STORAGE_IMAGE, SAMPLED_IMAGE = (
+    "uniform_buffer",
+    "storage_buffer",
+    "storage_image",
+    "sampled_image",
+)
 GENERAL, SPECIFIC = "memory_barrier", "specific_barrier"
 HOST_WRITE, TRANSFER_WRITE, SHADER_WRITE = "host_write", "transfer_write", "shader_write"
 HOST_READ, TRANSFER_READ, SHADER_READ, UNIFORM_READ = "host_read", "transfer_read", "shader_read", "uniform_read"
@@ -100,7 +105,9 @@ class Params:
 
     @staticmethod
     def push_constant_decl():
-        return "layout (push_constant, std430) uniform PushConstantBlock {\n    uint writeVal;\n    uint readVal;\n} pc;\n"
+        return (
+            "layout (push_constant, std430) uniform PushConstantBlock {\n    uint writeVal;\n    uint readVal;\n} pc;\n"
+        )
 
     def read_statement(self, out_name):
         expr = {
@@ -154,10 +161,7 @@ def mesh_shader(p, value_str):
         "\n"
         + ("in taskNV TaskData { uint value; } td;\n" if needs_task else "")
         + "layout (location=0) out perprimitiveNV uint primitiveValue[];\n"
-        "\n"
-        + (p.resource_decl() if rw_in_mesh else "")
-        + (p.push_constant_decl() if rw_in_mesh else "")
-        + "\n"
+        "\n" + (p.resource_decl() if rw_in_mesh else "") + (p.push_constant_decl() if rw_in_mesh else "") + "\n"
         "void main ()\n"
         "{\n"
         "    gl_PrimitiveCountNV = 1u;\n"
@@ -183,10 +187,7 @@ def frag_shader(p):
         "\n"
         "layout (location=0) in perprimitiveNV flat uint primitiveValue;\n"
         "layout (location=0) out uvec4 outColor;\n"
-        "\n"
-        + (p.resource_decl() if read_from_frag else "")
-        + (p.push_constant_decl() if read_from_frag else "")
-        + "\n"
+        "\n" + (p.resource_decl() if read_from_frag else "") + (p.push_constant_decl() if read_from_frag else "") + "\n"
         "void main ()\n"
         "{\n"
         "    outColor = uvec4(primitiveValue, 0, 0, 0);\n"
@@ -198,8 +199,17 @@ def frag_shader(p):
 
 
 STAGE_COMBINATIONS = [
-    (HOST, TASK), (HOST, MESH), (TRANSFER, TASK), (TRANSFER, MESH), (TASK, MESH), (TASK, FRAG),
-    (TASK, TRANSFER), (TASK, HOST), (MESH, FRAG), (MESH, TRANSFER), (MESH, HOST),
+    (HOST, TASK),
+    (HOST, MESH),
+    (TRANSFER, TASK),
+    (TRANSFER, MESH),
+    (TASK, MESH),
+    (TASK, FRAG),
+    (TASK, TRANSFER),
+    (TASK, HOST),
+    (MESH, FRAG),
+    (MESH, TRANSFER),
+    (MESH, HOST),
 ]
 RESOURCE_TYPES = [UNIFORM_BUFFER, STORAGE_BUFFER, STORAGE_IMAGE, SAMPLED_IMAGE]
 BARRIER_TYPES = [GENERAL, SPECIFIC]
@@ -257,7 +267,7 @@ def render():
             programs.append(f'{{ name = "{stage}", template = "mesh_shader/nv_sync/{name}", stage = "{stage}" }}')
         manifest.append(
             f'\n[[case]]\nname = "v{test_value}"\nrust_const = "NV_SYNC_V{test_value}"\nrust_type = "NvSyncPrograms"\n'
-            f'programs = [ {", ".join(programs)} ]\n'
+            f"programs = [ {', '.join(programs)} ]\n"
             f'params = {{ test_value = {{ type = "u32", value = {test_value} }} }}\n'
         )
     return files, "".join(manifest)

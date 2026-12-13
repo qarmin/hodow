@@ -7,6 +7,7 @@ shaders/src/spirv_assembly_early_fragment/ and src/vkt/tests/spirv_assembly/earl
 
 Run from hodow_cts/:  python3 scripts/gen_spirv_assembly_early_fragment_amber.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -16,12 +17,21 @@ SRC = ROOT / "shaders" / "src" / "spirv_assembly_early_fragment"
 MANIFEST = ROOT / "shaders" / "manifest" / "spirv_assembly_early_fragment.toml"
 TABLE = ROOT / "src" / "vkt" / "tests" / "spirv_assembly" / "early_fragment_cases.rs"
 
-PASSTHROUGH_VERTEX = "#version 430\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
-COMPARE_OPS = {"equal": "EQUAL", "greater": "GREATER", "greater_or_equal": "GREATER_OR_EQUAL", "less": "LESS", "less_or_equal": "LESS_OR_EQUAL", "not_equal": "NOT_EQUAL"}
+PASSTHROUGH_VERTEX = (
+    "#version 430\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+)
+COMPARE_OPS = {
+    "equal": "EQUAL",
+    "greater": "GREATER",
+    "greater_or_equal": "GREATER_OR_EQUAL",
+    "less": "LESS",
+    "less_or_equal": "LESS_OR_EQUAL",
+    "not_equal": "NOT_EQUAL",
+}
 
 
 def shader(text, kind, name):
-    match = re.search(rf"SHADER {kind} {name} (GLSL|SPIRV-ASM)(?: TARGET_ENV spv(\d)\.(\d))?\n(.*?)\nEND\n", text, re.S)
+    match = re.search(rf"SHADER {kind} {name} (GLSL|SPIRV-ASM)(?: TARGET_ENV spv(\d)\.(\d))?\n(.*?)\nEND\n", text, re.DOTALL)
     spirv = f"spirv{match.group(2)}.{match.group(3)}" if match.group(2) else None
     body = match.group(4)
     if match.group(1) == "GLSL" and not body.lstrip().startswith("#version"):
@@ -64,13 +74,28 @@ def main():
             compare = re.search(r"COMPARE_OP (\w+)", text).group(1)
             clear_depth = float(re.search(r"CLEAR_DEPTH my_pipeline ([\d.]+)", text).group(1))
             early_and_late = "VK_AMD_shader_early_and_late_fragment_tests" in text
-            out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
-            programs = [("vert", "vert", vertex, None), ("frag", "asm", fragment, frag_version), ("verify_vert", "vert", PASSTHROUGH_VERTEX, None), ("verify_frag", "frag", verify, None)]
+            out += [
+                "[[case]]",
+                f'name = "{key}"',
+                f'rust_const = "{key.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+            ]
+            programs = [
+                ("vert", "vert", vertex, None),
+                ("frag", "asm", fragment, frag_version),
+                ("verify_vert", "vert", PASSTHROUGH_VERTEX, None),
+                ("verify_frag", "frag", verify, None),
+            ]
             for program_name, stage, source, spirv in programs:
-                file_name = f"{key}_{program_name}.{'asm' if stage == 'asm' else ('vert' if stage == 'vert' else 'frag')}"
+                file_name = (
+                    f"{key}_{program_name}.{'asm' if stage == 'asm' else ('vert' if stage == 'vert' else 'frag')}"
+                )
                 (SRC / file_name).write_text(source)
                 spirv_field = f', spirv_version = "{spirv}"' if spirv else ""
-                out.append(f'    {{ name = "{program_name}", template = "spirv_assembly_early_fragment/{file_name}", stage = "{stage}"{spirv_field} }},')
+                out.append(
+                    f'    {{ name = "{program_name}", template = "spirv_assembly_early_fragment/{file_name}", stage = "{stage}"{spirv_field} }},'
+                )
             out += ["]", ""]
             table.append(
                 f'    EarlyFragmentCase {{ group: "{group}", name: "{name}", key: "{key}", compare_op: vk::CompareOp::{COMPARE_OPS[compare]}, clear_depth: {clear_depth!r}_f32, early_and_late: {str(early_and_late).lower()}, size: {size} }},'

@@ -343,7 +343,7 @@ impl UniformCollection {
     }
 
     /// `UniformCollection::moveContents`
-    fn move_contents(mut self, receiver: &mut UniformCollection) {
+    fn move_contents(mut self, receiver: &mut Self) {
         receiver.uniforms.append(&mut self.uniforms);
         receiver.struct_types.append(&mut self.struct_types);
     }
@@ -617,7 +617,7 @@ fn shader_var_value_str(value: &VarValue) -> String {
 /// `apiVarValueStr` - upstream logs every assigned value with it. Kept because the log
 /// line is what says *which* value a failing case set, and the failure messages here
 /// will grow into it.
-#[allow(dead_code)]
+#[expect(dead_code)]
 fn api_var_value_str(value: &VarValue) -> String {
     let num_elems = value.ty.scalar_size();
     let mut result = String::new();
@@ -799,7 +799,7 @@ struct BasicUniform {
 /// `UniformCase::BasicUniformReportRef`
 struct BasicUniformReportRef {
     name: String,
-    /// \note min_size and max_size are for arrays and can be distinct since
+    /// \note `min_size` and `max_size` are for arrays and can be distinct since
     /// implementations are allowed, but not required, to trim the inactive end indices.
     min_size: i32,
     max_size: i32,
@@ -999,7 +999,7 @@ impl<'gl> TextureSet<'gl> {
         // WIDTH*HEIGHT*4 bytes out of `pixels`.
         unsafe {
             let mut texture = 0;
-            self.gl.gen_textures(1, &mut texture);
+            self.gl.gen_textures(1, &raw mut texture);
             self.names.push(texture);
 
             self.gl.active_texture(glw::GL_TEXTURE0 + value.sampler_unit as GLenum);
@@ -1052,7 +1052,7 @@ impl UniformCase {
     }
 
     /// `UniformCase::generateBasicUniforms`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn generate_basic_uniforms(
         &self,
         basic_uniforms_dst: &mut Vec<BasicUniform>,
@@ -1318,8 +1318,12 @@ impl UniformCase {
         // SAFETY: each query writes one integer, and the name buffer is sized from the
         // driver's own answer to GL_ACTIVE_UNIFORM_MAX_LENGTH.
         unsafe {
-            gl.get_programiv(program, glw::GL_ACTIVE_UNIFORMS, &mut num_active_uniforms);
-            gl.get_programiv(program, glw::GL_ACTIVE_UNIFORM_MAX_LENGTH, &mut uniform_max_name_length);
+            gl.get_programiv(program, glw::GL_ACTIVE_UNIFORMS, &raw mut num_active_uniforms);
+            gl.get_programiv(
+                program,
+                glw::GL_ACTIVE_UNIFORM_MAX_LENGTH,
+                &raw mut uniform_max_name_length,
+            );
         }
         glu::expect_no_error(gl, "glGetProgramiv()")?;
 
@@ -1336,9 +1340,9 @@ impl UniformCase {
                     program,
                     unif_ndx as GLuint,
                     uniform_max_name_length,
-                    &mut reported_name_length,
-                    &mut reported_size,
-                    &mut reported_type_gl,
+                    &raw mut reported_name_length,
+                    &raw mut reported_size,
+                    &raw mut reported_type_gl,
                     name_buffer.as_mut_ptr().cast(),
                 );
             }
@@ -1658,7 +1662,7 @@ impl UniformCase {
                 } else {
                     debug_assert!(uniform.ty.is_sampler());
                     let mut unit = -1;
-                    gl.get_uniformiv(program, location, &mut unit);
+                    gl.get_uniformiv(program, location, &raw mut unit);
                     value.sampler_unit = unit;
                 }
             }
@@ -1702,7 +1706,7 @@ impl UniformCase {
     }
 
     /// `UniformCase::assignUniforms`
-    #[allow(clippy::too_many_lines)]
+    #[expect(clippy::too_many_lines)]
     fn assign_uniforms(
         &self,
         gl: &glw::Functions,
@@ -1825,13 +1829,13 @@ impl UniformCase {
                     let p = buffer.as_ptr();
                     match uniform.ty {
                         DataType::FloatMat2 => {
-                            set!(uniform_matrix_2fv, program_uniform_matrix_2fv, count, transpose_gl, p)
+                            set!(uniform_matrix_2fv, program_uniform_matrix_2fv, count, transpose_gl, p);
                         }
                         DataType::FloatMat3 => {
-                            set!(uniform_matrix_3fv, program_uniform_matrix_3fv, count, transpose_gl, p)
+                            set!(uniform_matrix_3fv, program_uniform_matrix_3fv, count, transpose_gl, p);
                         }
                         DataType::FloatMat4 => {
-                            set!(uniform_matrix_4fv, program_uniform_matrix_4fv, count, transpose_gl, p)
+                            set!(uniform_matrix_4fv, program_uniform_matrix_4fv, count, transpose_gl, p);
                         }
                         DataType::FloatMat2x3 => set!(
                             uniform_matrix_2x_3fv,
@@ -1926,7 +1930,7 @@ impl UniformCase {
                     if assign_by_value {
                         set!(uniform_1i, program_uniform_1i, unit);
                     } else {
-                        set!(uniform_1iv, program_uniform_1iv, count, &unit);
+                        set!(uniform_1iv, program_uniform_1iv, count, &raw const unit);
                     }
                 }
             }
@@ -2063,7 +2067,7 @@ impl TestCase for UniformCase {
         let get = |name: GLenum| {
             let mut value = -1;
             // SAFETY: each name below returns a single integer.
-            unsafe { gl.get_integerv(name, &mut value) };
+            unsafe { gl.get_integerv(name, &raw mut value) };
             value
         };
 
@@ -2242,7 +2246,6 @@ impl TestCase for UniformCase {
 
 impl UniformCase {
     /// `RandomUniformCase::test`
-    #[allow(clippy::too_many_arguments, clippy::needless_bool)]
     fn run_random(
         &self,
         context: &Context,
@@ -2333,12 +2336,10 @@ impl UniformCase {
             }
         }
 
-        if perform_render_test && !Self::render_test(context, self.es_version, basic_uniforms, program, textures, rnd)?
-        {
-            return Ok(false);
-        }
-
-        Ok(true)
+        Ok(
+            !perform_render_test
+                || Self::render_test(context, self.es_version, basic_uniforms, program, textures, rnd)?,
+        )
     }
 }
 

@@ -313,7 +313,7 @@ pub fn load_png(file: &[u8]) -> Result<Surface, String> {
                 0 => 0,
                 1 => a,
                 2 => b,
-                3 => ((a as u16 + b as u16) / 2) as u8,
+                3 => u16::midpoint(a as u16, b as u16) as u8,
                 4 => paeth(a, b, c),
                 _ => return Err(bad("invalid filter type")),
             };

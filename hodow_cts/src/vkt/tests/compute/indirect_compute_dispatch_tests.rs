@@ -133,9 +133,9 @@ struct GenerateResources<'a> {
     pipeline: ComputePipelineWrapper<'a>,
     set: UniqueDescriptorSet<'a>,
     // Never read: held only so their Drop runs at the right time, after `set`.
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     pool: Unique<'a, vk::DescriptorPool>,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     layout: Unique<'a, vk::DescriptorSetLayout>,
 }
 
@@ -372,7 +372,7 @@ impl TestInstance for IndirectDispatchInstanceBufferUpload<'_> {
                             size: self.params.buffer_size as u64 - cmd.offset,
                         });
                         dispatch_info.address_flags = address_flags;
-                        (commands.dispatch_indirect2)(*cmd_buffer, &dispatch_info);
+                        (commands.dispatch_indirect2)(*cmd_buffer, &raw const dispatch_info);
                     }
                 }
             }

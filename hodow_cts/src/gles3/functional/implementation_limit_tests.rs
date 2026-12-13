@@ -83,44 +83,44 @@ impl TestCase for LimitQueryCase {
             Requirement::Int(min) => {
                 let mut value: GLint = -1;
                 // SAFETY: every limit queried this way is a single integer.
-                unsafe { gl.get_integerv(self.limit, &mut value) };
+                unsafe { gl.get_integerv(self.limit, &raw mut value) };
                 (format!("{value}"), value >= min)
             }
             Requirement::NegInt(min) => {
                 let mut value: GLint = -1;
                 // SAFETY: as above.
-                unsafe { gl.get_integerv(self.limit, &mut value) };
+                unsafe { gl.get_integerv(self.limit, &raw mut value) };
                 (format!("{value}"), value <= min)
             }
             Requirement::Alignment(min) => {
                 let mut value: GLint = -1;
                 // SAFETY: as above.
-                unsafe { gl.get_integerv(self.limit, &mut value) };
+                unsafe { gl.get_integerv(self.limit, &raw mut value) };
                 (format!("{value}"), value <= min)
             }
             Requirement::Int64(min) => {
                 let mut value: GLint64 = -1;
                 // SAFETY: a single 64-bit integer.
-                unsafe { gl.get_integer_64v(self.limit, &mut value) };
+                unsafe { gl.get_integer_64v(self.limit, &raw mut value) };
                 (format!("{value}"), value >= min)
             }
             Requirement::Uint64(min) => {
                 let mut value: GLint64 = 0;
                 // SAFETY: as above; upstream reads the same query and reinterprets it.
-                unsafe { gl.get_integer_64v(self.limit, &mut value) };
+                unsafe { gl.get_integer_64v(self.limit, &raw mut value) };
                 let value = value as u64;
                 (format!("{value}"), value >= min)
             }
             Requirement::Float(min) => {
                 let mut value = -1.0f32;
                 // SAFETY: a single float.
-                unsafe { gl.get_floatv(self.limit, &mut value) };
+                unsafe { gl.get_floatv(self.limit, &raw mut value) };
                 (format!("{value}"), value >= min)
             }
             Requirement::Boolean(min) => {
                 let mut value = glw::FALSE;
                 // SAFETY: a single boolean.
-                unsafe { gl.get_booleanv(self.limit, &mut value) };
+                unsafe { gl.get_booleanv(self.limit, &raw mut value) };
                 let reported = value != glw::FALSE;
                 (
                     if reported {
@@ -175,7 +175,7 @@ const S_REQUIRED_COMPRESSED_TEX_FORMATS: &[GLenum] = &[
 struct CompressedTextureFormatsQueryCase;
 
 impl TestCase for CompressedTextureFormatsQueryCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "compressed_texture_formats"
     }
 
@@ -183,7 +183,7 @@ impl TestCase for CompressedTextureFormatsQueryCase {
         let gl = context.gl();
         let mut num_formats: GLint = 0;
         // SAFETY: a single integer.
-        unsafe { gl.get_integerv(glw::GL_NUM_COMPRESSED_TEXTURE_FORMATS, &mut num_formats) };
+        unsafe { gl.get_integerv(glw::GL_NUM_COMPRESSED_TEXTURE_FORMATS, &raw mut num_formats) };
         let mut formats = vec![0i32; num_formats.max(0) as usize];
         let mut all_formats_ok = true;
 
@@ -239,7 +239,7 @@ fn query_extensions_non_indexed(gl: &glw::Functions) -> Vec<String> {
 fn query_extensions_indexed(gl: &glw::Functions) -> Result<Vec<String>, crate::tcu::TestError> {
     let mut num_extensions: GLint = 0;
     // SAFETY: a single integer.
-    unsafe { gl.get_integerv(glw::GL_NUM_EXTENSIONS, &mut num_extensions) };
+    unsafe { gl.get_integerv(glw::GL_NUM_EXTENSIONS, &raw mut num_extensions) };
     glu::expect_no_error(gl, "GL_NUM_EXTENSIONS query failed")?;
 
     let mut extensions = Vec::with_capacity(num_extensions.max(0) as usize);
@@ -267,7 +267,7 @@ fn compare_extension_lists(a: &[String], b: &[String]) -> bool {
 struct ExtensionQueryCase;
 
 impl TestCase for ExtensionQueryCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "extensions"
     }
 

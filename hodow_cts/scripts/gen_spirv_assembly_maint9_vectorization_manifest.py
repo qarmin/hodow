@@ -19,7 +19,13 @@ OUT = CRATE / "shaders" / "manifest" / "spirv_assembly_maint9_vectorization.toml
 SOURCE = "external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsmMaint9VectorizationTests.cpp"
 TEMPLATE = "spirv_assembly/source.asm"
 PAD = " " * 34
-OPS = {"count": "OpBitCount", "reverse": "OpBitReverse", "insert": "OpBitFieldInsert", "s_extract": "OpBitFieldSExtract", "u_extract": "OpBitFieldUExtract"}
+OPS = {
+    "count": "OpBitCount",
+    "reverse": "OpBitReverse",
+    "insert": "OpBitFieldInsert",
+    "s_extract": "OpBitFieldSExtract",
+    "u_extract": "OpBitFieldUExtract",
+}
 OP_CODES = {"count": 0, "reverse": 1, "insert": 2, "s_extract": 3, "u_extract": 4}
 WG_SIZE = 64
 
@@ -55,7 +61,12 @@ def assembly(op, operands):
     c.append(PAD + "; Allows using buffer device addresses\n" + PAD + "OpCapability PhysicalStorageBufferAddresses\n\n")
     c.append(iff(16, PAD + 'OpExtension "SPV_KHR_16bit_storage"\n') + "\n")
     c.append(iff(8, PAD + 'OpExtension "SPV_KHR_8bit_storage"\n') + "\n")
-    c.append(PAD + 'OpExtension "SPV_KHR_physical_storage_buffer"\n' + PAD + 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n\n')
+    c.append(
+        PAD
+        + 'OpExtension "SPV_KHR_physical_storage_buffer"\n'
+        + PAD
+        + 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n\n'
+    )
     c.append('                   %std450insts = OpExtInstImport "GLSL.std.450"\n')
     c.append(PAD + "OpMemoryModel PhysicalStorageBuffer64 GLSL450\n")
     c.append(PAD + 'OpEntryPoint GLCompute %main "main" %gl_LocalInvocationIndex %references\n')
@@ -130,19 +141,30 @@ def assembly(op, operands):
     for kind in ("scalar", "vec4"):
         for sign in ("u", "i"):
             for bits in (8, 16, 32, 64):
-                c.append(iff(bits, PAD + f"OpTypeForwardPointer %{sign}{bits}{kind}_array_struct_ptr PhysicalStorageBuffer\n"))
+                c.append(
+                    iff(
+                        bits, PAD + f"OpTypeForwardPointer %{sign}{bits}{kind}_array_struct_ptr PhysicalStorageBuffer\n"
+                    )
+                )
     c.append("\n")
     for kind in ("scalar", "vec4"):
         for sign in ("u", "i"):
             for bits in (8, 16, 32, 64):
-                c.append(iff(bits, f"%{sign}{bits}{kind}_array_struct_ptr = OpTypePointer PhysicalStorageBuffer %{sign}{bits}{kind}_array_struct\n"))
+                c.append(
+                    iff(
+                        bits,
+                        f"%{sign}{bits}{kind}_array_struct_ptr = OpTypePointer PhysicalStorageBuffer %{sign}{bits}{kind}_array_struct\n",
+                    )
+                )
     c.append("\n")
     c.append(PAD + "; Pointers to types in the physical storage buffers\n")
     c.append(PAD + "; These are used to load and store values from and to the physical storage buffers\n")
     for kind in ("scalar", "vec4"):
         for sign in ("u", "i"):
             for bits in (8, 16, 32, 64):
-                c.append(iff(bits, f"%{sign}{bits}{kind}_ptr = OpTypePointer PhysicalStorageBuffer %{sign}{bits}{kind}\n"))
+                c.append(
+                    iff(bits, f"%{sign}{bits}{kind}_ptr = OpTypePointer PhysicalStorageBuffer %{sign}{bits}{kind}\n")
+                )
             c.append("\n")
     c.append(
         "            %u32scalar_func_ptr = OpTypePointer Function %u32scalar\n"
@@ -151,19 +173,32 @@ def assembly(op, operands):
         "           %i32scalar_input_ptr = OpTypePointer Input %i32scalar\n\n"
         "       %gl_LocalInvocationIndex = OpVariable %u32scalar_input_ptr Input\n\n"
     )
-    c.append("               %ReferencesBlock = OpTypeStruct" + "".join(" " + o.prefix() + "_array_struct_ptr" for o in operands))
+    c.append(
+        "               %ReferencesBlock = OpTypeStruct"
+        + "".join(" " + o.prefix() + "_array_struct_ptr" for o in operands)
+    )
     c.append("\n          %references_block_ptr = OpTypePointer StorageBuffer %ReferencesBlock\n")
     c.append("                    %references = OpVariable %references_block_ptr StorageBuffer\n\n")
-    c.append(PAD + "; Pointers to the array struct pointers (i.e. the pointers in the storage buffer that point to the other buffers)\n")
+    c.append(
+        PAD
+        + "; Pointers to the array struct pointers (i.e. the pointers in the storage buffer that point to the other buffers)\n"
+    )
     for kind in ("scalar", "vec4"):
         for sign in ("u", "i"):
             for bits in (8, 16, 32, 64):
-                c.append(iff(bits, f"%{sign}{bits}{kind}_array_struct_ptr_ptr = OpTypePointer StorageBuffer %{sign}{bits}{kind}_array_struct_ptr\n"))
+                c.append(
+                    iff(
+                        bits,
+                        f"%{sign}{bits}{kind}_array_struct_ptr_ptr = OpTypePointer StorageBuffer %{sign}{bits}{kind}_array_struct_ptr\n",
+                    )
+                )
             c.append("\n")
     c.append(PAD + "; Integer constants\n")
     for i in range(len(operands)):
         c.append(f"%int_{i} = OpConstant %i32scalar {i}\n")
-    c.append("\n%main = OpFunction %void None %void_func\n%main_label = OpLabel\n%idx = OpLoad %u32scalar %gl_LocalInvocationIndex\n\n")
+    c.append(
+        "\n%main = OpFunction %void None %void_func\n%main_label = OpLabel\n%idx = OpLoad %u32scalar %gl_LocalInvocationIndex\n\n"
+    )
     for i, o in enumerate(operands):
         p = o.prefix()
         c.append(
@@ -176,7 +211,11 @@ def assembly(op, operands):
     c.append("\n")
     result = operands[0]
     arg_list = "".join(" %" + o.name for o in operands[1:])
-    c.append(f"%{result.name} = {OPS[op]} {result.prefix()}{arg_list}\n" + PAD + f"OpStore %{result.name}_ptr %{result.name} Aligned {result.alignment()}\n")
+    c.append(
+        f"%{result.name} = {OPS[op]} {result.prefix()}{arg_list}\n"
+        + PAD
+        + f"OpStore %{result.name}_ptr %{result.name} Aligned {result.alignment()}\n"
+    )
     c.append("\n" + PAD + "OpReturn\n" + PAD + "OpFunctionEnd\n")
     # Upstream's indentation, blank lines and comments carry no information for the assembler; dropping them keeps the same binary at a third of the size.
     lines = [" ".join(line.split()) for line in "".join(c).split("\n")]
@@ -189,12 +228,24 @@ def cases():
         for base in bits4:
             for result in bits4:
                 for signed in (False, True):
-                    yield "bit_count", "count", [Operand(vector, signed, result, "result"), Operand(vector, signed, base, "base")]
+                    yield (
+                        "bit_count",
+                        "count",
+                        [Operand(vector, signed, result, "result"), Operand(vector, signed, base, "base")],
+                    )
     for vector in (False, True):
         for base in bits4:
             for signed in (False, True):
-                yield "bit_reverse", "reverse", [Operand(vector, signed, base, "result"), Operand(vector, signed, base, "base")]
-    for group, op in (("bit_field_insert", "insert"), ("bit_field_s_extract", "s_extract"), ("bit_field_u_extract", "u_extract")):
+                yield (
+                    "bit_reverse",
+                    "reverse",
+                    [Operand(vector, signed, base, "result"), Operand(vector, signed, base, "base")],
+                )
+    for group, op in (
+        ("bit_field_insert", "insert"),
+        ("bit_field_s_extract", "s_extract"),
+        ("bit_field_u_extract", "u_extract"),
+    ):
         for vector in (False, True):
             for base in bits4:
                 for offset in bits4:
@@ -202,10 +253,16 @@ def cases():
                         for signed_base in (False, True):
                             for signed_offset in (False, True):
                                 for signed_count in (False, True):
-                                    operands = [Operand(vector, signed_base, base, "result"), Operand(vector, signed_base, base, "base")]
+                                    operands = [
+                                        Operand(vector, signed_base, base, "result"),
+                                        Operand(vector, signed_base, base, "base"),
+                                    ]
                                     if op == "insert":
                                         operands.append(Operand(vector, signed_base, base, "insert"))
-                                    operands += [Operand(False, signed_offset, offset, "offset"), Operand(False, signed_count, count, "count")]
+                                    operands += [
+                                        Operand(False, signed_offset, offset, "offset"),
+                                        Operand(False, signed_count, count, "count"),
+                                    ]
                                     yield group, op, operands
 
 

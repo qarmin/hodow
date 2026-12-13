@@ -965,7 +965,7 @@ impl MultiSampleLineRasterizer {
         debug_assert!(self.num_samples > 1);
 
         let line_vec = (v1.x() - v0.x(), v1.y() - v0.y());
-        let len = (line_vec.0 * line_vec.0 + line_vec.1 * line_vec.1).sqrt();
+        let len = line_vec.0.hypot(line_vec.1);
         let normal2 = (-line_vec.1 / len, line_vec.0 / len);
         let normal4 = Vec4::new(normal2.0, normal2.1, 0.0, 0.0);
         let offset = line_width / 2.0;

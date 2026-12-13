@@ -37,7 +37,7 @@ def vulkanalia_structs() -> str:
 
 def rust_fields(structs: str, c_name: str) -> list[str]:
     rust_name = c_name.removeprefix("Vk")
-    match = re.search(rf"pub struct {rust_name} \{{(.*?)\n\}}", structs, re.S)
+    match = re.search(rf"pub struct {rust_name} \{{(.*?)\n\}}", structs, re.DOTALL)
     if not match:
         sys.exit(f"{rust_name} not found in vulkanalia-sys")
     return re.findall(r"pub (\w+):", match.group(1))
@@ -150,7 +150,7 @@ def main() -> int:
         "    let (a, b) = (bytes(first), bytes(second));",
         "    for &(name, offset, member_size) in members {",
         "        if a[offset..offset + member_size] != b[offset..offset + member_size] {",
-        "            log::info!(\"member {name} differs between the two queries\");",
+        '            log::info!("member {name} differs between the two queries");',
         "            return false;",
         "        }",
         "    }",
@@ -162,7 +162,7 @@ def main() -> int:
         "fn device_properties_vulkan(context: &Context<'_>, version: (u32, u32), structs: &[Described]) -> TestOutcome {",
         "    let (major, minor, _) = context.api_version();",
         "    if (major, minor) < version {",
-        "        return Err(TestError::NotSupported(format!(\"At least Vulkan {}.{} required to run test\", version.0, version.1)));",
+        '        return Err(TestError::NotSupported(format!("At least Vulkan {}.{} required to run test", version.0, version.1)));',
         "    }",
         "",
         "    let layout: Vec<(i32, usize, Vec<usize>)> = structs.iter().map(|(_, s_type, size, _, nulls)| (*s_type, *size, nulls.clone())).collect();",
@@ -171,12 +171,12 @@ def main() -> int:
         "",
         "    for (ndx, (name, _, size, members, _)) in structs.iter().enumerate() {",
         "        if !validate_struct(&first[ndx], &second[ndx], *size, members) {",
-        "            log::info!(\"deviceProperties - {name} initialization failure\");",
-        "            return Ok(TestStatus::fail(format!(\"{name} initialization failure\")));",
+        '            log::info!("deviceProperties - {name} initialization failure");',
+        '            return Ok(TestStatus::fail(format!("{name} initialization failure")));',
         "        }",
         "    }",
         "",
-        "    Ok(TestStatus::pass(format!(\"Querying Vulkan {}.{} device properties succeeded\", version.0, version.1)))",
+        '    Ok(TestStatus::pass(format!("Querying Vulkan {}.{} device properties succeeded", version.0, version.1)))',
         "}",
         "",
     ]
@@ -196,7 +196,9 @@ def main() -> int:
                 if field is None:
                     sys.exit(f"{name}.{pointer} has no counterpart in vulkanalia")
                 nulls.append(f"offset_of!({struct}, {field})")
-            entries.append(f'            ("VkPhysicalDevice{name}Properties", {stypes[name]}, size_of::<{struct}>(), {const}(), vec![{", ".join(nulls)}]),')
+            entries.append(
+                f'            ("VkPhysicalDevice{name}Properties", {stypes[name]}, size_of::<{struct}>(), {const}(), vec![{", ".join(nulls)}]),'
+            )
         out += [
             f"pub fn device_properties_vulkan{ver}(context: &Context<'_>) -> TestOutcome {{",
             f"    device_properties_vulkan(context, (1, {ver[1]}), &[",

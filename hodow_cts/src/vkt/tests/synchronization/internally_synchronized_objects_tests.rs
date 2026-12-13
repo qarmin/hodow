@@ -74,7 +74,7 @@ struct MultiQueues {
 struct FreeQueue<'a> {
     family_ndx: usize,
     queue_ndx: usize,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     family_index: u32,
     queue: vk::Queue,
     cmd_buffer: UniqueCommandBuffer<'a>,
@@ -366,7 +366,6 @@ fn execute_graphic_pipeline(
     check_result_buffer(&queues.device, &submitted?)
 }
 
-#[allow(clippy::too_many_arguments)]
 fn submit_graphic_pipeline<'a>(
     pipeline: vk::Pipeline,
     pipeline_layout: vk::PipelineLayout,
@@ -533,7 +532,9 @@ where
 }
 
 fn num_threads() -> usize {
-    std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(4, 32)
+    std::thread::available_parallelism()
+        .map_or(4, std::num::NonZero::get)
+        .clamp(4, 32)
 }
 
 /// `PipelineCacheComputeTestInstance::iterate`
@@ -750,13 +751,13 @@ fn pipeline_cache_graphic_iterate(context: &Context<'_>, shaders_executions: &[u
             let mut info = vk::GraphicsPipelineCreateInfo::default();
             info.stage_count = 2;
             info.stages = shader_stage_infos[shader_ndx * 2..].as_ptr();
-            info.vertex_input_state = &*vertex_input_state_params;
-            info.input_assembly_state = &*input_assembly_state_params;
-            info.viewport_state = &*viewport_state_params;
-            info.rasterization_state = &*raster_state_params;
-            info.multisample_state = &*multisample_state_params;
-            info.depth_stencil_state = &*depth_stencil_state_params;
-            info.color_blend_state = &*color_blend_state_params;
+            info.vertex_input_state = &raw const *vertex_input_state_params;
+            info.input_assembly_state = &raw const *input_assembly_state_params;
+            info.viewport_state = &raw const *viewport_state_params;
+            info.rasterization_state = &raw const *raster_state_params;
+            info.multisample_state = &raw const *multisample_state_params;
+            info.depth_stencil_state = &raw const *depth_stencil_state_params;
+            info.color_blend_state = &raw const *color_blend_state_params;
             info.layout = *pipeline_layout;
             info.render_pass = *render_pass;
             info.subpass = 0;

@@ -79,11 +79,11 @@ impl TestInstance for FunctionInstance<'_> {
 }
 
 /// An empty command buffer, submitted only so something reaches the queue.
-fn empty_command_buffer<'a>(
-    device: &'a Device,
+fn empty_command_buffer(
+    device: &Device,
     pool: vk::CommandPool,
     simultaneous_use: bool,
-) -> Result<crate::vk::ref_util::UniqueCommandBuffer<'a>, TestError> {
+) -> Result<crate::vk::ref_util::UniqueCommandBuffer<'_>, TestError> {
     let cmd = allocate_command_buffer(device, pool, vk::CommandBufferLevel::PRIMARY)?;
     if simultaneous_use {
         // The multi-fence cases submit the same buffer twice while the first submission

@@ -138,7 +138,7 @@ fn enumerate_counters_check_support(context: &Context<'_>) -> Result<(), TestErr
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     if by_region.performance_counters_by_region == vk::FALSE {
@@ -225,15 +225,15 @@ fn enumerate_counters(context: &Context<'_>) -> TestOutcome {
         };
         check_call(enumerate(context, &mut count, counters_ptr, descs_ptr), name)?;
 
-        if count != perf_counter_count {
-            rc.fail("Unexpected number of performance counters returned.");
-        } else {
+        if count == perf_counter_count {
             if want_counters {
                 check_counter_enumeration(&mut rc, &perf_counters, perf_counter_count, dummy_value);
             }
             if want_descs {
                 check_counter_desc_enumeration(&mut rc, &perf_counter_descs, perf_counter_count, dummy_value);
             }
+        } else {
+            rc.fail("Unexpected number of performance counters returned.");
         }
     }
 

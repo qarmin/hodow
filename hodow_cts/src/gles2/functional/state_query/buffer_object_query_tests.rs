@@ -39,7 +39,7 @@ fn for_each_buffer_target(case: &mut ApiCase<'_>, mut body: impl FnMut(&mut ApiC
         let mut buffer = 0;
         // SAFETY: the name is this case's own and is deleted below.
         unsafe {
-            gl.gen_buffers(1, &mut buffer);
+            gl.gen_buffers(1, &raw mut buffer);
             gl.bind_buffer(target, buffer);
         }
         case.expect_error(glw::GL_NO_ERROR);
@@ -47,7 +47,7 @@ fn for_each_buffer_target(case: &mut ApiCase<'_>, mut body: impl FnMut(&mut ApiC
         body(case, target);
 
         // SAFETY: as above.
-        unsafe { gl.delete_buffers(1, &buffer) };
+        unsafe { gl.delete_buffers(1, &raw const buffer) };
         case.expect_error(glw::GL_NO_ERROR);
     }
 }

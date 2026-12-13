@@ -131,7 +131,7 @@ fn write_at(buffer: &BufferWithMemory<'_>, offset: u32, bytes: &[u8]) {
             bytes.as_ptr(),
             buffer.get_allocation().get_host_ptr().add(offset as usize),
             bytes.len(),
-        )
+        );
     };
 }
 
@@ -162,20 +162,20 @@ impl TestInstance for DynamicOffsetMixedInstance<'_> {
 
         let ubo = vk::DescriptorType::UNIFORM_BUFFER_DYNAMIC;
         let ssbo = vk::DescriptorType::STORAGE_BUFFER_DYNAMIC;
-        let layout_builder = if !p.reverse_order {
+        let layout_builder = if p.reverse_order {
             DescriptorSetLayoutBuilder::new()
-                .add_single_binding(ubo, vk::ShaderStageFlags::VERTEX)
-                .add_single_binding(ubo, vk::ShaderStageFlags::FRAGMENT | vk::ShaderStageFlags::COMPUTE)
                 .add_single_binding(ssbo, vk::ShaderStageFlags::COMPUTE)
                 .add_single_binding(ubo, vk::ShaderStageFlags::FRAGMENT)
                 .add_single_binding(ssbo, vk::ShaderStageFlags::COMPUTE)
+                .add_single_binding(ubo, vk::ShaderStageFlags::FRAGMENT | vk::ShaderStageFlags::COMPUTE)
+                .add_single_binding(ubo, vk::ShaderStageFlags::VERTEX)
         } else {
             DescriptorSetLayoutBuilder::new()
+                .add_single_binding(ubo, vk::ShaderStageFlags::VERTEX)
+                .add_single_binding(ubo, vk::ShaderStageFlags::FRAGMENT | vk::ShaderStageFlags::COMPUTE)
                 .add_single_binding(ssbo, vk::ShaderStageFlags::COMPUTE)
                 .add_single_binding(ubo, vk::ShaderStageFlags::FRAGMENT)
                 .add_single_binding(ssbo, vk::ShaderStageFlags::COMPUTE)
-                .add_single_binding(ubo, vk::ShaderStageFlags::FRAGMENT | vk::ShaderStageFlags::COMPUTE)
-                .add_single_binding(ubo, vk::ShaderStageFlags::VERTEX)
         };
         let descriptor_set_layout = layout_builder.build(device)?;
         let descriptor_set = make_descriptor_set(device, *descriptor_pool, *descriptor_set_layout)?;

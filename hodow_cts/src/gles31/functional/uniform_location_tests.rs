@@ -441,7 +441,11 @@ unsafe fn set_uniform(
     int_buf: &[i32; 4],
     uint_buf: &[u32; 4],
 ) {
-    use DataType::*;
+    use DataType::{
+        Bool, BoolVec2, BoolVec3, BoolVec4, Float, FloatMat2, FloatMat2x3, FloatMat2x4, FloatMat3, FloatMat3x2,
+        FloatMat3x4, FloatMat4, FloatMat4x2, FloatMat4x3, FloatVec2, FloatVec3, FloatVec4, Int, IntVec2, IntVec3,
+        IntVec4, Uint, UintVec2, UintVec3, UintVec4,
+    };
     let (f, i, u) = (float_buf.as_ptr(), int_buf.as_ptr(), uint_buf.as_ptr());
 
     // SAFETY: the caller's contract, and each entry point is the one named by the type.
@@ -512,7 +516,7 @@ impl TestCase for UniformLocationCase {
         if self.use_max_location {
             let mut max_location = MAX_LOCATIONS;
             // SAFETY: one GLint out.
-            unsafe { gl.get_integerv(glw::GL_MAX_UNIFORM_LOCATIONS, &mut max_location) };
+            unsafe { gl.get_integerv(glw::GL_MAX_UNIFORM_LOCATIONS, &raw mut max_location) };
             uniform_list[0].location = max_location - 1;
         }
 

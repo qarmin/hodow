@@ -9,6 +9,7 @@ The r64 scripts need `shaderImageInt64Atomics`, which the default device does no
 
 Run from hodow_cts/:  python3 scripts/gen_texture_multisample_amber.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -59,14 +60,24 @@ def main():
         name = path.stem
         text = path.read_text()
         key = f"multisample_{group}_{name}"
-        fmt, width, height, samples = re.search(r"IMAGE texture FORMAT (\w+) DIM_2D WIDTH (\d+) HEIGHT (\d+) SAMPLES (\d+)", text).groups()
+        fmt, width, height, samples = re.search(
+            r"IMAGE texture FORMAT (\w+) DIM_2D WIDTH (\d+) HEIGHT (\d+) SAMPLES (\d+)", text
+        ).groups()
         dispatch = re.search(r"RUN pipeline (\d+) (\d+) (\d+)", text).groups()
         stub = None
         spirv = ', spirv_version = "spirv1.3"' if fmt.startswith("R64") else ""
         if stub is None:
             (SRC / f"{key}_comp.comp").write_text(compute_shader(text))
-            out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = [",
-                    f'    {{ name = "comp", template = "texture_multisample/{key}_comp.comp", stage = "comp"{spirv} }},', "]", ""]
+            out += [
+                "[[case]]",
+                f'name = "{key}"',
+                f'rust_const = "{key.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+                f'    {{ name = "comp", template = "texture_multisample/{key}_comp.comp", stage = "comp"{spirv} }},',
+                "]",
+                "",
+            ]
         stub_literal = "None" if stub is None else f'Some("{stub}")'
         table.append(
             f'    MultisampleCase {{ group: "{group}", name: "{name}", key: "{key}", format: vk::Format::{fmt}, size: ({width}, {height}), samples: {samples}, '

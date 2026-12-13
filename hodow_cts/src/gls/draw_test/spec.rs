@@ -42,16 +42,16 @@ impl Target {
     /// `targetToGL`
     pub fn to_gl(self) -> GLenum {
         match self {
-            Target::ElementArray => glw::GL_ELEMENT_ARRAY_BUFFER,
-            Target::Array => glw::GL_ARRAY_BUFFER,
+            Self::ElementArray => glw::GL_ELEMENT_ARRAY_BUFFER,
+            Self::Array => glw::GL_ARRAY_BUFFER,
         }
     }
 
     /// `DrawTestSpec::targetToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            Target::ElementArray => "element_array",
-            Target::Array => "array",
+            Self::ElementArray => "element_array",
+            Self::Array => "array",
         }
     }
 }
@@ -85,69 +85,66 @@ impl InputType {
     /// matching upstream's own out-of-bounds `getSizedArrayElement` assert.
     pub fn to_gl(self) -> GLenum {
         match self {
-            InputType::Float => glw::GL_FLOAT,
-            InputType::Fixed => glw::GL_FIXED,
-            InputType::Double => glw::GL_DOUBLE,
-            InputType::Byte => glw::GL_BYTE,
-            InputType::Short => glw::GL_SHORT,
-            InputType::UnsignedByte => glw::GL_UNSIGNED_BYTE,
-            InputType::UnsignedShort => glw::GL_UNSIGNED_SHORT,
-            InputType::Int => glw::GL_INT,
-            InputType::UnsignedInt => glw::GL_UNSIGNED_INT,
-            InputType::Half => glw::GL_HALF_FLOAT,
-            InputType::UnsignedInt2_10_10_10 => glw::GL_UNSIGNED_INT_2_10_10_10_REV,
-            InputType::Int2_10_10_10 => glw::GL_INT_2_10_10_10_REV,
-            InputType::Last => unreachable!("InputType::Last has no GL encoding"),
+            Self::Float => glw::GL_FLOAT,
+            Self::Fixed => glw::GL_FIXED,
+            Self::Double => glw::GL_DOUBLE,
+            Self::Byte => glw::GL_BYTE,
+            Self::Short => glw::GL_SHORT,
+            Self::UnsignedByte => glw::GL_UNSIGNED_BYTE,
+            Self::UnsignedShort => glw::GL_UNSIGNED_SHORT,
+            Self::Int => glw::GL_INT,
+            Self::UnsignedInt => glw::GL_UNSIGNED_INT,
+            Self::Half => glw::GL_HALF_FLOAT,
+            Self::UnsignedInt2_10_10_10 => glw::GL_UNSIGNED_INT_2_10_10_10_REV,
+            Self::Int2_10_10_10 => glw::GL_INT_2_10_10_10_REV,
+            Self::Last => unreachable!("InputType::Last has no GL encoding"),
         }
     }
 
     /// `DrawTestSpec::inputTypeToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            InputType::Float => "float",
-            InputType::Fixed => "fixed",
-            InputType::Double => "double",
-            InputType::Byte => "byte",
-            InputType::Short => "short",
-            InputType::UnsignedByte => "unsigned_byte",
-            InputType::UnsignedShort => "unsigned_short",
-            InputType::Int => "int",
-            InputType::UnsignedInt => "unsigned_int",
-            InputType::Half => "half",
-            InputType::UnsignedInt2_10_10_10 => "unsigned_int2_10_10_10",
-            InputType::Int2_10_10_10 => "int2_10_10_10",
-            InputType::Last => unreachable!("InputType::Last has no name"),
+            Self::Float => "float",
+            Self::Fixed => "fixed",
+            Self::Double => "double",
+            Self::Byte => "byte",
+            Self::Short => "short",
+            Self::UnsignedByte => "unsigned_byte",
+            Self::UnsignedShort => "unsigned_short",
+            Self::Int => "int",
+            Self::UnsignedInt => "unsigned_int",
+            Self::Half => "half",
+            Self::UnsignedInt2_10_10_10 => "unsigned_int2_10_10_10",
+            Self::Int2_10_10_10 => "int2_10_10_10",
+            Self::Last => unreachable!("InputType::Last has no name"),
         }
     }
 
     /// `DrawTestSpec::inputTypeSize`
     pub fn size(self) -> i32 {
         match self {
-            InputType::Float => size_of::<f32>() as i32,
-            InputType::Fixed => size_of::<i32>() as i32,
-            InputType::Double => size_of::<f64>() as i32,
-            InputType::Byte => size_of::<i8>() as i32,
-            InputType::Short => size_of::<i16>() as i32,
-            InputType::UnsignedByte => size_of::<u8>() as i32,
-            InputType::UnsignedShort => size_of::<u16>() as i32,
-            InputType::Int => size_of::<i32>() as i32,
-            InputType::UnsignedInt => size_of::<u32>() as i32,
-            InputType::Half => size_of::<u16>() as i32,
+            Self::Float => size_of::<f32>() as i32,
+            Self::Fixed => size_of::<i32>() as i32,
+            Self::Double => size_of::<f64>() as i32,
+            Self::Byte => size_of::<i8>() as i32,
+            Self::Short => size_of::<i16>() as i32,
+            Self::UnsignedByte => size_of::<u8>() as i32,
+            Self::UnsignedShort => size_of::<u16>() as i32,
+            Self::Int => size_of::<i32>() as i32,
+            Self::UnsignedInt => size_of::<u32>() as i32,
+            Self::Half => size_of::<u16>() as i32,
             // `sizeof(uint32_t) / 4` in the original - the packed 2_10_10_10 formats are
             // a single 32-bit word; this "size" is read only as an alignment divisor
             // (`isBufferAligned`/`isBufferStrideAligned`), never to size a buffer.
-            InputType::UnsignedInt2_10_10_10 => (size_of::<u32>() / 4) as i32,
-            InputType::Int2_10_10_10 => (size_of::<u32>() / 4) as i32,
-            InputType::Last => unreachable!("InputType::Last has no size"),
+            Self::UnsignedInt2_10_10_10 => (size_of::<u32>() / 4) as i32,
+            Self::Int2_10_10_10 => (size_of::<u32>() / 4) as i32,
+            Self::Last => unreachable!("InputType::Last has no size"),
         }
     }
 
     /// `inputTypeIsFloatType`
     pub fn is_float_type(self) -> bool {
-        matches!(
-            self,
-            InputType::Float | InputType::Fixed | InputType::Half | InputType::Double
-        )
+        matches!(self, Self::Float | Self::Fixed | Self::Half | Self::Double)
     }
 }
 
@@ -179,19 +176,19 @@ impl OutputType {
     /// for a shader-side vector type).
     pub fn to_glsl_type_name(self) -> &'static str {
         match self {
-            OutputType::Float => "float",
-            OutputType::Vec2 => "vec2",
-            OutputType::Vec3 => "vec3",
-            OutputType::Vec4 => "vec4",
-            OutputType::Int => "int",
-            OutputType::Uint => "uint",
-            OutputType::IVec2 => "ivec2",
-            OutputType::IVec3 => "ivec3",
-            OutputType::IVec4 => "ivec4",
-            OutputType::UVec2 => "uvec2",
-            OutputType::UVec3 => "uvec3",
-            OutputType::UVec4 => "uvec4",
-            OutputType::Last => unreachable!("OutputType::Last has no GLSL name"),
+            Self::Float => "float",
+            Self::Vec2 => "vec2",
+            Self::Vec3 => "vec3",
+            Self::Vec4 => "vec4",
+            Self::Int => "int",
+            Self::Uint => "uint",
+            Self::IVec2 => "ivec2",
+            Self::IVec3 => "ivec3",
+            Self::IVec4 => "ivec4",
+            Self::UVec2 => "uvec2",
+            Self::UVec3 => "uvec3",
+            Self::UVec4 => "uvec4",
+            Self::Last => unreachable!("OutputType::Last has no GLSL name"),
         }
     }
 
@@ -204,36 +201,27 @@ impl OutputType {
 
     /// `outputTypeIsFloatType`
     pub fn is_float_type(self) -> bool {
-        matches!(
-            self,
-            OutputType::Float | OutputType::Vec2 | OutputType::Vec3 | OutputType::Vec4
-        )
+        matches!(self, Self::Float | Self::Vec2 | Self::Vec3 | Self::Vec4)
     }
 
     /// `outputTypeIsIntType`
     pub fn is_int_type(self) -> bool {
-        matches!(
-            self,
-            OutputType::Int | OutputType::IVec2 | OutputType::IVec3 | OutputType::IVec4
-        )
+        matches!(self, Self::Int | Self::IVec2 | Self::IVec3 | Self::IVec4)
     }
 
     /// `outputTypeIsUintType`
     pub fn is_uint_type(self) -> bool {
-        matches!(
-            self,
-            OutputType::Uint | OutputType::UVec2 | OutputType::UVec3 | OutputType::UVec4
-        )
+        matches!(self, Self::Uint | Self::UVec2 | Self::UVec3 | Self::UVec4)
     }
 
     /// `DrawTestShaderProgram::getComponentCount`
     pub fn component_count(self) -> i32 {
         match self {
-            OutputType::Float | OutputType::Int | OutputType::Uint => 1,
-            OutputType::Vec2 | OutputType::IVec2 | OutputType::UVec2 => 2,
-            OutputType::Vec3 | OutputType::IVec3 | OutputType::UVec3 => 3,
-            OutputType::Vec4 | OutputType::IVec4 | OutputType::UVec4 => 4,
-            OutputType::Last => unreachable!("OutputType::Last has no component count"),
+            Self::Float | Self::Int | Self::Uint => 1,
+            Self::Vec2 | Self::IVec2 | Self::UVec2 => 2,
+            Self::Vec3 | Self::IVec3 | Self::UVec3 => 3,
+            Self::Vec4 | Self::IVec4 | Self::UVec4 => 4,
+            Self::Last => unreachable!("OutputType::Last has no component count"),
         }
     }
 }
@@ -264,32 +252,32 @@ impl Usage {
     /// `usageToGL`. Panics on `Last`, matching upstream's out-of-bounds assert.
     pub fn to_gl(self) -> GLenum {
         match self {
-            Usage::DynamicDraw => glw::GL_DYNAMIC_DRAW,
-            Usage::StaticDraw => glw::GL_STATIC_DRAW,
-            Usage::StreamDraw => glw::GL_STREAM_DRAW,
-            Usage::StreamRead => glw::GL_STREAM_READ,
-            Usage::StreamCopy => glw::GL_STREAM_COPY,
-            Usage::StaticRead => glw::GL_STATIC_READ,
-            Usage::StaticCopy => glw::GL_STATIC_COPY,
-            Usage::DynamicRead => glw::GL_DYNAMIC_READ,
-            Usage::DynamicCopy => glw::GL_DYNAMIC_COPY,
-            Usage::Last => unreachable!("Usage::Last has no GL encoding"),
+            Self::DynamicDraw => glw::GL_DYNAMIC_DRAW,
+            Self::StaticDraw => glw::GL_STATIC_DRAW,
+            Self::StreamDraw => glw::GL_STREAM_DRAW,
+            Self::StreamRead => glw::GL_STREAM_READ,
+            Self::StreamCopy => glw::GL_STREAM_COPY,
+            Self::StaticRead => glw::GL_STATIC_READ,
+            Self::StaticCopy => glw::GL_STATIC_COPY,
+            Self::DynamicRead => glw::GL_DYNAMIC_READ,
+            Self::DynamicCopy => glw::GL_DYNAMIC_COPY,
+            Self::Last => unreachable!("Usage::Last has no GL encoding"),
         }
     }
 
     /// `DrawTestSpec::usageTypeToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            Usage::DynamicDraw => "dynamic_draw",
-            Usage::StaticDraw => "static_draw",
-            Usage::StreamDraw => "stream_draw",
-            Usage::StreamRead => "stream_read",
-            Usage::StreamCopy => "stream_copy",
-            Usage::StaticRead => "static_read",
-            Usage::StaticCopy => "static_copy",
-            Usage::DynamicRead => "dynamic_read",
-            Usage::DynamicCopy => "dynamic_copy",
-            Usage::Last => unreachable!("Usage::Last has no name"),
+            Self::DynamicDraw => "dynamic_draw",
+            Self::StaticDraw => "static_draw",
+            Self::StreamDraw => "stream_draw",
+            Self::StreamRead => "stream_read",
+            Self::StreamCopy => "stream_copy",
+            Self::StaticRead => "static_read",
+            Self::StaticCopy => "static_copy",
+            Self::DynamicRead => "dynamic_read",
+            Self::DynamicCopy => "dynamic_copy",
+            Self::Last => unreachable!("Usage::Last has no name"),
         }
     }
 }
@@ -308,9 +296,9 @@ impl Storage {
     /// `DrawTestSpec::storageToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            Storage::User => "user_ptr",
-            Storage::Buffer => "buffer",
-            Storage::Last => unreachable!("Storage::Last has no name"),
+            Self::User => "user_ptr",
+            Self::Buffer => "buffer",
+            Self::Last => unreachable!("Storage::Last has no name"),
         }
     }
 }
@@ -339,36 +327,36 @@ impl Primitive {
     /// `primitiveToGL`. Panics on `Last`, matching upstream's out-of-bounds assert.
     pub fn to_gl(self) -> GLenum {
         match self {
-            Primitive::Points => glw::GL_POINTS,
-            Primitive::Triangles => glw::GL_TRIANGLES,
-            Primitive::TriangleFan => glw::GL_TRIANGLE_FAN,
-            Primitive::TriangleStrip => glw::GL_TRIANGLE_STRIP,
-            Primitive::Lines => glw::GL_LINES,
-            Primitive::LineStrip => glw::GL_LINE_STRIP,
-            Primitive::LineLoop => glw::GL_LINE_LOOP,
-            Primitive::LinesAdjacency => glw::GL_LINES_ADJACENCY,
-            Primitive::LineStripAdjacency => glw::GL_LINE_STRIP_ADJACENCY,
-            Primitive::TrianglesAdjacency => glw::GL_TRIANGLES_ADJACENCY,
-            Primitive::TriangleStripAdjacency => glw::GL_TRIANGLE_STRIP_ADJACENCY,
-            Primitive::Last => unreachable!("Primitive::Last has no GL encoding"),
+            Self::Points => glw::GL_POINTS,
+            Self::Triangles => glw::GL_TRIANGLES,
+            Self::TriangleFan => glw::GL_TRIANGLE_FAN,
+            Self::TriangleStrip => glw::GL_TRIANGLE_STRIP,
+            Self::Lines => glw::GL_LINES,
+            Self::LineStrip => glw::GL_LINE_STRIP,
+            Self::LineLoop => glw::GL_LINE_LOOP,
+            Self::LinesAdjacency => glw::GL_LINES_ADJACENCY,
+            Self::LineStripAdjacency => glw::GL_LINE_STRIP_ADJACENCY,
+            Self::TrianglesAdjacency => glw::GL_TRIANGLES_ADJACENCY,
+            Self::TriangleStripAdjacency => glw::GL_TRIANGLE_STRIP_ADJACENCY,
+            Self::Last => unreachable!("Primitive::Last has no GL encoding"),
         }
     }
 
     /// `DrawTestSpec::primitiveToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            Primitive::Points => "points",
-            Primitive::Triangles => "triangles",
-            Primitive::TriangleFan => "triangle_fan",
-            Primitive::TriangleStrip => "triangle_strip",
-            Primitive::Lines => "lines",
-            Primitive::LineStrip => "line_strip",
-            Primitive::LineLoop => "line_loop",
-            Primitive::LinesAdjacency => "lines_adjacency",
-            Primitive::LineStripAdjacency => "line_strip_adjacency",
-            Primitive::TrianglesAdjacency => "triangles_adjacency",
-            Primitive::TriangleStripAdjacency => "triangle_strip_adjacency",
-            Primitive::Last => unreachable!("Primitive::Last has no name"),
+            Self::Points => "points",
+            Self::Triangles => "triangles",
+            Self::TriangleFan => "triangle_fan",
+            Self::TriangleStrip => "triangle_strip",
+            Self::Lines => "lines",
+            Self::LineStrip => "line_strip",
+            Self::LineLoop => "line_loop",
+            Self::LinesAdjacency => "lines_adjacency",
+            Self::LineStripAdjacency => "line_strip_adjacency",
+            Self::TrianglesAdjacency => "triangles_adjacency",
+            Self::TriangleStripAdjacency => "triangle_strip_adjacency",
+            Self::Last => unreachable!("Primitive::Last has no name"),
         }
     }
 
@@ -376,26 +364,26 @@ impl Primitive {
     /// type consume (per instance).
     pub fn element_count(self, primitive_count: usize) -> usize {
         match self {
-            Primitive::Points => primitive_count,
-            Primitive::Triangles => primitive_count * 3,
-            Primitive::TriangleFan => primitive_count + 2,
-            Primitive::TriangleStrip => primitive_count + 2,
-            Primitive::Lines => primitive_count * 2,
-            Primitive::LineStrip => primitive_count + 1,
+            Self::Points => primitive_count,
+            Self::Triangles => primitive_count * 3,
+            Self::TriangleFan => primitive_count + 2,
+            Self::TriangleStrip => primitive_count + 2,
+            Self::Lines => primitive_count * 2,
+            Self::LineStrip => primitive_count + 1,
             // "If primitiveCount == 1, a line loop still needs two distinct vertices" -
             // upstream's own special case, ported verbatim.
-            Primitive::LineLoop => {
+            Self::LineLoop => {
                 if primitive_count == 1 {
                     2
                 } else {
                     primitive_count
                 }
             }
-            Primitive::LinesAdjacency => primitive_count * 4,
-            Primitive::LineStripAdjacency => primitive_count + 3,
-            Primitive::TrianglesAdjacency => primitive_count * 6,
-            Primitive::TriangleStripAdjacency => primitive_count * 2 + 4,
-            Primitive::Last => unreachable!("Primitive::Last has no element count"),
+            Self::LinesAdjacency => primitive_count * 4,
+            Self::LineStripAdjacency => primitive_count + 3,
+            Self::TrianglesAdjacency => primitive_count * 6,
+            Self::TriangleStripAdjacency => primitive_count * 2 + 4,
+            Self::Last => unreachable!("Primitive::Last has no element count"),
         }
     }
 }
@@ -415,30 +403,30 @@ impl IndexType {
     /// `indexTypeToGL`. Panics on `Last`, matching upstream's out-of-bounds assert.
     pub fn to_gl(self) -> GLenum {
         match self {
-            IndexType::Byte => glw::GL_UNSIGNED_BYTE,
-            IndexType::Short => glw::GL_UNSIGNED_SHORT,
-            IndexType::Int => glw::GL_UNSIGNED_INT,
-            IndexType::Last => unreachable!("IndexType::Last has no GL encoding"),
+            Self::Byte => glw::GL_UNSIGNED_BYTE,
+            Self::Short => glw::GL_UNSIGNED_SHORT,
+            Self::Int => glw::GL_UNSIGNED_INT,
+            Self::Last => unreachable!("IndexType::Last has no GL encoding"),
         }
     }
 
     /// `DrawTestSpec::indexTypeToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            IndexType::Byte => "byte",
-            IndexType::Short => "short",
-            IndexType::Int => "int",
-            IndexType::Last => unreachable!("IndexType::Last has no name"),
+            Self::Byte => "byte",
+            Self::Short => "short",
+            Self::Int => "int",
+            Self::Last => unreachable!("IndexType::Last has no name"),
         }
     }
 
     /// `DrawTestSpec::indexTypeSize`
     pub fn size(self) -> i32 {
         match self {
-            IndexType::Byte => size_of::<u8>() as i32,
-            IndexType::Short => size_of::<u16>() as i32,
-            IndexType::Int => size_of::<u32>() as i32,
-            IndexType::Last => unreachable!("IndexType::Last has no size"),
+            Self::Byte => size_of::<u8>() as i32,
+            Self::Short => size_of::<u16>() as i32,
+            Self::Int => size_of::<u32>() as i32,
+            Self::Last => unreachable!("IndexType::Last has no size"),
         }
     }
 }
@@ -465,17 +453,17 @@ impl DrawMethod {
     /// `DrawTestSpec::drawMethodToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            DrawMethod::DrawArrays => "draw_arrays",
-            DrawMethod::DrawArraysInstanced => "draw_arrays_instanced",
-            DrawMethod::DrawArraysIndirect => "draw_arrays_indirect",
-            DrawMethod::DrawElements => "draw_elements",
-            DrawMethod::DrawElementsRanged => "draw_range_elements",
-            DrawMethod::DrawElementsInstanced => "draw_elements_instanced",
-            DrawMethod::DrawElementsIndirect => "draw_elements_indirect",
-            DrawMethod::DrawElementsBaseVertex => "draw_elements_base_vertex",
-            DrawMethod::DrawElementsInstancedBaseVertex => "draw_elements_instanced_base_vertex",
-            DrawMethod::DrawElementsRangedBaseVertex => "draw_range_elements_base_vertex",
-            DrawMethod::Last => unreachable!("DrawMethod::Last has no name"),
+            Self::DrawArrays => "draw_arrays",
+            Self::DrawArraysInstanced => "draw_arrays_instanced",
+            Self::DrawArraysIndirect => "draw_arrays_indirect",
+            Self::DrawElements => "draw_elements",
+            Self::DrawElementsRanged => "draw_range_elements",
+            Self::DrawElementsInstanced => "draw_elements_instanced",
+            Self::DrawElementsIndirect => "draw_elements_indirect",
+            Self::DrawElementsBaseVertex => "draw_elements_base_vertex",
+            Self::DrawElementsInstancedBaseVertex => "draw_elements_instanced_base_vertex",
+            Self::DrawElementsRangedBaseVertex => "draw_range_elements_base_vertex",
+            Self::Last => unreachable!("DrawMethod::Last has no name"),
         }
     }
 
@@ -501,17 +489,17 @@ impl DrawMethod {
             }
         }
         match self {
-            DrawMethod::DrawArrays => mi(false, false, false, true, false, false),
-            DrawMethod::DrawArraysInstanced => mi(false, true, false, true, false, false),
-            DrawMethod::DrawArraysIndirect => mi(false, true, false, true, false, true),
-            DrawMethod::DrawElements => mi(true, false, false, false, false, false),
-            DrawMethod::DrawElementsRanged => mi(true, false, true, false, false, false),
-            DrawMethod::DrawElementsInstanced => mi(true, true, false, false, false, false),
-            DrawMethod::DrawElementsIndirect => mi(true, true, false, false, true, true),
-            DrawMethod::DrawElementsBaseVertex => mi(true, false, false, false, true, false),
-            DrawMethod::DrawElementsInstancedBaseVertex => mi(true, true, false, false, true, false),
-            DrawMethod::DrawElementsRangedBaseVertex => mi(true, false, true, false, true, false),
-            DrawMethod::Last => unreachable!("DrawMethod::Last has no method info"),
+            Self::DrawArrays => mi(false, false, false, true, false, false),
+            Self::DrawArraysInstanced => mi(false, true, false, true, false, false),
+            Self::DrawArraysIndirect => mi(false, true, false, true, false, true),
+            Self::DrawElements => mi(true, false, false, false, false, false),
+            Self::DrawElementsRanged => mi(true, false, true, false, false, false),
+            Self::DrawElementsInstanced => mi(true, true, false, false, false, false),
+            Self::DrawElementsIndirect => mi(true, true, false, false, true, true),
+            Self::DrawElementsBaseVertex => mi(true, false, false, false, true, false),
+            Self::DrawElementsInstancedBaseVertex => mi(true, true, false, false, true, false),
+            Self::DrawElementsRangedBaseVertex => mi(true, false, true, false, true, false),
+            Self::Last => unreachable!("DrawMethod::Last has no method info"),
         }
     }
 }
@@ -536,7 +524,7 @@ pub struct MethodInfo {
 }
 
 /// `DrawTestSpec::AttributeSpec`
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AttributeSpec {
     pub input_type: InputType,
     pub output_type: OutputType,
@@ -579,7 +567,7 @@ impl Default for AttributeSpec {
 
 impl AttributeSpec {
     /// `DrawTestSpec::AttributeSpec::createAttributeArray`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn create_attribute_array(
         input_type: InputType,
         output_type: OutputType,
@@ -649,7 +637,7 @@ impl AttributeSpec {
 
     /// `DrawTestSpec::AttributeSpec::valid` - see this module's top doc comment for the
     /// dropped `PROFILE_CORE` branch.
-    #[allow(clippy::needless_bool)]
+    #[expect(clippy::needless_bool)]
     pub fn valid(&self, api_type: crate::glu::ApiType) -> bool {
         let input_type_float = matches!(self.input_type, InputType::Float | InputType::Fixed | InputType::Half);
         let input_type_unsigned_integer = matches!(
@@ -797,7 +785,7 @@ impl AttributeSpec {
 }
 
 /// `DrawTestSpec`
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DrawTestSpec {
     /// Needed in spec validation.
     pub api_type: crate::glu::ApiType,

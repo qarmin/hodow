@@ -123,28 +123,28 @@ quad_scalar_float!(Double, f64);
 impl QuadScalar for Half {
     const SIZE: usize = 2;
     fn create_i(v: i32) -> Self {
-        Half::create(v as f32)
+        Self::create(v as f32)
     }
     fn from_f32(v: f32) -> Self {
-        Half::create(v)
+        Self::create(v)
     }
     fn to_f32(self) -> f32 {
-        Half::to_f32(self)
+        Self::to_f32(self)
     }
     fn add(self, o: Self) -> Self {
-        Half::create(self.to_f32() + o.to_f32())
+        Self::create(self.to_f32() + o.to_f32())
     }
     fn sub(self, o: Self) -> Self {
-        Half::create(self.to_f32() - o.to_f32())
+        Self::create(self.to_f32() - o.to_f32())
     }
     fn rem(self, o: Self) -> Self {
-        Half::create(self.to_f32() % o.to_f32())
+        Self::create(self.to_f32() % o.to_f32())
     }
     fn draw(rnd: &mut Random, min: Self, max: Self) -> Self {
-        Half::random(rnd, min, max)
+        Self::random(rnd, min, max)
     }
     fn min_value() -> Self {
-        <Half as MinSeparation>::min_separation()
+        <Self as MinSeparation>::min_separation()
     }
     fn write_ne(self, dst: &mut [u8]) {
         dst[..2].copy_from_slice(&self.bits().to_ne_bytes());
@@ -157,7 +157,7 @@ fn round_to<T: QuadScalar>(step: T, value: T) -> T {
 }
 
 /// `RandomArrayGenerator::createQuads<T>`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn create_quads<T: QuadScalar>(
     seed: u32,
     count: i32,
@@ -413,7 +413,7 @@ macro_rules! dispatch_scalar {
 }
 
 /// `RandomArrayGenerator::generateQuads`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn generate_quads(
     seed: u32,
     count: i32,
@@ -444,7 +444,7 @@ pub fn generate_quads(
 }
 
 /// `RandomArrayGenerator::generatePerQuad`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn generate_per_quad(
     seed: u32,
     count: i32,

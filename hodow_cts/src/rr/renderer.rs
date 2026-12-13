@@ -121,7 +121,7 @@ pub const MAX_COLOR_BUFFERS: usize = 4;
 /// `rr::fragment_operations::FragmentProcessor::render` already addresses through
 /// `size()[0]`/pixel `(sample, x, y)`. See this module's top doc comment for why no
 /// separate wrapper type exists here.
-pub fn as_multisample_view<'a>(access: PixelBufferAccess<'a>) -> PixelBufferAccess<'a> {
+pub fn as_multisample_view(access: PixelBufferAccess<'_>) -> PixelBufferAccess<'_> {
     let format = access.format();
     let size = access.size();
     let pitch = access.pitch();
@@ -425,7 +425,7 @@ fn find_primitive_minimum_resolvable_difference(
 }
 
 /// `writeFragmentPackets`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn write_fragment_packets(
     state: &RenderState,
     render_target: &mut RenderTarget<'_>,
@@ -581,13 +581,11 @@ impl RasterizationBuffers {
     fn depth_ptr_for_shading_context(&mut self) -> *mut f32 {
         self.fragment_depth_buffer
             .as_mut()
-            .map(|v| v.as_mut_ptr())
-            .unwrap_or(std::ptr::null_mut())
+            .map_or(std::ptr::null_mut(), std::vec::Vec::as_mut_ptr)
     }
 }
 
 /// `rasterizePrimitive(..., const pa::Triangle&, ...)`
-#[allow(clippy::too_many_arguments)]
 fn rasterize_triangle(
     state: &RenderState,
     render_target: &mut RenderTarget<'_>,
@@ -663,7 +661,7 @@ fn rasterize_triangle(
         if let Some(depth_buffer) = buffers.fragment_depth_buffer.as_deref_mut()
             && state.frag_ops.polygon_offset_enabled
         {
-            for d in depth_buffer[..num_rasterized * 4 * num_samples as usize].iter_mut() {
+            for d in &mut depth_buffer[..num_rasterized * 4 * num_samples as usize] {
                 *d = (*d + depth_offset).clamp(0.0, 1.0);
             }
         }
@@ -675,7 +673,7 @@ fn rasterize_triangle(
         if let Some(depth_buffer) = buffers.fragment_depth_buffer.as_deref_mut()
             && state.frag_ops.depth_clamp_enabled
         {
-            for d in depth_buffer[..num_rasterized * 4 * num_samples as usize].iter_mut() {
+            for d in &mut depth_buffer[..num_rasterized * 4 * num_samples as usize] {
                 *d = d.clamp(depth_clamp_min, depth_clamp_max);
             }
         }
@@ -700,7 +698,6 @@ fn rasterize_triangle(
 /// choose `MultiSampleLineRasterizer` over `SingleSampleLineRasterizer`, exactly like
 /// upstream, now that `RenderTarget::get_num_samples` reports a real sample count (see
 /// this module's top doc comment).
-#[allow(clippy::too_many_arguments)]
 fn rasterize_line(
     state: &RenderState,
     render_target: &mut RenderTarget<'_>,
@@ -767,7 +764,7 @@ fn rasterize_line(
         if let Some(depth_buffer) = buffers.fragment_depth_buffer.as_deref_mut()
             && state.frag_ops.depth_clamp_enabled
         {
-            for d in depth_buffer[..num_rasterized * 4 * num_samples as usize].iter_mut() {
+            for d in &mut depth_buffer[..num_rasterized * 4 * num_samples as usize] {
                 *d = d.clamp(depth_clamp_min, depth_clamp_max);
             }
         }
@@ -790,7 +787,6 @@ fn rasterize_line(
 
 /// `rasterizePrimitive(..., const pa::Point&, ...)` - a point is drawn as two
 /// triangles over its `pointSize` square, exactly like upstream.
-#[allow(clippy::too_many_arguments)]
 fn rasterize_point(
     state: &RenderState,
     render_target: &mut RenderTarget<'_>,
@@ -874,7 +870,7 @@ fn rasterize_point(
         if let Some(depth_buffer) = buffers.fragment_depth_buffer.as_deref_mut()
             && state.frag_ops.depth_clamp_enabled
         {
-            for d in depth_buffer[..num_rasterized * 4 * num_samples as usize].iter_mut() {
+            for d in &mut depth_buffer[..num_rasterized * 4 * num_samples as usize] {
                 *d = d.clamp(depth_clamp_min, depth_clamp_max);
             }
         }
@@ -922,8 +918,7 @@ fn rasterize(
 
     let has_depth_buffer = render_target
         .depth_buffer()
-        .map(|d| d.size().iter().all(|&s| s != 0))
-        .unwrap_or(false);
+        .is_some_and(|d| d.size().iter().all(|&s| s != 0));
     let mut buffers = RasterizationBuffers::new(num_fragment_outputs, has_depth_buffer, num_samples as usize);
 
     match list {
@@ -1017,57 +1012,57 @@ impl GsInputPrimitives {
             PrimitiveType::Triangles => {
                 let mut out = Vec::new();
                 pa::assemble_triangles(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::Triangles(out)
+                Self::Triangles(out)
             }
             PrimitiveType::TriangleStrip => {
                 let mut out = Vec::new();
                 pa::assemble_triangle_strip(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::Triangles(out)
+                Self::Triangles(out)
             }
             PrimitiveType::TriangleFan => {
                 let mut out = Vec::new();
                 pa::assemble_triangle_fan(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::Triangles(out)
+                Self::Triangles(out)
             }
             PrimitiveType::Lines => {
                 let mut out = Vec::new();
                 pa::assemble_lines(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::Lines(out)
+                Self::Lines(out)
             }
             PrimitiveType::LineStrip => {
                 let mut out = Vec::new();
                 pa::assemble_line_strip(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::Lines(out)
+                Self::Lines(out)
             }
             PrimitiveType::LineLoop => {
                 let mut out = Vec::new();
                 pa::assemble_line_loop(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::Lines(out)
+                Self::Lines(out)
             }
             PrimitiveType::Points => {
                 let mut out = Vec::new();
                 pa::assemble_points(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::Points(out)
+                Self::Points(out)
             }
             PrimitiveType::LinesAdjacency => {
                 let mut out = Vec::new();
                 pa::assemble_lines_adjacency(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::LinesAdjacency(out)
+                Self::LinesAdjacency(out)
             }
             PrimitiveType::LineStripAdjacency => {
                 let mut out = Vec::new();
                 pa::assemble_line_strip_adjacency(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::LinesAdjacency(out)
+                Self::LinesAdjacency(out)
             }
             PrimitiveType::TrianglesAdjacency => {
                 let mut out = Vec::new();
                 pa::assemble_triangles_adjacency(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::TrianglesAdjacency(out)
+                Self::TrianglesAdjacency(out)
             }
             PrimitiveType::TriangleStripAdjacency => {
                 let mut out = Vec::new();
                 pa::assemble_triangle_strip_adjacency(&mut out, vertex_indices, provoking);
-                GsInputPrimitives::TrianglesAdjacency(out)
+                Self::TrianglesAdjacency(out)
             }
         }
     }
@@ -1076,11 +1071,11 @@ impl GsInputPrimitives {
     /// geometry shader's `shadePrimitives` receives per input primitive.
     fn num_vertices_in(&self) -> i32 {
         match self {
-            GsInputPrimitives::Points(_) => 1,
-            GsInputPrimitives::Lines(_) => 2,
-            GsInputPrimitives::Triangles(_) => 3,
-            GsInputPrimitives::LinesAdjacency(_) => 4,
-            GsInputPrimitives::TrianglesAdjacency(_) => 6,
+            Self::Points(_) => 1,
+            Self::Lines(_) => 2,
+            Self::Triangles(_) => 3,
+            Self::LinesAdjacency(_) => 4,
+            Self::TrianglesAdjacency(_) => 6,
         }
     }
 
@@ -1096,23 +1091,23 @@ impl GsInputPrimitives {
             }
         }
         match self {
-            GsInputPrimitives::Points(ps) => ps
+            Self::Points(ps) => ps
                 .iter()
                 .map(|p| pack([Some(p.v0), None, None, None, None, None]))
                 .collect(),
-            GsInputPrimitives::Lines(ls) => ls
+            Self::Lines(ls) => ls
                 .iter()
                 .map(|l| pack([Some(l.v0), Some(l.v1), None, None, None, None]))
                 .collect(),
-            GsInputPrimitives::Triangles(ts) => ts
+            Self::Triangles(ts) => ts
                 .iter()
                 .map(|t| pack([Some(t.v0), Some(t.v1), Some(t.v2), None, None, None]))
                 .collect(),
-            GsInputPrimitives::LinesAdjacency(ls) => ls
+            Self::LinesAdjacency(ls) => ls
                 .iter()
                 .map(|l| pack([Some(l.v0), Some(l.v1), Some(l.v2), Some(l.v3), None, None]))
                 .collect(),
-            GsInputPrimitives::TrianglesAdjacency(ts) => ts
+            Self::TrianglesAdjacency(ts) => ts
                 .iter()
                 .map(|t| pack([Some(t.v0), Some(t.v1), Some(t.v2), Some(t.v3), Some(t.v4), Some(t.v5)]))
                 .collect(),
@@ -1171,7 +1166,7 @@ fn draw_geometry_shader_output_as_primitives(
 /// it is read-only here (nothing about geometry shading mutates a vertex the way
 /// clipping does), which is why it is `&[VertexPacket]` rather than the `&mut Vec<_>`
 /// the rest of this file threads through.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn draw_with_geometry_shader(
     state: &RenderState,
     render_target: &mut RenderTarget<'_>,
@@ -1188,7 +1183,7 @@ fn draw_with_geometry_shader(
         return;
     }
 
-    for packet in packets.iter_mut() {
+    for packet in &mut packets {
         packet.primitive_id_in = *next_primitive_id;
         *next_primitive_id += 1;
     }
@@ -1259,7 +1254,7 @@ fn draw_with_geometry_shader(
 /// `drawAsPrimitives<DrawPrimitiveType>` - assembly and the base-type conversion are
 /// fused into one dispatch since Rust's `match` replaces the `PrimitiveTypeTraits<T>`
 /// compile-time lookup upstream uses (see `rr::primitive_types`'s own doc comment).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn draw_as_primitives(
     state: &RenderState,
     render_target: &mut RenderTarget<'_>,
@@ -1676,7 +1671,7 @@ mod tests {
             for packet in packets.iter_mut() {
                 let mut position = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.position = position;
             }
@@ -1723,7 +1718,7 @@ mod tests {
             for packet in packets.iter_mut() {
                 let mut position = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 let mut offset = Vec4::splat(0.0);
                 unsafe { read_vertex_attrib_float(&mut offset, &inputs[1], packet.instance_ndx, packet.vertex_ndx, 0) };

@@ -143,7 +143,7 @@ struct Run<'r> {
     max_sequences: u32,
 }
 
-impl<'a> PropertyInstance<'a> {
+impl PropertyInstance<'_> {
     /// `validLimits`
     fn valid_limits(&self) -> TestOutcome {
         let properties = device_generated_commands_properties(self.context);
@@ -219,7 +219,7 @@ impl<'a> PropertyInstance<'a> {
                     run.initial_output.as_ptr(),
                     alloc.get_host_ptr(),
                     run.initial_output.len(),
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }

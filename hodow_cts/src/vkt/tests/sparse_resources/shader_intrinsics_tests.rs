@@ -74,7 +74,7 @@ enum SpirVFunction {
 }
 
 impl SpirVFunction {
-    const ALL: [SpirVFunction; 5] = [
+    const ALL: [Self; 5] = [
         Self::SparseFetch,
         Self::SparseRead,
         Self::SparseSampleExplicitLod,
@@ -284,12 +284,12 @@ fn image_barrier_mask(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
-impl<'a> SparseShaderIntrinsicsInstance<'a> {
-    #[allow(dead_code)]
+impl SparseShaderIntrinsicsInstance<'_> {
+    #[expect(dead_code)]
     fn operand(&self) -> &'static str {
         if self.nontemporal { "Nontemporal" } else { "" }
     }
@@ -403,7 +403,7 @@ impl<'a> SparseShaderIntrinsicsInstance<'a> {
     }
 
     /// `SparseShaderIntrinsicsInstanceStorage::recordCommands`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_storage_commands<'d>(
         &self,
         device: &'d Device,
@@ -598,7 +598,7 @@ impl<'a> SparseShaderIntrinsicsInstance<'a> {
                     0,
                     &[descriptor_set.get()],
                     &[] as &[u32],
-                )
+                );
             };
 
             let x_work_group_count = grid_size[0].div_ceil(work_group_size[0]);
@@ -656,7 +656,7 @@ impl<'a> SparseShaderIntrinsicsInstance<'a> {
     }
 
     /// `SparseShaderIntrinsicsInstanceSampledBase::recordCommands`; `sampledImageRangeToBind` is `all_levels_view`.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_sampled_commands<'d>(
         &self,
         device: &'d Device,
@@ -694,7 +694,7 @@ impl<'a> SparseShaderIntrinsicsInstance<'a> {
                 vertex_data.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_data_size_in_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -1029,7 +1029,7 @@ impl<'a> SparseShaderIntrinsicsInstance<'a> {
                     vk::ShaderStageFlags::FRAGMENT,
                     0,
                     &push_constants,
-                )
+                );
             };
 
             // Draw full screen quad
@@ -1159,7 +1159,7 @@ impl TestInstance for SparseShaderIntrinsicsInstance<'_> {
                 }
                 Ok(image_format_properties) => {
                     image_sparse_info.mip_levels =
-                        get_mipmap_count(self.format, &image_format_properties, image_sparse_info.extent)
+                        get_mipmap_count(self.format, &image_format_properties, image_sparse_info.extent);
                 }
                 Err(_) => image_sparse_info.mip_levels = 1,
             }
@@ -1276,7 +1276,7 @@ impl TestInstance for SparseShaderIntrinsicsInstance<'_> {
                 ));
             }
 
-            assert!(image_memory_requirements.size % image_memory_requirements.alignment == 0);
+            assert_eq!(image_memory_requirements.size % image_memory_requirements.alignment, 0);
 
             let memory_type = find_matching_memory_type(
                 instance,
@@ -1309,7 +1309,10 @@ impl TestInstance for SparseShaderIntrinsicsInstance<'_> {
 
                 let aspect_requirements = sparse_memory_requirements[aspect_index as usize];
 
-                assert!(aspect_requirements.image_mip_tail_size % image_memory_requirements.alignment == 0);
+                assert_eq!(
+                    aspect_requirements.image_mip_tail_size % image_memory_requirements.alignment,
+                    0
+                );
 
                 let image_granularity = aspect_requirements.format_properties.image_granularity;
 
@@ -1562,7 +1565,7 @@ impl TestInstance for SparseShaderIntrinsicsInstance<'_> {
                 reference_data.as_ptr(),
                 input_buffer.get_allocation().get_host_ptr(),
                 image_sparse_size_in_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, input_buffer.get_allocation())?;
 
@@ -1626,7 +1629,7 @@ impl TestInstance for SparseShaderIntrinsicsInstance<'_> {
                 *image_sparse,
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &buffer_image_sparse_copy,
-            )
+            );
         };
 
         let mut resources = Resources::default();
@@ -1671,7 +1674,7 @@ impl TestInstance for SparseShaderIntrinsicsInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 buffer_texels.get(),
                 &buffer_image_sparse_copy,
-            )
+            );
         };
 
         // Calculate residency buffer size
@@ -1733,7 +1736,7 @@ impl TestInstance for SparseShaderIntrinsicsInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 buffer_residency.get(),
                 &buffer_image_residency_copy,
-            )
+            );
         };
 
         {
@@ -1890,7 +1893,7 @@ fn get_image_mip_level_size_in_bytes_for(
     layers * plane_size
 }
 
-/// `createSparseResourcesShaderIntrinsicsTests`; the YCbCr formats are registered and stop with NotPorted.
+/// `createSparseResourcesShaderIntrinsicsTests`; the YCbCr formats are registered and stop with `NotPorted`.
 pub fn create_sparse_resources_shader_intrinsics_tests() -> TestCaseGroup {
     let mut test_group = TestCaseGroup::new("shader_intrinsics");
 

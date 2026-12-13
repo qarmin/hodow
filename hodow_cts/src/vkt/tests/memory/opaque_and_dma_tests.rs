@@ -155,7 +155,7 @@ fn get_external_memory_properties(
         )
     };
     match result {
-        Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) | Err(vk::ErrorCode::IMAGE_USAGE_NOT_SUPPORTED_KHR) => Err(
+        Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED | vk::ErrorCode::IMAGE_USAGE_NOT_SUPPORTED_KHR) => Err(
             TestError::NotSupported("Format not supported for intended usage, tiling or handle type".to_string()),
         ),
         other => {
@@ -617,7 +617,7 @@ fn run_test(context: &Context<'_>, params: Params) -> TestOutcome {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                image_info: &image_info,
+                image_info: &raw const image_info,
                 ..Default::default()
             };
             unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };

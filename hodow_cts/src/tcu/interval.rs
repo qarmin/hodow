@@ -169,7 +169,7 @@ impl Interval {
     /// `Interval::intersects` - whether the two ranges' numeric parts overlap, or both
     /// may legally be NaN. First needed by `ATan2::innerExtrema`, which asks whether a
     /// denominator interval reaches into the negative-or-zero half of the line.
-    pub fn intersects(self, other: Interval) -> bool {
+    pub fn intersects(self, other: Self) -> bool {
         (other.hi >= self.lo && other.lo <= self.hi) || (other.has_nan && self.has_nan)
     }
 
@@ -186,10 +186,10 @@ impl Interval {
 
 /// `Interval::operator|` - the union: every value either side allows.
 impl BitOr for Interval {
-    type Output = Interval;
+    type Output = Self;
 
-    fn bitor(self, other: Interval) -> Interval {
-        Interval {
+    fn bitor(self, other: Self) -> Self {
+        Self {
             has_nan: self.has_nan || other.has_nan,
             lo: self.lo.min(other.lo),
             hi: self.hi.max(other.hi),
@@ -205,10 +205,10 @@ impl BitOr for Interval {
 /// TCU_NAN`) - `Add`/`Sub`/`Mul`/`Div`/`Min`/`Max`/`Clamp` never call this, since none
 /// of them narrows its codomain below `unbounded`.
 impl BitAnd for Interval {
-    type Output = Interval;
+    type Output = Self;
 
-    fn bitand(self, other: Interval) -> Interval {
-        Interval {
+    fn bitand(self, other: Self) -> Self {
+        Self {
             has_nan: self.has_nan && other.has_nan,
             lo: self.lo.max(other.lo),
             hi: self.hi.min(other.hi),
@@ -244,25 +244,25 @@ fn next_down(value: f64) -> f64 {
 }
 
 impl Sub for Interval {
-    type Output = Interval;
+    type Output = Self;
 
     /// `[x.lo - y.hi, x.hi - y.lo]` - the extremes over every combination of endpoints,
     /// which for a monotone operation is all four corners and for subtraction is these
     /// two. This is the one that matters to the derivate tests: the numerator of a finite
     /// difference is a subtraction, and it is where the significant bits cancel.
-    fn sub(self, other: Interval) -> Interval {
+    fn sub(self, other: Self) -> Self {
         widen(self.lo - other.hi, self.hi - other.lo)
     }
 }
 
 impl Div<f64> for Interval {
-    type Output = Interval;
+    type Output = Self;
 
     /// Division by a constant. Zero is rejected rather than quietly returning an
     /// unbounded range: upstream returns unbounded for a denominator spanning zero, which
     /// is correct there and would here be a silent way for a threshold to accept
     /// anything at all.
-    fn div(self, divisor: f64) -> Interval {
+    fn div(self, divisor: f64) -> Self {
         assert!(divisor != 0.0, "dividing an interval by zero accepts every result");
         let (a, b) = (self.lo / divisor, self.hi / divisor);
         widen(a.min(b), a.max(b))

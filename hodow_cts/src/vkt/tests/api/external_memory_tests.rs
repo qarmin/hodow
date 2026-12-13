@@ -128,7 +128,7 @@ fn cmsg_space_of_fd() -> usize {
     cmsg_align(std::mem::size_of::<CmsgHdr>()) + cmsg_align(std::mem::size_of::<i32>())
 }
 
-/// What the three `testXxxFdSendOverSocket` have in common: the descriptor goes over a socket pair as SCM_RIGHTS and the one that
+/// What the three `testXxxFdSendOverSocket` have in common: the descriptor goes over a socket pair as `SCM_RIGHTS` and the one that
 /// arrives is returned, to be imported.
 fn send_fd_over_socket(fd: &NativeHandle) -> Result<NativeHandle, TestError> {
     let mut sv = [0i32; 2];
@@ -152,7 +152,7 @@ fn send_fd_over_socket(fd: &NativeHandle) -> Result<NativeHandle, TestError> {
         let mut msg = MsgHdr {
             name: std::ptr::null_mut(),
             name_len: 0,
-            iov: &mut iov,
+            iov: &raw mut iov,
             iov_len: 1,
             control: control.as_mut_ptr().cast(),
             control_len: cmsg_space_of_fd(),
@@ -173,7 +173,7 @@ fn send_fd_over_socket(fd: &NativeHandle) -> Result<NativeHandle, TestError> {
         }
         msg.control_len = cmsg_len_of_fd();
 
-        if unsafe { sendmsg(src_socket.fd(), &msg, 0) } < 0 {
+        if unsafe { sendmsg(src_socket.fd(), &raw const msg, 0) } < 0 {
             log::info!("Failed to send fd over socket: '{}'", std::io::Error::last_os_error());
             return Err(TestError::Fail("Failed to send fd over socket".to_string()));
         }
@@ -189,13 +189,13 @@ fn send_fd_over_socket(fd: &NativeHandle) -> Result<NativeHandle, TestError> {
     let mut msg = MsgHdr {
         name: std::ptr::null_mut(),
         name_len: 0,
-        iov: &mut iov,
+        iov: &raw mut iov,
         iov_len: 1,
         control: control.as_mut_ptr().cast(),
         control_len: cmsg_space_of_fd(),
         flags: 0,
     };
-    let bytes = unsafe { recvmsg(dst_socket.fd(), &mut msg, 0) };
+    let bytes = unsafe { recvmsg(dst_socket.fd(), &raw mut msg, 0) };
     if bytes < 0 {
         log::info!("Failed to recv fd over socket: '{}'", std::io::Error::last_os_error());
         return Err(TestError::Fail("Failed to recv fd over socket".to_string()));
@@ -356,11 +356,11 @@ fn reset_fence(env: &Env<'_>, fence: vk::Fence) -> Result<(), TestError> {
     unsafe { env.device.reset_fences(&[fence]) }.vk_check("vkResetFences")
 }
 
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -592,7 +592,7 @@ fn semaphore_queries(
     unsafe {
         context
             .get_instance()
-            .get_physical_device_external_semaphore_properties(context.get_physical_device(), &info, &mut properties)
+            .get_physical_device_external_semaphore_properties(context.get_physical_device(), &info, &mut properties);
     };
 
     if semaphore_type == vk::SemaphoreType::TIMELINE {
@@ -840,7 +840,7 @@ fn semaphore_transference(context: &Context<'_>, config: SemaphoreConfig) -> Tes
     let (a, b) = (*semaphore_a, *semaphore_b);
 
     match (config.permanence, transference) {
-        (Permanence::Permanent, Transference::Copy) | (Permanence::Temporary, Transference::Copy) => {
+        (Permanence::Permanent | Permanence::Temporary, Transference::Copy) => {
             submit_empty_signal_semaphore(&env, a)?;
             submit_empty_wait_semaphore(&env, b)?;
             env.wait_idle()?;
@@ -982,7 +982,7 @@ fn fence_queries(context: &Context<'_>, handle: vk::ExternalFenceHandleTypeFlags
             context.get_physical_device(),
             &info,
             &mut properties,
-        )
+        );
     };
     log::info!("{properties:?}");
     Ok(TestStatus::pass("Pass"))
@@ -1611,7 +1611,7 @@ fn memory_fd_properties(context: &Context<'_>, config: MemoryConfig) -> TestOutc
         env.device
             .get_memory_fd_properties_khr(config.handle, handle.fd(), &mut properties)
     } {
-        Ok(_) => Ok(TestStatus::pass("Pass")),
+        Ok(()) => Ok(TestStatus::pass("Pass")),
         Err(error) => Ok(TestStatus::fail(format!(
             "vkGetMemoryFdPropertiesKHR failed for {}: {error}",
             external_memory_type_name(config.handle)
@@ -2328,7 +2328,7 @@ fn check_semaphore_support(
     unsafe {
         context
             .get_instance()
-            .get_physical_device_external_semaphore_properties(context.get_physical_device(), &info, &mut properties)
+            .get_physical_device_external_semaphore_properties(context.get_physical_device(), &info, &mut properties);
     };
     if !properties
         .external_semaphore_features
@@ -2358,7 +2358,7 @@ fn check_fence_support(context: &Context<'_>, handle: vk::ExternalFenceHandleTyp
             context.get_physical_device(),
             &info,
             &mut properties,
-        )
+        );
     };
     if !properties
         .external_fence_features
@@ -2396,7 +2396,7 @@ fn check_buffer_support(
             context.get_physical_device(),
             &info,
             &mut properties,
-        )
+        );
     };
     let features = properties.external_memory_properties.external_memory_features;
     if !features.contains(vk::ExternalMemoryFeatureFlags::EXPORTABLE) {

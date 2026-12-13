@@ -108,7 +108,7 @@ impl GLTest for GL30ShadersTest {
             if !shading_ptr.is_null()
                 && let Ok(s) = std::ffi::CStr::from_ptr(shading_ptr as *const std::os::raw::c_char).to_str()
             {
-                // s might be like "4.60" or "4.60 NVIDIA" — take the first token
+                // s might be like "4.60" or "4.60 NVIDIA" - take the first token
                 if let Some(tok) = s.split_whitespace().next() {
                     let parts: Vec<&str> = tok.split('.').collect();
                     if parts.len() >= 2
@@ -219,7 +219,7 @@ impl GLTest for GL30ShadersTest {
 
             gl::UseProgram(program);
 
-            // Create and bind a VAO — core profiles require a VAO to be bound when
+            // Create and bind a VAO - core profiles require a VAO to be bound when
             // setting up vertex attribute pointers and drawing. This makes the
             // GL30 test work on core-profile contexts (e.g. Mesa 4.6 core).
             let mut vao = 0u32;
@@ -242,7 +242,7 @@ impl GLTest for GL30ShadersTest {
 
             let pos_attr = gl::GetAttribLocation(program, CString::new("position")?.as_ptr()) as i32;
             if pos_attr < 0 {
-                // attribute not found — treat as error
+                // attribute not found - treat as error
                 return Err("Attribute 'position' not found in program".into());
             }
             let pos_attr = pos_attr as u32;
@@ -258,7 +258,7 @@ impl GLTest for GL30ShadersTest {
 
             let col_attr = gl::GetAttribLocation(program, CString::new("color")?.as_ptr()) as i32;
             if col_attr < 0 {
-                // attribute not found — treat as error
+                // attribute not found - treat as error
                 // Clean up before returning
                 gl::BindVertexArray(0);
                 gl::DeleteBuffers(1, &vbo);

@@ -58,7 +58,12 @@ TYPES: dict[str, tuple[str, int, int]] = {}
 
 
 def _add_types() -> None:
-    for scalar, names in (("float", ("float", "vec")), ("int", ("int", "ivec")), ("uint", ("uint", "uvec")), ("double", ("double", "dvec"))):
+    for scalar, names in (
+        ("float", ("float", "vec")),
+        ("int", ("int", "ivec")),
+        ("uint", ("uint", "uvec")),
+        ("double", ("double", "dvec")),
+    ):
         TYPES[names[0]] = (scalar, 1, 1)
         for n in (2, 3, 4):
             TYPES[f"{names[1]}{n}"] = (scalar, n, 1)
@@ -72,10 +77,40 @@ def _add_types() -> None:
 _add_types()
 
 BASIC_TYPES = [
-    "float", "vec2", "vec3", "vec4", "int", "ivec2", "ivec3", "ivec4", "uint", "uvec2", "uvec3", "uvec4",
-    "mat2", "mat3", "mat4", "mat2x3", "mat2x4", "mat3x2", "mat3x4", "mat4x2", "mat4x3",
-    "double", "dvec2", "dvec3", "dvec4",
-    "dmat2", "dmat2x3", "dmat2x4", "dmat3x2", "dmat3", "dmat3x4", "dmat4x2", "dmat4x3", "dmat4",
+    "float",
+    "vec2",
+    "vec3",
+    "vec4",
+    "int",
+    "ivec2",
+    "ivec3",
+    "ivec4",
+    "uint",
+    "uvec2",
+    "uvec3",
+    "uvec4",
+    "mat2",
+    "mat3",
+    "mat4",
+    "mat2x3",
+    "mat2x4",
+    "mat3x2",
+    "mat3x4",
+    "mat4x2",
+    "mat4x3",
+    "double",
+    "dvec2",
+    "dvec3",
+    "dvec4",
+    "dmat2",
+    "dmat2x3",
+    "dmat2x4",
+    "dmat3x2",
+    "dmat3",
+    "dmat3x4",
+    "dmat4x2",
+    "dmat4x3",
+    "dmat4",
 ]
 
 
@@ -127,14 +162,22 @@ def div_round_up(a: int, b: int) -> int:
 class StructType:
     def __init__(self, name: str):
         self.name = name
-        self.members: list[tuple[str, "VarType", int]] = []
+        self.members: list[tuple[str, VarType, int]] = []
 
     def add_member(self, name: str, t: "VarType", flags: int = 0) -> None:
         self.members.append((name, t, flags))
 
 
 class VarType:
-    def __init__(self, kind: str, flags: int = 0, dtype: str = "", elem: "VarType | None" = None, size: int = 0, struct: "StructType | None" = None):
+    def __init__(
+        self,
+        kind: str,
+        flags: int = 0,
+        dtype: str = "",
+        elem: "VarType | None" = None,
+        size: int = 0,
+        struct: "StructType | None" = None,
+    ):
         self.kind = kind
         self.flags = flags
         self.dtype = dtype
@@ -275,7 +318,9 @@ class Cursor:
         self.location = 0
 
 
-def compute_member_layout(layout: Layout, cur: Cursor, block_ndx: int, prefix: str, t: VarType, layout_flags: int) -> None:
+def compute_member_layout(
+    layout: Layout, cur: Cursor, block_ndx: int, prefix: str, t: VarType, layout_flags: int
+) -> None:
     loc_align = 16
     validate = (layout_flags & (FIELD_MISSING | FIELD_UNASSIGNED)) == 0
     base_alignment = member_alignment(t)
@@ -347,7 +392,14 @@ def compute_member_layout(layout: Layout, cur: Cursor, block_ndx: int, prefix: s
                 compute_member_layout(layout, cur, block_ndx, f"{prefix}[{elem_ndx}]", t.elem, layout_flags)
     else:
         for member_name, member_type, member_flags in t.struct.members:
-            compute_member_layout(layout, cur, block_ndx, f"{prefix}.{member_name}", member_type, (member_flags | layout_flags) & FIELD_OPTIONS)
+            compute_member_layout(
+                layout,
+                cur,
+                block_ndx,
+                f"{prefix}.{member_name}",
+                member_type,
+                (member_flags | layout_flags) & FIELD_OPTIONS,
+            )
         cur.offset = align32(cur.offset, base_alignment)
 
 
@@ -392,7 +444,14 @@ def compute_xfb_layout(interface: Interface) -> tuple[Layout, dict, int]:
                 fit = True
                 per_buffer[first_buffer] = align32(per_buffer[first_buffer], iface_alignment)
                 for member_name, member_type, member_flags in block.members:
-                    compute_member_layout(layout, cur, active_block_ndx, block_prefix + member_name, member_type, member_flags & FIELD_OPTIONS)
+                    compute_member_layout(
+                        layout,
+                        cur,
+                        active_block_ndx,
+                        block_prefix + member_name,
+                        member_type,
+                        member_flags & FIELD_OPTIONS,
+                    )
                 block_size = align32(cur.offset, iface_alignment)
                 for range_start, range_end in ranges:
                     gen_start = per_buffer[first_buffer]
@@ -530,7 +589,9 @@ def layout_and_precision(out: list, flags: int, buffer: int, stride: int, offset
         out.append(precision_str(flags & PRECISION_MASK) + " ")
 
 
-def decl_var(out: list, t: VarType, name: str, indent_level: int, hints: int, mask: int, buffer: int, stride: int, offset: int) -> None:
+def decl_var(
+    out: list, t: VarType, name: str, indent_level: int, hints: int, mask: int, buffer: int, stride: int, offset: int
+) -> None:
     if hints & FIELD_MISSING:
         out.append("// ")
     layout_and_precision(out, t.flags & mask, buffer, stride, offset)
@@ -603,7 +664,9 @@ def decl_block(out: list, block_ndx: int, block: Block, layout: Layout, shuffle:
     out.append("layout(")
     out.append(f"location = {entry.location}")
     if block.flags & LAYOUT_MASK:
-        out.append(", " + layout_flags_fmt(block.flags & LAYOUT_MASK, entry.xfb_buffer, entry.xfb_stride, entry.xfb_offset))
+        out.append(
+            ", " + layout_flags_fmt(block.flags & LAYOUT_MASK, entry.xfb_buffer, entry.xfb_stride, entry.xfb_offset)
+        )
     out.append(f") out {block.name}")
     out.append(f" // sizeInBytes={entry.xfb_size} sizeInLocations={entry.location_size}")
     out.append("\n{\n")
@@ -611,8 +674,20 @@ def decl_block(out: list, block_ndx: int, block: Block, layout: Layout, shuffle:
     for member_name, member_type, member_flags in members:
         out.append(indent(1))
         if member_flags & LAYOUT_MASK:
-            out.append(f"layout({layout_flags_fmt(member_flags & LAYOUT_MASK, entry.xfb_buffer, entry.xfb_stride, entry.xfb_offset + block_member_offset(block_ndx, block, member_name, member_type, layout))}) ")
-        decl_var(out, member_type, member_name, 1, member_flags & FIELD_OPTIONS, ALL_BITS, entry.xfb_buffer, entry.xfb_stride, entry.xfb_offset + block_member_offset(block_ndx, block, member_name, member_type, layout))
+            out.append(
+                f"layout({layout_flags_fmt(member_flags & LAYOUT_MASK, entry.xfb_buffer, entry.xfb_stride, entry.xfb_offset + block_member_offset(block_ndx, block, member_name, member_type, layout))}) "
+            )
+        decl_var(
+            out,
+            member_type,
+            member_name,
+            1,
+            member_flags & FIELD_OPTIONS,
+            ALL_BITS,
+            entry.xfb_buffer,
+            entry.xfb_stride,
+            entry.xfb_offset + block_member_offset(block_ndx, block, member_name, member_type, layout),
+        )
     out.append("}")
     if block.has_instance_name:
         out.append(" " + block.instance_name)
@@ -656,7 +731,9 @@ def value_src(data: bytearray, entry: IfaceEntry, base: int, elem_ndx: int) -> s
     return "".join(out)
 
 
-def gen_assignment(out: list, data: bytearray, layout: Layout, t: VarType, src_name: str, api_name: str, block_ndx: int, base: int) -> None:
+def gen_assignment(
+    out: list, data: bytearray, layout: Layout, t: VarType, src_name: str, api_name: str, block_ndx: int, base: int
+) -> None:
     if t.is_basic or (t.is_array and t.elem.is_basic):
         is_array = t.is_array
         full_api_name = api_name + ("[0]" if is_array else "")
@@ -673,7 +750,16 @@ def gen_assignment(out: list, data: bytearray, layout: Layout, t: VarType, src_n
     else:
         for member_name, member_type, member_flags in t.struct.members:
             if member_flags & (FIELD_UNASSIGNED | FIELD_MISSING) == 0:
-                gen_assignment(out, data, layout, member_type, f"{src_name}.{member_name}", f"{api_name}.{member_name}", block_ndx, base)
+                gen_assignment(
+                    out,
+                    data,
+                    layout,
+                    member_type,
+                    f"{src_name}.{member_name}",
+                    f"{api_name}.{member_name}",
+                    block_ndx,
+                    base,
+                )
 
 
 def gen_assignments(out: list, data: bytearray, layout: Layout, interface: Interface, block_ptrs: dict) -> None:
@@ -688,10 +774,21 @@ def gen_assignments(out: list, data: bytearray, layout: Layout, interface: Inter
             base = block_ptrs[block_layout_ndx]
             for member_name, member_type, member_flags in block.members:
                 if member_flags & (FIELD_MISSING | FIELD_UNASSIGNED) == 0:
-                    gen_assignment(out, data, layout, member_type, src_prefix + member_name, api_prefix + member_name, block_ndx, base)
+                    gen_assignment(
+                        out,
+                        data,
+                        layout,
+                        member_type,
+                        src_prefix + member_name,
+                        api_prefix + member_name,
+                        block_ndx,
+                        base,
+                    )
 
 
-def generate_test_shader(interface: Interface, layout: Layout, data: bytearray, block_ptrs: dict, geometry: bool, shuffle: bool) -> str:
+def generate_test_shader(
+    interface: Interface, layout: Layout, data: bytearray, block_ptrs: dict, geometry: bool, shuffle: bool
+) -> str:
     out = ["#version 450\n\n"]
     if geometry:
         out.append("layout(points) in;\nlayout(points, max_vertices = 1) out;\n\n")
@@ -753,10 +850,10 @@ class Case:
                     sign = 1 if rnd.get_uint32() & 0xFFFFFF < 0x800000 else -1
                     value = rnd.get_int(1, 127)
                     if scalar == "uint":
-                        data[offset:offset + 4] = pack_value("uint", value)
+                        data[offset : offset + 4] = pack_value("uint", value)
                         checks.append((offset, KIND_UINT, value))
                     else:
-                        data[offset:offset + comp_size(entry.type)] = pack_value(scalar, sign * value)
+                        data[offset : offset + comp_size(entry.type)] = pack_value(scalar, sign * value)
                         kind = {"float": KIND_FLOAT, "double": KIND_DOUBLE, "int": KIND_INT}[scalar]
                         checks.append((offset, kind, sign * value))
         self.checks = checks
@@ -791,7 +888,10 @@ def block_basic_type_case(path, vtype, layout_flags, num_instances, geometry):
 
 
 def basic_type_cases(prefix: list, name: str, vtype: VarType, layout_flags: int, num_instances: int = 0) -> list:
-    return [block_basic_type_case(prefix + [name, stage], vtype, layout_flags, num_instances, stage == "geometry") for stage in ("vertex", "geometry")]
+    return [
+        block_basic_type_case(prefix + [name, stage], vtype, layout_flags, num_instances, stage == "geometry")
+        for stage in ("vertex", "geometry")
+    ]
 
 
 def single_struct_interface(num_instances: int) -> Interface:
@@ -1103,7 +1203,13 @@ def all_cases() -> list:
         base = "instance_array" if is_array else "std"
         n = 2 if is_array else 0
         for stage in ("vertex", "geometry"):
-            cases.append(Case(["2_level_struct_array", f"{base}_{stage}"], two_level_struct_array_interface(n), stage == "geometry"))
+            cases.append(
+                Case(
+                    ["2_level_struct_array", f"{base}_{stage}"],
+                    two_level_struct_array_interface(n),
+                    stage == "geometry",
+                )
+            )
     # single_basic_type
     for dtype in BASIC_TYPES:
         if not supports_precision(dtype):
@@ -1111,10 +1217,14 @@ def all_cases() -> list:
     for prec_name, prec_flag in (("lowp", PRECISION_LOW), ("mediump", PRECISION_MEDIUM), ("highp", PRECISION_HIGH)):
         for dtype in BASIC_TYPES:
             if supports_precision(dtype):
-                cases += basic_type_cases(["single_basic_type", prec_name], dtype, basic(dtype, prec_flag), DEFAULT_FLAGS)
+                cases += basic_type_cases(
+                    ["single_basic_type", prec_name], dtype, basic(dtype, prec_flag), DEFAULT_FLAGS
+                )
     # single_basic_array
     for dtype in BASIC_TYPES:
-        cases += basic_type_cases(["single_basic_array"], dtype, array(basic(dtype, has_precision_flag(dtype)), 3), DEFAULT_FLAGS)
+        cases += basic_type_cases(
+            ["single_basic_array"], dtype, array(basic(dtype, has_precision_flag(dtype)), 3), DEFAULT_FLAGS
+        )
     # the struct groups
     for group, make, instances in (
         ("single_struct", single_struct_interface, 3),
@@ -1129,9 +1239,14 @@ def all_cases() -> list:
                 cases.append(Case([group, f"{base}_{stage}"], make(n), stage == "geometry"))
     # instance_array_basic_type
     for dtype in BASIC_TYPES:
-        cases += basic_type_cases(["instance_array_basic_type"], dtype, basic(dtype, has_precision_flag(dtype)), DEFAULT_FLAGS, 3)
+        cases += basic_type_cases(
+            ["instance_array_basic_type"], dtype, basic(dtype, has_precision_flag(dtype)), DEFAULT_FLAGS, 3
+        )
     # multi_basic_types, multi_nested_struct
-    for group, make in (("multi_basic_types", multi_basic_types_interface), ("multi_nested_struct", multi_nested_struct_interface)):
+    for group, make in (
+        ("multi_basic_types", multi_basic_types_interface),
+        ("multi_nested_struct", multi_nested_struct_interface),
+    ):
         for is_array in (0, 1):
             base = "instance_array" if is_array else "std"
             n = 2 if is_array else 0
@@ -1143,7 +1258,13 @@ def all_cases() -> list:
             base = "buffers" + name + ("_instance_array" if is_array else "")
             n = 2 if is_array else 0
             for stage in ("vertex", "geometry"):
-                cases.append(Case(["various_buffers", f"{base}_{stage}"], various_buffers_interface(n, buffer_a, buffer_b, buffer_c), stage == "geometry"))
+                cases.append(
+                    Case(
+                        ["various_buffers", f"{base}_{stage}"],
+                        various_buffers_interface(n, buffer_a, buffer_b, buffer_c),
+                        stage == "geometry",
+                    )
+                )
     # random
     all_basic = FEATURE_VECTORS | FEATURE_MATRICES | FEATURE_DOUBLES
     unused = FEATURE_UNASSIGNED_FIELDS | FEATURE_UNASSIGNED_BLOCK_MEMBERS
@@ -1160,18 +1281,41 @@ def all_cases() -> list:
             ("basic_instance_arrays", num_cases, unused | all_basic | FEATURE_INSTANCE_ARRAYS),
             ("nested_structs", num_cases, unused | all_basic | FEATURE_STRUCTS),
             ("nested_structs_arrays", num_cases, unused | all_basic | FEATURE_STRUCTS | FEATURE_ARRAYS),
-            ("nested_structs_instance_arrays", num_cases, unused | all_basic | FEATURE_STRUCTS | FEATURE_INSTANCE_ARRAYS),
-            ("nested_structs_arrays_instance_arrays", num_cases, unused | all_basic | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_INSTANCE_ARRAYS),
+            (
+                "nested_structs_instance_arrays",
+                num_cases,
+                unused | all_basic | FEATURE_STRUCTS | FEATURE_INSTANCE_ARRAYS,
+            ),
+            (
+                "nested_structs_arrays_instance_arrays",
+                num_cases,
+                unused | all_basic | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_INSTANCE_ARRAYS,
+            ),
             ("all_instance_array", num_cases * 2, all_features | FEATURE_INSTANCE_ARRAYS),
-            ("all_unordered_and_instance_array", num_cases * 2, all_features | FEATURE_OUT_OF_ORDER_OFFSETS | FEATURE_INSTANCE_ARRAYS),
+            (
+                "all_unordered_and_instance_array",
+                num_cases * 2,
+                all_features | FEATURE_OUT_OF_ORDER_OFFSETS | FEATURE_INSTANCE_ARRAYS,
+            ),
             ("all_missing", num_cases * 2, all_features | FEATURE_MISSING_BLOCK_MEMBERS),
-            ("all_unordered_and_missing", num_cases * 2, all_features | FEATURE_OUT_OF_ORDER_OFFSETS | FEATURE_MISSING_BLOCK_MEMBERS),
+            (
+                "all_unordered_and_missing",
+                num_cases * 2,
+                all_features | FEATURE_OUT_OF_ORDER_OFFSETS | FEATURE_MISSING_BLOCK_MEMBERS,
+            ),
         ]
         for name, count, features in groups:
             base_seed = de_string_hash(name)
             for ndx in range(count):
                 builder = RandomBuilder(features, (ndx + base_seed) & 0xFFFFFFFF)
-                cases.append(Case([group_name, name, str(ndx)], builder.interface, stage == "geometry", bool(features & FEATURE_OUT_OF_ORDER_OFFSETS)))
+                cases.append(
+                    Case(
+                        [group_name, name, str(ndx)],
+                        builder.interface,
+                        stage == "geometry",
+                        bool(features & FEATURE_OUT_OF_ORDER_OFFSETS),
+                    )
+                )
     return cases
 
 
@@ -1199,14 +1343,16 @@ def main() -> None:
             if case.geom_src:
                 programs += ', { name = "geom", template = "transform_feedback/fuzz/src_geom.glsl", stage = "geom" }'
                 derived += f", src_geom = {py(case.geom_src)}"
-            entries.append(f'\n[[case]]\nname = "fz_{digest}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ {derived} }}\n')
+            entries.append(
+                f'\n[[case]]\nname = "fz_{digest}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ {derived} }}\n'
+            )
         checks = ", ".join(f"({o}, {k}, {v})" for o, k, v in case.checks)
         offsets = ", ".join(str(v) for v in case.tf_offsets)
         sizes = ", ".join(str(v) for v in case.tf_sizes)
         rows.append(
             f'    FuzzCaseDef {{ name: "{".".join(case.path)}", geometry: {str(case.geometry).lower()}, locations_required: {case.locations_required}, '
-            f'uses_float64: {str(case.uses_float64).lower()}, tf_offsets: &[{offsets}], tf_sizes: &[{sizes}], data_size: {case.data_size}, '
-            f'checks: &[{checks}], programs: &{by_signature[signature]} }},'
+            f"uses_float64: {str(case.uses_float64).lower()}, tf_offsets: &[{offsets}], tf_sizes: &[{sizes}], data_size: {case.data_size}, "
+            f"checks: &[{checks}], programs: &{by_signature[signature]} }},"
         )
 
     header = (
@@ -1217,17 +1363,21 @@ def main() -> None:
     )
     MANIFEST.write_text(header + "".join(entries))
 
-    lines = [
-        "// @generated by hodow_cts/scripts/gen_xfb_fuzz_cases.py - do not hand-edit.",
-        "//",
-        "// Every case of dEQP-VK.transform_feedback.fuzz.* in upstream's order: the transform feedback buffer bindings `delayedInit` computes, the components",
-        "// (offset, kind, expected value) `validateValues` compares and the programs of the manifest it uses. Kinds: 0 float, 1 double, 2 int, 3 uint.",
-        "",
-        "use crate::generated::shaders::transform_feedback_fuzz::*;",
-        "use crate::vkt::tests::transform_feedback::fuzz_tests::FuzzCaseDef;",
-        "",
-        "pub static FUZZ_CASES: &[FuzzCaseDef] = &[",
-    ] + rows + ["];"]
+    lines = (
+        [
+            "// @generated by hodow_cts/scripts/gen_xfb_fuzz_cases.py - do not hand-edit.",
+            "//",
+            "// Every case of dEQP-VK.transform_feedback.fuzz.* in upstream's order: the transform feedback buffer bindings `delayedInit` computes, the components",
+            "// (offset, kind, expected value) `validateValues` compares and the programs of the manifest it uses. Kinds: 0 float, 1 double, 2 int, 3 uint.",
+            "",
+            "use crate::generated::shaders::transform_feedback_fuzz::*;",
+            "use crate::vkt::tests::transform_feedback::fuzz_tests::FuzzCaseDef;",
+            "",
+            "pub static FUZZ_CASES: &[FuzzCaseDef] = &[",
+        ]
+        + rows
+        + ["];"]
+    )
     CASE_TABLE.write_text("\n".join(lines) + "\n")
     print(f"{len(cases)} cases, {len(entries)} program sets -> {MANIFEST}")
 
@@ -1235,9 +1385,11 @@ def main() -> None:
         expected = set()
         for line in Path(sys.argv[2]).read_text().splitlines():
             if line.startswith("dEQP-VK.transform_feedback.fuzz."):
-                expected.add(line[len("dEQP-VK.transform_feedback.fuzz."):])
+                expected.add(line[len("dEQP-VK.transform_feedback.fuzz.") :])
         got = {".".join(case.path) for case in cases}
-        print(f"mustpass {len(expected)}, generated {len(got)}, missing {len(expected - got)}, extra {len(got - expected)}")
+        print(
+            f"mustpass {len(expected)}, generated {len(got)}, missing {len(expected - got)}, extra {len(got - expected)}"
+        )
         for name in sorted(expected - got)[:10]:
             print("  missing", name)
         for name in sorted(got - expected)[:10]:

@@ -11,7 +11,6 @@ A pure text generator: no spirv-as and no cargo.
 """
 
 import json
-import struct
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
@@ -52,9 +51,7 @@ def fma_code(bit_depth, vec_sz, m, d, use_sz_inf_nan):
         capabilities += "OpCapability Float" + str(bit_depth) + "\n"
 
     code = (
-        preamble(capabilities, extensions)
-        + exec_modes
-        + 'OpName %main "main"\n'
+        preamble(capabilities, extensions) + exec_modes + 'OpName %main "main"\n'
         'OpName %id   "gl_GlobalInvocationID"\n'
         "OpDecorate %id BuiltIn GlobalInvocationId\n"
         "OpDecorate %buf BufferBlock\n"
@@ -158,7 +155,11 @@ def main():
             vec_name = "scalar" if vec_sz == 1 else f"vec{vec_sz}"
             for m in ("rtz", "rte", "undef"):
                 for d in ("preserve", "flush", "undef"):
-                    for leaf, sz, mode in (("random", False, "random"), ("directed", False, "directed"), ("float_controls", True, "directed")):
+                    for leaf, sz, mode in (
+                        ("random", False, "random"),
+                        ("directed", False, "directed"),
+                        ("float_controls", True, "directed"),
+                    ):
                         name = f"opfma/fp{bits}/{vec_name}/{ROUNDING_NAMES[m]}/{DENORM_NAMES[d]}/{leaf}"
                         const = "FMA_" + "".join(c if c.isalnum() else "_" for c in name).upper()
                         spec = f"bits={bits};vec={vec_sz};m={m};d={d};sz={int(sz)};mode={mode}"

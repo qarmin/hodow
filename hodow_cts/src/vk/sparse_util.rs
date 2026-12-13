@@ -98,7 +98,7 @@ pub fn check_sparse_image_format_support_for(
 /// `allocateAndBindSparseImage` - backs every block of every mip level above the mip tail, plus the tail and the metadata,
 /// with memory and binds it all in one `vkQueueBindSparse` that signals `signal_semaphore`. The allocations pushed onto
 /// `allocations` have to outlive the image.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn allocate_and_bind_sparse_image<'a>(
     device: &'a Device,
     instance: &Instance,
@@ -182,20 +182,20 @@ pub fn allocate_and_bind_sparse_image<'a>(
                     mip_extent.depth.div_ceil(block_size.depth),
                 ];
                 let last_block_extent = [
-                    if !mip_extent.width.is_multiple_of(block_size.width) {
-                        mip_extent.width % block_size.width
-                    } else {
+                    if mip_extent.width.is_multiple_of(block_size.width) {
                         block_size.width
-                    },
-                    if !mip_extent.height.is_multiple_of(block_size.height) {
-                        mip_extent.height % block_size.height
                     } else {
+                        mip_extent.width % block_size.width
+                    },
+                    if mip_extent.height.is_multiple_of(block_size.height) {
                         block_size.height
-                    },
-                    if !mip_extent.depth.is_multiple_of(block_size.depth) {
-                        mip_extent.depth % block_size.depth
                     } else {
+                        mip_extent.height % block_size.height
+                    },
+                    if mip_extent.depth.is_multiple_of(block_size.depth) {
                         block_size.depth
+                    } else {
+                        mip_extent.depth % block_size.depth
                     },
                 ];
 

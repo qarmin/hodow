@@ -209,13 +209,21 @@ def build_programs(case, layout, rnd):
                     f"layout(set = {s}, binding = {shader_binding}) buffer sbodef{s}_{b} {{ int val; }} ssbo{s}_{b}{array};\n"
                 )
             elif kind == UNIFORM_TEXEL:
-                decls.append(f"layout(set = {s}, binding = {shader_binding}) uniform itextureBuffer texbo{s}_{b}{array};\n")
+                decls.append(
+                    f"layout(set = {s}, binding = {shader_binding}) uniform itextureBuffer texbo{s}_{b}{array};\n"
+                )
             elif kind == COMBINED:
-                decls.append(f"layout(set = {s}, binding = {shader_binding}) uniform isampler2D combined{s}_{b}{array};\n")
+                decls.append(
+                    f"layout(set = {s}, binding = {shader_binding}) uniform isampler2D combined{s}_{b}{array};\n"
+                )
             elif kind == STORAGE_TEXEL:
-                decls.append(f"layout(r32i, set = {s}, binding = {shader_binding}) uniform iimageBuffer image{s}_{b}{array};\n")
+                decls.append(
+                    f"layout(r32i, set = {s}, binding = {shader_binding}) uniform iimageBuffer image{s}_{b}{array};\n"
+                )
             elif kind == STORAGE_IMAGE:
-                decls.append(f"layout(r32i, set = {s}, binding = {shader_binding}) uniform iimage2D simage{s}_{b}{array};\n")
+                decls.append(
+                    f"layout(r32i, set = {s}, binding = {shader_binding}) uniform iimage2D simage{s}_{b}{array};\n"
+                )
             elif kind == INPUT_ATTACHMENT:
                 decls.append(
                     f"layout(input_attachment_index = {input_attachment_index}, set = {s}, binding = {shader_binding}) "
@@ -267,7 +275,9 @@ def build_programs(case, layout, rnd):
                     if kind == SSBO:
                         checks.append(f"  {write_cond} ssbo{s}_{b}{ind}.val = {this_descriptor};\n")
                     elif kind == STORAGE_TEXEL:
-                        checks.append(f"  {write_cond} imageStore(image{s}_{b}{ind}, 0, ivec4({this_descriptor}, 0, 0, 0));\n")
+                        checks.append(
+                            f"  {write_cond} imageStore(image{s}_{b}{ind}, 0, ivec4({this_descriptor}, 0, 0, 0));\n"
+                        )
                     elif kind == STORAGE_IMAGE:
                         checks.append(
                             f"  {write_cond} imageStore(simage{s}_{b}{ind}, ivec2(0, 0), ivec4({this_descriptor}, 0, 0, 0));\n"
@@ -281,28 +291,22 @@ def build_programs(case, layout, rnd):
 
     if case["stage"] == STAGE_COMPUTE:
         source = (
-            header
-            + "layout(local_size_x = 1, local_size_y = 1) in;\n"
+            header + "layout(local_size_x = 1, local_size_y = 1) in;\n"
             "void main()\n"
             "{\n"
             f"  const int invocationID = int(gl_GlobalInvocationID.y) * {DIM} + int(gl_GlobalInvocationID.x);\n"
-            "  int accum = 0, temp;\n"
-            + body
-            + "  ivec4 color = (accum != 0) ? ivec4(0,0,0,0) : ivec4(1,0,0,1);\n"
+            "  int accum = 0, temp;\n" + body + "  ivec4 color = (accum != 0) ? ivec4(0,0,0,0) : ivec4(1,0,0,1);\n"
             "  imageStore(simage0_0, ivec2(gl_GlobalInvocationID.xy), color);\n"
             "}\n"
         )
         return [("test", "comp", source)]
     if case["stage"] == STAGE_VERTEX:
         source = (
-            header
-            + "out gl_PerVertex { vec4 gl_Position; float gl_PointSize; };\n"
+            header + "out gl_PerVertex { vec4 gl_Position; float gl_PointSize; };\n"
             "void main()\n"
             "{\n"
             "  const int invocationID = gl_VertexIndex;\n"
-            "  int accum = 0, temp;\n"
-            + body
-            + "  ivec4 color = (accum != 0) ? ivec4(0,0,0,0) : ivec4(1,0,0,1);\n"
+            "  int accum = 0, temp;\n" + body + "  ivec4 color = (accum != 0) ? ivec4(0,0,0,0) : ivec4(1,0,0,1);\n"
             f"  imageStore(simage0_0, ivec2(invocationID % {DIM}, invocationID / {DIM}), color);\n"
             "  gl_Position = vec4(0.0, 0.0, 0.0, 1.0);\n"
             "  gl_PointSize = 1.0;\n"
@@ -310,13 +314,10 @@ def build_programs(case, layout, rnd):
         )
         return [("test", "vert", source)]
     source = (
-        header
-        + "void main()\n"
+        header + "void main()\n"
         "{\n"
         f"  const int invocationID = int(gl_FragCoord.y) * {DIM} + int(gl_FragCoord.x);\n"
-        "  int accum = 0, temp;\n"
-        + body
-        + "  ivec4 color = (accum != 0) ? ivec4(0,0,0,0) : ivec4(1,0,0,1);\n"
+        "  int accum = 0, temp;\n" + body + "  ivec4 color = (accum != 0) ? ivec4(0,0,0,0) : ivec4(1,0,0,1);\n"
         "  imageStore(simage0_0, ivec2(gl_FragCoord.xy), color);\n"
         "}\n"
     )

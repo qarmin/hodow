@@ -61,7 +61,7 @@ fn luminance(x: u32, y: u32, width: u32, height: u32) -> f32 {
     let u = x as f32 / width as f32;
     let v = y as f32 / height as f32;
     let aspect = width as f32 / height as f32;
-    let dist = |cx: f32, cy: f32| (((u - cx) * aspect).powi(2) + (v - cy).powi(2)).sqrt();
+    let dist = |cx: f32, cy: f32| ((u - cx) * aspect).hypot(v - cy);
     let mut lum = 0.25 + 0.3 * u + 0.08 * (v * 14.0).sin();
     let iris = dist(0.5, 0.5);
     if iris < 0.32 {

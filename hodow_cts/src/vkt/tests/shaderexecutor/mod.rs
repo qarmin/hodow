@@ -62,15 +62,15 @@ pub enum ShaderType {
 }
 
 impl ShaderType {
-    pub const ALL: [ShaderType; 8] = [
-        ShaderType::Vertex,
-        ShaderType::Fragment,
-        ShaderType::Geometry,
-        ShaderType::TessellationControl,
-        ShaderType::TessellationEvaluation,
-        ShaderType::Compute,
-        ShaderType::Task,
-        ShaderType::Mesh,
+    pub const ALL: [Self; 8] = [
+        Self::Vertex,
+        Self::Fragment,
+        Self::Geometry,
+        Self::TessellationControl,
+        Self::TessellationEvaluation,
+        Self::Compute,
+        Self::Task,
+        Self::Mesh,
     ];
 
     /// `glu::getShaderTypeName`
@@ -167,7 +167,7 @@ pub fn check_support_long_vector(context: &Context<'_>) -> Result<(), TestError>
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if long_vector_features.long_vector == vk::FALSE {
         return Err(TestError::NotSupported("longVector not supported".to_string()));
@@ -200,7 +200,7 @@ pub fn check_support_shader(context: &Context<'_>, shader_type: ShaderType) -> R
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
                 if mesh_features.task_shader == vk::FALSE {
                     return not_supported("taskShader");
@@ -230,7 +230,7 @@ pub fn check_support_shader(context: &Context<'_>, shader_type: ShaderType) -> R
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 /// `ShaderExecutor::execute` of the executor `createExecutor` makes for `shader_type`. `inputs[i]` holds `num_values` tightly packed
 /// elements of `spec.inputs[i]`, `outputs[i]` gets the same for `spec.outputs[i]`.
 pub fn execute(
@@ -350,7 +350,7 @@ fn create_descriptor_buffer<'a>(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
 
@@ -374,7 +374,7 @@ fn create_descriptor_buffer<'a>(
         let get_info = vk::DescriptorGetInfoEXT {
             type_: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
             data: vk::DescriptorDataEXT {
-                combined_image_sampler: &descriptor.image_info,
+                combined_image_sampler: &raw const descriptor.image_info,
             },
             ..Default::default()
         };
@@ -384,7 +384,7 @@ fn create_descriptor_buffer<'a>(
             device.get_descriptor_ext(
                 &get_info,
                 std::slice::from_raw_parts_mut(host_ptr.add(descriptor.buffer_offset as usize), descriptor_size),
-            )
+            );
         };
     }
     flush_alloc(device, buffer.get_allocation())?;
@@ -476,7 +476,7 @@ fn compute_vertex_positions(num_values: usize, render_size: (u32, u32)) -> Vec<[
 
 /// `FragmentOutExecutor::executeCommon`, descriptor set mode: every element is one point whose vertex, geometry or fragment shader writes the
 /// outputs, one colour attachment per output, read back pixel by pixel.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn execute_fragment_out(
     context: &Context<'_>,
     shader_type: ShaderType,
@@ -656,7 +656,7 @@ fn execute_fragment_out(
         device,
         unsafe { device.create_render_pass(&render_pass_info, None) }.vk_check("vkCreateRenderPass")?,
     );
-    let view_handles: Vec<vk::ImageView> = color_views.iter().map(|view| view.get()).collect();
+    let view_handles: Vec<vk::ImageView> = color_views.iter().map(hodow_cts_base::vk::Unique::get).collect();
     let framebuffer_info = vk::FramebufferCreateInfo::builder()
         .render_pass(*render_pass)
         .attachments(&view_handles)
@@ -680,11 +680,11 @@ fn execute_fragment_out(
         let name = if context
             .get_device_features()
             .shader_tessellation_and_geometry_point_size
-            != vk::FALSE
+            == vk::FALSE
         {
-            "geom_point_size"
-        } else {
             "geom"
+        } else {
+            "geom_point_size"
         };
         Some(create_shader_module(device, binaries.get(name)?)?)
     } else {
@@ -774,7 +774,10 @@ fn execute_fragment_out(
                 &[0 as vk::DeviceSize],
             );
         }
-        let buffer_handles: Vec<vk::Buffer> = vertex_buffers.iter().map(|buffer| buffer.get()).collect();
+        let buffer_handles: Vec<vk::Buffer> = vertex_buffers
+            .iter()
+            .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get)
+            .collect();
         let offsets = vec![0 as vk::DeviceSize; buffer_handles.len()];
         device.cmd_bind_vertex_buffers(cmd, 0, &buffer_handles, &offsets);
         device.cmd_draw(cmd, positions.len() as u32, 1, 0, 0);
@@ -1207,7 +1210,7 @@ fn execute_mesh_task(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     let max_values_per_invocation = (mesh_properties.max_mesh_work_group_size[0] as usize).max(1);
@@ -1301,7 +1304,7 @@ fn execute_mesh_task(
 
 /// `TessControlExecutor::execute` and `TessEvaluationExecutor::execute`: patches of 3 control points (one element each) or of 2 isoline
 /// vertices (two elements each) through `TessellationExecutor::renderTess`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn execute_tess(
     context: &Context<'_>,
     shader_type: ShaderType,

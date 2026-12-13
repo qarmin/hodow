@@ -107,7 +107,7 @@ impl TestInstance for EmptyShaderInstance<'_> {
                 work_groups.x() as u32,
                 work_groups.y() as u32,
                 work_groups.z() as u32,
-            )
+            );
         };
 
         end_command_buffer(vk, *cmd_buffer)?;

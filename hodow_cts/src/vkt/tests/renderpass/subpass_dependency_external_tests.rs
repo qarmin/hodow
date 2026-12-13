@@ -17,7 +17,10 @@
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::KhrCreateRenderpass2ExtensionDeviceCommands;
 
-use crate::generated::shaders::renderpass_subpass_dependencies_external::*;
+use crate::generated::shaders::renderpass_subpass_dependencies_external::{
+    EXTERNAL_64_2, EXTERNAL_64_3, EXTERNAL_64_5, EXTERNAL_128_2, EXTERNAL_128_3, EXTERNAL_128_5, EXTERNAL_512_2,
+    EXTERNAL_512_3, EXTERNAL_512_5,
+};
 use crate::tcu::pixel::{ConstPixelBufferAccess, TextureLevel};
 use crate::tcu::result_collector::ResultCollector;
 use crate::tcu::{TestError, TestOutcome, map_vk_format};
@@ -185,7 +188,7 @@ impl ExternalInstance<'_> {
                 color_attachment_count: 1,
                 color_attachments: color_references.as_ptr(),
                 resolve_attachments: std::ptr::null(),
-                depth_stencil_attachment: &depth_stencil_reference,
+                depth_stencil_attachment: &raw const depth_stencil_reference,
                 preserve_attachment_count: 0,
                 preserve_attachments: std::ptr::null(),
             }];
@@ -247,7 +250,7 @@ impl ExternalInstance<'_> {
             color_attachment_count: 1,
             color_attachments: color_references.as_ptr(),
             resolve_attachments: std::ptr::null(),
-            depth_stencil_attachment: &depth_stencil_reference,
+            depth_stencil_attachment: &raw const depth_stencil_reference,
             preserve_attachment_count: 0,
             preserve_attachments: std::ptr::null(),
         }];
@@ -503,11 +506,11 @@ impl TestInstance for ExternalInstance<'_> {
                 descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
                 descriptor_count: 1,
                 stage_flags: vk::ShaderStageFlags::FRAGMENT,
-                immutable_samplers: &*samplers[set_index],
+                immutable_samplers: &raw const *samplers[set_index],
             };
             let layout_info = vk::DescriptorSetLayoutCreateInfo {
                 binding_count: 1,
-                bindings: &binding,
+                bindings: &raw const binding,
                 ..Default::default()
             };
             let layout = unsafe { device.create_descriptor_set_layout(&layout_info, None) }
@@ -532,7 +535,7 @@ impl TestInstance for ExternalInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                image_info: &image_info,
+                image_info: &raw const image_info,
                 ..Default::default()
             };
             unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -603,7 +606,7 @@ impl TestInstance for ExternalInstance<'_> {
                         0,
                         &[*sets[pass_index - 1]],
                         &[] as &[u32],
-                    )
+                    );
                 };
             }
 
@@ -665,7 +668,7 @@ impl TestInstance for ExternalInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 dst_buffer.get(),
                 &[region],
-            )
+            );
         };
 
         // Memory barrier between copy and host access
@@ -699,7 +702,7 @@ impl TestInstance for ExternalInstance<'_> {
             map_vk_format(FORMAT).ok_or_else(|| TestError::InternalError("RGBA8 has a texture format".to_string()))?;
         let bytes = unsafe {
             std::slice::from_raw_parts(
-                dst_buffer.get_allocation().get_host_ptr() as *const u8,
+                dst_buffer.get_allocation().get_host_ptr().cast_const(),
                 (size * size * 4) as usize,
             )
         };
@@ -738,7 +741,7 @@ impl TestInstance for ExternalInstance<'_> {
                 for y in 0..size {
                     for x in 0..size {
                         let mut blur_color = [0.0f32; 4];
-                        for sample_ndx in 0..BLUR_KERNEL + 1 {
+                        for sample_ndx in 0..=BLUR_KERNEL {
                             let (sx, sy) = if horizontal {
                                 (
                                     (x as i32 - (BLUR_KERNEL / 2) as i32 + sample_ndx as i32).clamp(0, size as i32 - 1)
@@ -773,7 +776,11 @@ impl TestInstance for ExternalInstance<'_> {
             }
         }
 
-        let reference = if pass_count % 2 == 0 { &texture_b } else { &texture_a };
+        let reference = if pass_count.is_multiple_of(2) {
+            &texture_b
+        } else {
+            &texture_a
+        };
 
         // Allow error of 4 times the minimum presentable difference
         let mantissa_bits = crate::tcu::pixel::get_texture_format_mantissa_bit_depth(format);

@@ -253,7 +253,7 @@ fn u8_from_unorm(x: f32) -> u8 {
 }
 
 /// `rasterizeExpectedResults`: the expected image as (blue, green, red) texels indexed [y * WIDTH + x].
-#[allow(clippy::neg_cmp_op_on_partial_ord)]
+#[expect(clippy::neg_cmp_op_on_partial_ord)]
 fn rasterize_expected_results(geometry: &TestGeometry) -> Vec<[u8; 3]> {
     let (width, height) = (WIDTH as usize, HEIGHT as usize);
 
@@ -358,7 +358,7 @@ impl TestCase for InheritanceTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.nested_command_buffer == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -651,7 +651,10 @@ impl TestInstance for InheritanceTestInstance<'_> {
             // ************************************************************************
             // Record subpass command buffer, bind vertex buffer and pipeline, then draw rectangles.
             // ************************************************************************
-            if mode != InheritanceMode::Disabled {
+            if mode == InheritanceMode::Disabled {
+                unsafe { device.begin_command_buffer(*subpass_cmd_buffer, &cmd_begin_info) }
+                    .vk_check("vkBeginCommandBuffer")?;
+            } else {
                 // Enable viewport/scissor inheritance struct.
                 let mut inherit_viewport_info = vk::CommandBufferInheritanceViewportScissorInfoNV::builder()
                     .viewport_scissor_2d(true)
@@ -666,9 +669,6 @@ impl TestInstance for InheritanceTestInstance<'_> {
                     .flags(vk::CommandBufferUsageFlags::RENDER_PASS_CONTINUE)
                     .inheritance_info(&inheritance_info_nv);
                 unsafe { device.begin_command_buffer(*subpass_cmd_buffer, &cmd_begin_info_nv) }
-                    .vk_check("vkBeginCommandBuffer")?;
-            } else {
-                unsafe { device.begin_command_buffer(*subpass_cmd_buffer, &cmd_begin_info) }
                     .vk_check("vkBeginCommandBuffer")?;
             }
             // Set viewport/scissor state only when not inherited.

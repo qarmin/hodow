@@ -328,7 +328,7 @@ impl MeshConditionalInstance<'_> {
                     gen_cmds_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     gen_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -380,7 +380,7 @@ impl MeshConditionalInstance<'_> {
                         actual_sequence_count.to_ne_bytes().as_ptr(),
                         alloc.get_host_ptr(),
                         u32_size,
-                    )
+                    );
                 };
                 flush_alloc(device, alloc)?;
             }
@@ -556,7 +556,7 @@ impl MeshConditionalInstance<'_> {
                     gen_cmds_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     gen_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }

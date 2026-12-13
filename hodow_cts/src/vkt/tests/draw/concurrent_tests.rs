@@ -39,7 +39,7 @@ struct ConcurrentDrawCase {
 }
 
 impl TestCase for ConcurrentDrawCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "compute_and_triangle_list"
     }
 

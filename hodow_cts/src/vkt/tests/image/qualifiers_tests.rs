@@ -65,26 +65,26 @@ impl ColorKind {
     /// The manifest's `fmt`
     fn manifest_name(self) -> &'static str {
         match self {
-            ColorKind::Float => "f",
-            ColorKind::Uint => "u",
-            ColorKind::Int => "i",
+            Self::Float => "f",
+            Self::Uint => "u",
+            Self::Int => "i",
         }
     }
 
     fn vk_format(self) -> vk::Format {
         match self {
-            ColorKind::Float => vk::Format::R32_SFLOAT,
-            ColorKind::Uint => vk::Format::R32_UINT,
-            ColorKind::Int => vk::Format::R32_SINT,
+            Self::Float => vk::Format::R32_SFLOAT,
+            Self::Uint => vk::Format::R32_UINT,
+            Self::Int => vk::Format::R32_SINT,
         }
     }
 
     /// `getShaderImageFormatQualifier`, which names the case
     fn format_qualifier(self) -> &'static str {
         match self {
-            ColorKind::Float => "r32f",
-            ColorKind::Uint => "r32ui",
-            ColorKind::Int => "r32i",
+            Self::Float => "r32f",
+            Self::Uint => "r32ui",
+            Self::Int => "r32i",
         }
     }
 }
@@ -353,7 +353,7 @@ impl TestInstance for MemoryQualifierInstance<'_> {
                 0,
                 &[*descriptor_set],
                 &[],
-            )
+            );
         };
 
         // `commandsBeforeCompute`
@@ -384,89 +384,86 @@ impl TestInstance for MemoryQualifierInstance<'_> {
         unsafe { vk.cmd_dispatch(cmd, num_groups[0], num_groups[1], num_groups[2]) };
 
         // `commandsAfterCompute`
-        match &image {
-            Some(image) => {
-                let image_pre_copy_barrier = make_image_memory_barrier(
-                    vk::AccessFlags::SHADER_WRITE,
-                    vk::AccessFlags::TRANSFER_READ,
-                    vk::ImageLayout::GENERAL,
-                    vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
-                    image.get(),
-                    subresource_range,
+        if let Some(image) = &image {
+            let image_pre_copy_barrier = make_image_memory_barrier(
+                vk::AccessFlags::SHADER_WRITE,
+                vk::AccessFlags::TRANSFER_READ,
+                vk::ImageLayout::GENERAL,
+                vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
+                image.get(),
+                subresource_range,
+            );
+
+            unsafe {
+                vk.cmd_pipeline_barrier(
+                    cmd,
+                    vk::PipelineStageFlags::COMPUTE_SHADER,
+                    vk::PipelineStageFlags::TRANSFER,
+                    vk::DependencyFlags::empty(),
+                    &[] as &[vk::MemoryBarrier],
+                    &[] as &[vk::BufferMemoryBarrier],
+                    &[image_pre_copy_barrier],
                 );
-
-                unsafe {
-                    vk.cmd_pipeline_barrier(
-                        cmd,
-                        vk::PipelineStageFlags::COMPUTE_SHADER,
-                        vk::PipelineStageFlags::TRANSFER,
-                        vk::DependencyFlags::empty(),
-                        &[] as &[vk::MemoryBarrier],
-                        &[] as &[vk::BufferMemoryBarrier],
-                        &[image_pre_copy_barrier],
-                    );
-                }
-
-                let copy_params = vk::BufferImageCopy {
-                    buffer_offset: 0,
-                    buffer_row_length: 0,
-                    buffer_image_height: 0,
-                    image_subresource: make_image_subresource_layers(vk::ImageAspectFlags::COLOR, 0, 0, num_layers),
-                    image_offset: vk::Offset3D { x: 0, y: 0, z: 0 },
-                    image_extent: vk::Extent3D {
-                        width: layer_size[0],
-                        height: layer_size[1],
-                        depth: layer_size[2],
-                    },
-                };
-                unsafe {
-                    vk.cmd_copy_image_to_buffer(
-                        cmd,
-                        image.get(),
-                        vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
-                        buffer.get(),
-                        &[copy_params],
-                    )
-                };
-
-                let buffer_post_copy_barrier = make_buffer_memory_barrier(
-                    vk::AccessFlags::TRANSFER_WRITE,
-                    vk::AccessFlags::HOST_READ,
-                    buffer.get(),
-                    0,
-                    buffer_size_in_bytes,
-                );
-                unsafe {
-                    vk.cmd_pipeline_barrier(
-                        cmd,
-                        vk::PipelineStageFlags::TRANSFER,
-                        vk::PipelineStageFlags::HOST,
-                        vk::DependencyFlags::empty(),
-                        &[] as &[vk::MemoryBarrier],
-                        &[buffer_post_copy_barrier],
-                        &[] as &[vk::ImageMemoryBarrier],
-                    );
-                }
             }
-            None => {
-                let shader_write_barrier = make_buffer_memory_barrier(
-                    vk::AccessFlags::SHADER_WRITE,
-                    vk::AccessFlags::HOST_READ,
+
+            let copy_params = vk::BufferImageCopy {
+                buffer_offset: 0,
+                buffer_row_length: 0,
+                buffer_image_height: 0,
+                image_subresource: make_image_subresource_layers(vk::ImageAspectFlags::COLOR, 0, 0, num_layers),
+                image_offset: vk::Offset3D { x: 0, y: 0, z: 0 },
+                image_extent: vk::Extent3D {
+                    width: layer_size[0],
+                    height: layer_size[1],
+                    depth: layer_size[2],
+                },
+            };
+            unsafe {
+                vk.cmd_copy_image_to_buffer(
+                    cmd,
+                    image.get(),
+                    vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     buffer.get(),
-                    0,
-                    buffer_size_in_bytes,
+                    &[copy_params],
                 );
-                unsafe {
-                    vk.cmd_pipeline_barrier(
-                        cmd,
-                        vk::PipelineStageFlags::COMPUTE_SHADER,
-                        vk::PipelineStageFlags::HOST,
-                        vk::DependencyFlags::empty(),
-                        &[] as &[vk::MemoryBarrier],
-                        &[shader_write_barrier],
-                        &[] as &[vk::ImageMemoryBarrier],
-                    );
-                }
+            };
+
+            let buffer_post_copy_barrier = make_buffer_memory_barrier(
+                vk::AccessFlags::TRANSFER_WRITE,
+                vk::AccessFlags::HOST_READ,
+                buffer.get(),
+                0,
+                buffer_size_in_bytes,
+            );
+            unsafe {
+                vk.cmd_pipeline_barrier(
+                    cmd,
+                    vk::PipelineStageFlags::TRANSFER,
+                    vk::PipelineStageFlags::HOST,
+                    vk::DependencyFlags::empty(),
+                    &[] as &[vk::MemoryBarrier],
+                    &[buffer_post_copy_barrier],
+                    &[] as &[vk::ImageMemoryBarrier],
+                );
+            }
+        } else {
+            let shader_write_barrier = make_buffer_memory_barrier(
+                vk::AccessFlags::SHADER_WRITE,
+                vk::AccessFlags::HOST_READ,
+                buffer.get(),
+                0,
+                buffer_size_in_bytes,
+            );
+            unsafe {
+                vk.cmd_pipeline_barrier(
+                    cmd,
+                    vk::PipelineStageFlags::COMPUTE_SHADER,
+                    vk::PipelineStageFlags::HOST,
+                    vk::DependencyFlags::empty(),
+                    &[] as &[vk::MemoryBarrier],
+                    &[shader_write_barrier],
+                    &[] as &[vk::ImageMemoryBarrier],
+                );
             }
         }
 

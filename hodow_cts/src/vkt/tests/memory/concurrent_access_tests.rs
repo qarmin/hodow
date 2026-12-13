@@ -93,7 +93,7 @@ fn second_thread_function<T: Copy + PartialEq + Into<u32>>(
     }
 
     // wait for singnal from main thread before starting final validation
-    let _lock = mtx.lock().unwrap_or_else(|e| e.into_inner());
+    let _lock = mtx.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
 
     // validate whole buffer
     for item_index in 0..items_count {
@@ -134,7 +134,7 @@ fn uniform_and_storage_buffer_access(context: &Context<'_>) -> (bool, bool) {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     (
@@ -257,7 +257,7 @@ fn test_shader_and_host_access(context: &Context<'_>) -> TestOutcome {
 
     let result_info = std::thread::scope(|scope| -> Result<ResultInfo, TestError> {
         // make sure second thread does not start final validation befre submit
-        let validation_lock = mtx.lock().unwrap_or_else(|e| e.into_inner());
+        let validation_lock = mtx.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
 
         // launch the second thread
         let ptr = SendPtr(buffer_host_ptr);

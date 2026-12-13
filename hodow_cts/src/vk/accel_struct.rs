@@ -87,7 +87,7 @@ fn record_build<'a>(
             &build_info,
             &[primitive_count],
             &mut sizes,
-        )
+        );
     };
 
     let storage = BufferWithMemory::new(
@@ -332,7 +332,7 @@ impl<'a> PendingBuild<'a> {
             flags: vk::BuildAccelerationStructureFlagsKHR::empty(),
             mode: vk::BuildAccelerationStructureModeKHR::BUILD,
             geometry_count: 1,
-            geometries: &*geometry,
+            geometries: &raw const *geometry,
             ..Default::default()
         };
         let mut sizes = vk::AccelerationStructureBuildSizesInfoKHR::default();
@@ -342,7 +342,7 @@ impl<'a> PendingBuild<'a> {
                 &build_info,
                 &[primitive_count],
                 &mut sizes,
-            )
+            );
         };
 
         let storage = BufferWithMemory::new(
@@ -394,7 +394,7 @@ impl<'a> PendingBuild<'a> {
             flags: vk::BuildAccelerationStructureFlagsKHR::empty(),
             mode: vk::BuildAccelerationStructureModeKHR::BUILD,
             geometry_count: 1,
-            geometries: &*self.geometry,
+            geometries: &raw const *self.geometry,
             dst_acceleration_structure: self.built.handle,
             scratch_data: vk::DeviceOrHostAddressKHR {
                 device_address: self.scratch_address,

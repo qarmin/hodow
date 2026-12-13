@@ -185,7 +185,7 @@ impl VertexAttrib {
 }
 
 /// `isValidVertexAttrib`
-#[allow(clippy::needless_bool)]
+#[expect(clippy::needless_bool)]
 pub fn is_valid_vertex_attrib(attrib: &VertexAttrib) -> bool {
     if !(0..=4).contains(&attrib.size) || attrib.instance_divisor < 0 {
         return false;
@@ -217,7 +217,14 @@ pub fn is_valid_vertex_attrib(attrib: &VertexAttrib) -> bool {
 
 /// `getComponentSize`
 fn get_component_size(type_: VertexAttribType) -> i32 {
-    use VertexAttribType::*;
+    use VertexAttribType::{
+        DontCare, Double, Fixed, Float, Half, NonpureInt8, NonpureInt16, NonpureInt32, NonpureInt2101010Rev,
+        NonpureSnorm8Clamp, NonpureSnorm8Scale, NonpureSnorm16Clamp, NonpureSnorm16Scale, NonpureSnorm32Clamp,
+        NonpureSnorm32Scale, NonpureSnorm2101010RevClamp, NonpureSnorm2101010RevClampBgra, NonpureSnorm2101010RevScale,
+        NonpureSnorm2101010RevScaleBgra, NonpureUint8, NonpureUint16, NonpureUint32, NonpureUint2101010Rev,
+        NonpureUnorm8, NonpureUnorm8Bgra, NonpureUnorm16, NonpureUnorm32, NonpureUnorm2101010Rev,
+        NonpureUnorm2101010RevBgra, PureInt8, PureInt16, PureInt32, PureUint8, PureUint16, PureUint32,
+    };
     match type_ {
         Float => 4,
         Half => 2,
@@ -380,7 +387,14 @@ fn read_snorm_2101010_rev_order(dst: &mut Vec4, aligned: u32, size: usize, order
 
 /// `readFloat`
 fn read_float(dst: &mut Vec4, type_: VertexAttribType, size: i32, ptr: *const u8) {
-    use VertexAttribType::*;
+    use VertexAttribType::{
+        DontCare, Double, Fixed, Float, Half, NonpureInt8, NonpureInt16, NonpureInt32, NonpureInt2101010Rev,
+        NonpureSnorm8Clamp, NonpureSnorm8Scale, NonpureSnorm16Clamp, NonpureSnorm16Scale, NonpureSnorm32Clamp,
+        NonpureSnorm32Scale, NonpureSnorm2101010RevClamp, NonpureSnorm2101010RevClampBgra, NonpureSnorm2101010RevScale,
+        NonpureSnorm2101010RevScaleBgra, NonpureUint8, NonpureUint16, NonpureUint32, NonpureUint2101010Rev,
+        NonpureUnorm8, NonpureUnorm8Bgra, NonpureUnorm16, NonpureUnorm32, NonpureUnorm2101010Rev,
+        NonpureUnorm2101010RevBgra, PureInt8, PureInt16, PureInt32, PureUint8, PureUint16, PureUint32,
+    };
     let size = size as usize;
     unsafe {
         match type_ {
@@ -512,7 +526,7 @@ fn read_unorm_2101010_rev_order(dst: &mut Vec4, aligned: u32, size: usize, order
 
 /// `readInt`
 fn read_int(dst: &mut IVec4, type_: VertexAttribType, size: i32, ptr: *const u8) {
-    use VertexAttribType::*;
+    use VertexAttribType::{PureInt8, PureInt16, PureInt32};
     let size = size as usize;
     unsafe {
         match type_ {
@@ -539,7 +553,7 @@ fn read_int(dst: &mut IVec4, type_: VertexAttribType, size: i32, ptr: *const u8)
 
 /// `readUint`
 fn read_uint(dst: &mut UVec4, type_: VertexAttribType, size: i32, ptr: *const u8) {
-    use VertexAttribType::*;
+    use VertexAttribType::{PureUint8, PureUint16, PureUint32};
     let size = size as usize;
     unsafe {
         match type_ {

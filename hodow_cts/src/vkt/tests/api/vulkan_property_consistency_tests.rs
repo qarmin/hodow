@@ -47,7 +47,7 @@ pub fn device_property_extensions_consistency_vulkan12(context: &Context<'_>) ->
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
 
@@ -80,7 +80,7 @@ pub fn device_property_extensions_consistency_vulkan12(context: &Context<'_>) ->
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
 
@@ -282,7 +282,7 @@ pub fn device_property_extensions_consistency_vulkan13(context: &Context<'_>) ->
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
 
@@ -301,7 +301,7 @@ pub fn device_property_extensions_consistency_vulkan13(context: &Context<'_>) ->
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
 

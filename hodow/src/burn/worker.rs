@@ -26,7 +26,7 @@ pub struct Sink {
 impl Sink {
     pub fn record(&self, describe: impl FnOnce() -> String) {
         self.count.fetch_add(1, Ordering::Relaxed);
-        let mut samples = self.samples.lock().unwrap_or_else(|e| e.into_inner());
+        let mut samples = self.samples.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         if samples.len() < hodow_gpu::burn::MAX_ERROR_SAMPLES {
             samples.push(describe());
         }
@@ -35,7 +35,7 @@ impl Sink {
     #[cfg(any(feature = "gpu", feature = "vulkan"))]
     pub fn absorb(&self, count: u64, samples: Vec<String>) {
         self.count.fetch_add(count, Ordering::Relaxed);
-        let mut mine = self.samples.lock().unwrap_or_else(|e| e.into_inner());
+        let mut mine = self.samples.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let room = hodow_gpu::burn::MAX_ERROR_SAMPLES.saturating_sub(mine.len());
         mine.extend(samples.into_iter().take(room));
     }
@@ -45,7 +45,10 @@ impl Sink {
     }
 
     fn samples(&self) -> Vec<String> {
-        self.samples.lock().unwrap_or_else(|e| e.into_inner()).clone()
+        self.samples
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
     }
 }
 
@@ -92,7 +95,7 @@ pub fn run(json: &str) -> ! {
         rlim_cur: 0,
         rlim_max: 0,
     };
-    unsafe { libc::setrlimit(libc::RLIMIT_CORE, &no_core) };
+    unsafe { libc::setrlimit(libc::RLIMIT_CORE, &raw const no_core) };
     let deadline = Instant::now() + Duration::from_millis(spec.budget_ms);
     let sink = Sink::default();
     let work = AtomicU64::new(0);

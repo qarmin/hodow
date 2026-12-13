@@ -59,7 +59,7 @@ impl TestCase for TransferLayoutChangeCase {
         &self.name
     }
 
-    /// `transferLayoutChangeSupportCheck`: fails with NotSupported when the queue does not exist.
+    /// `transferLayoutChangeSupportCheck`: fails with `NotSupported` when the queue does not exist.
     fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
         if context.get_transfer_queue().is_none() {
             return Err(TestError::NotSupported("No transfer queue".to_string()));
@@ -116,7 +116,7 @@ fn pipeline_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[barrier],
-        )
+        );
     };
 }
 
@@ -323,7 +323,7 @@ impl TestInstance for TransferLayoutChangeInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &ds_clear_value,
                     &[ds_srr],
-                )
+                );
             };
         }
 
@@ -383,7 +383,7 @@ impl TestInstance for TransferLayoutChangeInstance<'_> {
                     ds_buffer.get(),
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[copy_region],
-                )
+                );
             };
         }
         let ds_access =
@@ -457,7 +457,7 @@ impl TestInstance for TransferLayoutChangeInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &color_clear_value,
                     &[color_srr],
-                )
+                );
             };
 
             let color_access = vk::AccessFlags::COLOR_ATTACHMENT_READ | vk::AccessFlags::COLOR_ATTACHMENT_WRITE;
@@ -571,7 +571,7 @@ impl TestInstance for TransferLayoutChangeInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     buffer.get(),
                     &[region],
-                )
+                );
             };
         }
         let host_barrier = vk::MemoryBarrier::builder()
@@ -587,7 +587,7 @@ impl TestInstance for TransferLayoutChangeInstance<'_> {
                 &[host_barrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
         end_command_buffer(device, draw_cmd_buffer)?;
 

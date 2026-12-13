@@ -22,15 +22,5 @@ log = "0.4.35"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
-[lints.clippy]
-upper_case_acronyms = "allow"
-approx_constant = "allow"
-needless_range_loop = "allow"
-chunks_exact_to_as_chunks = "allow"
-too_many_arguments = "allow"
-type_complexity = "allow"
-enum_variant_names = "allow"
-field_reassign_with_default = "allow"
-
-[lints.cargo]
-non_kebab_case_bins = "allow"
+[lints]
+workspace = true

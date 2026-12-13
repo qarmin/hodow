@@ -58,7 +58,7 @@ impl TestCase for Maintenance7QueryFeatureTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if maint7_features.maintenance7 == vk::FALSE {
                 return Err(TestError::NotSupported(

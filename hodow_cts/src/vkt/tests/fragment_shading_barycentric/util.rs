@@ -128,7 +128,7 @@ pub fn fragment_shader_barycentric_features(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -144,7 +144,7 @@ pub fn fragment_shader_barycentric_properties(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties
@@ -169,7 +169,7 @@ pub fn check_support(context: &Context<'_>, requirements: SupportRequirements) -
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if provoking_vertex_features.provoking_vertex_last == vk::FALSE {
@@ -188,7 +188,7 @@ pub fn check_support(context: &Context<'_>, requirements: SupportRequirements) -
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if extended_dynamic_state_features.extended_dynamic_state == vk::FALSE {
@@ -271,7 +271,7 @@ pub fn make_render_pass(
     let subpasses = [subpass];
 
     let info = vk::RenderPassCreateInfo::builder()
-        .attachments(&attachments[..1 + usize::from(use_multisampling)])
+        .attachments(&attachments[..=usize::from(use_multisampling)])
         .subpasses(&subpasses);
     Ok(Unique::new(
         device,
@@ -308,7 +308,7 @@ pub fn create_vertex_buffer<'a>(
     Ok(buffer)
 }
 
-/// `copyImageToBuffer` - the colour image the render pass left in COLOR_ATTACHMENT_OPTIMAL, into `buffer`, with the host barrier after it.
+/// `copyImageToBuffer` - the colour image the render pass left in `COLOR_ATTACHMENT_OPTIMAL`, into `buffer`, with the host barrier after it.
 pub fn copy_image_to_buffer(
     device: &Device,
     cmd: vk::CommandBuffer,

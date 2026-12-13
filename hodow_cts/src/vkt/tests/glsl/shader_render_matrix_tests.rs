@@ -50,17 +50,17 @@ impl Mat {
         self.d[col * self.rows + row]
     }
 
-    fn map(&self, f: impl Fn(f32) -> f32) -> Mat {
-        Mat {
+    fn map(&self, f: impl Fn(f32) -> f32) -> Self {
+        Self {
             cols: self.cols,
             rows: self.rows,
             d: self.d.iter().map(|&v| f(v)).collect(),
         }
     }
 
-    fn zip(&self, other: &Mat, f: impl Fn(f32, f32) -> f32) -> Mat {
+    fn zip(&self, other: &Self, f: impl Fn(f32, f32) -> f32) -> Self {
         let scalar = other.d.len() == 1;
-        Mat {
+        Self {
             cols: self.cols,
             rows: self.rows,
             d: self
@@ -72,14 +72,14 @@ impl Mat {
         }
     }
 
-    fn transpose(&self) -> Mat {
+    fn transpose(&self) -> Self {
         let mut d = vec![0.0; self.d.len()];
         for col in 0..self.cols {
             for row in 0..self.rows {
                 d[row * self.cols + col] = self.at(row, col);
             }
         }
-        Mat {
+        Self {
             cols: self.rows,
             rows: self.cols,
             d,
@@ -87,21 +87,21 @@ impl Mat {
     }
 
     /// The linear-algebra product of a matrix (or a column vector) and a matrix (or a column vector)
-    fn product(&self, other: &Mat) -> Mat {
+    fn product(&self, other: &Self) -> Self {
         let mut d = vec![0.0; self.rows * other.cols];
         for col in 0..other.cols {
             for row in 0..self.rows {
                 d[col * self.rows + row] = (0..self.cols).map(|k| self.at(row, k) * other.at(k, col)).sum();
             }
         }
-        Mat {
+        Self {
             cols: other.cols,
             rows: self.rows,
             d,
         }
     }
 
-    fn minor(&self, skip_row: usize, skip_col: usize) -> Mat {
+    fn minor(&self, skip_row: usize, skip_col: usize) -> Self {
         let n = self.rows - 1;
         let mut d = Vec::with_capacity(n * n);
         for col in (0..self.cols).filter(|&c| c != skip_col) {
@@ -109,7 +109,7 @@ impl Mat {
                 d.push(self.at(row, col));
             }
         }
-        Mat { cols: n, rows: n, d }
+        Self { cols: n, rows: n, d }
     }
 
     fn determinant(&self) -> f32 {
@@ -122,7 +122,7 @@ impl Mat {
         }
     }
 
-    fn inverse(&self) -> Mat {
+    fn inverse(&self) -> Self {
         let n = self.rows;
         let det = self.determinant();
         let mut d = vec![0.0; n * n];
@@ -133,7 +133,7 @@ impl Mat {
                 d[row * n + col] = cofactor / det;
             }
         }
-        Mat { cols: n, rows: n, d }
+        Self { cols: n, rows: n, d }
     }
 }
 
@@ -320,7 +320,7 @@ fn attribute_transforms(op: &str) -> Vec<AttribTransform> {
                 _ => None,
             };
             if let Some(adjust) = adjust {
-                for row in t.iter_mut() {
+                for row in &mut t {
                     for value in row.iter_mut() {
                         *value = adjust(*value);
                     }
@@ -338,15 +338,14 @@ pub fn create_matrix_tests() -> TestCaseGroup {
         match path.split_first() {
             None => groups.push(("", Node::Case(case))),
             Some((head, rest)) => {
-                let ndx = match groups
+                let ndx = if let Some(ndx) = groups
                     .iter()
                     .position(|(name, node)| name == head && matches!(node, Node::Group(_)))
                 {
-                    Some(ndx) => ndx,
-                    None => {
-                        groups.push((head, Node::Group(Vec::new())));
-                        groups.len() - 1
-                    }
+                    ndx
+                } else {
+                    groups.push((head, Node::Group(Vec::new())));
+                    groups.len() - 1
                 };
                 if let Node::Group(children) = &mut groups[ndx].1 {
                     insert(children, rest, case);
@@ -356,7 +355,7 @@ pub fn create_matrix_tests() -> TestCaseGroup {
     }
 
     enum Node {
-        Group(Vec<(&'static str, Node)>),
+        Group(Vec<(&'static str, Self)>),
         Case(Box<dyn TestCase>),
     }
 
@@ -372,7 +371,7 @@ pub fn create_matrix_tests() -> TestCaseGroup {
     }
 
     let mut root: Vec<(&'static str, Node)> = Vec::new();
-    for data in MATRIX_CASES.iter() {
+    for data in &MATRIX_CASES {
         let key = case_key("matrix", &format!("{}_{}", data.path.join("_"), data.name));
         let dynamic_matrix_location = [&data.in0, &data.in1]
             .iter()

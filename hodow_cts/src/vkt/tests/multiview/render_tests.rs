@@ -199,7 +199,7 @@ impl TestType {
         matches!(self, Self::InputAttachments | Self::InputAttachmentsGeometry)
     }
 
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     fn uses_secondary_instance(self) -> bool {
         matches!(
             self,
@@ -903,7 +903,7 @@ impl MultiViewRenderTestInstance<'_> {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
 
         let mut new_parameters = self.params.clone();
@@ -946,7 +946,7 @@ impl<'a> Run<'a> {
         make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, self.p.extent.depth)
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn image_barrier(
         &self,
         cmd: vk::CommandBuffer,
@@ -984,7 +984,7 @@ impl<'a> Run<'a> {
     fn make_render_pass(&self, opts: &RenderPassOptions) -> Result<Unique<'a, vk::RenderPass>, TestError> {
         let color_attachment_available = self.p.color_format != vk::Format::UNDEFINED;
         let ds_attachment_available = opts.ds_format != vk::Format::UNDEFINED;
-        let color_attachment_count = if color_attachment_available { 1u32 } else { 0 };
+        let color_attachment_count = u32::from(color_attachment_available);
         let ds_attachment_index = color_attachment_count;
         let color_layout = if opts.use_general_layout {
             vk::ImageLayout::GENERAL
@@ -1038,7 +1038,7 @@ impl<'a> Run<'a> {
             attachments.push(resolve_description);
         }
 
-        let resolve_attachment_index = 1 + if ds_attachment_available { 1 } else { 0 };
+        let resolve_attachment_index = 1 + u32::from(ds_attachment_available);
         let subpass = RpSubpass {
             input: Vec::new(),
             color: if color_attachment_available {
@@ -1468,10 +1468,10 @@ impl<'a> Run<'a> {
 
         let tessellation_state = vk::PipelineTessellationStateCreateInfo::builder().patch_control_points(4);
 
-        let color_formats: Vec<vk::Format> = if self.p.color_format != vk::Format::UNDEFINED {
-            vec![self.p.color_format]
-        } else {
+        let color_formats: Vec<vk::Format> = if self.p.color_format == vk::Format::UNDEFINED {
             Vec::new()
+        } else {
+            vec![self.p.color_format]
         };
         let mut rendering_create_info = vk::PipelineRenderingCreateInfo::builder()
             .view_mask(self.p.view_masks[subpass as usize])
@@ -1768,7 +1768,7 @@ impl<'a> Run<'a> {
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &clear_color,
                 &[self.layers_range()],
-            )
+            );
         };
 
         self.image_barrier(
@@ -1875,10 +1875,10 @@ impl<'a> Run<'a> {
         resolve_view: vk::ImageView,
     ) {
         let device = self.context.get_device();
-        let resolve_mode = if resolve_view != vk::ImageView::null() {
-            vk::ResolveModeFlags::AVERAGE
-        } else {
+        let resolve_mode = if resolve_view == vk::ImageView::null() {
             vk::ResolveModeFlags::NONE
+        } else {
+            vk::ResolveModeFlags::AVERAGE
         }; // TO-DO upstream: choose resolve mode better?
         let color_attachment = vk::RenderingAttachmentInfo::builder()
             .image_view(f.color_view)
@@ -2046,10 +2046,10 @@ impl<'a> Run<'a> {
 
         for subpass_ndx in 0..subpass_count {
             let bind_vertex_buffers = |cmd: vk::CommandBuffer| unsafe {
-                device.cmd_bind_vertex_buffers(cmd, 0, &f.vertex_buffers, &vertex_buffer_offsets)
+                device.cmd_bind_vertex_buffers(cmd, 0, &f.vertex_buffers, &vertex_buffer_offsets);
             };
             let bind_pipeline = |cmd: vk::CommandBuffer| unsafe {
-                device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, f.pipelines[subpass_ndx as usize])
+                device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, f.pipelines[subpass_ndx as usize]);
             };
 
             match kind {
@@ -2139,7 +2139,7 @@ impl<'a> Run<'a> {
                                 0,
                                 &[descriptor_set],
                                 &[] as &[u32],
-                            )
+                            );
                         };
                     }
 
@@ -2151,7 +2151,7 @@ impl<'a> Run<'a> {
 
                     match kind {
                         DrawKind::Instanced => unsafe {
-                            device.cmd_draw(f.cmd, 4, draw_count_per_subpass, 0, subpass_ndx % SQUARE_COUNT)
+                            device.cmd_draw(f.cmd, 4, draw_count_per_subpass, 0, subpass_ndx % SQUARE_COUNT);
                         },
                         DrawKind::InputRate => {
                             for _ in 0..draw_count_per_subpass {
@@ -2170,7 +2170,7 @@ impl<'a> Run<'a> {
                                             0,
                                             draw_count_per_subpass,
                                             stride_in_buffer,
-                                        )
+                                        );
                                     };
                                 } else {
                                     unsafe {
@@ -2180,7 +2180,7 @@ impl<'a> Run<'a> {
                                             0,
                                             draw_count_per_subpass,
                                             stride_in_buffer,
-                                        )
+                                        );
                                     };
                                 }
                             } else {
@@ -2188,7 +2188,13 @@ impl<'a> Run<'a> {
                                     let offset = (draw_ndx * stride_in_buffer) as u64;
                                     if indexed {
                                         unsafe {
-                                            device.cmd_draw_indexed_indirect(f.cmd, buffer, offset, 1, stride_in_buffer)
+                                            device.cmd_draw_indexed_indirect(
+                                                f.cmd,
+                                                buffer,
+                                                offset,
+                                                1,
+                                                stride_in_buffer,
+                                            );
                                         };
                                     } else {
                                         unsafe { device.cmd_draw_indirect(f.cmd, buffer, offset, 1, stride_in_buffer) };
@@ -2333,7 +2339,7 @@ impl<'a> Run<'a> {
         let device = context.get_device();
         let extent = self.p.extent;
         let pixel_size = crate::tcu::texture::map_vk_format(self.p.color_format)
-            .and_then(|format| format.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .ok_or_else(|| TestError::InternalError("unsupported read-back format".to_string()))?;
         let pixel_data_size = (extent.width * extent.height * extent.depth * pixel_size) as usize;
 
@@ -2412,7 +2418,7 @@ impl<'a> Run<'a> {
                 buffer.get_allocation().get_host_ptr(),
                 out.as_mut_ptr(),
                 pixel_data_size,
-            )
+            );
         };
         Ok(out)
     }
@@ -2490,7 +2496,7 @@ impl<'a> Run<'a> {
                 image,
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &[copy_region],
-            )
+            );
         };
         self.image_barrier(
             f.cmd,
@@ -2711,11 +2717,15 @@ impl<'a> Run<'a> {
             resolve_view: vk::ImageView::null(),
             ds_image: vk::Image::null(),
             ds_view: vk::ImageView::null(),
-            pipelines: pipelines.iter().map(|pipeline| pipeline.get()).collect(),
+            pipelines: pipelines.iter().map(hodow_cts_base::vk::Unique::get).collect(),
             pipeline_layout: *pipeline_layout,
             vertex_buffers: [vertex_coord_buffer.get(), vertex_color_buffer.get()],
-            index_buffer: index_buffer.as_ref().map(|buffer| buffer.get()),
-            descriptor_set: descriptor_set.as_ref().map(|set| set.get()),
+            index_buffer: index_buffer
+                .as_ref()
+                .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get),
+            descriptor_set: descriptor_set
+                .as_ref()
+                .map(hodow_cts_base::vk::UniqueDescriptorSet::get),
         };
 
         let reference = self.image_data(&data);
@@ -2772,7 +2782,7 @@ fn stage_infos(
 fn create_view_masks_name(view_masks: &[u32]) -> String {
     view_masks
         .iter()
-        .map(|mask| mask.to_string())
+        .map(std::string::ToString::to_string)
         .collect::<Vec<_>>()
         .join("_")
 }

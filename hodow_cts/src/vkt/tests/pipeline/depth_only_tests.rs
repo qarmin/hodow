@@ -427,7 +427,7 @@ impl TestInstance for DepthOnlyInstance<'_> {
         }
         .map(|render_pass| **render_pass)
         .unwrap_or_default();
-        let depth_only_subpass = if use_subpasses && !params.prepass { 1 } else { 0 };
+        let depth_only_subpass = u32::from(use_subpasses && !params.prepass);
         let depth_color_render_pass_handle = if use_subpasses {
             common_render_pass.as_ref()
         } else {
@@ -435,7 +435,7 @@ impl TestInstance for DepthOnlyInstance<'_> {
         }
         .map(|render_pass| **render_pass)
         .unwrap_or_default();
-        let depth_color_subpass = if use_subpasses && params.prepass { 1 } else { 0 };
+        let depth_color_subpass = u32::from(use_subpasses && params.prepass);
 
         let depth_only_pipeline = create_draw_pipeline(
             device,
@@ -510,7 +510,7 @@ impl TestInstance for DepthOnlyInstance<'_> {
                     &[barrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[] as &[vk::ImageMemoryBarrier],
-                )
+                );
             };
         };
         let begin_render_pass =
@@ -608,7 +608,7 @@ impl TestInstance for DepthOnlyInstance<'_> {
                     unsafe { device.cmd_begin_rendering(cmd, &info) };
                 };
                 let bind = |pipeline: &Unique<'_, vk::Pipeline>| unsafe {
-                    device.cmd_bind_pipeline(cmd, bind_point, pipeline.get())
+                    device.cmd_bind_pipeline(cmd, bind_point, pipeline.get());
                 };
 
                 if params.prepass {

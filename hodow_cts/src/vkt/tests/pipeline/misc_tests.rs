@@ -92,7 +92,7 @@ impl TestCase for MiscCase {
                     unsafe {
                         context
                             .get_instance()
-                            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                            .get_physical_device_features2(context.get_physical_device(), &mut features2);
                     };
                     if unused_features.dynamic_rendering_unused_attachments == vk::FALSE {
                         return Err(TestError::NotSupported("dynamicRenderingUnusedAttachments".to_string()));
@@ -316,7 +316,7 @@ fn implicit_primitive_id_test<'a>(context: &'a Context<'a>, with_tessellation: b
         size,
         shader_objects.as_ref(),
         &state,
-        pipeline.as_ref().map(|pipeline| pipeline.get()),
+        pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
         |cmd| unsafe {
             device.cmd_draw(cmd, 6, 1, 0, 0);
         },
@@ -386,7 +386,7 @@ fn array_of_structs_interface_test<'a>(context: &'a Context<'a>) -> TestOutcome 
         size,
         shader_objects.as_ref(),
         &state,
-        pipeline.as_ref().map(|pipeline| pipeline.get()),
+        pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
         |cmd| unsafe {
             device.cmd_draw(cmd, 4, 1, 0, 0);
         },
@@ -422,8 +422,10 @@ fn descriptor_bind_test<'a>(context: &'a Context<'a>, backwards_binding: bool, h
                 .build(device)?,
         );
     }
-    let layout_handles: Vec<vk::DescriptorSetLayout> =
-        descriptor_set_layouts.iter().map(|layout| layout.get()).collect();
+    let layout_handles: Vec<vk::DescriptorSetLayout> = descriptor_set_layouts
+        .iter()
+        .map(hodow_cts_base::vk::Unique::get)
+        .collect();
     let pipeline_layout = make_pipeline_layout(device, &layout_handles)?;
 
     let set_and_descriptor_count = indices.len() as u32;
@@ -494,7 +496,7 @@ fn descriptor_bind_test<'a>(context: &'a Context<'a>, backwards_binding: bool, h
         size,
         shader_objects.as_ref(),
         &state,
-        pipeline.as_ref().map(|pipeline| pipeline.get()),
+        pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
         |cmd| unsafe {
             for &i in &indices {
                 if holes && (i == 1 || i == 2) {
@@ -826,7 +828,7 @@ fn no_rendering_test<'a>(context: &'a Context<'a>, unused_attachment: bool) -> T
         .store_op(vk::AttachmentStoreOp::STORE)
         .clear_value(clear_value_color([1.0, 1.0, 1.0, 1.0]))
         .build()];
-    let attachment_count = if unused_attachment { 1 } else { 0 };
+    let attachment_count = usize::from(unused_attachment);
     let render_info = vk::RenderingInfo::builder()
         .render_area(rect_2d(size, size))
         .layer_count(1)
@@ -878,7 +880,7 @@ fn color_write_mask_none_test<'a>(context: &'a Context<'a>) -> TestOutcome {
             .get_allocation()
             .get_host_ptr()
             .cast::<u64>()
-            .write_unaligned(payload_address)
+            .write_unaligned(payload_address);
     };
     flush_alloc(device, ssbo_buffer.get_allocation())?;
 
@@ -1075,7 +1077,7 @@ fn color_write_mask_none_test<'a>(context: &'a Context<'a>) -> TestOutcome {
         cmd,
         shader_objects.as_ref(),
         &state,
-        pipeline.as_ref().map(|pipeline| pipeline.get()),
+        pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
         *render_pass,
         *framebuffer,
         rect_2d(render_size, render_size),

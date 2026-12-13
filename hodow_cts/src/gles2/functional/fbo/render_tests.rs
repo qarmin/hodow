@@ -255,7 +255,7 @@ impl FragmentShader for SingleTex2DShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(Vec4::new(s[0], s[1], s[2], s[3])),
-                    )
+                    );
                 };
             }
         }
@@ -371,7 +371,7 @@ impl FragmentShader for MixTexturesShader {
                         frag_ndx as i32,
                         0,
                         GenericVec4::from_float(mix),
-                    )
+                    );
                 };
             }
         }
@@ -398,14 +398,14 @@ impl ShaderProgram for MixTexturesShader {
 /// `FboConfig`
 #[derive(Clone, Copy)]
 struct FboConfig {
-    /// GL_TEXTURE_2D, GL_TEXTURE_CUBE_MAP, GL_RENDERBUFFER
+    /// `GL_TEXTURE_2D`, `GL_TEXTURE_CUBE_MAP`, `GL_RENDERBUFFER`
     colorbuffer_type: GLenum,
     /// Internal format for color buffer texture or renderbuffer
     colorbuffer_format: GLenum,
-    /// GL_RENDERBUFFER
+    /// `GL_RENDERBUFFER`
     depthbuffer_type: GLenum,
     depthbuffer_format: GLenum,
-    /// GL_RENDERBUFFER
+    /// `GL_RENDERBUFFER`
     stencilbuffer_type: GLenum,
     stencilbuffer_format: GLenum,
 }
@@ -506,8 +506,7 @@ fn fbo_incomplete_error(reason: GLenum) -> TestError {
 /// `isExtensionSupported`
 fn is_extension_supported(ctx: &mut dyn SglrContext, name: &str) -> bool {
     ctx.get_string(glw::GL_EXTENSIONS)
-        .map(|extensions| extensions.split(' ').any(|e| e == name))
-        .unwrap_or(false)
+        .is_some_and(|extensions| extensions.split(' ').any(|e| e == name))
 }
 
 /// `checkColorFormatSupport`
@@ -793,7 +792,7 @@ pub(crate) fn create_metaballs_tex2d(
     height: i32,
 ) -> Result<(), TestError> {
     upload_level(ctx, name, format, data_type, width, height, |level| {
-        fill_with_metaballs(level, 5, name ^ (width as u32) ^ (height as u32))
+        fill_with_metaballs(level, 5, name ^ (width as u32) ^ (height as u32));
     })
 }
 
@@ -918,7 +917,7 @@ struct FboRenderCase {
 }
 
 impl FboRenderCase {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     fn new(kind: Kind, config: FboConfig) -> Box<dyn TestCase> {
         let base = config.name();
         let name = match kind {
@@ -1687,7 +1686,7 @@ impl FboRenderCase {
 
         let four_quads = make_level(ChannelOrder::RGB, 64, fill_with_rgba_quads)?;
         let metaballs = make_level(if is_rgba { ChannelOrder::RGBA } else { ChannelOrder::RGB }, 64, |l| {
-            fill_with_metaballs(l, 5, 3)
+            fill_with_metaballs(l, 5, 3);
         })?;
 
         set_unit(ctx, shader_id, 0);
@@ -1762,7 +1761,7 @@ impl FboRenderCase {
 
         let four_quads = make_level(ChannelOrder::RGB, 64, fill_with_rgba_quads)?;
         let metaballs = make_level(if is_rgba { ChannelOrder::RGBA } else { ChannelOrder::RGB }, 64, |l| {
-            fill_with_metaballs(l, 5, 3)
+            fill_with_metaballs(l, 5, 3);
         })?;
         let metaballs2 = make_level(ChannelOrder::RGBA, 64, |l| fill_with_metaballs(l, 5, 4))?;
 

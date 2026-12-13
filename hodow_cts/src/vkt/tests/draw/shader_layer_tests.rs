@@ -167,7 +167,7 @@ pub fn generate_colors(num_colors: u32) -> Vec<[f32; 4]> {
 
 /// `generateVertices` - a `PositionColorVertex` is a position and a colour, 32 bytes.
 fn generate_vertices(grid: &[[u32; 4]], colors: &[[f32; 4]], render_size: (u32, u32)) -> Vec<[f32; 8]> {
-    debug_assert!(colors.len() == grid.len());
+    debug_assert_eq!(colors.len(), grid.len());
 
     // Two triangles for each cell. Each cell correspond to a layer.
     let total = grid.len() * 6;
@@ -221,7 +221,7 @@ pub fn generate_reference_image(
     Ok(image)
 }
 
-/// `vk::copyImageToBuffer` for every layer of a colour image left in COLOR_ATTACHMENT_OPTIMAL.
+/// `vk::copyImageToBuffer` for every layer of a colour image left in `COLOR_ATTACHMENT_OPTIMAL`.
 fn copy_layers_to_buffer(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -468,7 +468,7 @@ impl ShaderLayerInstance<'_> {
                     render_size.0,
                     render_size.1,
                     num_layers,
-                )
+                );
             },
         )?;
 
@@ -505,7 +505,7 @@ impl TestInstance for ShaderLayerInstance<'_> {
                 color_buffer.get_allocation().get_host_ptr(),
                 0,
                 color_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, color_buffer.get_allocation())?;
 

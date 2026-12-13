@@ -167,11 +167,11 @@ fn make_main_stage(stage: vk::ShaderStageFlags, module: vk::ShaderModule) -> vk:
         .build()
 }
 
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     stage: vk::PipelineShaderStageCreateInfo,
     layout: vk::PipelineLayout,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let info = vk::ComputePipelineCreateInfo::builder()
         .stage(stage)
         .layout(layout)
@@ -727,7 +727,7 @@ fn pipeline_layout_lifetime_test(context: &Context<'_>, bind_point: LifetimeBind
             0,
             &set_handles_ac,
             &[] as &[u32],
-        )
+        );
     };
 
     let _ = (&pipeline_layout_b, &attachment_image, &attachment_image_view);
@@ -742,11 +742,11 @@ enum DestroyPipelineLayoutMode {
     AfterCreateComputePipelines,
 }
 
-fn make_destroy_early_layout<'a>(
-    device: &'a Device,
+fn make_destroy_early_layout(
+    device: &Device,
     set_layout: vk::DescriptorSetLayout,
     range: vk::PushConstantRange,
-) -> Result<Unique<'a, vk::PipelineLayout>, TestError> {
+) -> Result<Unique<'_, vk::PipelineLayout>, TestError> {
     let set_layouts = [set_layout];
     let ranges = [range];
     let info = vk::PipelineLayoutCreateInfo::builder()
@@ -785,7 +785,7 @@ fn destroy_early_test(context: &Context<'_>, mode: DestroyPipelineLayoutMode) ->
                 buffer_values.as_ptr(),
                 buffer_alloc.get_host_ptr().cast::<u32>(),
                 buffer_values.len(),
-            )
+            );
         };
         flush_alloc(device, buffer_alloc)?;
     }
@@ -826,7 +826,7 @@ fn destroy_early_test(context: &Context<'_>, mode: DestroyPipelineLayoutMode) ->
     };
 
     let mut shader_info = make_main_stage(vk::ShaderStageFlags::COMPUTE, *shader_module);
-    shader_info.specialization_info = &specialization_info;
+    shader_info.specialization_info = &raw const specialization_info;
 
     let layout_handle = **pipeline_layout
         .as_ref()
@@ -962,7 +962,7 @@ fn pipeline_invalid_pointers_unused_structs_test(context: &Context<'_>, bind_poi
     render_pass_create_info.attachment_count = 0;
     render_pass_create_info.attachments = invalid_pointer as *const vk::AttachmentDescription;
     render_pass_create_info.subpass_count = 1;
-    render_pass_create_info.subpasses = &subpass_description;
+    render_pass_create_info.subpasses = &raw const subpass_description;
     render_pass_create_info.dependency_count = 0;
     render_pass_create_info.dependencies = invalid_pointer as *const vk::SubpassDependency;
     let render_pass = Unique::new(
@@ -1021,10 +1021,10 @@ fn pipeline_invalid_pointers_unused_structs_test(context: &Context<'_>, bind_poi
         let mut info = vk::GraphicsPipelineCreateInfo::default();
         info.stage_count = 1;
         info.stages = stages.as_ptr();
-        info.vertex_input_state = &vertex_input_state;
-        info.input_assembly_state = &*input_assembly_state;
+        info.vertex_input_state = &raw const vertex_input_state;
+        info.input_assembly_state = &raw const *input_assembly_state;
         info.viewport_state = invalid_pointer as *const vk::PipelineViewportStateCreateInfo;
-        info.rasterization_state = &*rasterization_state;
+        info.rasterization_state = &raw const *rasterization_state;
         info.multisample_state = invalid_pointer as *const vk::PipelineMultisampleStateCreateInfo;
         info.depth_stencil_state = invalid_pointer as *const vk::PipelineDepthStencilStateCreateInfo;
         info.color_blend_state = invalid_pointer as *const vk::PipelineColorBlendStateCreateInfo;

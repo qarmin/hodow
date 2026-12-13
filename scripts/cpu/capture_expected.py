@@ -20,17 +20,17 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import generate_tests as gt  # noqa: E402  - single source of truth for where values live
+import generate_tests as gt
 
 # Matches:  test_mm_foo(x86_64::AVX512BW) failed: Got VALUE, expected OLD
-FAIL_RE = re.compile(r'(test_\w+)\([^)]+\) failed: Got (.+), expected ')
+FAIL_RE = re.compile(r"(test_\w+)\([^)]+\) failed: Got (.+), expected ")
 # The same value in `--isolate`'s "Problematic tests" summary, which names the test in a
 # fixed-width column instead: `  test_x86_tbm_blci_u32   FAIL: Got -3, expected 0 | call: ...`.
-ISOLATE_FAIL_RE = re.compile(r'\b(test_\w+)\s+FAIL: Got (.+), expected ')
+ISOLATE_FAIL_RE = re.compile(r"\b(test_\w+)\s+FAIL: Got (.+), expected ")
 # A test that has no expected value yet reports one anyway rather than asserting against a zero
 # placeholder (`Verdict::Unverified`), which is the only way a correct result of *zero* ever
 # reaches this file - a mismatch line can never carry one.
-UNVERIFIED_RE = re.compile(r'(test_\w+)\([^)]+\) unverified: nothing to compare against, got (.+)$')
+UNVERIFIED_RE = re.compile(r"(test_\w+)\([^)]+\) unverified: nothing to compare against, got (.+)$")
 
 
 def to_rust_value(val: str) -> str:
@@ -38,9 +38,9 @@ def to_rust_value(val: str) -> str:
 
     Always f32 here: the generator's `_adjust_expected_for_ret` retypes them to f64 when the
     return's lane type calls for it, so the width does not have to be known at capture time."""
-    val = re.sub(r'\bNaN\b',   'f32::NAN',          val)
-    val = re.sub(r'\binf\b',   'f32::INFINITY',      val)
-    val = re.sub(r'\b-inf\b',  'f32::NEG_INFINITY',  val)
+    val = re.sub(r"\bNaN\b", "f32::NAN", val)
+    val = re.sub(r"\binf\b", "f32::INFINITY", val)
+    val = re.sub(r"\b-inf\b", "f32::NEG_INFINITY", val)
     return val
 
 
@@ -151,7 +151,7 @@ def main() -> None:
 
 def finish(captured: dict[str, str]) -> None:
     if not captured:
-        print("Nothing to capture — no expected-value file modified.")
+        print("Nothing to capture - no expected-value file modified.")
         print("(Every test either matched its captured value or had no observable result.)")
         return
 

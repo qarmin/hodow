@@ -132,7 +132,7 @@ enum Reference {
     Solid(Color),
     Image(Vec<[u8; 4]>),
     /// Any of these is a valid result (`MemoryBarrierInstance::verifyResult`).
-    AnyOf(Vec<Reference>),
+    AnyOf(Vec<Self>),
 }
 
 impl Reference {
@@ -146,15 +146,15 @@ impl Reference {
         };
 
         let ok = match self {
-            Reference::Solid(color) => {
+            Self::Solid(color) => {
                 let expected = to_bytes(*color);
                 result.chunks_exact(4).all(|pixel| matches(pixel, expected))
             }
-            Reference::Image(expected) => result
+            Self::Image(expected) => result
                 .chunks_exact(4)
                 .zip(expected)
                 .all(|(pixel, &expected)| matches(pixel, expected)),
-            Reference::AnyOf(references) => references.iter().any(|reference| reference.verify(result).is_ok()),
+            Self::AnyOf(references) => references.iter().any(|reference| reference.verify(result).is_ok()),
         };
 
         if ok {
@@ -246,7 +246,7 @@ fn draw_misc(context: &Context<'_>, params: &MiscParams) -> Result<Vec<u8>, Test
     for (buffer, bytes) in [(&pvd_buffer, &pvd_bytes), (&ppd_buffer, &ppd_bytes)] {
         if let Some(buffer) = buffer {
             unsafe {
-                std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.get_allocation().get_host_ptr(), bytes.len())
+                std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.get_allocation().get_host_ptr(), bytes.len());
             };
             flush_alloc(device, buffer.get_allocation())?;
         }
@@ -305,7 +305,7 @@ fn draw_misc(context: &Context<'_>, params: &MiscParams) -> Result<Vec<u8>, Test
     };
 
     // Pipeline layout.
-    let set_layouts: Vec<vk::DescriptorSetLayout> = set_layout.iter().map(|layout| layout.get()).collect();
+    let set_layouts: Vec<vk::DescriptorSetLayout> = set_layout.iter().map(hodow_cts_base::vk::Unique::get).collect();
     let pc_data: [f32; 4] = [0.25, 0.25, 0.75, 0.75];
     let pc_bytes: Vec<u8> = pc_data.iter().flat_map(|value| value.to_ne_bytes()).collect();
     let pc_half_size = pc_bytes.len() as u32 / 2;
@@ -493,9 +493,9 @@ impl PrimitiveType {
     /// `primitiveTypeName`
     fn name(self) -> &'static str {
         match self {
-            PrimitiveType::Points => "points",
-            PrimitiveType::Lines => "lines",
-            PrimitiveType::Triangles => "triangles",
+            Self::Points => "points",
+            Self::Lines => "lines",
+            Self::Triangles => "triangles",
         }
     }
 }
@@ -548,54 +548,54 @@ const TRANSPARENT: Color = [0.0, 0.0, 0.0, 0.0];
 impl Family {
     fn programs(self, params: &MiscParams) -> BinaryCollection {
         match self {
-            Family::ComplexTaskData => NV_MISC_COMPLEX_TASK_DATA.programs,
-            Family::SinglePoint => NV_MISC_SINGLE_POINT.programs,
-            Family::SingleLine => NV_MISC_SINGLE_LINE.programs,
-            Family::SingleTriangle => NV_MISC_SINGLE_TRIANGLE.programs,
-            Family::MaxPoints => NV_MISC_MAX_POINTS.programs,
-            Family::MaxLines => NV_MISC_MAX_LINES.programs,
-            Family::MaxTriangles => NV_MISC_MAX_TRIANGLES.programs,
-            Family::LargeWorkGroup {
+            Self::ComplexTaskData => NV_MISC_COMPLEX_TASK_DATA.programs,
+            Self::SinglePoint => NV_MISC_SINGLE_POINT.programs,
+            Self::SingleLine => NV_MISC_SINGLE_LINE.programs,
+            Self::SingleTriangle => NV_MISC_SINGLE_TRIANGLE.programs,
+            Self::MaxPoints => NV_MISC_MAX_POINTS.programs,
+            Self::MaxLines => NV_MISC_MAX_LINES.programs,
+            Self::MaxTriangles => NV_MISC_MAX_TRIANGLES.programs,
+            Self::LargeWorkGroup {
                 which: LargeWorkGroup::Task,
             } => NV_MISC_MANY_TASK_WORK_GROUPS.programs,
-            Family::LargeWorkGroup {
+            Self::LargeWorkGroup {
                 which: LargeWorkGroup::Mesh,
             } => NV_MISC_MANY_MESH_WORK_GROUPS.programs,
-            Family::LargeWorkGroup {
+            Self::LargeWorkGroup {
                 which: LargeWorkGroup::TaskAndMesh,
             } => NV_MISC_MANY_TASK_MESH_WORK_GROUPS.programs,
-            Family::NoPrimitives {
+            Self::NoPrimitives {
                 primitive_type: PrimitiveType::Points,
                 extra_writes: false,
             } => NV_MISC_NO_POINTS.programs,
-            Family::NoPrimitives {
+            Self::NoPrimitives {
                 primitive_type: PrimitiveType::Lines,
                 extra_writes: false,
             } => NV_MISC_NO_LINES.programs,
-            Family::NoPrimitives {
+            Self::NoPrimitives {
                 primitive_type: PrimitiveType::Triangles,
                 extra_writes: false,
             } => NV_MISC_NO_TRIANGLES.programs,
-            Family::NoPrimitives {
+            Self::NoPrimitives {
                 primitive_type: PrimitiveType::Points,
                 extra_writes: true,
             } => NV_MISC_NO_POINTS_EXTRA_WRITES.programs,
-            Family::NoPrimitives {
+            Self::NoPrimitives {
                 primitive_type: PrimitiveType::Lines,
                 extra_writes: true,
             } => NV_MISC_NO_LINES_EXTRA_WRITES.programs,
-            Family::NoPrimitives {
+            Self::NoPrimitives {
                 primitive_type: PrimitiveType::Triangles,
                 extra_writes: true,
             } => NV_MISC_NO_TRIANGLES_EXTRA_WRITES.programs,
-            Family::SimpleBarrier => {
+            Self::SimpleBarrier => {
                 if params.needs_task_shader() {
                     NV_MISC_BARRIER_IN_TASK.programs
                 } else {
                     NV_MISC_BARRIER_IN_MESH.programs
                 }
             }
-            Family::MemoryBarrier {
+            Self::MemoryBarrier {
                 barrier_type: MemoryBarrierType::Shared,
             } => {
                 if params.needs_task_shader() {
@@ -604,7 +604,7 @@ impl Family {
                     NV_MISC_MEMORY_BARRIER_SHARED_IN_MESH.programs
                 }
             }
-            Family::MemoryBarrier {
+            Self::MemoryBarrier {
                 barrier_type: MemoryBarrierType::Group,
             } => {
                 if params.needs_task_shader() {
@@ -613,23 +613,23 @@ impl Family {
                     NV_MISC_GROUP_MEMORY_BARRIER_IN_MESH.programs
                 }
             }
-            Family::CustomAttributes => {
+            Self::CustomAttributes => {
                 if params.needs_task_shader() {
                     NV_MISC_CUSTOM_ATTRIBUTES_AND_TASK_SHADER.programs
                 } else {
                     NV_MISC_CUSTOM_ATTRIBUTES.programs
                 }
             }
-            Family::PushConstant => {
+            Self::PushConstant => {
                 if params.needs_task_shader() {
                     NV_MISC_PUSH_CONSTANT_AND_TASK_SHADER.programs
                 } else {
                     NV_MISC_PUSH_CONSTANT.programs
                 }
             }
-            Family::MaximizePrimitives => NV_MISC_MAXIMIZE_PRIMITIVES.programs,
-            Family::MaximizeVertices => NV_MISC_MAXIMIZE_VERTICES.programs,
-            Family::MaximizeInvocations => match params.maximize.map(|(local_size, _, _)| local_size) {
+            Self::MaximizePrimitives => NV_MISC_MAXIMIZE_PRIMITIVES.programs,
+            Self::MaximizeVertices => NV_MISC_MAXIMIZE_VERTICES.programs,
+            Self::MaximizeInvocations => match params.maximize.map(|(local_size, _, _)| local_size) {
                 Some(32) => NV_MISC_MAXIMIZE_INVOCATIONS_32.programs,
                 Some(64) => NV_MISC_MAXIMIZE_INVOCATIONS_64.programs,
                 Some(128) => NV_MISC_MAXIMIZE_INVOCATIONS_128.programs,
@@ -652,7 +652,7 @@ impl Family {
         };
 
         match self {
-            Family::ComplexTaskData => {
+            Self::ComplexTaskData => {
                 let (half_width, half_height) = (width / 2, height / 2);
                 // Each image quadrant gets a different color.
                 image(&|x, y| {
@@ -664,7 +664,7 @@ impl Family {
                     ]
                 })
             }
-            Family::SinglePoint | Family::SingleTriangle => {
+            Self::SinglePoint | Self::SingleTriangle => {
                 let (half_width, half_height) = (width / 2, height / 2);
                 image(&|x, y| {
                     if x == half_width && y == half_height {
@@ -674,17 +674,17 @@ impl Family {
                     }
                 })
             }
-            Family::SingleLine => {
+            Self::SingleLine => {
                 let half_height = height / 2;
                 // Center row.
                 image(&|_, y| if y == half_height { CYAN } else { TRANSPARENT })
             }
-            Family::MaxPoints => {
+            Self::MaxPoints => {
                 let (f_width, f_height) = (width as f32, height as f32);
                 // Fill with gradient like the shader does.
                 image(&|x, y| [(x as f32 + 0.5) / f_width, (y as f32 + 0.5) / f_height, 0.0, 1.0])
             }
-            Family::MaxLines => {
+            Self::MaxLines => {
                 // Fill lines, 4 pixels per line.
                 const NUM_LINES: u32 = 255;
                 const LINE_HEIGHT: u32 = 4;
@@ -697,7 +697,7 @@ impl Family {
                     }
                 })
             }
-            Family::CustomAttributes => {
+            Self::CustomAttributes => {
                 let (half_width, half_height) = (width / 2, height / 2);
                 // Fill the top left quarter.
                 image(&|x, y| {
@@ -708,17 +708,17 @@ impl Family {
                     }
                 })
             }
-            Family::MaximizePrimitives => Reference::Solid([1.0, 0.0, 1.0, 1.0]),
-            Family::MaxTriangles
-            | Family::LargeWorkGroup { .. }
-            | Family::SimpleBarrier
-            | Family::PushConstant
-            | Family::MaximizeVertices
-            | Family::MaximizeInvocations => Reference::Solid(SOLID_BLUE),
+            Self::MaximizePrimitives => Reference::Solid([1.0, 0.0, 1.0, 1.0]),
+            Self::MaxTriangles
+            | Self::LargeWorkGroup { .. }
+            | Self::SimpleBarrier
+            | Self::PushConstant
+            | Self::MaximizeVertices
+            | Self::MaximizeInvocations => Reference::Solid(SOLID_BLUE),
             // No primitives: clear color.
-            Family::NoPrimitives { .. } => Reference::Solid(TRANSPARENT),
+            Self::NoPrimitives { .. } => Reference::Solid(TRANSPARENT),
             // Allow two possible outcomes.
-            Family::MemoryBarrier { .. } => Reference::AnyOf(vec![
+            Self::MemoryBarrier { .. } => Reference::AnyOf(vec![
                 Reference::Solid(SOLID_BLUE),
                 Reference::Solid([0.0, 0.0, 0.0, 1.0]),
             ]),
@@ -728,7 +728,7 @@ impl Family {
     fn check_support(self, context: &Context<'_>, params: &MiscParams) -> Result<(), TestError> {
         generic_check_support(context, params.needs_task_shader(), false)?;
 
-        if let Family::CustomAttributes = self {
+        if matches!(self, Self::CustomAttributes) {
             let features = context.get_device_features();
             if features.multi_viewport == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -1089,7 +1089,7 @@ fn mixed_pipelines_reference() -> Reference {
 struct MixedPipelinesCase;
 
 impl TestCase for MixedPipelinesCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "mixed_pipelines"
     }
 

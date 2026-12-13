@@ -383,7 +383,7 @@ fn gen_queries(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut ids: GLuint = 0;
     // SAFETY: a negative count is the error under test; the driver writes nothing.
     unsafe {
-        ctx.gl().gen_queries(-1, &mut ids);
+        ctx.gl().gen_queries(-1, &raw mut ids);
         ctx.expect_error(glw::GL_INVALID_VALUE);
     }
     ctx.end_section();
@@ -432,7 +432,7 @@ fn begin_query(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         );
         ctx.gl().begin_query(glw::GL_ANY_SAMPLES_PASSED, BAD_ENUM);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
-        ctx.gl().delete_queries(1, &ids[2]);
+        ctx.gl().delete_queries(1, &raw const ids[2]);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl().begin_query(glw::GL_ANY_SAMPLES_PASSED, ids[2]);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
@@ -464,7 +464,7 @@ fn end_query(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut id: GLuint = 0;
     // SAFETY: one name is asked for and one GLuint of output is given.
     unsafe {
-        ctx.gl().gen_queries(1, &mut id);
+        ctx.gl().gen_queries(1, &raw mut id);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not one of the accepted tokens.");
         ctx.gl().end_query(BAD_ENUM);
@@ -482,7 +482,7 @@ fn end_query(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.end_section();
 
-        ctx.gl().delete_queries(1, &id);
+        ctx.gl().delete_queries(1, &raw const id);
         ctx.expect_error(glw::GL_NO_ERROR);
     }
     Ok(())
@@ -492,14 +492,14 @@ fn delete_queries(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut id: GLuint = 0;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_queries(1, &mut id);
+        ctx.gl().gen_queries(1, &raw mut id);
 
         ctx.begin_section("GL_INVALID_VALUE is generated if n is negative.");
-        ctx.gl().delete_queries(-1, &id);
+        ctx.gl().delete_queries(-1, &raw const id);
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
-        ctx.gl().delete_queries(1, &id);
+        ctx.gl().delete_queries(1, &raw const id);
     }
     Ok(())
 }

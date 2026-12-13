@@ -56,12 +56,11 @@ fn parse_version_string(case: &mut ApiCase<'_>, string: &str, prefix: &str, skip
     }
 
     let mut tokens = string.split_whitespace().skip(skip_tokens);
-    let version = match tokens.next() {
-        Some(version) => version,
-        None => {
-            case.fail(format!("{string:?} has no version number"), "Got invalid string format");
-            return None;
-        }
+    let version = if let Some(version) = tokens.next() {
+        version
+    } else {
+        case.fail(format!("{string:?} has no version number"), "Got invalid string format");
+        return None;
     };
 
     // The number is `major.minor`, and anything may follow the minor digits (vendor
@@ -75,12 +74,11 @@ fn parse_version_string(case: &mut ApiCase<'_>, string: &str, prefix: &str, skip
     };
     let minor: String = rest.chars().take_while(char::is_ascii_digit).collect();
 
-    match (major.parse::<u32>(), minor.parse::<u32>()) {
-        (Ok(major), Ok(minor)) => Some((major, minor)),
-        _ => {
-            case.fail(format!("{version:?} is not major.minor"), "Got invalid string format");
-            None
-        }
+    if let (Ok(major), Ok(minor)) = (major.parse::<u32>(), minor.parse::<u32>()) {
+        Some((major, minor))
+    } else {
+        case.fail(format!("{version:?} is not major.minor"), "Got invalid string format");
+        None
     }
 }
 
@@ -138,15 +136,12 @@ fn split_like_getline(s: &str, delim: char) -> Vec<String> {
     let mut rest = s;
 
     while !rest.is_empty() {
-        match rest.find(delim) {
-            Some(at) => {
-                out.push(rest[..at].to_string());
-                rest = &rest[at + delim.len_utf8()..];
-            }
-            None => {
-                out.push(rest.to_string());
-                break;
-            }
+        if let Some(at) = rest.find(delim) {
+            out.push(rest[..at].to_string());
+            rest = &rest[at + delim.len_utf8()..];
+        } else {
+            out.push(rest.to_string());
+            break;
         }
     }
 
@@ -166,7 +161,7 @@ fn extensions(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut num_extensions = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_integerv(glw::GL_NUM_EXTENSIONS, &mut num_extensions) };
+    unsafe { gl.get_integerv(glw::GL_NUM_EXTENSIONS, &raw mut num_extensions) };
     case.expect_error(glw::GL_NO_ERROR);
 
     if listed.len() != num_extensions as usize {

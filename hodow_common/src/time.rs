@@ -17,7 +17,7 @@ pub fn timestamp() -> String {
 fn local_time() -> (i32, i32, i32, i32, i32, i32) {
     let now = unsafe { libc::time(std::ptr::null_mut()) };
     let mut tm: libc::tm = unsafe { std::mem::zeroed() };
-    unsafe { libc::localtime_r(&now, &mut tm) };
+    unsafe { libc::localtime_r(&raw const now, &raw mut tm) };
     (
         tm.tm_year + 1900,
         tm.tm_mon + 1,

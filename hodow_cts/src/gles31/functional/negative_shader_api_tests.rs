@@ -203,7 +203,7 @@ fn shader_binary(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     // SAFETY: as above; both shader names are this function's own.
     unsafe {
         ctx.gl()
-            .get_integerv(glw::GL_NUM_SHADER_BINARY_FORMATS, &mut num_formats);
+            .get_integerv(glw::GL_NUM_SHADER_BINARY_FORMATS, &raw mut num_formats);
         if num_formats == 0 {
             log::debug!("// No supported extensions available.");
         }
@@ -337,7 +337,7 @@ fn begin_transform_feedback_on(
         ctx.gl().use_program(program.program());
         let varying = c"gl_Position".as_ptr();
         ctx.gl()
-            .transform_feedback_varyings(program.program(), 1, &varying, glw::GL_INTERLEAVED_ATTRIBS);
+            .transform_feedback_varyings(program.program(), 1, &raw const varying, glw::GL_INTERLEAVED_ATTRIBS);
         ctx.gl().link_program(program.program());
         ctx.gl().bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, tf_id);
         ctx.gl().bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, buf);
@@ -378,8 +378,8 @@ fn link_program(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_transform_feedbacks(1, &mut tf_id);
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_transform_feedbacks(1, &raw mut tf_id);
+        ctx.gl().gen_buffers(1, &raw mut buf);
     }
     begin_transform_feedback_on(ctx, &program, tf_id, buf, glw::GL_TRIANGLES);
     ctx.expect_error(glw::GL_NO_ERROR);
@@ -390,8 +390,8 @@ fn link_program(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_OPERATION);
 
         ctx.gl().end_transform_feedback();
-        ctx.gl().delete_transform_feedbacks(1, &tf_id);
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_transform_feedbacks(1, &raw const tf_id);
+        ctx.gl().delete_buffers(1, &raw const buf);
     }
     ctx.expect_error(glw::GL_NO_ERROR);
     ctx.end_section();
@@ -425,8 +425,8 @@ fn use_program(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_transform_feedbacks(1, &mut tf_id);
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_transform_feedbacks(1, &raw mut tf_id);
+        ctx.gl().gen_buffers(1, &raw mut buf);
     }
     begin_transform_feedback_on(ctx, &program1, tf_id, buf, glw::GL_TRIANGLES);
     ctx.expect_error(glw::GL_NO_ERROR);
@@ -441,8 +441,8 @@ fn use_program(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_NO_ERROR);
 
         ctx.gl().end_transform_feedback();
-        ctx.gl().delete_transform_feedbacks(1, &tf_id);
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_transform_feedbacks(1, &raw const tf_id);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.end_section();
 
@@ -509,10 +509,10 @@ fn get_program_binary(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
     unsafe {
         ctx.begin_section("GL_INVALID_OPERATION is generated if bufSize is less than the size of GL_PROGRAM_BINARY_LENGTH for program.");
         ctx.gl()
-            .get_programiv(program.program(), glw::GL_PROGRAM_BINARY_LENGTH, &mut buf_size);
+            .get_programiv(program.program(), glw::GL_PROGRAM_BINARY_LENGTH, &raw mut buf_size);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl()
-            .get_programiv(program.program(), glw::GL_LINK_STATUS, &mut link_status);
+            .get_programiv(program.program(), glw::GL_LINK_STATUS, &raw mut link_status);
         log::debug!("// GL_PROGRAM_BINARY_LENGTH = {buf_size}");
         log::debug!("// GL_LINK_STATUS = {link_status}");
         ctx.expect_error(glw::GL_NO_ERROR);
@@ -520,8 +520,8 @@ fn get_program_binary(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
         ctx.gl().get_program_binary(
             program.program(),
             0,
-            &mut binary_length,
-            &mut binary_format,
+            &raw mut binary_length,
+            &raw mut binary_format,
             std::ptr::from_mut(&mut binary_ptr).cast::<c_void>(),
         );
         ctx.expect_error(glw::GL_INVALID_OPERATION);
@@ -529,8 +529,8 @@ fn get_program_binary(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
             ctx.gl().get_program_binary(
                 program.program(),
                 buf_size - 1,
-                &mut binary_length,
-                &mut binary_format,
+                &raw mut binary_length,
+                &raw mut binary_format,
                 std::ptr::from_mut(&mut binary_ptr).cast::<c_void>(),
             );
             ctx.expect_error(glw::GL_INVALID_OPERATION);
@@ -538,11 +538,14 @@ fn get_program_binary(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if GL_LINK_STATUS for the program object is false.");
-        ctx.gl()
-            .get_programiv(program_invalid.program(), glw::GL_PROGRAM_BINARY_LENGTH, &mut buf_size);
+        ctx.gl().get_programiv(
+            program_invalid.program(),
+            glw::GL_PROGRAM_BINARY_LENGTH,
+            &raw mut buf_size,
+        );
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl()
-            .get_programiv(program_invalid.program(), glw::GL_LINK_STATUS, &mut link_status);
+            .get_programiv(program_invalid.program(), glw::GL_LINK_STATUS, &raw mut link_status);
         log::debug!("// GL_PROGRAM_BINARY_LENGTH = {buf_size}");
         log::debug!("// GL_LINK_STATUS = {link_status}");
         ctx.expect_error(glw::GL_NO_ERROR);
@@ -551,8 +554,8 @@ fn get_program_binary(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
             ctx.gl().get_program_binary(
                 program_invalid.program(),
                 buf_size,
-                &mut binary_length,
-                &mut binary_format,
+                &raw mut binary_length,
+                &raw mut binary_format,
                 std::ptr::from_mut(&mut binary_ptr).cast::<c_void>(),
             );
             ctx.expect_error(glw::GL_INVALID_OPERATION);
@@ -578,9 +581,9 @@ fn program_binary(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         let unused_shader = ctx.gl().create_shader(glw::GL_VERTEX_SHADER);
 
         ctx.gl()
-            .get_programiv(src_program.program(), glw::GL_PROGRAM_BINARY_LENGTH, &mut buf_size);
+            .get_programiv(src_program.program(), glw::GL_PROGRAM_BINARY_LENGTH, &raw mut buf_size);
         ctx.gl()
-            .get_programiv(src_program.program(), glw::GL_LINK_STATUS, &mut link_status);
+            .get_programiv(src_program.program(), glw::GL_LINK_STATUS, &raw mut link_status);
         log::debug!("// GL_PROGRAM_BINARY_LENGTH = {buf_size}");
         log::debug!("// GL_LINK_STATUS = {link_status}");
 
@@ -593,8 +596,8 @@ fn program_binary(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
             ctx.gl().get_program_binary(
                 src_program.program(),
                 buf_size,
-                &mut binary_length,
-                &mut binary_format,
+                &raw mut binary_length,
+                &raw mut binary_format,
                 binary_buf.as_mut_ptr().cast::<c_void>(),
             );
             ctx.expect_error(glw::GL_NO_ERROR);
@@ -678,7 +681,7 @@ fn gen_samplers(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut sampler: GLuint = 0;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(-1, &mut sampler);
+        ctx.gl().gen_samplers(-1, &raw mut sampler);
         ctx.expect_error(glw::GL_INVALID_VALUE);
     }
     ctx.end_section();
@@ -691,7 +694,7 @@ fn bind_sampler(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_VALUE is generated if unit is greater than or equal to the value of GL_MAX_COMBIED_TEXTURE_IMAGE_UNITS.");
         ctx.gl().bind_sampler(max_tex_image_units, sampler);
@@ -706,7 +709,7 @@ fn bind_sampler(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.begin_section(
             "GL_INVALID_OPERATION is generated if sampler has been deleted by a call to ctx.glDeleteSamplers.",
         );
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
         ctx.gl().bind_sampler(1, sampler);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
@@ -731,20 +734,20 @@ fn get_sampler_parameteriv(ctx: &mut NegativeTestContext<'_>) -> Result<(), Test
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object returned from a previous call to ctx.glGenSamplers.");
         ctx.gl()
-            .get_sampler_parameteriv(BAD_ENUM, glw::GL_TEXTURE_MAG_FILTER, &mut params);
+            .get_sampler_parameteriv(BAD_ENUM, glw::GL_TEXTURE_MAG_FILTER, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
-        ctx.gl().get_sampler_parameteriv(sampler, BAD_ENUM, &mut params);
+        ctx.gl().get_sampler_parameteriv(sampler, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -755,20 +758,20 @@ fn get_sampler_parameterfv(ctx: &mut NegativeTestContext<'_>) -> Result<(), Test
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object returned from a previous call to ctx.glGenSamplers.");
         ctx.gl()
-            .get_sampler_parameterfv(BAD_ENUM, glw::GL_TEXTURE_MAG_FILTER, &mut params);
+            .get_sampler_parameterfv(BAD_ENUM, glw::GL_TEXTURE_MAG_FILTER, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
-        ctx.gl().get_sampler_parameterfv(sampler, BAD_ENUM, &mut params);
+        ctx.gl().get_sampler_parameterfv(sampler, BAD_ENUM, &raw mut params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -788,7 +791,7 @@ fn get_sampler_parameterIiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
         ctx.gl()
@@ -796,7 +799,7 @@ fn get_sampler_parameterIiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -816,7 +819,7 @@ fn get_sampler_parameterIuiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if pname is not an accepted value.");
         ctx.gl()
@@ -824,7 +827,7 @@ fn get_sampler_parameterIuiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -835,7 +838,7 @@ fn sampler_parameteri(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to ctx.glGenSamplers.");
         ctx.gl()
@@ -857,7 +860,7 @@ fn sampler_parameteri(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
             ctx.end_section();
         }
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -867,21 +870,23 @@ fn sampler_parameteriv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to ctx.glGenSamplers.");
         let params: GLint = glw::GL_CLAMP_TO_EDGE as GLint;
-        ctx.gl().sampler_parameteriv(BAD_ENUM, glw::GL_TEXTURE_WRAP_S, &params);
+        ctx.gl()
+            .sampler_parameteriv(BAD_ENUM, glw::GL_TEXTURE_WRAP_S, &raw const params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_ENUM is generated if params should have a defined constant value (based on the value of pname) and does not.");
         let params: GLint = -1;
-        ctx.gl().sampler_parameteriv(sampler, glw::GL_TEXTURE_WRAP_S, &params);
+        ctx.gl()
+            .sampler_parameteriv(sampler, glw::GL_TEXTURE_WRAP_S, &raw const params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -892,7 +897,7 @@ fn sampler_parameterf(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to ctx.glGenSamplers.");
         ctx.gl().sampler_parameterf(BAD_ENUM, glw::GL_TEXTURE_MIN_LOD, -1000.0);
@@ -914,7 +919,7 @@ fn sampler_parameterf(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError
             ctx.end_section();
         }
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -924,21 +929,23 @@ fn sampler_parameterfv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to ctx.glGenSamplers.");
         let params: GLfloat = -1000.0;
-        ctx.gl().sampler_parameterfv(BAD_ENUM, glw::GL_TEXTURE_WRAP_S, &params);
+        ctx.gl()
+            .sampler_parameterfv(BAD_ENUM, glw::GL_TEXTURE_WRAP_S, &raw const params);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_ENUM is generated if params should have a defined constant value (based on the value of pname) and does not.");
         let params: GLfloat = -1.0;
-        ctx.gl().sampler_parameterfv(sampler, glw::GL_TEXTURE_WRAP_S, &params);
+        ctx.gl()
+            .sampler_parameterfv(sampler, glw::GL_TEXTURE_WRAP_S, &raw const params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -952,7 +959,7 @@ fn sampler_parameterIiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErr
 
     // SAFETY: as above; the colour is four elements, which is what the call reads.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to ctx.glGenSamplers.");
         ctx.gl()
@@ -977,7 +984,7 @@ fn sampler_parameterIuiv(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if sampler is not the name of a sampler object previously returned from a call to ctx.glGenSamplers.");
         ctx.gl()
@@ -1112,12 +1119,17 @@ fn uniform_block_binding(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestEr
         let shader = ctx.gl().create_shader(glw::GL_VERTEX_SHADER);
         ctx.gl().use_program(program.program());
 
+        ctx.gl().get_integerv(
+            glw::GL_MAX_UNIFORM_BUFFER_BINDINGS,
+            &raw mut max_uniform_buffer_bindings,
+        );
         ctx.gl()
-            .get_integerv(glw::GL_MAX_UNIFORM_BUFFER_BINDINGS, &mut max_uniform_buffer_bindings);
-        ctx.gl()
-            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &mut num_active_uniforms);
-        ctx.gl()
-            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks);
+            .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut num_active_uniforms);
+        ctx.gl().get_programiv(
+            program.program(),
+            glw::GL_ACTIVE_UNIFORM_BLOCKS,
+            &raw mut num_active_blocks,
+        );
         log::debug!("// GL_MAX_UNIFORM_BUFFER_BINDINGS = {max_uniform_buffer_bindings}");
         log::debug!("// GL_ACTIVE_UNIFORMS = {num_active_uniforms}");
         log::debug!("// GL_ACTIVE_UNIFORM_BLOCKS = {num_active_blocks}");
@@ -1994,7 +2006,7 @@ fn gen_transform_feedbacks(ctx: &mut NegativeTestContext<'_>) -> Result<(), Test
     let mut id: GLuint = 0;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_transform_feedbacks(-1, &mut id);
+        ctx.gl().gen_transform_feedbacks(-1, &raw mut id);
         ctx.expect_error(glw::GL_INVALID_VALUE);
     }
     ctx.end_section();
@@ -2008,7 +2020,7 @@ fn bind_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), Test
 
     // SAFETY: as above; both transform feedback objects are this function's own.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().gen_transform_feedbacks(2, tf_id.as_mut_ptr());
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target is not GL_TRANSFORM_FEEDBACK.");
@@ -2031,7 +2043,7 @@ fn bind_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), Test
         ctx.end_section();
 
         ctx.gl().use_program(0);
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.gl().delete_transform_feedbacks(2, tf_id.as_ptr());
         ctx.expect_error(glw::GL_NO_ERROR);
 
@@ -2058,12 +2070,12 @@ fn delete_transform_feedbacks(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
-        ctx.gl().gen_transform_feedbacks(1, &mut id);
+        ctx.gl().gen_buffers(1, &raw mut buf);
+        ctx.gl().gen_transform_feedbacks(1, &raw mut id);
         ctx.gl().gen_transform_feedbacks(2, tf_id.as_mut_ptr());
 
         ctx.begin_section("GL_INVALID_VALUE is generated if n is negative.");
-        ctx.gl().delete_transform_feedbacks(-1, &id);
+        ctx.gl().delete_transform_feedbacks(-1, &raw const id);
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
     }
@@ -2084,9 +2096,9 @@ fn delete_transform_feedbacks(ctx: &mut NegativeTestContext<'_>) -> Result<(), T
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.end_section();
 
-        ctx.gl().delete_transform_feedbacks(1, &id);
+        ctx.gl().delete_transform_feedbacks(1, &raw const id);
         ctx.gl().delete_transform_feedbacks(2, tf_id.as_ptr());
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
     }
     Ok(())
 }
@@ -2104,7 +2116,7 @@ fn prepare_transform_feedback(
         ctx.gl().use_program(program.program());
         let varying = c"gl_Position".as_ptr();
         ctx.gl()
-            .transform_feedback_varyings(program.program(), 1, &varying, glw::GL_INTERLEAVED_ATTRIBS);
+            .transform_feedback_varyings(program.program(), 1, &raw const varying, glw::GL_INTERLEAVED_ATTRIBS);
         ctx.gl().link_program(program.program());
         ctx.gl().bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, tf_id);
         ctx.gl().bind_buffer(glw::GL_TRANSFORM_FEEDBACK_BUFFER, buf);
@@ -2126,7 +2138,7 @@ fn begin_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().gen_transform_feedbacks(2, tf_id.as_mut_ptr());
     }
     prepare_transform_feedback(ctx, &program, tf_id[0], buf);
@@ -2173,7 +2185,7 @@ fn begin_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.gl().delete_transform_feedbacks(2, tf_id.as_ptr());
         ctx.expect_error(glw::GL_NO_ERROR);
     }
@@ -2187,7 +2199,7 @@ fn pause_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().gen_transform_feedbacks(2, tf_id.as_mut_ptr());
     }
     prepare_transform_feedback(ctx, &program, tf_id[0], buf);
@@ -2205,7 +2217,7 @@ fn pause_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
         ctx.end_section();
 
         ctx.gl().end_transform_feedback();
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.gl().delete_transform_feedbacks(2, tf_id.as_ptr());
         ctx.expect_error(glw::GL_NO_ERROR);
     }
@@ -2219,7 +2231,7 @@ fn resume_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().gen_transform_feedbacks(2, tf_id.as_mut_ptr());
     }
     prepare_transform_feedback(ctx, &program, tf_id[0], buf);
@@ -2238,7 +2250,7 @@ fn resume_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), Te
         ctx.end_section();
 
         ctx.gl().end_transform_feedback();
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.gl().delete_transform_feedbacks(2, tf_id.as_ptr());
         ctx.expect_error(glw::GL_NO_ERROR);
     }
@@ -2252,8 +2264,8 @@ fn end_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestE
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
-        ctx.gl().gen_transform_feedbacks(1, &mut tf_id);
+        ctx.gl().gen_buffers(1, &raw mut buf);
+        ctx.gl().gen_transform_feedbacks(1, &raw mut tf_id);
     }
     prepare_transform_feedback(ctx, &program, tf_id, buf);
 
@@ -2267,8 +2279,8 @@ fn end_transform_feedback(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestE
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
-        ctx.gl().delete_transform_feedbacks(1, &tf_id);
+        ctx.gl().delete_buffers(1, &raw const buf);
+        ctx.gl().delete_transform_feedbacks(1, &raw const tf_id);
         ctx.expect_error(glw::GL_NO_ERROR);
     }
     Ok(())
@@ -2287,11 +2299,11 @@ fn get_transform_feedback_varying(ctx: &mut NegativeTestContext<'_>) -> Result<(
 
     // SAFETY: the name buffer is 32 bytes and 32 is what every call asks for.
     unsafe {
-        ctx.gl().gen_transform_feedbacks(1, &mut tf_id);
+        ctx.gl().gen_transform_feedbacks(1, &raw mut tf_id);
 
         let varying = c"gl_Position".as_ptr();
         ctx.gl()
-            .transform_feedback_varyings(program.program(), 1, &varying, glw::GL_INTERLEAVED_ATTRIBS);
+            .transform_feedback_varyings(program.program(), 1, &raw const varying, glw::GL_INTERLEAVED_ATTRIBS);
         ctx.expect_error(glw::GL_NO_ERROR);
         ctx.gl().link_program(program.program());
         ctx.expect_error(glw::GL_NO_ERROR);
@@ -2304,9 +2316,9 @@ fn get_transform_feedback_varying(ctx: &mut NegativeTestContext<'_>) -> Result<(
             not_a_program,
             0,
             32,
-            &mut length,
-            &mut size,
-            &mut ty,
+            &raw mut length,
+            &raw mut size,
+            &raw mut ty,
             name.as_mut_ptr().cast(),
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -2316,15 +2328,15 @@ fn get_transform_feedback_varying(ctx: &mut NegativeTestContext<'_>) -> Result<(
         ctx.gl().get_programiv(
             program.program(),
             glw::GL_TRANSFORM_FEEDBACK_VARYINGS,
-            &mut max_varyings,
+            &raw mut max_varyings,
         );
         ctx.gl().get_transform_feedback_varying(
             program.program(),
             max_varyings as GLuint,
             32,
-            &mut length,
-            &mut size,
-            &mut ty,
+            &raw mut length,
+            &raw mut size,
+            &raw mut ty,
             name.as_mut_ptr().cast(),
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
@@ -2335,15 +2347,15 @@ fn get_transform_feedback_varying(ctx: &mut NegativeTestContext<'_>) -> Result<(
             program_invalid.program(),
             0,
             32,
-            &mut length,
-            &mut size,
-            &mut ty,
+            &raw mut length,
+            &raw mut size,
+            &raw mut ty,
             name.as_mut_ptr().cast(),
         );
         ctx.expect_error2(glw::GL_INVALID_OPERATION, glw::GL_INVALID_VALUE);
         ctx.end_section();
 
-        ctx.gl().delete_transform_feedbacks(1, &tf_id);
+        ctx.gl().delete_transform_feedbacks(1, &raw const tf_id);
         ctx.expect_error(glw::GL_NO_ERROR);
     }
     Ok(())
@@ -2360,48 +2372,49 @@ fn transform_feedback_varyings(ctx: &mut NegativeTestContext<'_>) -> Result<(), 
         let not_a_program = deleted_program(ctx);
         let varying = c"gl_Position".as_ptr();
 
-        ctx.gl().gen_transform_feedbacks(1, &mut tf_id);
+        ctx.gl().gen_transform_feedbacks(1, &raw mut tf_id);
         ctx.expect_error(glw::GL_NO_ERROR);
 
         ctx.begin_section("GL_INVALID_VALUE is generated if program is not the name of a program object.");
         ctx.gl()
-            .transform_feedback_varyings(not_a_program, 1, &varying, glw::GL_INTERLEAVED_ATTRIBS);
+            .transform_feedback_varyings(not_a_program, 1, &raw const varying, glw::GL_INTERLEAVED_ATTRIBS);
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_OPERATION is generated if program is the name of a shader object.");
         ctx.gl()
-            .transform_feedback_varyings(shader, 1, &varying, glw::GL_INTERLEAVED_ATTRIBS);
+            .transform_feedback_varyings(shader, 1, &raw const varying, glw::GL_INTERLEAVED_ATTRIBS);
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.gl().delete_shader(shader);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_VALUE is generated if count is negative.");
         ctx.gl()
-            .transform_feedback_varyings(program.program(), -1, &varying, glw::GL_INTERLEAVED_ATTRIBS);
+            .transform_feedback_varyings(program.program(), -1, &raw const varying, glw::GL_INTERLEAVED_ATTRIBS);
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_ENUM is generated if bufferMode is not SEPARATE_ATTRIBS or INTERLEAVED_ATTRIBS.");
-        ctx.gl().transform_feedback_varyings(program.program(), 1, &varying, 0);
+        ctx.gl()
+            .transform_feedback_varyings(program.program(), 1, &raw const varying, 0);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
         ctx.begin_section("GL_INVALID_VALUE is generated if bufferMode is GL_SEPARATE_ATTRIBS and count is greater than GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS.");
         ctx.gl().get_integerv(
             glw::GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS,
-            &mut max_separate_attribs,
+            &raw mut max_separate_attribs,
         );
         ctx.gl().transform_feedback_varyings(
             program.program(),
             max_separate_attribs + 1,
-            &varying,
+            &raw const varying,
             glw::GL_SEPARATE_ATTRIBS,
         );
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
-        ctx.gl().delete_transform_feedbacks(1, &tf_id);
+        ctx.gl().delete_transform_feedbacks(1, &raw const tf_id);
         ctx.expect_error(glw::GL_NO_ERROR);
     }
     Ok(())
@@ -2417,7 +2430,7 @@ unsafe fn make_shader(ctx: &NegativeTestContext<'_>, shader_type: GLenum, source
     unsafe {
         let shader = ctx.gl().create_shader(shader_type);
         let ptr = source.as_ptr();
-        ctx.gl().shader_source(shader, 1, &ptr, std::ptr::null());
+        ctx.gl().shader_source(shader, 1, &raw const ptr, std::ptr::null());
         ctx.gl().compile_shader(shader);
         shader
     }
@@ -2453,7 +2466,8 @@ fn link_compute_shader(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
             ctx.gl().attach_shader(program, compute_shader);
             ctx.gl().attach_shader(program, other_shader);
             ctx.gl().link_program(program);
-            ctx.gl().get_programiv(program, glw::GL_LINK_STATUS, &mut link_status);
+            ctx.gl()
+                .get_programiv(program, glw::GL_LINK_STATUS, &raw mut link_status);
             ctx.gl().delete_shader(other_shader);
             ctx.gl().delete_shader(compute_shader);
             ctx.gl().delete_program(program);
@@ -2473,7 +2487,8 @@ fn link_compute_shader(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestErro
         ctx.gl().attach_shader(program, compute_shader);
         ctx.gl().attach_shader(program, other_shader);
         ctx.gl().link_program(program);
-        ctx.gl().get_programiv(program, glw::GL_LINK_STATUS, &mut link_status);
+        ctx.gl()
+            .get_programiv(program, glw::GL_LINK_STATUS, &raw mut link_status);
         ctx.gl().delete_shader(other_shader);
         ctx.gl().delete_shader(compute_shader);
         ctx.gl().delete_program(program);
@@ -2548,7 +2563,7 @@ fn compile_compute_shader(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestE
         let compile_status = unsafe {
             let shader = make_shader(ctx, glw::GL_COMPUTE_SHADER, source);
             let mut status: GLint = -1;
-            ctx.gl().get_shaderiv(shader, glw::GL_COMPILE_STATUS, &mut status);
+            ctx.gl().get_shaderiv(shader, glw::GL_COMPILE_STATUS, &raw mut status);
             ctx.gl().delete_shader(shader);
             status
         };
@@ -2581,7 +2596,7 @@ fn srgb_decode_samplerparameteri(ctx: &mut NegativeTestContext<'_>) -> Result<()
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section(SRGB_DECODE_SECTION);
         ctx.gl()
@@ -2589,7 +2604,7 @@ fn srgb_decode_samplerparameteri(ctx: &mut NegativeTestContext<'_>) -> Result<()
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -2600,7 +2615,7 @@ fn srgb_decode_samplerparameterf(ctx: &mut NegativeTestContext<'_>) -> Result<()
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section(SRGB_DECODE_SECTION);
         ctx.gl()
@@ -2608,7 +2623,7 @@ fn srgb_decode_samplerparameterf(ctx: &mut NegativeTestContext<'_>) -> Result<()
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -2619,16 +2634,16 @@ fn srgb_decode_samplerparameteriv(ctx: &mut NegativeTestContext<'_>) -> Result<(
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section(SRGB_DECODE_SECTION);
         let params: GLint = -1;
         ctx.gl()
-            .sampler_parameteriv(sampler, glw::GL_TEXTURE_SRGB_DECODE_EXT, &params);
+            .sampler_parameteriv(sampler, glw::GL_TEXTURE_SRGB_DECODE_EXT, &raw const params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -2639,16 +2654,16 @@ fn srgb_decode_samplerparameterfv(ctx: &mut NegativeTestContext<'_>) -> Result<(
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section(SRGB_DECODE_SECTION);
         let params: GLfloat = -1.0;
         ctx.gl()
-            .sampler_parameterfv(sampler, glw::GL_TEXTURE_SRGB_DECODE_EXT, &params);
+            .sampler_parameterfv(sampler, glw::GL_TEXTURE_SRGB_DECODE_EXT, &raw const params);
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -2661,7 +2676,7 @@ fn srgb_decode_samplerparameterIiv(ctx: &mut NegativeTestContext<'_>) -> Result<
 
     // SAFETY: as above; the two-element array is what the call reads.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section(SRGB_DECODE_SECTION);
         let sampler_mode = [-1 as GLint, -1];
@@ -2670,7 +2685,7 @@ fn srgb_decode_samplerparameterIiv(ctx: &mut NegativeTestContext<'_>) -> Result<
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }
@@ -2683,7 +2698,7 @@ fn srgb_decode_samplerparameterIuiv(ctx: &mut NegativeTestContext<'_>) -> Result
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_samplers(1, &mut sampler);
+        ctx.gl().gen_samplers(1, &raw mut sampler);
 
         ctx.begin_section(SRGB_DECODE_SECTION);
         let sampler_mode = [glw::GL_DONT_CARE, glw::GL_DONT_CARE];
@@ -2692,7 +2707,7 @@ fn srgb_decode_samplerparameterIuiv(ctx: &mut NegativeTestContext<'_>) -> Result
         ctx.expect_error(glw::GL_INVALID_ENUM);
         ctx.end_section();
 
-        ctx.gl().delete_samplers(1, &sampler);
+        ctx.gl().delete_samplers(1, &raw const sampler);
     }
     Ok(())
 }

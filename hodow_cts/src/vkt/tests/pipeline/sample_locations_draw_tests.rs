@@ -274,7 +274,7 @@ impl<'a> RenderTarget<'a> {
     }
 
     /// Returns an attachment index that is used to reference this attachment later.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn add_attachment(
         &mut self,
         image_view: vk::ImageView,
@@ -494,7 +494,7 @@ impl<'a> RenderTarget<'a> {
 }
 
 /// `recordImageBarrier`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn record_image_barrier(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -535,7 +535,7 @@ fn record_image_barrier(
 }
 
 /// `recordWaitEventWithImage`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn record_wait_event_with_image(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -628,7 +628,7 @@ fn record_copy_image_to_buffer(
             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
             dst_buffer,
             &[region],
-        )
+        );
     };
 
     // Buffer write barrier
@@ -845,7 +845,7 @@ impl<'a> DrawTest<'a> {
     fn sample_locations_info(&self) -> [vk::SampleLocationsInfoEXT; NUM_PASSES] {
         [
             self.pixel_grids[0].locations_info(),
-            self.pixel_grids[if self.params.use_same_sample_pattern() { 0 } else { 1 }].locations_info(),
+            self.pixel_grids[usize::from(!self.params.use_same_sample_pattern())].locations_info(),
         ]
     }
 
@@ -1039,7 +1039,6 @@ impl<'a> DrawTest<'a> {
         )
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn add_depth_stencil_attachment(
         &self,
         rt: &mut RenderTarget<'a>,
@@ -1368,7 +1367,7 @@ impl<'a> DrawTest<'a> {
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &clear_color_1.color,
                         &[subresource_range],
-                    )
+                    );
                 };
 
                 record_image_barrier(
@@ -1416,7 +1415,7 @@ impl<'a> DrawTest<'a> {
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &clear_depth_stencil_0.depth_stencil,
                         &[subresource_range],
-                    )
+                    );
                 };
 
                 record_image_barrier(
@@ -1474,7 +1473,7 @@ impl<'a> DrawTest<'a> {
                     current_cmd_buffer,
                     *color_event,
                     vk::PipelineStageFlags::COLOR_ATTACHMENT_OUTPUT,
-                )
+                );
             };
 
             record_wait_event_with_image(
@@ -1500,7 +1499,7 @@ impl<'a> DrawTest<'a> {
                         current_cmd_buffer,
                         *depth_stencil_event,
                         vk::PipelineStageFlags::LATE_FRAGMENT_TESTS,
-                    )
+                    );
                 };
 
                 record_wait_event_with_image(
@@ -1856,7 +1855,7 @@ fn iterate_draw<'a>(context: &'a Context<'a>, params: &DrawParams) -> TestOutcom
                 context.get_physical_device(),
                 params.num_samples,
                 &mut multisample_properties,
-            )
+            );
         };
         (
             multisample_properties.max_sample_location_grid_size.width,
@@ -2026,8 +2025,8 @@ fn iterate_draw<'a>(context: &'a Context<'a>, params: &DrawParams) -> TestOutcom
     let image = test.read_color_buffer()?;
 
     // Verify result
-    debug_assert!(RENDER_SIZE.0 % 2 == 0);
-    debug_assert!(RENDER_SIZE.1 % 2 == 0);
+    debug_assert!(RENDER_SIZE.0.is_multiple_of(2));
+    debug_assert!(RENDER_SIZE.1.is_multiple_of(2));
     let half = RENDER_SIZE.0 / 2;
 
     // Count colors in each image half separately, each half may have its own background color

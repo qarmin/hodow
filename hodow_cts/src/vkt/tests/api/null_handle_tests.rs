@@ -65,12 +65,12 @@ fn release(context: &Context<'_>, object: Object, allocator: Option<&vk::Allocat
             Object::CommandPool => device.destroy_command_pool(vk::CommandPool::null(), allocator),
             Object::DescriptorPool => device.destroy_descriptor_pool(vk::DescriptorPool::null(), allocator),
             Object::DescriptorSetLayout => {
-                device.destroy_descriptor_set_layout(vk::DescriptorSetLayout::null(), allocator)
+                device.destroy_descriptor_set_layout(vk::DescriptorSetLayout::null(), allocator);
             }
             Object::Device => {
                 // vulkanalia's `Device::destroy_device` destroys itself; the null handle has to go
                 // through the command pointer.
-                let allocator_ptr = allocator.map_or(std::ptr::null(), |a| a as *const vk::AllocationCallbacks);
+                let allocator_ptr = allocator.map_or(std::ptr::null(), std::ptr::from_ref::<vk::AllocationCallbacks>);
                 (device.commands().destroy_device)(vk::Device::null(), allocator_ptr);
             }
             Object::Event => device.destroy_event(vk::Event::null(), allocator),
@@ -79,7 +79,7 @@ fn release(context: &Context<'_>, object: Object, allocator: Option<&vk::Allocat
             Object::Image => device.destroy_image(vk::Image::null(), allocator),
             Object::ImageView => device.destroy_image_view(vk::ImageView::null(), allocator),
             Object::Instance => {
-                let allocator_ptr = allocator.map_or(std::ptr::null(), |a| a as *const vk::AllocationCallbacks);
+                let allocator_ptr = allocator.map_or(std::ptr::null(), std::ptr::from_ref::<vk::AllocationCallbacks>);
                 (context.get_instance().commands().destroy_instance)(vk::Instance::null(), allocator_ptr);
             }
             Object::Pipeline => device.destroy_pipeline(vk::Pipeline::null(), allocator),
@@ -219,7 +219,7 @@ fn check_event_support(context: &Context<'_>) -> Result<(), TestError> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if portability_features.events == vk::FALSE {

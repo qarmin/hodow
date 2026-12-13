@@ -2,7 +2,7 @@
 
 ## Builds
 
-- **The machine runs out of memory during a build**: see "Building under a memory limit" in [`building.md`](building.md).
+- **The machine runs out of memory during a build**: see "Building under a memory limit" in [`BUILDING.md`](BUILDING.md).
 - **A `--no-default-features` build tests no CPUs**: name `cpu_suite`.
 - **Generated files differ after regenerating**: never hand-edit them. `hodow_cpu/src/cpu/auto_generated/` comes from `scripts/cpu/generate_tests.py`, `hodow_cts/src/generated/` from `compile_shaders.py` and the other generators, `FUNCTIONS_TABLE.md` from `just gen-gl-table`. Change the generator or its input and re-run it; the result must be diff-clean. Never run `cargo fmt` on generated trees (`.rustfmt.toml` lists them).
 - **`compile_shaders.py --check` fails on a cooperative-matrix manifest**: the installed glslang is too old for `GL_EXT_cooperative_matrix_maintenance1`. Use a newer glslang (build it as in `hodow_cts/README.md`).

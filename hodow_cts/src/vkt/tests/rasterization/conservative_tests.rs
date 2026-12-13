@@ -90,7 +90,7 @@ fn conservative_rasterization_properties(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties
@@ -104,7 +104,7 @@ fn line_sub_pixel_precision_bits(context: &Context<'_>) -> u32 {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties.line_sub_pixel_precision_bits
@@ -574,7 +574,9 @@ impl ConservativeInstance<'_> {
         let foreground = foreground_color();
         let mut reference_image = background_image(result_image.get_width(), result_image.get_height());
 
-        if properties.degenerate_triangles_rasterized != vk::FALSE {
+        if properties.degenerate_triangles_rasterized == vk::FALSE {
+            log::info!("Triangles expected to be culled due to degenerateTrianglesRasterized=false");
+        } else {
             if iteration != 0 {
                 log::info!("Triangles expected to be rasterized with at least one pixel of white color each");
 
@@ -602,8 +604,6 @@ impl ConservativeInstance<'_> {
                     "Triangles expected to be culled due to backfacing culling and all degenerate triangles assumed to be backfacing"
                 );
             }
-        } else {
-            log::info!("Triangles expected to be culled due to degenerateTrianglesRasterized=false");
         }
 
         let result = images_equal(result_image, &reference_image);
@@ -659,7 +659,9 @@ impl ConservativeInstance<'_> {
     ) -> bool {
         let iteration_comments = ["Cull back face triangles", "Cull front face triangles", "Cull none"];
 
-        if properties.degenerate_triangles_rasterized != vk::FALSE {
+        if properties.degenerate_triangles_rasterized == vk::FALSE {
+            log::info!("Triangles expected to be culled due to degenerateTrianglesRasterized=false");
+        } else {
             if iteration != 0 {
                 log::info!("Triangles expected to be not rendered due to no one triangle can fully cover fragment");
             } else {
@@ -667,8 +669,6 @@ impl ConservativeInstance<'_> {
                     "Triangles expected to be culled due to backfacing culling and all degenerate triangles assumed to be backfacing"
                 );
             }
-        } else {
-            log::info!("Triangles expected to be culled due to degenerateTrianglesRasterized=false");
         }
 
         let result = all_pixels_background(result_image);
@@ -1004,7 +1004,9 @@ impl ConservativeInstance<'_> {
         let foreground = foreground_color();
         let mut reference_image = background_image(result_image.get_width(), result_image.get_height());
 
-        if properties.degenerate_lines_rasterized != vk::FALSE {
+        if properties.degenerate_lines_rasterized == vk::FALSE {
+            log::info!("Lines expected to be culled");
+        } else {
             log::info!("Lines expected to be rasterized with white color");
 
             // This pixel will alway be covered due to the placement of the line.
@@ -1021,8 +1023,6 @@ impl ConservativeInstance<'_> {
                     reference_image.set_pixel(x, y, foreground);
                 }
             }
-        } else {
-            log::info!("Lines expected to be culled");
         }
 
         let result = images_equal(result_image, &reference_image);
@@ -1173,7 +1173,7 @@ impl ConservativeInstance<'_> {
             let point_edge_end = point_edge_start + 2.0 * half_render_area_size;
 
             render_start = point_edge_start.floor() as i32 + if frac(point_edge_start) > 0.0 { 0 } else { -1 };
-            render_end = point_edge_end.ceil() as i32 + if frac(point_edge_end) > 0.0 { 0 } else { 1 };
+            render_end = point_edge_end.ceil() as i32 + i32::from(frac(point_edge_end) <= 0.0);
 
             out_data.push(Vec4::new(
                 -1.0 + pixel_size * point_center_offset,
@@ -1220,7 +1220,7 @@ impl ConservativeInstance<'_> {
                 }
                 2 => {
                     // Edges of a point are considered not covered. Top-left coverage rule is not applicable for underestimate rasterization.
-                    let point_center_offset = (point_size + frac(point_size)) / 2.0;
+                    let point_center_offset = f32::midpoint(point_size, frac(point_size));
                     let point_edge_start = point_center_offset - half_render_area_size;
                     let point_edge_end = point_edge_start + 2.0 * half_render_area_size;
 

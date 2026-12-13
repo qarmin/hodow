@@ -36,7 +36,7 @@ use crate::tcu::TestError;
 
 /// Maps a failed Vulkan call onto the verdict upstream's `VK_CHECK` would produce.
 ///
-/// The split matters: `VK_ERROR_OUT_OF_*_MEMORY` is a ResourceError (the
+/// The split matters: `VK_ERROR_OUT_OF_*_MEMORY` is a `ResourceError` (the
 /// implementation ran out of something, which is not a conformance failure) and
 /// `VK_ERROR_DEVICE_LOST` gets its own verdict because it poisons the device for
 /// every subsequent test in the batch, which the runner has to react to.

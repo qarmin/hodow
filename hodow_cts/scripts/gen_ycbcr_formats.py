@@ -45,7 +45,7 @@ def rust_name(vk_name: str) -> str:
 
 
 def read_group(text: str, group: str) -> list[str]:
-    m = re.search(rf"inline const std::vector<VkFormat> {group}\s*\{{(.*?)\n\}};", text, re.S)
+    m = re.search(rf"inline const std::vector<VkFormat> {group}\s*\{{(.*?)\n\}};", text, re.DOTALL)
     if not m:
         raise SystemExit(f"format group {group} not found")
     return re.findall(r"VK_FORMAT_[A-Za-z0-9_]+", m.group(1))
@@ -82,13 +82,13 @@ def read_planar_descriptions(text: str) -> dict[str, list[str]]:
         block_height = int(planes_m.group(3))
         # The plane rows follow: element size, the width and height divisors that give
         # the plane's extent from the image's, and the format the plane copies as.
-        rows = re.findall(
-            r"\{\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(VK_FORMAT_[A-Za-z0-9_]+)\s*\}", entry
-        )
+        rows = re.findall(r"\{\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(VK_FORMAT_[A-Za-z0-9_]+)\s*\}", entry)
         if len(rows) < num_planes:
             continue
         # An entry may be listed once per aliased name; first definition wins.
-        out.setdefault(name, (block_width, block_height, [(int(a), int(b), int(c), d) for a, b, c, d in rows[:num_planes]]))
+        out.setdefault(
+            name, (block_width, block_height, [(int(a), int(b), int(c), d) for a, b, c, d in rows[:num_planes]])
+        )
     return out
 
 

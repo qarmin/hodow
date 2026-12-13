@@ -53,9 +53,7 @@ def read_file_list() -> list[str]:
 
 
 def git_revision(cts_dir: Path) -> str:
-    out = subprocess.run(
-        ["git", "-C", str(cts_dir), "rev-parse", "HEAD"], capture_output=True, text=True, check=False
-    )
+    out = subprocess.run(["git", "-C", str(cts_dir), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     if out.returncode != 0:
         print(f"error: {cts_dir} is not a git checkout", file=sys.stderr)
         sys.exit(2)
@@ -63,9 +61,7 @@ def git_revision(cts_dir: Path) -> str:
 
 
 def git_describe(cts_dir: Path) -> str:
-    out = subprocess.run(
-        ["git", "-C", str(cts_dir), "describe", "--tags"], capture_output=True, text=True, check=False
-    )
+    out = subprocess.run(["git", "-C", str(cts_dir), "describe", "--tags"], capture_output=True, text=True, check=False)
     return out.stdout.strip() if out.returncode == 0 else "(no tag)"
 
 

@@ -159,7 +159,7 @@ impl TestCase for SampleReadTestCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
                 if properties14.dynamic_rendering_local_read_multisampled_attachments == vk::FALSE {
                     return Err(TestError::NotSupported(
@@ -248,7 +248,7 @@ impl SampleReadTestInstance<'_> {
     fn create_buffer(&self) -> Result<BufferWithMemory<'_>, TestError> {
         let pixel_size = vk::DeviceSize::from(
             map_vk_format(DST_FORMAT)
-                .and_then(|f| f.pixel_size())
+                .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
                 .expect("R8_UNORM maps"),
         );
         let info = make_buffer_create_info(
@@ -439,13 +439,13 @@ impl SampleReadTestInstance<'_> {
     }
 
     /// `createSubpassDescriptorSet`
-    fn create_subpass_descriptor_set<'b>(
-        &'b self,
+    fn create_subpass_descriptor_set(
+        &self,
         pool: vk::DescriptorPool,
         layout: vk::DescriptorSetLayout,
         image_view: vk::ImageView,
         image_layout: vk::ImageLayout,
-    ) -> Result<UniqueDescriptorSet<'b>, TestError> {
+    ) -> Result<UniqueDescriptorSet<'_>, TestError> {
         use vulkanalia::vk::DeviceV1_0;
 
         let device = self.context.get_device();
@@ -899,7 +899,7 @@ impl TestInstance for SampleReadTestInstance<'_> {
                         &[] as &[vk::MemoryBarrier],
                         &[] as &[vk::BufferMemoryBarrier],
                         &image_barriers,
-                    )
+                    );
                 };
             };
             // `inbetweenRenderCommands`
@@ -921,7 +921,7 @@ impl TestInstance for SampleReadTestInstance<'_> {
                         &[] as &[vk::MemoryBarrier],
                         &[] as &[vk::BufferMemoryBarrier],
                         &[image_barrier],
-                    )
+                    );
                 };
             };
             let record_rendering = |command_buffer: vk::CommandBuffer| unsafe {

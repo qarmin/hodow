@@ -45,7 +45,7 @@ const CLEAR_COLOR: [u8; 4] = [0, 0, 0, 255];
 const DRAW_COLOR: [u8; 4] = [255, 255, 255, 255];
 
 /// What `makeGraphicsPipeline` builds from the arguments these two cases pass: one pipeline over a fixed image size.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn create_pipeline<'a>(
     device: &'a Device,
     pipeline_layout: vk::PipelineLayout,
@@ -255,10 +255,10 @@ impl TestInstance for StrideZeroInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                self.params.buffer_data.as_ptr() as *const u8,
+                self.params.buffer_data.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -408,7 +408,7 @@ const CULL_AND_PRIMITIVE_ID_HEIGHT: u32 = 64;
 struct CullAndPrimitiveIdCase;
 
 impl TestCase for CullAndPrimitiveIdCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "primitive_id"
     }
 

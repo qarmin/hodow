@@ -256,10 +256,10 @@ impl TestInstance for EarlyFragmentDiscardInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -276,7 +276,7 @@ impl TestInstance for EarlyFragmentDiscardInstance<'_> {
                 result_buffer.get_allocation().get_host_ptr(),
                 0,
                 result_buffer_size_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, result_buffer.get_allocation())?;
 

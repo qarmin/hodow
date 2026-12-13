@@ -297,7 +297,7 @@ impl<'a> HostBuffer<'a> {
             ..Default::default()
         };
         let mut create_info = make_buffer_create_info(size, vk::BufferUsageFlags::empty());
-        create_info.next = (&flags2 as *const vk::BufferUsageFlags2CreateInfo).cast();
+        create_info.next = (&raw const flags2).cast();
         let buffer = BufferWithMemory::new(
             device,
             context.get_default_allocator(),
@@ -461,7 +461,7 @@ impl<'a> GraphicsEnvironment<'a> {
     }
 
     /// `new` on a device other than the Context's, such as a `RobustnessDevice`'s; the queue family is the Context's universal one.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new_on(
         device: &'a Device,
         context: &Context<'_>,
@@ -486,7 +486,7 @@ impl<'a> GraphicsEnvironment<'a> {
     }
 
     /// `new_on` with `descriptorHeapParams`: the pipeline has no layout and reads its resources from the bound heap.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new_on_with_heap(
         device: &'a Device,
         context: &Context<'_>,
@@ -754,7 +754,7 @@ impl<'a> ComputeEnvironment<'a> {
             .build();
         let mappings = descriptor_heap_params.map(heap_mapping_info);
         if let Some(mappings) = &mappings {
-            stage.next = (mappings as *const vk::ShaderDescriptorSetAndBindingMappingInfoEXT).cast();
+            stage.next = std::ptr::from_ref::<vk::ShaderDescriptorSetAndBindingMappingInfoEXT>(mappings).cast();
         }
 
         let mut robustness_info = pipeline_robustness_info(vk::PipelineRobustnessBufferBehavior::DISABLED);
@@ -776,7 +776,7 @@ impl<'a> ComputeEnvironment<'a> {
             ..Default::default()
         };
         if descriptor_heap_params.is_some() {
-            pipeline_info.next = (&flags2_info as *const vk::PipelineCreateFlags2CreateInfo).cast();
+            pipeline_info.next = (&raw const flags2_info).cast();
         }
         let compute_pipeline = Unique::new(
             device,

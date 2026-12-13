@@ -79,7 +79,7 @@ fn eval_func(eval: StructEval) -> Box<dyn Fn(&mut ShaderEvalContext) + Send + Sy
         StructEval::Swizzle(a, b, c) => Box::new(move |ctx: &mut ShaderEvalContext| ctx.set_color_from_coords(a, b, c)),
         StructEval::Blend => Box::new(|ctx: &mut ShaderEvalContext| {
             for i in 0..3 {
-                ctx.color[i] = (ctx.coords[i] + ctx.coords[i + 1]) * 0.5;
+                ctx.color[i] = f32::midpoint(ctx.coords[i], ctx.coords[i + 1]);
             }
         }),
         StructEval::ConstSwizzle(a, b, c) => Box::new(move |ctx: &mut ShaderEvalContext| {
@@ -89,7 +89,7 @@ fn eval_func(eval: StructEval) -> Box<dyn Fn(&mut ShaderEvalContext) + Send + Sy
         }),
         StructEval::ConstBlend => Box::new(|ctx: &mut ShaderEvalContext| {
             for i in 0..3 {
-                ctx.color[i] = (ctx.const_coords[i] + ctx.const_coords[i + 1]) * 0.5;
+                ctx.color[i] = f32::midpoint(ctx.const_coords[i], ctx.const_coords[i + 1]);
             }
         }),
         StructEval::Custom("equal") => Box::new(eval_uniform_equal),

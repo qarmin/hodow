@@ -284,7 +284,7 @@ impl TestInstance for EarlyFragmentSampleMaskInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -420,20 +420,20 @@ impl TestInstance for EarlyFragmentSampleMaskInstance<'_> {
         let depth_stencil_resolve_description = vk::SubpassDescriptionDepthStencilResolve {
             depth_resolve_mode: vk::ResolveModeFlags::SAMPLE_ZERO,
             stencil_resolve_mode: vk::ResolveModeFlags::SAMPLE_ZERO,
-            depth_stencil_resolve_attachment: &depth_stencil_resolve_attachment_ref,
+            depth_stencil_resolve_attachment: &raw const depth_stencil_resolve_attachment_ref,
             ..Default::default()
         };
         let subpass_description = vk::SubpassDescription2 {
-            next: (&depth_stencil_resolve_description as *const vk::SubpassDescriptionDepthStencilResolve).cast(),
+            next: (&raw const depth_stencil_resolve_description).cast(),
             flags: vk::SubpassDescriptionFlags::empty(),
             pipeline_bind_point: vk::PipelineBindPoint::GRAPHICS,
             view_mask: 0,
             input_attachment_count: 0,
             input_attachments: std::ptr::null(),
             color_attachment_count: 1,
-            color_attachments: &color_attachment_ref,
-            resolve_attachments: &resolve_attachment_ref,
-            depth_stencil_attachment: &depth_stencil_attachment_ref,
+            color_attachments: &raw const color_attachment_ref,
+            resolve_attachments: &raw const resolve_attachment_ref,
+            depth_stencil_attachment: &raw const depth_stencil_attachment_ref,
             preserve_attachment_count: 0,
             preserve_attachments: std::ptr::null(),
             ..Default::default()
@@ -443,7 +443,7 @@ impl TestInstance for EarlyFragmentSampleMaskInstance<'_> {
             attachment_count: attachment_descriptions.len() as u32,
             attachments: attachment_descriptions.as_ptr(),
             subpass_count: 1,
-            subpasses: &subpass_description,
+            subpasses: &raw const subpass_description,
             dependency_count: 0,
             dependencies: std::ptr::null(),
             correlated_view_mask_count: 0,

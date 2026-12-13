@@ -34,7 +34,7 @@ use crate::vkt::TestCaseGroup;
 
 /// `createMemoryTests` for the `memory` group.
 ///
-/// Upstream registers a dozen more sub-groups here (pipeline_barrier,
+/// Upstream registers a dozen more sub-groups here (`pipeline_barrier`,
 /// decompression, ...). They are absent rather
 /// than present-and-skipped, so a comparison against `deqp-vk` reports them as missing
 /// instead of as passing.

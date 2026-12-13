@@ -100,7 +100,7 @@ pub(super) fn check_early_fragment_support(context: &Context<'_>, flags: u32) ->
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if features.shader_early_and_late_fragment_tests == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -261,10 +261,10 @@ impl TestInstance for EarlyFragmentInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -281,7 +281,7 @@ impl TestInstance for EarlyFragmentInstance<'_> {
                 result_buffer.get_allocation().get_host_ptr(),
                 0,
                 result_buffer_size_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, result_buffer.get_allocation())?;
 

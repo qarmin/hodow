@@ -35,7 +35,7 @@ fn mesh_shader_features(context: &Context<'_>) -> vk::PhysicalDeviceMeshShaderFe
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     mesh_features

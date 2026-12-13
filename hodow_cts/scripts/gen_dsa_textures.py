@@ -5,6 +5,7 @@ Reads the reference tables and internal formats of `Reference` and the `addChild
 
 Usage: gen_dsa_textures.py <glcts modules/gl dir> <template> <output>
 """
+
 import re
 import sys
 
@@ -12,10 +13,22 @@ gl_dir, template_path, out_path = sys.argv[1:4]
 tex = open(f"{gl_dir}/gl4cDirectStateAccessTexturesTests.cpp").read()
 init = open(f"{gl_dir}/gl4cDirectStateAccessTests.cpp").read()
 
-RUST = {"GLbyte": "i8", "GLubyte": "u8", "GLshort": "i16", "GLushort": "u16", "GLint": "i32", "GLuint": "u32", "GLfloat": "f32"}
+RUST = {
+    "GLbyte": "i8",
+    "GLubyte": "u8",
+    "GLshort": "i16",
+    "GLushort": "u16",
+    "GLint": "i32",
+    "GLuint": "u32",
+    "GLfloat": "f32",
+}
 
 tables = {}
-for m in re.finditer(r"const glw::(\w+) \*Reference::ReferenceData<glw::(\w+), (true|false)>\(\)\s*\{\s*static const [^=]*= \{(.*?)\};", tex, re.S):
+for m in re.finditer(
+    r"const glw::(\w+) \*Reference::ReferenceData<glw::(\w+), (true|false)>\(\)\s*\{\s*static const [^=]*= \{(.*?)\};",
+    tex,
+    re.DOTALL,
+):
     rust = RUST[m.group(2)]
     norm = m.group(3) == "true"
     values = [v.strip() for v in m.group(4).replace("\n", " ").split(",") if v.strip()]
@@ -30,15 +43,19 @@ formats = {}
 for m in re.finditer(r"Reference::InternalFormat<glw::(\w+), (\d), (true|false)>\(\)\s*\{\s*return (GL_\w+);", tex):
     formats[(RUST[m.group(1)], int(m.group(2)), m.group(3) == "true")] = m.group(4)
 
+
 def table_name(rust, norm):
     return f"REF_{rust.upper()}" + ("_NORM" if norm else "")
+
 
 out = []
 for (rust, norm), values in sorted(tables.items()):
     name = table_name(rust, norm)
-    out.append(f"#[allow(clippy::excessive_precision, clippy::approx_constant)]\nstatic {name}: [{rust}; REFERENCE_COUNT] = [")
+    out.append(
+        f"#[allow(clippy::excessive_precision, clippy::approx_constant)]\nstatic {name}: [{rust}; REFERENCE_COUNT] = ["
+    )
     for i in range(0, 96, 12):
-        out.append("    " + ", ".join(values[i:i + 12]) + ",")
+        out.append("    " + ", ".join(values[i : i + 12]) + ",")
     out.append("];\n")
 
 for rust in ["i8", "u8", "i16", "u16", "i32", "u32", "f32"]:
@@ -60,7 +77,15 @@ for rust in ["i8", "u8", "i16", "u16", "i32", "u32", "f32"]:
     for (r, s, n), const in sorted(formats.items()):
         if r == rust:
             arms.append(f"            ({s}, {'true' if n else 'false'}) => glw::{const},")
-    gl_type = {"i8": "GL_BYTE", "u8": "GL_UNSIGNED_BYTE", "i16": "GL_SHORT", "u16": "GL_UNSIGNED_SHORT", "i32": "GL_INT", "u32": "GL_UNSIGNED_INT", "f32": "GL_FLOAT"}[rust]
+    gl_type = {
+        "i8": "GL_BYTE",
+        "u8": "GL_UNSIGNED_BYTE",
+        "i16": "GL_SHORT",
+        "u16": "GL_UNSIGNED_SHORT",
+        "i32": "GL_INT",
+        "u32": "GL_UNSIGNED_INT",
+        "f32": "GL_FLOAT",
+    }[rust]
     same = "(self - other).abs() < 1.0 / 256.0" if rust == "f32" else "self == other"
     out.append(f"""impl Scalar for {rust} {{
     const TYPE: glw::GLenum = glw::{gl_type};
@@ -86,10 +111,13 @@ for rust in ["i8", "u8", "i16", "u16", "i32", "u32", "f32"]:
 }}
 """)
 
-body = init[init.index("Textures::CreationTest"):]
-body = body[:body.index("\n}\n")]
+body = init[init.index("Textures::CreationTest") :]
+body = body[: body.index("\n}\n")]
 regs = []
-pattern = re.compile(r'addChild\(\s*new Textures::(BufferTest|StorageAndSubImageTest|StorageMultisampleTest)<glw::(\w+),\s*(\d),\s*(true|false)(?:,\s*(\d))?(?:,\s*(true|false))?>\(\s*m_context,\s*"(\w+)"\)\)', re.S)
+pattern = re.compile(
+    r'addChild\(\s*new Textures::(BufferTest|StorageAndSubImageTest|StorageMultisampleTest)<glw::(\w+),\s*(\d),\s*(true|false)(?:,\s*(\d))?(?:,\s*(true|false))?>\(\s*m_context,\s*"(\w+)"\)\)',
+    re.DOTALL,
+)
 count = 0
 for m in pattern.finditer(body):
     kind, t, s, n, d, i, name = m.groups()

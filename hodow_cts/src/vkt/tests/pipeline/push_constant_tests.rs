@@ -19,7 +19,17 @@
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::{InstanceV1_1, KhrMaintenance6ExtensionDeviceCommands};
 
-use crate::generated::shaders::pipeline_push_constant::*;
+use crate::generated::shaders::pipeline_push_constant::{
+    PC_COMPUTE, PC_COUNT_1_SHADER_VERT_FRAG, PC_COUNT_2_SHADERS_VERT_FRAG, PC_COUNT_3_SHADERS_VERT_GEOM_FRAG,
+    PC_COUNT_5_SHADERS_VERT_TESS_GEOM_FRAG, PC_DATA_UPDATE_MULTIPLE, PC_DATA_UPDATE_PARTIAL_1,
+    PC_DATA_UPDATE_PARTIAL_2, PC_DYNAMIC_INDEX_FRAG, PC_DYNAMIC_INDEX_VERT, PC_LIFETIME,
+    PC_OVERLAP_2_SHADERS_VERT_FRAG, PC_OVERLAP_3_SHADERS_VERT_GEOM_FRAG, PC_OVERLAP_4_SHADERS_VERT_TESS_FRAG,
+    PC_OVERLAP_5_SHADERS_VERT_TESS_GEOM_FRAG, PC_OVERWRITE_COMPUTE, PC_OVERWRITE_GRAPHICS, PC_RANGE_SIZE_4,
+    PC_RANGE_SIZE_16, PC_RANGE_SIZE_128, PC_RANGE_SIZE_128_LONGVEC, PC_RANGE_SIZE_256, PC_RANGE_SIZE_256_LONGVEC,
+    PC_RANGE_SIZE_MAX, PC_UNUSED_DISJOINT_1, PC_UNUSED_DISJOINT_2, PC_UNUSED_DISJOINT_3, PC_UNUSED_DISJOINT_4,
+    PC_UNUSED_DISJOINT_5, PC_UNUSED_DISJOINT_6, PC_UNUSED_OVERLAP_1, PC_UNUSED_OVERLAP_2, PC_UNUSED_OVERLAP_3,
+    PC_UNUSED_OVERLAP_4, PC_UNUSED_OVERLAP_5, PC_UNUSED_OVERLAP_6,
+};
 use crate::tcu::{Random, TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{DescriptorPoolBuilder, DescriptorSetLayoutBuilder};
@@ -115,7 +125,7 @@ fn as_bytes<T: Copy>(values: &[T]) -> &[u8] {
 }
 
 /// `pushConstants`: `vkCmdPushConstants`, or `vkCmdPushConstants2KHR` for the `_command2` cases.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn push_constants(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -217,7 +227,7 @@ fn color_subresource_range() -> vk::ImageSubresourceRange {
     make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1)
 }
 
-/// `readColorAttachment`: the image is read back from COLOR_ATTACHMENT_OPTIMAL.
+/// `readColorAttachment`: the image is read back from `COLOR_ATTACHMENT_OPTIMAL`.
 fn read_color_attachment(context: &Context<'_>, image: vk::Image) -> Result<Vec<u8>, TestError> {
     let device = context.get_device();
     let size = (RENDER_SIZE * RENDER_SIZE * 4) as vk::DeviceSize;
@@ -370,7 +380,7 @@ fn long_vector_supported(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     long_vector.long_vector != vk::FALSE
 }
@@ -694,7 +704,7 @@ fn run_graphics<'a>(context: &'a Context<'a>, case: &GraphicsCase) -> TestOutcom
             as_bytes(&uniform_value).as_ptr(),
             uniform_buffer.get_allocation().get_host_ptr(),
             16,
-        )
+        );
     };
     flush_alloc(device, uniform_buffer.get_allocation())?;
 
@@ -829,7 +839,7 @@ fn run_graphics<'a>(context: &'a Context<'a>, case: &GraphicsCase) -> TestOutcom
         cmd,
         shader_objects.as_ref(),
         &state,
-        pipeline.as_ref().map(|pipeline| pipeline.get()),
+        pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
         *render_pass,
         *framebuffer,
         rect_2d(RENDER_SIZE, RENDER_SIZE),
@@ -949,11 +959,11 @@ fn make_storage_buffer_descriptor<'a>(
     Ok((out_buffer, descriptor_set_layout, descriptor_pool, descriptor_set))
 }
 
-fn make_push_constant_layout<'a>(
-    device: &'a Device,
+fn make_push_constant_layout(
+    device: &Device,
     set_layout: vk::DescriptorSetLayout,
     range: vk::PushConstantRange,
-) -> Result<Unique<'a, vk::PipelineLayout>, TestError> {
+) -> Result<Unique<'_, vk::PipelineLayout>, TestError> {
     let set_layouts = [set_layout];
     let ranges = [range];
     let info = vk::PipelineLayoutCreateInfo::builder()
@@ -965,11 +975,11 @@ fn make_push_constant_layout<'a>(
     ))
 }
 
-fn make_compute_pipeline_for<'a>(
-    device: &'a Device,
+fn make_compute_pipeline_for(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -1145,7 +1155,7 @@ fn overwrite_push_constants() -> [OverwritePushConstants; 4] {
 }
 
 /// `OverwriteTestInstance::iterate`
-#[allow(unused_assignments)]
+#[expect(unused_assignments)]
 fn run_overwrite(context: &Context<'_>, is_comp: bool) -> TestOutcome {
     let device = context.get_device();
     let queue = context.get_universal_queue();
@@ -1351,7 +1361,7 @@ fn run_overwrite(context: &Context<'_>, is_comp: bool) -> TestOutcome {
                     stage_flags,
                     offset as u32,
                     &pc_bytes[offset..offset + size],
-                )
+                );
             };
         }
 
@@ -1631,7 +1641,7 @@ fn run_lifetime(context: &Context<'_>, case: &LifetimeCase) -> TestOutcome {
                     vk::PipelineBindPoint::COMPUTE,
                     compute_pipelines[range_ndx]
                         .as_ref()
-                        .map_or(vk::Pipeline::null(), |pipeline| pipeline.get()),
+                        .map_or(vk::Pipeline::null(), hodow_cts_base::vk::Unique::get),
                 );
             },
             Cmd::BindPipelineGraphics => unsafe {

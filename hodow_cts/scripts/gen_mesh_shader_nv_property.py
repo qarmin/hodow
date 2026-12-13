@@ -119,7 +119,9 @@ CASES = [
         "NV_PROPERTY_MAX_TASK_WORK_GROUP_INVOCATIONS",
         {
             "mesh": mesh_shader(),
-            "task": task_shader(local_size_x=LOCAL_SIZE, global_decl=common_storage_buffer_decl(), body=LOCAL_INVOCATION_BODY),
+            "task": task_shader(
+                local_size_x=LOCAL_SIZE, global_decl=common_storage_buffer_decl(), body=LOCAL_INVOCATION_BODY
+            ),
         },
     ),
     (
@@ -133,7 +135,11 @@ CASES = [
     (
         "max_mesh_work_group_invocations",
         "NV_PROPERTY_MAX_MESH_WORK_GROUP_INVOCATIONS",
-        {"mesh": mesh_shader(local_size_x=LOCAL_SIZE, global_decl=common_storage_buffer_decl(), body=LOCAL_INVOCATION_BODY)},
+        {
+            "mesh": mesh_shader(
+                local_size_x=LOCAL_SIZE, global_decl=common_storage_buffer_decl(), body=LOCAL_INVOCATION_BODY
+            )
+        },
     ),
     (
         "max_task_total_memory_size",
@@ -177,7 +183,9 @@ def render():
             rel = f"mesh_shader/nv_property/{name}.{stage}"
             files[SRC_DIR / f"{name}.{stage}"] = source
             programs.append(f'{{ name = "{stage}", template = "{rel}", stage = "{stage}" }}')
-        manifest.append(f'\n[[case]]\nname = "{name}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [ {", ".join(programs)} ]\n')
+        manifest.append(
+            f'\n[[case]]\nname = "{name}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [ {", ".join(programs)} ]\n'
+        )
     return files, "".join(manifest)
 
 

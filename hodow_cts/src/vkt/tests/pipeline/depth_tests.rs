@@ -635,7 +635,7 @@ impl TestInstance for DepthTestInstance<'_> {
                         vk::CompareOp::GREATER | vk::CompareOp::GREATER_OR_EQUAL => z -= 0.01,
                         _ => {}
                     }
-                    alt_vertices[index].position[2] = (z + w) * 0.5;
+                    alt_vertices[index].position[2] = f32::midpoint(z, w);
                 }
             }
         }

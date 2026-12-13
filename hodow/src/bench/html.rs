@@ -34,7 +34,7 @@ td.err { background: #2b2f37; color: #c3c8d1; text-align: left; white-space: nor
 .best::after { content: " \2605"; }
 "#;
 
-const SCRIPT: &str = r#"
+const SCRIPT: &str = r"
 document.querySelectorAll('table.sortable th').forEach((th, i) => th.addEventListener('click', () => {
   const body = th.closest('table').tBodies[0];
   const asc = th.dataset.asc !== '1'; th.dataset.asc = asc ? '1' : '0';
@@ -53,7 +53,7 @@ document.getElementById('filter').addEventListener('input', e => {
     s.style.display = shown ? '' : 'none';
   });
 });
-"#;
+";
 
 pub fn escape(s: &str) -> String {
     s.replace('&', "&amp;")

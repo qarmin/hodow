@@ -12,7 +12,7 @@
 // replay runs a *different* group and reports that the crash did not reproduce. Ten
 // lines of SplitMix64 cost nothing and cannot drift.
 
-/// SplitMix64 - the generator `rand` itself uses to seed its own.
+/// `SplitMix64` - the generator `rand` itself uses to seed its own.
 ///
 /// Chosen for being short enough to audit at a glance and having no state beyond one
 /// `u64`, which is what makes an epoch's stream reconstructible from what `state.json`

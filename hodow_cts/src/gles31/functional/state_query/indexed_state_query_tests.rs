@@ -214,7 +214,7 @@ fn buffer_start_case(
         // SAFETY: as above.
         unsafe {
             case.gl()
-                .bind_buffer_range(buffer_target, ndx_b, buffer_b.get(), offset as GLintptr, 8)
+                .bind_buffer_range(buffer_target, ndx_b, buffer_b.get(), offset as GLintptr, 8);
         };
         case.expect_error(glw::GL_NO_ERROR);
         verify_state_indexed_integer(case, query_target, ndx_b, offset, verifier);
@@ -327,7 +327,7 @@ fn bind_image_pair<'gl>(
             0,
             glw::GL_READ_ONLY,
             glw::GL_RGBA8UI,
-        )
+        );
     };
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -355,7 +355,7 @@ fn bind_image_pair<'gl>(
             setup.b_layer,
             setup.b_access,
             setup.b_bind_format,
-        )
+        );
     };
     case.expect_error(glw::GL_NO_ERROR);
 
@@ -768,7 +768,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: QueryType) {
                 glw::GL_ONE_MINUS_SRC_ALPHA,
                 glw::GL_DST_COLOR,
                 glw::GL_ONE_MINUS_DST_ALPHA,
-            )
+            );
         };
         verify_blend_funcs(
             case,
@@ -810,7 +810,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: QueryType) {
                     func_at(ndx, 2),
                     func_at(ndx, 1),
                     func_at(ndx, 0),
-                )
+                );
             };
         }
         for ndx in 0..max_draw_buffers {
@@ -854,7 +854,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: QueryType) {
                 glw::GL_ONE_MINUS_SRC_ALPHA,
                 glw::GL_DST_COLOR,
                 glw::GL_ONE_MINUS_DST_ALPHA,
-            )
+            );
         };
         for ndx in 0..max_draw_buffers {
             // SAFETY: a plain index/state setter.
@@ -865,7 +865,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: QueryType) {
                     func_at(ndx, 2),
                     func_at(ndx, 1),
                     func_at(ndx, 0),
-                )
+                );
             };
         }
         // SAFETY: a plain state setter.
@@ -875,7 +875,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: QueryType) {
                 glw::GL_ONE_MINUS_SRC_ALPHA,
                 glw::GL_DST_COLOR,
                 glw::GL_ONE_MINUS_DST_ALPHA,
-            )
+            );
         };
         verify_blend_funcs(
             case,
@@ -942,7 +942,7 @@ fn blend_equation_case(case: &mut ApiCase<'_>, verifier: QueryType) {
         // SAFETY: a plain state setter.
         unsafe {
             case.gl()
-                .blend_equation_separate(glw::GL_FUNC_REVERSE_SUBTRACT, glw::GL_FUNC_SUBTRACT)
+                .blend_equation_separate(glw::GL_FUNC_REVERSE_SUBTRACT, glw::GL_FUNC_SUBTRACT);
         };
         verify_blend_equations(
             case,
@@ -983,7 +983,7 @@ fn blend_equation_case(case: &mut ApiCase<'_>, verifier: QueryType) {
             // SAFETY: a plain index/state setter.
             unsafe {
                 case.gl()
-                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1))
+                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1));
             };
         }
         for ndx in 0..max_draw_buffers {
@@ -1027,13 +1027,13 @@ fn blend_equation_case(case: &mut ApiCase<'_>, verifier: QueryType) {
             // SAFETY: a plain index/state setter.
             unsafe {
                 case.gl()
-                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1))
+                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1));
             };
         }
         // SAFETY: a plain state setter.
         unsafe {
             case.gl()
-                .blend_equation_separate(glw::GL_FUNC_REVERSE_SUBTRACT, glw::GL_FUNC_SUBTRACT)
+                .blend_equation_separate(glw::GL_FUNC_REVERSE_SUBTRACT, glw::GL_FUNC_SUBTRACT);
         };
         verify_blend_equations(
             case,
@@ -1103,7 +1103,7 @@ fn blend_equation_advanced_case(case: &mut ApiCase<'_>, verifier: QueryType) {
             // SAFETY: a plain index/state setter.
             unsafe {
                 case.gl()
-                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1))
+                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1));
             };
         }
         // SAFETY: a plain state setter.

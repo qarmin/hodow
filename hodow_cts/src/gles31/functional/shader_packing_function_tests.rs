@@ -478,7 +478,7 @@ fn generate_pack_half_inputs(seed: u32) -> Vec<[f32; 2]> {
     let (min_exp, max_exp) = (-14, 15);
     for _ in 0..95 {
         let mut v = [0.0f32; 2];
-        for c in v.iter_mut() {
+        for c in &mut v {
             let s = if rnd.get_bool() { 1 } else { -1 };
             let exp = rnd.get_int(min_exp, max_exp);
             let mantissa = rnd.get_uint32() & ((1 << 23) - 1);

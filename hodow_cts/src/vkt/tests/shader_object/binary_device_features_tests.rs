@@ -74,7 +74,7 @@ fn query_feature_structs(context: &Context<'_>) -> Vec<QueriedStruct> {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         queried.push(QueriedStruct { spec, words });
     }
@@ -118,7 +118,7 @@ fn run_device_features(context: &Context<'_>, stage: vk::ShaderStageFlags, linke
                                 .add(16 + 4 * field_index)
                                 .cast::<u32>(),
                             0,
-                        )
+                        );
                     };
                 }
             }

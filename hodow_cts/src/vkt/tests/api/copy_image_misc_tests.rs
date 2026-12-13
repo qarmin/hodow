@@ -268,7 +268,7 @@ fn multi_sample_then_single_sample_test(
                 dst_image: ms_dst_img.get(),
                 dst_image_layout: xfer_dst_layout,
                 region_count: 1,
-                regions: &copy_region,
+                regions: &raw const copy_region,
             };
             device.cmd_copy_image2(cmd_buffer, &ms_copy_image_info);
 
@@ -341,7 +341,7 @@ fn multi_sample_then_single_sample_test(
                 dst_image: ss_extra_img.image.get(),
                 dst_image_layout: xfer_dst_layout,
                 region_count: 1,
-                regions: &resolve_region,
+                regions: &raw const resolve_region,
             };
             device.cmd_resolve_image2(cmd_buffer, &resolve_info);
 
@@ -390,7 +390,7 @@ fn multi_sample_then_single_sample_test(
                 src_image_layout: xfer_src_layout,
                 dst_buffer: ss_extra_img.buffer.get(),
                 region_count: 1,
-                regions: &buffer_copy_region,
+                regions: &raw const buffer_copy_region,
             };
             device.cmd_copy_image_to_buffer2(cmd_buffer, &ss_extra_copy_info);
 

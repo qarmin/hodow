@@ -230,7 +230,7 @@ impl TestCase for LineCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         let strict_lines = context.get_device_properties().limits.strict_lines != vk::FALSE;
@@ -311,7 +311,7 @@ fn result_has_alpha(result_image: &Surface) -> bool {
 }
 
 impl LineInstance<'_> {
-    /// `BaseRenderingTestInstance` with the line sub pixel precision of VK_KHR_line_rasterization where the case sets a line mode
+    /// `BaseRenderingTestInstance` with the line sub pixel precision of `VK_KHR_line_rasterization` where the case sets a line mode
     fn harness(&self, render_size: u32) -> Result<RenderingHarness<'_>, TestError> {
         let context = self.context;
         let mut harness = RenderingHarness::new(context, self.case.sample_count, render_size)?;
@@ -326,7 +326,7 @@ impl LineInstance<'_> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             harness.subpixel_bits = line_rasterization_properties.line_sub_pixel_precision_bits;
         }
@@ -410,7 +410,7 @@ impl LineInstance<'_> {
         unsafe {
             self.context
                 .get_instance()
-                .get_physical_device_properties2(self.context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(self.context.get_physical_device(), &mut properties2);
         };
         let use_parallelogram = if case.wideness == Wideness::Wide {
             maintenance5.non_strict_wide_lines_use_parallelogram != vk::FALSE
@@ -424,7 +424,7 @@ impl LineInstance<'_> {
         }
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     /// `BaseLineTestInstance::compareAndVerify` of a case that draws once. `quality_warning` is set where only the weaker verification passed.
     fn compare_and_verify(
         &self,
@@ -487,10 +487,10 @@ impl LineInstance<'_> {
             if !verify_relaxed_line_group_rasterization(result_image, &scene, &args, vulkan_lines_test, strict) {
                 // Retry with weaker verification. If it passes, consider it a quality warning.
                 scene.verification_mode = VerificationMode::Weaker;
-                if !verify_relaxed_line_group_rasterization(result_image, &scene, &args, false, strict) {
-                    result = false;
-                } else {
+                if verify_relaxed_line_group_rasterization(result_image, &scene, &args, false, strict) {
                     *quality_warning = true;
+                } else {
+                    result = false;
                 }
             }
 
@@ -511,16 +511,16 @@ impl LineInstance<'_> {
                     } else {
                         // Retry with weaker verification. If it passes, consider it a quality warning.
                         scene.verification_mode = VerificationMode::Weaker;
-                        if !verify_relaxed_line_group_rasterization(
+                        if verify_relaxed_line_group_rasterization(
                             result_image,
                             &scene,
                             &args,
                             vulkan_lines_test,
                             strict,
                         ) {
-                            result = false;
-                        } else {
                             *quality_warning = true;
+                        } else {
+                            result = false;
                         }
                     }
                 }
@@ -607,10 +607,10 @@ impl LineInstance<'_> {
             if !verify_relaxed_line_group_rasterization(image, scene, &args, vulkan_lines_test, strict) {
                 // Retry with weaker verification. If it passes, consider it a quality warning.
                 scene.verification_mode = VerificationMode::Weaker;
-                if !verify_relaxed_line_group_rasterization(image, scene, &args, false, strict) {
-                    result = false;
-                } else {
+                if verify_relaxed_line_group_rasterization(image, scene, &args, false, strict) {
                     *quality_warning = true;
+                } else {
+                    result = false;
                 }
             }
         }
@@ -865,7 +865,7 @@ pub(super) fn create_maintenance5_tests() -> TestCaseGroup {
     group
 }
 
-/// The strict and non strict cases of `no_stipple` (line mode VK_LINE_RASTERIZATION_MODE_LAST).
+/// The strict and non strict cases of `no_stipple` (line mode `VK_LINE_RASTERIZATION_MODE_LAST`).
 fn add_strictness_cases(
     group: &mut TestCaseGroup,
     sample_count: vk::SampleCountFlags,
@@ -912,7 +912,7 @@ struct ModeCases {
     strictness: Strictness,
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn add_mode_cases(
     group: &mut TestCaseGroup,
     mode_cases: &ModeCases,

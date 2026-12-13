@@ -85,7 +85,7 @@ fn var_comp(spec: CaseSpec, val: f32) -> u32 {
 
 /// The instance-count ceiling upstream spells inline for each colour component.
 fn divided_instances(num_instances: i32, divisor: i32) -> i32 {
-    num_instances / divisor + if num_instances % divisor == 0 { 0 } else { 1 }
+    num_instances / divisor + i32::from(num_instances % divisor != 0)
 }
 
 /// `InstancedRenderingCase::init`'s vertex shader.
@@ -162,11 +162,7 @@ fn vertex_shader_source(spec: CaseSpec) -> String {
             color_b_expression =
                 format!("(float(a_instanceB{swizzle_first}) - {float_uint_bias_str}) / {float_uint_scale_str}");
         } else {
-            assert!(
-                is_mat_case,
-                "{} is not an attribute type this group declares",
-                type_name
-            );
+            assert!(is_mat_case, "{type_name} is not an attribute type this group declares");
             color_g_expression = String::from("a_instanceG[0][0]");
             color_b_expression = String::from("a_instanceB[0][0]");
         }
@@ -229,8 +225,8 @@ fn build_case_data(spec: CaseSpec) -> CaseData {
     if spec.function == DrawFunction::DrawElementsInstanced {
         // Vertex positions. Positions form a vertical bar of width
         // <screen width>/<number of instances>.
-        for y in 0..QUAD_GRID_SIZE + 1 {
-            for x in 0..QUAD_GRID_SIZE + 1 {
+        for y in 0..=QUAD_GRID_SIZE {
+            for x in 0..=QUAD_GRID_SIZE {
                 let fx = -1.0 + x as f32 / QUAD_GRID_SIZE as f32 * 2.0 / spec.num_instances as f32;
                 let fy = -1.0 + y as f32 / QUAD_GRID_SIZE as f32 * 2.0;
                 data.grid_vertex_positions.push(fx);
@@ -551,7 +547,7 @@ fn add_case(group: &mut TestCaseGroup, name: String, spec: CaseSpec) {
     // `de::Random rnd(deStringHash(getName()))` - the case's own name is its rng seed.
     let seed = de_string_hash(&name);
     add_api_case(group, name, move |case: &mut ApiCase<'_>| {
-        instanced_rendering_case(case, spec, seed)
+        instanced_rendering_case(case, spec, seed);
     });
 }
 

@@ -127,7 +127,7 @@ fn state_query_group() -> TestCaseGroup {
         ("sample_shading_get_integer64", QueryType::Integer64),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            sample_shading_state_case(case, verifier)
+            sample_shading_state_case(case, verifier);
         });
     }
 
@@ -138,7 +138,7 @@ fn state_query_group() -> TestCaseGroup {
         ("min_sample_shading_value_get_integer64", QueryType::Integer64),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            min_sample_shading_value_case(case, verifier)
+            min_sample_shading_value_case(case, verifier);
         });
     }
 

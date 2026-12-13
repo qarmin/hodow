@@ -58,7 +58,7 @@ pub const UNUSED_BOTH: u32 = UNUSED_VERTEX | UNUSED_FRAGMENT;
 #[derive(Clone, Debug)]
 pub enum VarType {
     Basic(DataType, u32),
-    Array(Box<VarType>, i32),
+    Array(Box<Self>, i32),
     Struct(Arc<StructType>, u32),
 }
 
@@ -67,7 +67,7 @@ impl VarType {
         Self::Basic(basic_type, flags)
     }
 
-    pub fn array(element_type: VarType, array_size: i32) -> Self {
+    pub fn array(element_type: Self, array_size: i32) -> Self {
         Self::Array(Box::new(element_type), array_size)
     }
 
@@ -102,7 +102,7 @@ impl VarType {
         }
     }
 
-    pub fn element_type(&self) -> &VarType {
+    pub fn element_type(&self) -> &Self {
         match self {
             Self::Array(elem, _) => elem,
             _ => panic!("not an array type"),
@@ -1231,8 +1231,8 @@ fn get_gl_uniform_layout(gl: &glw::Functions, program: GLuint) -> Result<Uniform
     // SAFETY: each query writes one integer, and every buffer below is sized from the
     // driver's own answer to the corresponding length query.
     unsafe {
-        gl.get_programiv(program, glw::GL_ACTIVE_UNIFORMS, &mut num_active_uniforms);
-        gl.get_programiv(program, glw::GL_ACTIVE_UNIFORM_BLOCKS, &mut num_active_blocks);
+        gl.get_programiv(program, glw::GL_ACTIVE_UNIFORMS, &raw mut num_active_uniforms);
+        gl.get_programiv(program, glw::GL_ACTIVE_UNIFORM_BLOCKS, &raw mut num_active_blocks);
     }
     glu::expect_no_error(gl, "Failed to get number of uniforms and uniform blocks")?;
 
@@ -1244,18 +1244,23 @@ fn get_gl_uniform_layout(gl: &glw::Functions, program: GLuint) -> Result<Uniform
 
         // SAFETY: as above.
         unsafe {
-            gl.get_active_uniform_blockiv(program, block_ndx as GLuint, glw::GL_UNIFORM_BLOCK_DATA_SIZE, &mut size);
+            gl.get_active_uniform_blockiv(
+                program,
+                block_ndx as GLuint,
+                glw::GL_UNIFORM_BLOCK_DATA_SIZE,
+                &raw mut size,
+            );
             gl.get_active_uniform_blockiv(
                 program,
                 block_ndx as GLuint,
                 glw::GL_UNIFORM_BLOCK_NAME_LENGTH,
-                &mut name_len,
+                &raw mut name_len,
             );
             gl.get_active_uniform_blockiv(
                 program,
                 block_ndx as GLuint,
                 glw::GL_UNIFORM_BLOCK_ACTIVE_UNIFORMS,
-                &mut num_block_uniforms,
+                &raw mut num_block_uniforms,
             );
         }
         glu::expect_no_error(gl, "Uniform block query failed")?;
@@ -1300,7 +1305,7 @@ fn get_gl_uniform_layout(gl: &glw::Functions, program: GLuint) -> Result<Uniform
             let mut out = vec![0i32; count];
             // SAFETY: the output holds one integer per index handed in.
             unsafe {
-                gl.get_active_uniformsiv(program, count as i32, uniform_indices.as_ptr(), pname, out.as_mut_ptr())
+                gl.get_active_uniformsiv(program, count as i32, uniform_indices.as_ptr(), pname, out.as_mut_ptr());
             };
             Ok(out)
         };
@@ -1327,9 +1332,9 @@ fn get_gl_uniform_layout(gl: &glw::Functions, program: GLuint) -> Result<Uniform
                     program,
                     uniform_ndx as GLuint,
                     name_buf.len() as i32,
-                    &mut name_len,
-                    &mut size,
-                    &mut ty,
+                    &raw mut name_len,
+                    &raw mut size,
+                    &raw mut ty,
                     name_buf.as_mut_ptr().cast(),
                 );
             }
@@ -1676,7 +1681,7 @@ impl UniformBlockCase {
     /// `UniformBlockCase::checkIndexQueries`
     ///
     /// \note Spec mandates that uniform blocks are assigned consecutive locations from 0
-    /// to ACTIVE_UNIFORM_BLOCKS. `BlockLayoutEntry`s are stored in that order here.
+    /// to `ACTIVE_UNIFORM_BLOCKS`. `BlockLayoutEntry`s are stored in that order here.
     fn check_index_queries(gl: &glw::Functions, program: GLuint, layout: &UniformLayout) -> Result<bool, TestError> {
         let mut all_ok = true;
 
@@ -1777,7 +1782,7 @@ impl TestCase for UniformBlockCase {
     }
 
     /// `UniformBlockCase::iterate`
-    #[allow(clippy::too_many_lines)]
+    #[expect(clippy::too_many_lines)]
     fn iterate(&self, context: &Context) -> TestOutcome {
         let gl = context.gl();
 
@@ -1878,7 +1883,7 @@ impl TestCase for UniformBlockCase {
                 }
             } else {
                 let mut binding_alignment = 0;
-                gl.get_integerv(glw::GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &mut binding_alignment);
+                gl.get_integerv(glw::GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &raw mut binding_alignment);
 
                 // Compute total size and offsets.
                 let mut offsets = Vec::with_capacity(num_blocks);

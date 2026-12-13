@@ -186,7 +186,7 @@ impl TestInstance for TransferQueueInstance<'_> {
             fill_random_no_nan(&mut random_gen, &mut generated_data, params.image_format);
             let alloc = src_buffer.get_allocation();
             unsafe {
-                std::ptr::copy_nonoverlapping(generated_data.as_ptr(), alloc.get_host_ptr(), generated_data.len())
+                std::ptr::copy_nonoverlapping(generated_data.as_ptr(), alloc.get_host_ptr(), generated_data.len());
             };
             flush_alloc(vk, alloc)?;
         }

@@ -101,7 +101,7 @@ fn astc_format_short_name(format: vk::Format) -> String {
     )
 }
 
-/// Every ASTC format in `tcu::CompressedTexFormat` order: all RGBA8 ones, then all sRGB8_ALPHA8 ones.
+/// Every ASTC format in `tcu::CompressedTexFormat` order: all RGBA8 ones, then all `sRGB8_ALPHA8` ones.
 fn astc_formats_in_enum_order() -> Vec<vk::Format> {
     ASTC_FORMATS
         .iter()

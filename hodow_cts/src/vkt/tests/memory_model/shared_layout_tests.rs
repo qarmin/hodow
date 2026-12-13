@@ -57,12 +57,11 @@ fn make_case(case: &SharedLayoutCase, leaf: &str) -> Box<dyn TestCase> {
 }
 
 fn add_to_group(groups: &mut Vec<(&'static str, TestCaseGroup)>, group_name: &'static str, case: Box<dyn TestCase>) {
-    let index = match groups.iter().position(|(name, _)| *name == group_name) {
-        Some(index) => index,
-        None => {
-            groups.push((group_name, TestCaseGroup::new(group_name)));
-            groups.len() - 1
-        }
+    let index = if let Some(index) = groups.iter().position(|(name, _)| *name == group_name) {
+        index
+    } else {
+        groups.push((group_name, TestCaseGroup::new(group_name)));
+        groups.len() - 1
     };
     groups[index].1.add_child(case);
 }
@@ -72,18 +71,17 @@ pub fn create_shared_layout_tests() -> TestCaseGroup {
     let mut plain: Vec<(&'static str, TestCaseGroup)> = Vec::new();
     let mut by_width: Vec<(&'static str, Vec<(&'static str, TestCaseGroup)>)> = Vec::new();
 
-    for case in ALL_SHARED_LAYOUT_CASE.iter() {
+    for case in &ALL_SHARED_LAYOUT_CASE {
         let segments: Vec<&'static str> = case.name.split('/').collect();
         let leaf = *segments.last().expect("a case name has a leaf");
         match segments.as_slice() {
             [group, _] => add_to_group(&mut plain, group, make_case(case, leaf)),
             [width, group, _] => {
-                let index = match by_width.iter().position(|(name, _)| name == width) {
-                    Some(index) => index,
-                    None => {
-                        by_width.push((*width, Vec::new()));
-                        by_width.len() - 1
-                    }
+                let index = if let Some(index) = by_width.iter().position(|(name, _)| name == width) {
+                    index
+                } else {
+                    by_width.push((*width, Vec::new()));
+                    by_width.len() - 1
                 };
                 add_to_group(&mut by_width[index].1, group, make_case(case, leaf));
             }

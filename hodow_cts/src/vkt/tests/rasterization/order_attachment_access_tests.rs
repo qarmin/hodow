@@ -574,7 +574,7 @@ impl<'a> OrderAccessInstance<'a> {
     }
 
     /// `RenderSubpass::createPipeline`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn create_pipeline(
         &self,
         render_pass: vk::RenderPass,
@@ -733,17 +733,17 @@ impl<'a> OrderAccessInstance<'a> {
         // Load vertices into vertex buffer
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vbo.as_ptr() as *const u8,
+                vbo.as_ptr().cast::<u8>(),
                 buffer.get_allocation().get_host_ptr(),
                 data_size as usize,
-            )
+            );
         };
         flush_alloc(context.get_device(), buffer.get_allocation())?;
         Ok(buffer)
     }
 
     /// `addPipelineBarrier`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn add_pipeline_barrier(
         &self,
         cmd_buffer: vk::CommandBuffer,
@@ -938,7 +938,7 @@ impl TestInstance for OrderAccessInstance<'_> {
                         vk::ImageLayout::GENERAL,
                         &clear_color,
                         &[make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1)],
-                    )
+                    );
                 };
             }
             for j in subpass.color_attachment_num as usize..subpass.images.len() {
@@ -964,7 +964,7 @@ impl TestInstance for OrderAccessInstance<'_> {
                         vk::ImageLayout::GENERAL,
                         &clear_value,
                         &[make_image_subresource_range(ds_aspects, 0, 1, 0, 1)],
-                    )
+                    );
                 };
             }
         }

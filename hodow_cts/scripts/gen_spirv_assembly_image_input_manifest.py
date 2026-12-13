@@ -80,7 +80,10 @@ def non_semantic_source(test):
         )
     elif test == "large_instruction_number":
         inst_nr = 2**32 - 2
-        middle_of_main += f"%tmpA = OpExtInst %void %extInstSet {inst_nr} %main\n" + "%tmpB = OpExtInst %void %extInstSet 4294967290 %main\n"
+        middle_of_main += (
+            f"%tmpA = OpExtInst %void %extInstSet {inst_nr} %main\n"
+             "%tmpB = OpExtInst %void %extInstSet 4294967290 %main\n"
+        )
     elif test == "many_parameters":
         middle_of_main += "%tmp = OpExtInst %void %extInstSet 1234"
         for index in range(100):
@@ -195,23 +198,25 @@ def non_semantic_source(test):
         "%zero       = OpConstant %i32 0\n"
         + additional_types_and_const
         + "%main       = OpFunction %void None %voidf\n"
-        "%label      = OpLabel\n"
-        + beginning_of_main
-        + "%idval      = OpLoad %uvec3 %id\n"
+        "%label      = OpLabel\n" + beginning_of_main + "%idval      = OpLoad %uvec3 %id\n"
         "%x          = OpCompositeExtract %u32 %idval 0\n"
         "%inloc      = OpAccessChain %f32ptr %indata %zero %x\n"
         "%outloc     = OpAccessChain %f32ptr %outdata %zero %x\n"
-        "%inval      = OpLoad %f32 %inloc\n"
-        + middle_of_main
-        + "             OpStore %outloc %inval\n"
+        "%inval      = OpLoad %f32 %inloc\n" + middle_of_main + "             OpStore %outloc %inval\n"
         "             OpReturn\n"
         "             OpFunctionEnd\n"
     )
 
 
 NON_SEMANTIC_TESTS = [
-    "basic", "dummy_instruction_set", "large_instruction_number", "many_parameters",
-    "any_constant_type", "any_constant_type_used", "any_non_constant_type", "placement",
+    "basic",
+    "dummy_instruction_set",
+    "large_instruction_number",
+    "many_parameters",
+    "any_constant_type",
+    "any_constant_type_used",
+    "any_non_constant_type",
+    "placement",
 ]
 
 # ---- image_sampler ----
@@ -220,9 +225,21 @@ NON_SEMANTIC_TESTS = [
 (OP_IMAGEREAD, OP_IMAGEFETCH, OP_IMAGESAMPLE) = range(3)
 (DT_STORAGE, DT_SAMPLED, DT_COMBINED, DT_COMBINED_SEPARATE_VARIABLES, DT_COMBINED_SEPARATE_DESCRIPTORS) = range(5)
 
-TEST_NAMES = ["all_local_variables", "pass_image_to_function", "pass_sampler_to_function", "pass_image_and_sampler_to_function", "optypeimage_mismatch"]
+TEST_NAMES = [
+    "all_local_variables",
+    "pass_image_to_function",
+    "pass_sampler_to_function",
+    "pass_image_and_sampler_to_function",
+    "optypeimage_mismatch",
+]
 OP_NAMES = ["imageread", "imagefetch", "imagesample"]
-DESC_NAMES = ["storage_image", "sampled_image", "combined_image_sampler", "combined_image_sampler_separate_variables", "combined_image_sampler_separate_descriptors"]
+DESC_NAMES = [
+    "storage_image",
+    "sampled_image",
+    "combined_image_sampler",
+    "combined_image_sampler_separate_variables",
+    "combined_image_sampler_separate_descriptors",
+]
 DEPTH_NAMES = ["non_depth", "depth", "unknown"]
 
 FORMATS = [  # (VkFormat name, name, mismatch image format, spirv type, spirv vector type)
@@ -251,9 +268,8 @@ def is_valid_test_case(test, desc, op):
     if op == OP_IMAGEREAD:
         if desc != DT_STORAGE:
             return False
-    else:
-        if desc == DT_STORAGE:
-            return False
+    elif desc == DT_STORAGE:
+        return False
     return True
 
 
@@ -406,7 +422,12 @@ def image_sampler_type_str(desc, depth_property, test, format_data):
         "        %SamplerData = OpVariable %SamplerPtr UniformConstant\n"
     )
     if desc == DT_STORAGE:
-        return image + "2 " + image_format + "\n           %ImagePtr = OpTypePointer UniformConstant %Image\n          %InputData = OpVariable %ImagePtr UniformConstant\n"
+        return (
+            image
+            + "2 "
+            + image_format
+            + "\n           %ImagePtr = OpTypePointer UniformConstant %Image\n          %InputData = OpVariable %ImagePtr UniformConstant\n"
+        )
     if desc == DT_SAMPLED or desc == DT_COMBINED_SEPARATE_VARIABLES:
         return (
             image + "1 " + image_format + "\n"
@@ -515,9 +536,13 @@ def image_sampler_source(op, desc, test, depth_property, format_data, use_spirv1
         "%_ptr_Uniform_v4type = OpTypePointer " + output_type + " " + vector_type + "\n"
         "             %Output = OpTypeStruct %_arr_v4type_u32_64\n"
         "%_ptr_Uniform_Output = OpTypePointer " + output_type + " %Output\n"
-        "         %OutputData = OpVariable %_ptr_Uniform_Output " + output_type + "\n"
+        "         %OutputData = OpVariable %_ptr_Uniform_Output "
+        + output_type
+        + "\n"
         + image_sampler_type_str(desc, depth_property, test, format_data)
-        + "     %read_func_type = OpTypeFunction %void %u32" + function_param_type_str(test) + "\n"
+        + "     %read_func_type = OpTypeFunction %void %u32"
+        + function_param_type_str(test)
+        + "\n"
         "          %read_func = OpFunction %void None %read_func_type\n"
         "           %func_ndx = OpFunctionParameter %u32\n"
         + function_dst_param_str(op, test)
@@ -528,7 +553,9 @@ def image_sampler_source(op, desc, test, depth_property, format_data, use_spirv1
         "             %coordf = OpConvertUToF %v2f32 %coord\n"
         "       %normalcoordf = OpFDiv %v2f32 %coordf %c_v2f32_8_8\n"
         + function_dst_variable_str(op, desc, test)
-        + "              %color = " + image_read_op + "\n"
+        + "              %color = "
+        + image_read_op
+        + "\n"
         "                 %36 = OpAccessChain %_ptr_Uniform_v4type %OutputData %c_u32_0 %func_ndx\n"
         "                       OpStore %36 %color\n"
         "                       OpReturn\n"
@@ -541,7 +568,9 @@ def image_sampler_source(op, desc, test, depth_property, format_data, use_spirv1
         "                       OpStore %i %15\n"
         "              %index = OpLoad %u32 %14\n"
         + function_src_variable_str(op, desc, test)
-        + "                %res = OpFunctionCall %void %read_func %index" + function_src_param_str(test) + "\n"
+        + "                %res = OpFunctionCall %void %read_func %index"
+        + function_src_param_str(test)
+        + "\n"
         "                       OpReturn\n"
         "                       OpFunctionEnd\n"
     )
@@ -589,13 +618,22 @@ def main():
                         if use_spirv16:
                             test_name += "_nontemporal"
                         for depth_property in range(3):
-                            source = image_sampler_source(op, desc, test, depth_property, format_data, use_spirv16, num_inputs)
+                            source = image_sampler_source(
+                                op, desc, test, depth_property, format_data, use_spirv16, num_inputs
+                            )
                             spec = (
                                 f"group=imagesampler;op={op};desc={desc};flips={flips};"
                                 f"mismatch={format_index if test == TT_MISMATCH else -1};v16={int(use_spirv16)}"
                             )
                             emit(
-                                ["image_sampler", OP_NAMES[op], DESC_NAMES[desc], test_name, "depth_property", DEPTH_NAMES[depth_property]],
+                                [
+                                    "image_sampler",
+                                    OP_NAMES[op],
+                                    DESC_NAMES[desc],
+                                    test_name,
+                                    "depth_property",
+                                    DEPTH_NAMES[depth_property],
+                                ],
                                 source,
                                 spec,
                                 "spirv1.6" if use_spirv16 else "spirv1.0",

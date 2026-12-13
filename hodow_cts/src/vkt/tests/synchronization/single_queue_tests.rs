@@ -60,7 +60,7 @@ pub struct SyncTestCase {
     write_op: OperationName,
     read_op: OperationName,
     /// `specializedAccess` - the sync2 variant that names the narrow per-resource
-    /// access flags rather than the broad SHADER_READ/SHADER_WRITE.
+    /// access flags rather than the broad `SHADER_READ/SHADER_WRITE`.
     specialized_access: bool,
     /// `maintenance9` - the sync2 event variant that asks for `VK_KHR_maintenance9`.
     maintenance9: bool,
@@ -462,7 +462,6 @@ impl SyncTestInstance<'_> {
 
     /// The barrier the write and read are separated by, in whichever flavour the
     /// resource needs.
-    #[allow(clippy::too_many_arguments)]
     fn record_transition(
         &self,
         device: &Device,
@@ -502,7 +501,7 @@ impl SyncTestInstance<'_> {
 
     /// `BarrierTestInstance` - both operations in one command buffer, ordered by a
     /// pipeline barrier.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_barrier(
         &self,
         device: &Device,
@@ -525,7 +524,7 @@ impl SyncTestInstance<'_> {
 
     /// `FenceTestInstance` - two submits, the first waited on before the second is
     /// recorded. The write side still needs the image layout transition.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_fence(
         &self,
         device: &Device,
@@ -555,7 +554,7 @@ impl SyncTestInstance<'_> {
 
     /// `BinarySemaphoreTestInstance` - two submits in one batch, the second waiting on
     /// a semaphore the first signals.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_binary_semaphore(
         &self,
         device: &Device,
@@ -588,7 +587,7 @@ impl SyncTestInstance<'_> {
 
     /// `EventTestInstance` - both operations in one command buffer, ordered by an event
     /// the write sets and the read waits on.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_event(
         &self,
         device: &Device,
@@ -1191,7 +1190,7 @@ impl SyncEventsTestInstance<'_> {
     }
 }
 
-/// `makeCommonDependencyInfo(..., eventDependency = true)` - no BY_REGION, since an
+/// `makeCommonDependencyInfo(..., eventDependency = true)` - no `BY_REGION`, since an
 /// event dependency is not framebuffer-local.
 fn event_dependency_info(
     buffer_barriers: &[vk::BufferMemoryBarrier2],

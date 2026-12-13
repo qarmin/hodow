@@ -284,9 +284,13 @@ impl<'a> SingleAttachmentInstance<'a> {
                 pipeline_bind_point: vk::PipelineBindPoint::GRAPHICS,
                 view_mask: 0,
                 input_attachment_count: u32::from(input),
-                input_attachments: if input { &input_reference } else { std::ptr::null() },
+                input_attachments: if input {
+                    &raw const input_reference
+                } else {
+                    std::ptr::null()
+                },
                 color_attachment_count: 1,
-                color_attachments: &color,
+                color_attachments: &raw const color,
                 resolve_attachments: std::ptr::null(),
                 depth_stencil_attachment: std::ptr::null(),
                 preserve_attachment_count: 0,
@@ -309,11 +313,15 @@ impl<'a> SingleAttachmentInstance<'a> {
                 next: std::ptr::null(),
                 flags: vk::RenderPassCreateFlags::empty(),
                 attachment_count: 1,
-                attachments: &description,
+                attachments: &raw const description,
                 subpass_count: 1,
-                subpasses: &subpass,
+                subpasses: &raw const subpass,
                 dependency_count: u32::from(dependency),
-                dependencies: if dependency { &self_dependency } else { std::ptr::null() },
+                dependencies: if dependency {
+                    &raw const self_dependency
+                } else {
+                    std::ptr::null()
+                },
                 correlated_view_mask_count: 0,
                 correlated_view_masks: std::ptr::null(),
             };
@@ -328,7 +336,6 @@ impl<'a> SingleAttachmentInstance<'a> {
         ))
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn pipeline(
         &self,
         vs: vk::ShaderModule,
@@ -533,7 +540,7 @@ impl TestInstance for SingleAttachmentInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 64,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -616,7 +623,7 @@ impl TestInstance for SingleAttachmentInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &zero,
                     &[range],
-                )
+                );
             };
             pipeline_barrier(
                 vk::PipelineStageFlags::TRANSFER,
@@ -1084,7 +1091,7 @@ impl TestInstance for SeparateChannelsInstance<'_> {
                 initial.data().as_ptr(),
                 staging.get_allocation().get_host_ptr(),
                 staging_size,
-            )
+            );
         };
         flush_alloc(device, staging.get_allocation())?;
 
@@ -1160,9 +1167,9 @@ impl TestInstance for SeparateChannelsInstance<'_> {
                     pipeline_bind_point: vk::PipelineBindPoint::GRAPHICS,
                     view_mask: 0,
                     input_attachment_count: 1,
-                    input_attachments: &input,
+                    input_attachments: &raw const input,
                     color_attachment_count: 1,
-                    color_attachments: &color,
+                    color_attachments: &raw const color,
                     resolve_attachments: std::ptr::null(),
                     depth_stencil_attachment: std::ptr::null(),
                     preserve_attachment_count: 0,
@@ -1185,11 +1192,11 @@ impl TestInstance for SeparateChannelsInstance<'_> {
                     next: std::ptr::null(),
                     flags: vk::RenderPassCreateFlags::empty(),
                     attachment_count: 1,
-                    attachments: &description,
+                    attachments: &raw const description,
                     subpass_count: 1,
-                    subpasses: &subpass,
+                    subpasses: &raw const subpass,
                     dependency_count: 1,
-                    dependencies: &dependency,
+                    dependencies: &raw const dependency,
                     correlated_view_mask_count: 0,
                     correlated_view_masks: std::ptr::null(),
                 };
@@ -1336,7 +1343,7 @@ impl TestInstance for SeparateChannelsInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 64,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -1572,7 +1579,7 @@ impl SeparateChannelsInstance<'_> {
                 MemoryRequirement::HOST_VISIBLE,
             )?;
             unsafe {
-                std::ptr::copy_nonoverlapping(level.data().as_ptr(), buffer.get_allocation().get_host_ptr(), size)
+                std::ptr::copy_nonoverlapping(level.data().as_ptr(), buffer.get_allocation().get_host_ptr(), size);
             };
             flush_alloc(device, buffer.get_allocation())?;
             Ok(buffer)
@@ -1646,9 +1653,9 @@ impl SeparateChannelsInstance<'_> {
                     input_attachment_count: 0,
                     input_attachments: std::ptr::null(),
                     color_attachment_count: 1,
-                    color_attachments: &color,
+                    color_attachments: &raw const color,
                     resolve_attachments: std::ptr::null(),
-                    depth_stencil_attachment: &ds,
+                    depth_stencil_attachment: &raw const ds,
                     preserve_attachment_count: 0,
                     preserve_attachments: std::ptr::null(),
                 };
@@ -1659,7 +1666,7 @@ impl SeparateChannelsInstance<'_> {
                     attachment_count: 2,
                     attachments: attachments.as_ptr(),
                     subpass_count: 1,
-                    subpasses: &subpass,
+                    subpasses: &raw const subpass,
                     dependency_count: 0,
                     dependencies: std::ptr::null(),
                     correlated_view_mask_count: 0,
@@ -1812,7 +1819,7 @@ impl SeparateChannelsInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 64,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -1883,7 +1890,7 @@ impl SeparateChannelsInstance<'_> {
                     image,
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[region],
-                )
+                );
             };
         };
         copy(&color_staging, *color_image, vk::ImageAspectFlags::COLOR);
@@ -2206,14 +2213,14 @@ impl LateFragmentInstance<'_> {
                 view_mask: 0,
                 input_attachment_count: u32::from(ndx > 0),
                 input_attachments: if ndx > 0 {
-                    &input_references[ndx - 1]
+                    &raw const input_references[ndx - 1]
                 } else {
                     std::ptr::null()
                 },
                 color_attachment_count: 0,
                 color_attachments: std::ptr::null(),
                 resolve_attachments: std::ptr::null(),
-                depth_stencil_attachment: &depth_references[ndx],
+                depth_stencil_attachment: &raw const depth_references[ndx],
                 preserve_attachment_count: 0,
                 preserve_attachments: std::ptr::null(),
             })
@@ -2465,7 +2472,7 @@ impl TestInstance for LateFragmentInstance<'_> {
                 vertex_data.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_data_size,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -2538,7 +2545,7 @@ impl TestInstance for LateFragmentInstance<'_> {
                         0,
                         &[*sets[subpass_ndx - 1]],
                         &[],
-                    )
+                    );
                 };
             }
             unsafe {

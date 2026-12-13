@@ -218,7 +218,7 @@ impl PrimitiveRestartCase {
                 let num_rows = 20;
 
                 for row in 0..num_rows {
-                    for col in 0..row + 1 {
+                    for col in 0..=row {
                         let fx = -1.0 + 2.0 * (col as f32 + 0.5) / num_rows as f32;
                         let fy = -1.0 + 2.0 * (row as f32 + 0.5) / num_rows as f32;
 

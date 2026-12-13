@@ -32,9 +32,7 @@ WG_INDEX_FUNC = (
 TASK_DATA_DECL = "struct TaskData {\n    uint baseVertex;\n};\ntaskPayloadSharedEXT TaskData td;\n"
 
 BINDING_DECL = (
-    "layout(set=0, binding=0, std430) readonly buffer VertexDataBlock {\n"
-    "    vec4 positions[];\n"
-    "} vertices;\n"
+    "layout(set=0, binding=0, std430) readonly buffer VertexDataBlock {\n    vec4 positions[];\n} vertices;\n"
 )
 
 
@@ -42,10 +40,7 @@ def task():
     return (
         "#version 460\n"
         "#extension GL_EXT_mesh_shader : enable\n"
-        "layout(local_size_x=1) in;\n"
-        + WG_INDEX_FUNC
-        + TASK_DATA_DECL
-        + "void main (void) {\n"
+        "layout(local_size_x=1) in;\n" + WG_INDEX_FUNC + TASK_DATA_DECL + "void main (void) {\n"
         f"    td.baseVertex = getWorkGroupIndex() * {WIDTH};\n"
         f"    EmitMeshTasksEXT(1, 1, {WIDTH});\n"
         "}\n"
@@ -54,7 +49,11 @@ def task():
 
 def mesh(task_shader):
     local_size = 1 if task_shader else WIDTH
-    vert_index = "td.baseVertex + getWorkGroupIndex()" if task_shader else f"getWorkGroupIndex() * {WIDTH} + gl_LocalInvocationIndex"
+    vert_index = (
+        "td.baseVertex + getWorkGroupIndex()"
+        if task_shader
+        else f"getWorkGroupIndex() * {WIDTH} + gl_LocalInvocationIndex"
+    )
     return (
         "#version 460\n"
         "#extension GL_EXT_mesh_shader : enable\n"
@@ -90,8 +89,12 @@ def main():
         programs = []
         if task_shader:
             (SRC_DIR / "mesh_cond_task_task.task").write_text(task())
-            programs.append('{ name = "task", template = "dgc/mesh_cond_task_task.task", stage = "task", spirv_version = "spirv1.4" }')
-        programs.append(f'{{ name = "mesh", template = "dgc/mesh_cond{suffix}_mesh.mesh", stage = "mesh", spirv_version = "spirv1.4" }}')
+            programs.append(
+                '{ name = "task", template = "dgc/mesh_cond_task_task.task", stage = "task", spirv_version = "spirv1.4" }'
+            )
+        programs.append(
+            f'{{ name = "mesh", template = "dgc/mesh_cond{suffix}_mesh.mesh", stage = "mesh", spirv_version = "spirv1.4" }}'
+        )
         programs.append('{ name = "frag", template = "dgc/mesh_cond_frag.frag", stage = "frag" }')
         name = f"mesh_cond{suffix}"
         manifest += (

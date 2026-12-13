@@ -77,7 +77,7 @@ struct TestParams {
 }
 
 impl TestParams {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn new(
         test_type: TestType,
         stage: vk::ShaderStageFlags,
@@ -318,13 +318,13 @@ fn make_common_image_subresource_layers(mip_level: u32) -> vk::ImageSubresourceL
 }
 
 /// `make3DImageView`; `slices` is (offset, range) of the sliced view.
-fn make_3d_image_view<'a>(
-    device: &'a Device,
+fn make_3d_image_view(
+    device: &Device,
     image: vk::Image,
     slices: Option<(u32, u32)>,
     mip_level: u32,
     level_count: u32,
-) -> Result<Unique<'a, vk::ImageView>, TestError> {
+) -> Result<Unique<'_, vk::ImageView>, TestError> {
     let (slice_offset, slice_count) = slices.unwrap_or((0, 0));
     let mut slice_create_info = vk::ImageViewSlicedCreateInfoEXT::builder()
         .slice_offset(slice_offset)
@@ -388,11 +388,11 @@ fn pipeline_memory_barrier(
     }
 }
 
-fn create_compute_pipeline<'a>(
-    device: &'a Device,
+fn create_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -709,7 +709,7 @@ impl<'a> SlicedViewTestInstance<'a> {
                 USAGE_LAYOUT,
                 verif_buffer.get(),
                 &[copy_region],
-            )
+            );
         };
 
         // Copy full level from the original full image to the reference buffer to compare them.
@@ -795,7 +795,7 @@ impl<'a> SlicedViewTestInstance<'a> {
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &clear_color,
                 &[full_srr],
-            )
+            );
         };
 
         let slice_copy_to_full = vk::BufferImageCopy {
@@ -846,7 +846,7 @@ impl<'a> SlicedViewTestInstance<'a> {
                     full_image.get(),
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[slice_copy_to_full],
-                )
+                );
             };
 
             // Move full image to the general layout to be able to read from or write to it from the shader.
@@ -908,7 +908,7 @@ impl<'a> SlicedViewTestInstance<'a> {
                     auxiliar_image.get(),
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[slice_copy],
-                )
+                );
             };
 
             // Move both images to the general layout for reading and writing.
@@ -966,7 +966,7 @@ impl<'a> SlicedViewTestInstance<'a> {
                     USAGE_LAYOUT,
                     verif_buffer.get(),
                     &[verif_copy_region],
-                )
+                );
             };
         } else {
             unsafe {
@@ -976,7 +976,7 @@ impl<'a> SlicedViewTestInstance<'a> {
                     USAGE_LAYOUT,
                     verif_buffer.get(),
                     &[slice_copy_to_full],
-                )
+                );
             };
         }
 

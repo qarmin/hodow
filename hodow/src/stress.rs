@@ -21,7 +21,7 @@ struct CoreResult {
     pinned: bool,
     iterations: u64,
     tests_executed: u64,
-    /// (test_name, message) for each failure/panic observed on this core.
+    /// (`test_name`, message) for each failure/panic observed on this core.
     failures: Vec<(&'static str, String)>,
 }
 
@@ -39,7 +39,7 @@ pub(crate) fn pin_current_thread(core: usize) -> bool {
         let mut set: libc::cpu_set_t = std::mem::zeroed();
         libc::CPU_ZERO(&mut set);
         libc::CPU_SET(core, &mut set);
-        libc::sched_setaffinity(0, std::mem::size_of::<libc::cpu_set_t>(), &set) == 0
+        libc::sched_setaffinity(0, std::mem::size_of::<libc::cpu_set_t>(), &raw const set) == 0
     }
 }
 
@@ -50,7 +50,7 @@ pub(crate) fn pin_current_thread(_core: usize) -> bool {
 
 pub fn run_stress(args: &CpuArgs) {
     let secs = args.stress_secs.unwrap_or(DEFAULT_STRESS_SECS);
-    let cores = std::thread::available_parallelism().map_or(1, |n| n.get());
+    let cores = std::thread::available_parallelism().map_or(1, std::num::NonZero::get);
 
     // Hardware RNG instructions (RDRAND/RDSEED) are non-deterministic and their success flag
     // legitimately fails when the shared entropy source saturates under heavy multi-core load,

@@ -82,7 +82,10 @@ pub struct ContextType {
 impl ContextType {
     /// `glu::getContextTypeGLSLVersion` - the newest GLSL version this context accepts.
     pub fn glsl_version(self) -> GlslVersion {
-        use GlslVersion::*;
+        use GlslVersion::{
+            Es100, Es300, Es310, Es320, Glsl130, Glsl140, Glsl150, Glsl330, Glsl400, Glsl410, Glsl420, Glsl430,
+            Glsl440, Glsl450, Glsl460,
+        };
         const NEWEST_FIRST: [GlslVersion; 15] = [
             Glsl460, Glsl450, Glsl440, Glsl430, Glsl420, Glsl410, Glsl400, Glsl330, Glsl150, Glsl140, Glsl130, Es320,
             Es310, Es300, Es100,
@@ -192,7 +195,7 @@ impl RenderContext {
     /// will say so rather than silently comparing against nothing.
     pub fn create(api: ApiType, device_index: usize) -> Result<Self, LoadError> {
         #[cfg(test)]
-        let serialize = EGL_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let serialize = EGL_TEST_LOCK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         eglu::step("libEGL");
         let library = Library::open()?;
         let display = eglu::open_display(&library, device_index)?;
@@ -215,8 +218,8 @@ impl RenderContext {
             }
 
             eglu::step("config + pbuffer");
-            let (config, surface) = match eglu::choose_config(egl, display.handle(), true, api.renderable_type())
-                .and_then(|config| {
+            let (config, surface) = if let Some((config, surface)) =
+                eglu::choose_config(egl, display.handle(), true, api.renderable_type()).and_then(|config| {
                     eglu::create_pbuffer_surface(
                         egl,
                         display.handle(),
@@ -226,27 +229,26 @@ impl RenderContext {
                     )
                     .map(|s| (config, s))
                 }) {
-                Some((config, surface)) => (config, surface),
-                None => {
-                    // No pbuffer. A surfaceless context is the only way left, and only
-                    // if the driver says it has one.
-                    if !display.extensions.contains("EGL_KHR_surfaceless_context") {
-                        return Err(LoadError(format!(
-                            "no pbuffer config on the {} platform and no EGL_KHR_surfaceless_context: {}",
-                            display.platform.as_str(),
-                            eglu::last_error(egl)
-                        )));
-                    }
-                    let Some(config) = eglu::choose_config(egl, display.handle(), false, api.renderable_type()) else {
-                        return Err(LoadError(format!(
-                            "no EGL config for {}: {}",
-                            api.label(),
-                            eglu::last_error(egl)
-                        )));
-                    };
-                    log::warn!("no pbuffer surface; running surfaceless, so the default framebuffer is 0x0");
-                    (config, eglw::EGL_NO_SURFACE)
+                (config, surface)
+            } else {
+                // No pbuffer. A surfaceless context is the only way left, and only
+                // if the driver says it has one.
+                if !display.extensions.contains("EGL_KHR_surfaceless_context") {
+                    return Err(LoadError(format!(
+                        "no pbuffer config on the {} platform and no EGL_KHR_surfaceless_context: {}",
+                        display.platform.as_str(),
+                        eglu::last_error(egl)
+                    )));
                 }
+                let Some(config) = eglu::choose_config(egl, display.handle(), false, api.renderable_type()) else {
+                    return Err(LoadError(format!(
+                        "no EGL config for {}: {}",
+                        api.label(),
+                        eglu::last_error(egl)
+                    )));
+                };
+                log::warn!("no pbuffer surface; running surfaceless, so the default framebuffer is 0x0");
+                (config, eglw::EGL_NO_SURFACE)
             };
 
             let mut attributes = vec![
@@ -417,7 +419,7 @@ fn query_render_target(
         let mut value = 0;
         // SAFETY: `config` came from this display, and every name below is a config
         // attribute EGL defines; a driver that refuses one leaves `value` at 0.
-        if unsafe { egl.get_config_attrib(display.handle(), config, name as i32, &mut value) } == eglw::EGL_TRUE {
+        if unsafe { egl.get_config_attrib(display.handle(), config, name as i32, &raw mut value) } == eglw::EGL_TRUE {
             value
         } else {
             0
@@ -429,7 +431,7 @@ fn query_render_target(
         }
         let mut value = 0;
         // SAFETY: as above, for a surface this display created.
-        if unsafe { egl.query_surface(display.handle(), surface, name as i32, &mut value) } == eglw::EGL_TRUE {
+        if unsafe { egl.query_surface(display.handle(), surface, name as i32, &raw mut value) } == eglw::EGL_TRUE {
             value
         } else {
             0

@@ -575,15 +575,15 @@ fn make_dgc_setup<'a>(
                 dgc_data.as_ptr().cast::<u8>(),
                 alloc.get_host_ptr(),
                 dgc_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, alloc)?;
     }
 
-    let preprocess_pipeline = if ies_handle != vk::IndirectExecutionSetEXT::null() {
-        vk::Pipeline::null()
-    } else {
+    let preprocess_pipeline = if ies_handle == vk::IndirectExecutionSetEXT::null() {
         *pipelines[0]
+    } else {
+        vk::Pipeline::null()
     };
     let preprocess_buffer = PreprocessBufferExt::new(
         context,
@@ -719,7 +719,7 @@ impl TestCase for DynamicA2cCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if eds3_features.extended_dynamic_state3_alpha_to_coverage_enable == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -902,7 +902,7 @@ impl TestInstance for DynamicA2cInstance<'_> {
             cmd_buffer,
             preprocess_cmd_buffer
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |owner| owner.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         // Reference pipelines. These use the right A2C value without dynamic state.
@@ -1448,7 +1448,7 @@ impl TestInstance for DynamicFsrInstance<'_> {
             cmd_buffer,
             preprocess_cmd_buffer
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |owner| owner.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         let result = verif_buffer.read_bytes(device)?;
@@ -1460,7 +1460,7 @@ impl TestInstance for DynamicFsrInstance<'_> {
                 let is_left = x < expanded_extent.0 / 2;
                 let is_top = y < expanded_extent.1 / 2;
                 let draw_idx = if is_top {
-                    if is_left { 0 } else { 1 }
+                    u32::from(!is_left)
                 } else if is_left {
                     2
                 } else {

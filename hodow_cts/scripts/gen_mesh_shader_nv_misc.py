@@ -25,8 +25,7 @@ def g(value):
 
 
 FRAG = (
-    HEADER
-    + "layout (location=0) in perprimitiveNV vec4 primitiveColor;\n"
+    HEADER + "layout (location=0) in perprimitiveNV vec4 primitiveColor;\n"
     "layout (location=0) out vec4 outColor;\n"
     "\n"
     "void main ()\n"
@@ -56,10 +55,7 @@ def complex_task_data():
         "} td;\n"
     )
     task = (
-        HEADER
-        + "layout (local_size_x=1) in;\n\n"
-        + decl.replace("${INOUT}", "out")
-        + "\n"
+        HEADER + "layout (local_size_x=1) in;\n\n" + decl.replace("${INOUT}", "out") + "\n"
         "void main ()\n{\n"
         "    gl_TaskCountNV = 2u;\n"
         "    td.yes = 1u;\n"
@@ -80,15 +76,12 @@ def complex_task_data():
         "}\n"
     )
     mesh = (
-        HEADER
-        + "layout(local_size_x=2) in;\n"
+        HEADER + "layout(local_size_x=2) in;\n"
         "layout(triangles) out;\n"
         "layout(max_vertices=4, max_primitives=2) out;\n"
         "\n"
         "layout (location=0) out perprimitiveNV vec4 triangleColor[];\n"
-        "\n"
-        + decl.replace("${INOUT}", "in")
-        + "\n"
+        "\n" + decl.replace("${INOUT}", "in") + "\n"
         "void main ()\n{\n"
         "    bool dataOK = true;\n"
         "    dataOK = (dataOK && (td.yes == 1u));\n"
@@ -189,8 +182,7 @@ def single_point():
 
 def single_line():
     mesh = (
-        HEADER
-        + "layout(local_size_x=1) in;\nlayout(lines) out;\nlayout(max_vertices=256, max_primitives=256) out;\n\n"
+        HEADER + "layout(local_size_x=1) in;\nlayout(lines) out;\nlayout(max_vertices=256, max_primitives=256) out;\n\n"
         "layout (location=0) out perprimitiveNV vec4 lineColor[];\n\n"
         "void main ()\n{\n"
         "    gl_PrimitiveCountNV = 1u;\n"
@@ -327,22 +319,17 @@ def large_work_group(task_count, mesh_count, width, height):
     out = {}
     if use_task:
         out["task"] = (
-            HEADER
-            + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n\n"
-            + "out " + task_data + "\n"
+            HEADER + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n\n" + "out " + task_data + "\n"
             "void main () {\n"
             f"    gl_TaskCountNV = {mesh_count};\n"
             "    td.parentTask[gl_LocalInvocationID.x] = gl_WorkGroupID.x;\n"
             "}\n"
         )
     mesh = (
-        HEADER
-        + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n"
+        HEADER + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n"
         "layout (points) out;\n"
         f"layout (max_vertices={LOCAL_INVOCATIONS}, max_primitives={LOCAL_INVOCATIONS}) out;\n"
-        "\n"
-        + (("in " + task_data) if use_task else "")
-        + "\n"
+        "\n" + (("in " + task_data) if use_task else "") + "\n"
         "layout (location=0) out perprimitiveNV vec4 pointColor[];\n"
         "\n"
         "void main () {\n"
@@ -371,8 +358,7 @@ def large_work_group(task_count, mesh_count, width, height):
 
 def no_primitives(primitive_name):
     mesh = (
-        HEADER
-        + "layout (local_size_x=32) in;\n"
+        HEADER + "layout (local_size_x=32) in;\n"
         f"layout ({primitive_name}) out;\n"
         "layout (max_vertices=256, max_primitives=256) out;\n"
         "\n"
@@ -388,23 +374,23 @@ def no_primitives(primitive_name):
 def no_primitives_extra_writes(primitive_name):
     task_data = f"taskNV TaskData {{\n    uint localInvocations[{LOCAL_INVOCATIONS}];\n}} td;\n"
     task = (
-        HEADER
-        + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n\n"
-        + "out " + task_data + "\n"
+        HEADER + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n\n" + "out " + task_data + "\n"
         "void main () {\n"
         "    gl_TaskCountNV = 1;\n"
         "    td.localInvocations[gl_LocalInvocationID.x] = gl_LocalInvocationID.x;\n"
         "}\n"
     )
-    max_primitives = {"points": LOCAL_INVOCATIONS, "lines": LOCAL_INVOCATIONS - 1, "triangles": LOCAL_INVOCATIONS - 2}[primitive_name]
-    point_size_decl = "        gl_MeshVerticesNV[gl_LocalInvocationID.x].gl_PointSize = 1.0;\n" if primitive_name == "points" else ""
+    max_primitives = {"points": LOCAL_INVOCATIONS, "lines": LOCAL_INVOCATIONS - 1, "triangles": LOCAL_INVOCATIONS - 2}[
+        primitive_name
+    ]
+    point_size_decl = (
+        "        gl_MeshVerticesNV[gl_LocalInvocationID.x].gl_PointSize = 1.0;\n" if primitive_name == "points" else ""
+    )
     mesh = (
-        HEADER
-        + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n"
+        HEADER + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n"
         f"layout ({primitive_name}) out;\n"
         f"layout (max_vertices={LOCAL_INVOCATIONS}, max_primitives={max_primitives}) out;\n"
-        "\n"
-        + "in " + task_data + "\n"
+        "\n" + "in " + task_data + "\n"
         "layout (location=0) out perprimitiveNV vec4 primitiveColor[];\n"
         "\n"
         "shared uint sumOfIds;\n"
@@ -450,18 +436,13 @@ def no_primitives_extra_writes(primitive_name):
 
 def mesh_template(local_size, globals_, body):
     return (
-        HEADER
-        + f"layout (local_size_x={local_size}) in;\n"
+        HEADER + f"layout (local_size_x={local_size}) in;\n"
         "layout (points) out;\n"
         "layout (max_vertices=1, max_primitives=1) out;\n"
         "\n"
         "layout (location=0) out perprimitiveNV vec4 primitiveColor[];\n"
-        "\n"
-        + globals_
-        + "void main ()\n"
-        "{\n"
-        + body
-        + "}\n"
+        "\n" + globals_ + "void main ()\n"
+        "{\n" + body + "}\n"
     )
 
 
@@ -487,18 +468,21 @@ def simple_barrier(use_task):
         "barrier();\n"
         "if (gl_LocalInvocationID.x == 0u) {\n"
         f"    if (counter == {LOCAL_INVOCATIONS}) {{\n"
-        "\n"
-        + ok
-        + "\n"
+        "\n" + ok + "\n"
         "    } else {\n"
-        "\n"
-        + fail
-        + "\n"
+        "\n" + fail + "\n"
         "    }\n"
         "}\n"
     )
     if use_task:
-        task = HEADER + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n\n" + shared_decl + "void main ()\n{\n" + verification + "}\n"
+        task = (
+            HEADER
+            + f"layout (local_size_x={LOCAL_INVOCATIONS}) in;\n\n"
+            + shared_decl
+            + "void main ()\n{\n"
+            + verification
+            + "}\n"
+        )
         return {"task": task, "mesh": mesh_template(1, "", mesh_prim), "frag": FRAG}
     return {"mesh": mesh_template(LOCAL_INVOCATIONS, shared_decl, verification), "frag": FRAG}
 
@@ -526,14 +510,21 @@ def memory_barrier(use_task, func):
         "    iterations++;\n"
         "}\n"
         "if (gl_LocalInvocationID.x == 0u) {\n"
-        "\n"
-        + action
-        + "\n"
+        "\n" + action + "\n"
         "}\n"
     )
     local = 2
     if use_task:
-        task = HEADER + f"layout (local_size_x={local}) in;\n\n" + shared_decl + "out " + task_data_decl + "void main ()\n{\n" + verification + "}\n"
+        task = (
+            HEADER
+            + f"layout (local_size_x={local}) in;\n\n"
+            + shared_decl
+            + "out "
+            + task_data_decl
+            + "void main ()\n{\n"
+            + verification
+            + "}\n"
+        )
         return {"task": task, "mesh": mesh_template(1, "in " + task_data_decl, mesh_prim), "frag": FRAG}
     return {"mesh": mesh_template(local, shared_decl, verification), "frag": FRAG}
 
@@ -552,7 +543,9 @@ def push_constant(use_task):
         out["task"] = (
             HEADER
             + "layout(local_size_x=1) in;\n\n"
-            + "out " + task_data + pc_decl.replace("${PCOFFSET}", str(2 * 4))
+            + "out "
+            + task_data
+            + pc_decl.replace("${PCOFFSET}", str(2 * 4))
             + "void main ()\n{\n"
             "    gl_TaskCountNV = 1;\n"
             "\n"
@@ -563,16 +556,12 @@ def push_constant(use_task):
     blue = "td.values[0] + pc.values[0]" if use_task else "pc.values[0] + pc.values[2]"
     alpha = "td.values[1] + pc.values[1]" if use_task else "pc.values[1] + pc.values[3]"
     out["mesh"] = (
-        HEADER
-        + "layout(local_size_x=1) in;\n"
+        HEADER + "layout(local_size_x=1) in;\n"
         "layout(triangles) out;\n"
         "layout(max_vertices=3, max_primitives=1) out;\n"
         "\n"
         "layout (location=0) out perprimitiveNV vec4 triangleColor[];\n"
-        "\n"
-        + pc_decl.replace("${PCOFFSET}", "0")
-        + (("in " + task_data) if use_task else "")
-        + "void main ()\n{\n"
+        "\n" + pc_decl.replace("${PCOFFSET}", "0") + (("in " + task_data) if use_task else "") + "void main ()\n{\n"
         "    gl_PrimitiveCountNV = 1;\n"
         "\n"
         "    gl_MeshVerticesNV[0].gl_Position = vec4(-1.0, -1.0, 0.0, 1.0);\n"
@@ -592,8 +581,7 @@ def push_constant(use_task):
 
 def custom_attributes(use_task):
     frag = (
-        HEADER
-        + "layout (location=0) in vec4 customAttribute1;\n"
+        HEADER + "layout (location=0) in vec4 customAttribute1;\n"
         "layout (location=1) in flat float customAttribute2;\n"
         "layout (location=2) in flat int customAttribute3;\n"
         "\n"
@@ -632,27 +620,17 @@ def custom_attributes(use_task):
         "    float custom2[4];\n"
         "    int custom3[4];\n"
     )
-    ppd_decl = (
-        "    int primitiveIds[2];\n"
-        "    int viewportIndices[2];\n"
-        "    uvec4 custom4[2];\n"
-        "    float custom5[2];\n"
-    )
+    ppd_decl = "    int primitiveIds[2];\n    int viewportIndices[2];\n    uvec4 custom4[2];\n    float custom5[2];\n"
     bindings_decl = (
-        "layout (set=0, binding=0, std430) buffer PerVertexData {\n"
-        + pvd_decl
-        + "} pvd;\n"
-        "layout (set=0, binding=1) uniform PerPrimitiveData {\n"
-        + ppd_decl
-        + "} ppd;\n"
+        "layout (set=0, binding=0, std430) buffer PerVertexData {\n" + pvd_decl + "} pvd;\n"
+        "layout (set=0, binding=1) uniform PerPrimitiveData {\n" + ppd_decl + "} ppd;\n"
         "\n"
     )
     task_data_decl = "taskNV TaskData {\n" + pvd_decl + ppd_decl + "} td;\n\n"
     pvd = "td" if use_task else "pvd"
     ppd = "td" if use_task else "ppd"
     mesh = (
-        HEADER
-        + "layout (local_size_x=1) in;\n"
+        HEADER + "layout (local_size_x=1) in;\n"
         "layout (max_primitives=2, max_vertices=4) out;\n"
         "layout (triangles) out;\n"
         "\n"
@@ -673,9 +651,7 @@ def custom_attributes(use_task):
         "  int gl_PrimitiveID;\n"
         "  int gl_ViewportIndex;\n"
         "} gl_MeshPrimitivesNV[];\n"
-        "\n"
-        + (("in " + task_data_decl) if use_task else bindings_decl)
-        + "void main ()\n"
+        "\n" + (("in " + task_data_decl) if use_task else bindings_decl) + "void main ()\n"
         "{\n"
         "    gl_PrimitiveCountNV = 2u;\n"
         "\n"
@@ -736,18 +712,21 @@ def custom_attributes(use_task):
     out = {}
     if use_task:
         copies = ""
-        for name, count in (("positions", 4), ("pointSizes", 4), ("clipDistances", 4), ("custom1", 4), ("custom2", 4), ("custom3", 4)):
+        for name, count in (
+            ("positions", 4),
+            ("pointSizes", 4),
+            ("clipDistances", 4),
+            ("custom1", 4),
+            ("custom2", 4),
+            ("custom3", 4),
+        ):
             copies += "".join(f"    td.{name}[{i}] = pvd.{name}[{i}];\n" for i in range(count)) + "\n"
         for name, count in (("primitiveIds", 2), ("viewportIndices", 2), ("custom4", 2), ("custom5", 2)):
             copies += "".join(f"    td.{name}[{i}] = ppd.{name}[{i}];\n" for i in range(count)) + "\n"
         out["task"] = (
-            HEADER
-            + "out " + task_data_decl + bindings_decl
-            + "void main ()\n{\n"
+            HEADER + "out " + task_data_decl + bindings_decl + "void main ()\n{\n"
             "    gl_TaskCountNV = 1;\n"
-            "\n"
-            + copies.rstrip("\n")
-            + "\n}\n"
+            "\n" + copies.rstrip("\n") + "\n}\n"
         )
     out["mesh"] = mesh
     out["frag"] = frag
@@ -756,10 +735,7 @@ def custom_attributes(use_task):
 
 def mixed_pipelines():
     pc_decl = (
-        "layout (push_constant, std430) uniform PushConstantBlock {\n"
-        "    vec4 color;\n"
-        "    uint firstVertex;\n"
-        "} pc;\n"
+        "layout (push_constant, std430) uniform PushConstantBlock {\n    vec4 color;\n    uint firstVertex;\n} pc;\n"
     )
     frag = (
         "#version 450\n"
@@ -774,9 +750,7 @@ def mixed_pipelines():
     )
     vert = (
         "#version 450\n"
-        "\n"
-        + pc_decl
-        + "layout (location=0) out vec4 outColor;\n"
+        "\n" + pc_decl + "layout (location=0) out vec4 outColor;\n"
         "layout (location=0) in  vec4 inPos;\n"
         "\n"
         "void main ()\n"
@@ -786,9 +760,7 @@ def mixed_pipelines():
         "}\n"
     )
     mesh = (
-        HEADER
-        + pc_decl
-        + "\n"
+        HEADER + pc_decl + "\n"
         "layout (local_size_x=2) in;\n"
         "layout (triangles) out;\n"
         "layout (max_vertices=4, max_primitives=2) out;\n"
@@ -831,8 +803,7 @@ def maximize_primitives(local_size, num_vertices, num_primitives, width):
     vertices_per_invocation = num_vertices // local_size
     primitives_per_vertex = num_primitives // num_vertices
     mesh = (
-        HEADER
-        + f"layout(local_size_x={local_size}) in;\n"
+        HEADER + f"layout(local_size_x={local_size}) in;\n"
         "layout(points) out;\n"
         f"layout(max_vertices={num_vertices}, max_primitives={num_primitives}) out;\n"
         "\n"
@@ -875,8 +846,7 @@ def maximize_vertices(local_size, num_vertices, num_primitives, width):
     vertices_per_invocation = pixels_per_invocation * vertices_per_pixel
     primitives_per_invocation = pixels_per_invocation * primitives_per_pixel
     mesh = (
-        HEADER
-        + f"layout(local_size_x={local_size}) in;\n"
+        HEADER + f"layout(local_size_x={local_size}) in;\n"
         "layout(triangles) out;\n"
         f"layout(max_vertices={num_vertices}, max_primitives={num_primitives}) out;\n"
         "\n"
@@ -930,8 +900,7 @@ def maximize_vertices(local_size, num_vertices, num_primitives, width):
 
 def maximize_invocations(local_size, num_vertices, num_primitives, width):
     mesh = (
-        HEADER
-        + f"layout(local_size_x={local_size}) in;\n"
+        HEADER + f"layout(local_size_x={local_size}) in;\n"
         "layout(points) out;\n"
         f"layout(max_vertices={num_vertices}, max_primitives={num_primitives}) out;\n"
         "\n"
@@ -957,7 +926,6 @@ def maximize_invocations(local_size, num_vertices, num_primitives, width):
     return {"mesh": mesh, "frag": FRAG}
 
 
-
 CASES = [
     ("complex_task_data", complex_task_data()),
     ("single_point", single_point()),
@@ -972,10 +940,18 @@ CASES = [
 ]
 for _extra in (False, True):
     for _prim in ("points", "lines", "triangles"):
-        CASES.append((f"no_{_prim}" + ("_extra_writes" if _extra else ""), no_primitives_extra_writes(_prim) if _extra else no_primitives(_prim)))
+        CASES.append(
+            (
+                f"no_{_prim}" + ("_extra_writes" if _extra else ""),
+                no_primitives_extra_writes(_prim) if _extra else no_primitives(_prim),
+            )
+        )
 for _task in (True, False):
     CASES.append(("barrier_in_" + ("task" if _task else "mesh"), simple_barrier(_task)))
-for _case_name, _func in (("memory_barrier_shared", "memoryBarrierShared"), ("group_memory_barrier", "groupMemoryBarrier")):
+for _case_name, _func in (
+    ("memory_barrier_shared", "memoryBarrierShared"),
+    ("group_memory_barrier", "groupMemoryBarrier"),
+):
     for _task in (True, False):
         CASES.append((f"{_case_name}_in_" + ("task" if _task else "mesh"), memory_barrier(_task, _func)))
 for _task in (False, True):
@@ -986,7 +962,12 @@ CASES.append(("mixed_pipelines", mixed_pipelines()))
 CASES.append(("maximize_primitives", maximize_primitives(32, 128, 256, 128)))
 CASES.append(("maximize_vertices", maximize_vertices(32, 256, 128, 64)))
 for _invocations in (32, 64, 128, 256):
-    CASES.append((f"maximize_invocations_{_invocations}", maximize_invocations(_invocations, _invocations // 2, _invocations // 2, _invocations // 2)))
+    CASES.append(
+        (
+            f"maximize_invocations_{_invocations}",
+            maximize_invocations(_invocations, _invocations // 2, _invocations // 2, _invocations // 2),
+        )
+    )
 
 
 def render():
@@ -1005,11 +986,17 @@ def render():
             if stage == "frag":
                 digest = hashlib.sha1(source.encode()).hexdigest()[:8]
                 files[SRC_DIR / f"frag_{digest}.frag"] = source
-                programs.append(f'{{ name = "frag", template = "mesh_shader/nv_misc/frag_{digest}.frag", stage = "frag" }}')
+                programs.append(
+                    f'{{ name = "frag", template = "mesh_shader/nv_misc/frag_{digest}.frag", stage = "frag" }}'
+                )
             else:
                 files[SRC_DIR / f"{name}.{stage}"] = source
-                programs.append(f'{{ name = "{stage}", template = "mesh_shader/nv_misc/{name}.{stage}", stage = "{stage}" }}')
-        manifest.append(f'\n[[case]]\nname = "{name}"\nrust_const = "NV_MISC_{name.upper()}"\nrust_type = "SharedProgram"\nprograms = [ {", ".join(programs)} ]\n')
+                programs.append(
+                    f'{{ name = "{stage}", template = "mesh_shader/nv_misc/{name}.{stage}", stage = "{stage}" }}'
+                )
+        manifest.append(
+            f'\n[[case]]\nname = "{name}"\nrust_const = "NV_MISC_{name.upper()}"\nrust_type = "SharedProgram"\nprograms = [ {", ".join(programs)} ]\n'
+        )
     return files, "".join(manifest)
 
 

@@ -223,7 +223,7 @@ pub fn create_random_lvalue(
 ) -> Expression {
     let kinds = [()];
     let weights = [VariableWrite::get_weight(state, var_manager, value_range)];
-    let _ = state.get_random().choose_weighted(&kinds, &weights);
+    let () = state.get_random().choose_weighted(&kinds, &weights);
 
     Expression::VariableWrite(VariableWrite::new(state, var_manager, value_range))
 }

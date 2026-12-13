@@ -85,7 +85,7 @@ impl TestCase for DynamicDualBlendDisableCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if eds3_features.extended_dynamic_state3_color_blend_enable == vk::FALSE {
@@ -403,7 +403,7 @@ impl RemapParams {
         ]
     }
 
-    /// Masks out the blue component when using VK_BLEND_FACTOR_CONSTANT_*
+    /// Masks out the blue component when using `VK_BLEND_FACTOR_CONSTANT`_*
     fn blend_constants(&self) -> [f32; 4] {
         [1.0, 1.0, 0.0, 1.0]
     }
@@ -450,7 +450,7 @@ impl TestCase for RemapCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 

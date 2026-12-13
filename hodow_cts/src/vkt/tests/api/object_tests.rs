@@ -165,7 +165,7 @@ fn get_max_buffer_size_limit(context: &Context<'_>) -> vk::DeviceSize {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     maintenance4.max_buffer_size
 }
@@ -469,7 +469,7 @@ impl BufferTestInstance<'_> {
             let sparse_buffer_memory_bind_info = vk::SparseBufferMemoryBindInfo {
                 buffer: buffer_handle,
                 bind_count: 1,
-                binds: &sparse_memory_bind,
+                binds: &raw const sparse_memory_bind,
             };
 
             let bind_sparse_info = vk::BindSparseInfo {
@@ -478,7 +478,7 @@ impl BufferTestInstance<'_> {
                 wait_semaphore_count: 0,
                 wait_semaphores: std::ptr::null(),
                 buffer_bind_count: 1,
-                buffer_binds: &sparse_buffer_memory_bind_info,
+                buffer_binds: &raw const sparse_buffer_memory_bind_info,
                 image_opaque_bind_count: 0,
                 image_opaque_binds: std::ptr::null(),
                 image_bind_count: 0,
@@ -708,7 +708,7 @@ fn get_buffer_create_flags_name(flags: vk::BufferCreateFlags) -> String {
     name[1..].to_string()
 }
 
-/// `createBufferUsageCases` - creates all VkBufferUsageFlags combinations recursively.
+/// `createBufferUsageCases` - creates all `VkBufferUsageFlags` combinations recursively.
 fn create_buffer_usage_cases(
     test_group: &mut TestCaseGroup,
     first_ndx: u32,
@@ -1659,15 +1659,15 @@ impl TestInstance for GranularityInstance<'_> {
                 view_mask: 0,
                 color_attachment_count: color_attachment_info.len() as u32,
                 color_attachments: color_attachment_info.as_ptr(),
-                depth_attachment: if depth_attachment_format != vk::Format::UNDEFINED {
-                    &depth_attachment_info
-                } else {
+                depth_attachment: if depth_attachment_format == vk::Format::UNDEFINED {
                     std::ptr::null()
+                } else {
+                    &raw const depth_attachment_info
                 },
-                stencil_attachment: if stencil_attachment_format != vk::Format::UNDEFINED {
-                    &stencil_attachment_info
-                } else {
+                stencil_attachment: if stencil_attachment_format == vk::Format::UNDEFINED {
                     std::ptr::null()
+                } else {
+                    &raw const stencil_attachment_info
                 },
             };
             unsafe { vk.cmd_begin_rendering(*cmd_buffer, &rendering_info) };
@@ -2093,7 +2093,7 @@ fn get_format_properties(context: &Context<'_>, format: vk::Format) -> vk::Forma
                 context.get_physical_device(),
                 format,
                 &mut properties,
-            )
+            );
         };
         p
     } else {
@@ -2163,9 +2163,7 @@ struct FormatFeaturesInstance<'a> {
 impl TestInstance for FormatFeaturesInstance<'_> {
     fn iterate(&mut self) -> TestOutcome {
         let required_properties = get_required_format_properties(self.context, self.params.format);
-        let format_properties = if !self.params.extended_flags {
-            get_format_properties(self.context, self.params.format)
-        } else {
+        let format_properties = if self.params.extended_flags {
             let mut properties4 = FormatProperties4KHR {
                 s_type: vk::StructureType::from_raw(STRUCTURE_TYPE_FORMAT_PROPERTIES_4_KHR),
                 next: std::ptr::null_mut(),
@@ -2191,13 +2189,15 @@ impl TestInstance for FormatFeaturesInstance<'_> {
                     self.context.get_physical_device(),
                     self.params.format,
                     &mut properties,
-                )
+                );
             };
 
             // `properties4` dies with this block; unlink it so the value that escapes
             // carries no dangling pointer.
             format_properties.next = std::ptr::null_mut();
             format_properties
+        } else {
+            get_format_properties(self.context, self.params.format)
         };
 
         if let Err(msg) = check_flags(

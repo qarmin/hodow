@@ -586,7 +586,7 @@ fn graphics_pass<'a>(context: &'a Context<'a>, data: &'static CaseData) -> TestO
                 bytes.as_ptr(),
                 pos_ndx_buffer.get_allocation().get_host_ptr(),
                 bytes.len(),
-            )
+            );
         };
         flush_alloc(device, pos_ndx_buffer.get_allocation())?;
     }
@@ -656,7 +656,7 @@ fn graphics_pass<'a>(context: &'a Context<'a>, data: &'static CaseData) -> TestO
 
         match &input_buffer {
             Some(input_buffer) => {
-                device.cmd_bind_vertex_buffers(cmd, 0, &[pos_ndx_buffer.get(), input_buffer.get()], &[0, 0])
+                device.cmd_bind_vertex_buffers(cmd, 0, &[pos_ndx_buffer.get(), input_buffer.get()], &[0, 0]);
             }
             None => device.cmd_bind_vertex_buffers(cmd, 0, &[pos_ndx_buffer.get()], &[0]),
         }
@@ -1001,7 +1001,7 @@ fn compute_pass<'a>(context: &'a Context<'a>, data: &'static CaseData) -> TestOu
 }
 
 enum Node {
-    Group(String, Vec<Node>),
+    Group(String, Vec<Self>),
     Case(Box<dyn TestCase>),
 }
 
@@ -1044,7 +1044,7 @@ fn build_group(name: &str, nodes: Vec<Node>) -> TestCaseGroup {
 pub fn create_shader_library_groups(name: &str) -> TestCaseGroup {
     let mut root = Vec::new();
 
-    for file in FILES.iter() {
+    for file in &FILES {
         for data in file.cases {
             let mut path: Vec<&str> = file.group.to_vec();
             path.push(file.name);

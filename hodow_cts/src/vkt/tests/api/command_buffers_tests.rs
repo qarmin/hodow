@@ -79,7 +79,7 @@ fn check_event_support(context: &Context<'_>) -> Result<(), TestError> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if portability_features.events == vk::FALSE {
@@ -497,7 +497,7 @@ fn add_commands_to_buffer(
                 cmd_buffer,
                 events[buffer_ndx % events.len()].get(),
                 vk::PipelineStageFlags::ALL_COMMANDS,
-            )
+            );
         };
         end_command_buffer(device, cmd_buffer)?;
     }
@@ -820,10 +820,10 @@ fn submit_primary_buffer_twice_test(context: &Context<'_>) -> TestOutcome {
     submit_commands_and_wait(vk_device, queue, *prim_cmd_buf)?;
 
     // check if buffer has been executed
-    if unsafe { vk_device.get_event_status(*event) } != Ok(vk::SuccessCode::EVENT_SET) {
-        Ok(TestStatus::fail("Submit Twice Test FAILED"))
-    } else {
+    if unsafe { vk_device.get_event_status(*event) } == Ok(vk::SuccessCode::EVENT_SET) {
         Ok(TestStatus::pass("Submit Twice Test succeeded"))
+    } else {
+        Ok(TestStatus::fail("Submit Twice Test FAILED"))
     }
 }
 
@@ -902,10 +902,10 @@ fn submit_secondary_buffer_twice_test(context: &Context<'_>) -> TestOutcome {
     submit_commands_and_wait(vk_device, queue, *prim_cmd_buf2)?;
 
     // check if secondary buffer has been executed
-    if unsafe { vk_device.get_event_status(*event) } != Ok(vk::SuccessCode::EVENT_SET) {
-        Ok(TestStatus::fail("Submit Twice Secondary Command Buffer FAILED"))
-    } else {
+    if unsafe { vk_device.get_event_status(*event) } == Ok(vk::SuccessCode::EVENT_SET) {
         Ok(TestStatus::pass("Submit Twice Secondary Command Buffer succeeded"))
+    } else {
+        Ok(TestStatus::fail("Submit Twice Secondary Command Buffer FAILED"))
     }
 }
 
@@ -960,10 +960,10 @@ fn one_time_submit_flag_primary_buffer_test(context: &Context<'_>) -> TestOutcom
     submit_commands_and_wait(vk_device, queue, *prim_cmd_buf)?;
 
     // check if buffer has been executed
-    if unsafe { vk_device.get_event_status(*event) } != Ok(vk::SuccessCode::EVENT_SET) {
-        Ok(TestStatus::fail("oneTimeSubmitFlagPrimaryBufferTest FAILED"))
-    } else {
+    if unsafe { vk_device.get_event_status(*event) } == Ok(vk::SuccessCode::EVENT_SET) {
         Ok(TestStatus::pass("oneTimeSubmitFlagPrimaryBufferTest succeeded"))
+    } else {
+        Ok(TestStatus::fail("oneTimeSubmitFlagPrimaryBufferTest FAILED"))
     }
 }
 
@@ -1058,10 +1058,10 @@ fn one_time_submit_flag_secondary_buffer_test(context: &Context<'_>) -> TestOutc
     submit_commands_and_wait(vk_device, queue, *prim_cmd_buf2)?;
 
     // check if secondary buffer has been executed
-    if unsafe { vk_device.get_event_status(*event) } != Ok(vk::SuccessCode::EVENT_SET) {
-        Ok(TestStatus::fail("oneTimeSubmitFlagSecondaryBufferTest FAILED"))
-    } else {
+    if unsafe { vk_device.get_event_status(*event) } == Ok(vk::SuccessCode::EVENT_SET) {
         Ok(TestStatus::pass("oneTimeSubmitFlagSecondaryBufferTest succeeded"))
+    } else {
+        Ok(TestStatus::fail("oneTimeSubmitFlagSecondaryBufferTest FAILED"))
     }
 }
 

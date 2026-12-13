@@ -169,7 +169,7 @@ fn render_test_pattern_reference(dst: &mut PixelBufferAccess<'_>) {
 
 /// The program/state setup the three `blitStencilToColor*` functions share: bind `src_tex` on
 /// unit 0 as `target` with nearest filtering and the stencil texture mode, draw one quad.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn blit_stencil_to_color(
     context: &Context,
     target: GLenum,
@@ -336,7 +336,7 @@ fn compare_stencil_to_red(stencil_ref: &ConstPixelBufferAccess<'_>, result: &Con
     let mut num_failed = 0;
     let [width, height, _] = stencil_ref.size();
 
-    debug_assert!(stencil_ref.format().order == ChannelOrder::S);
+    debug_assert_eq!(stencil_ref.format().order, ChannelOrder::S);
     debug_assert!(result.size()[0] == width && result.size()[1] == height);
 
     for y in 0..height {
@@ -841,7 +841,7 @@ fn render_tex_2d(context: &Context, format: GLenum) -> TestOutcome {
             glw::GL_DEPTH_STENCIL_ATTACHMENT,
             glw::GL_RENDERBUFFER,
             0,
-        )
+        );
     };
     check_framebuffer_status(gl)?;
 

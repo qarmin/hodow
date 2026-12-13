@@ -39,7 +39,7 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 struct WorkGroupOrderingCase;
 
 impl TestCase for WorkGroupOrderingCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "work_group_ordering"
     }
 
@@ -198,10 +198,10 @@ impl TestInstance for WorkGroupOrderingInstance<'_> {
         let host_allocation = geom_host_buffer.get_allocation();
         unsafe {
             std::ptr::copy_nonoverlapping(
-                geom_data.as_ptr() as *const u8,
+                geom_data.as_ptr().cast::<u8>(),
                 host_allocation.get_host_ptr(),
                 geom_data_size as usize,
-            )
+            );
         };
         flush_alloc(device, host_allocation)?;
         let geom_dev_buffer = BufferWithMemory::new(
@@ -253,7 +253,7 @@ impl TestInstance for WorkGroupOrderingInstance<'_> {
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: desc_type,
-            buffer_info: &desc_buffer_info,
+            buffer_info: &raw const desc_buffer_info,
             ..Default::default()
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -420,7 +420,11 @@ impl TestInstance for WorkGroupOrderingInstance<'_> {
         };
         let depth_result = unsafe {
             std::slice::from_raw_parts(
-                depth_verif_buffer.get_allocation().get_host_ptr().cast_const() as *const u16,
+                depth_verif_buffer
+                    .get_allocation()
+                    .get_host_ptr()
+                    .cast_const()
+                    .cast::<u16>(),
                 (width * height) as usize,
             )
         };

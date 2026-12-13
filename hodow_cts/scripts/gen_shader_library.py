@@ -151,7 +151,7 @@ class Tokenizer:
         self.advance()
 
     def error(self, msg: str):
-        raise ParseError(f"{self.filename}: {msg} near {self.src[self.pos:self.pos + 60]!r}")
+        raise ParseError(f"{self.filename}: {msg} near {self.src[self.pos : self.pos + 60]!r}")
 
     def _at(self, off: int = 0) -> str:
         i = self.pos + off
@@ -185,7 +185,7 @@ class Tokenizer:
             end = self.pos + 1
             while end < len(self.src) and is_case_name_char(self.src[end]):
                 end += 1
-            self.text = self.src[self.pos:end]
+            self.text = self.src[self.pos : end]
             self.token = NAMED.get(self.text, "IDENTIFIER")
         elif is_numeric(c):
             p = self.pos
@@ -204,21 +204,21 @@ class Tokenizer:
                 self.token = "FLOAT_LITERAL"
             else:
                 self.token = "INT_LITERAL"
-            self.text = self.src[self.pos:p]
+            self.text = self.src[self.pos : p]
         elif c == '"' and self._at(1) == '"':
             p = self.pos + 2
             while not (self.src[p] == '"' and p + 1 < len(self.src) and self.src[p + 1] == '"'):
                 p += 2 if self.src[p] == "\\" else 1
             p += 2
             self.token = "SHADER_SOURCE"
-            self.text = self.src[self.pos:p]
+            self.text = self.src[self.pos : p]
         elif c in "\"'":
             p = self.pos + 1
             while self.src[p] != c:
                 p += 2 if self.src[p] == "\\" else 1
             p += 1
             self.token = "STRING"
-            self.text = self.src[self.pos:p]
+            self.text = self.src[self.pos : p]
         else:
             for text, token in SIMPLE:
                 if self.src.startswith(text, self.pos):
@@ -369,7 +369,7 @@ CAPABILITY_FLAGS = {
 
 
 class Value:
-    __slots__ = ("data_type", "name", "elements")
+    __slots__ = ("data_type", "elements", "name")
 
     def __init__(self, data_type: str, name: str):
         self.data_type = data_type
@@ -378,7 +378,7 @@ class Value:
 
 
 class ProgramSpec:
-    __slots__ = ("sources", "required_extensions", "active_stages", "separable")
+    __slots__ = ("active_stages", "required_extensions", "separable", "sources")
 
     def __init__(self):
         self.sources: list[tuple[str, str]] = []
@@ -388,7 +388,16 @@ class ProgramSpec:
 
 
 class CaseSpec:
-    __slots__ = ("case_type", "expect_result", "target_version", "required_caps", "values", "programs", "output_type", "output_format")
+    __slots__ = (
+        "case_type",
+        "expect_result",
+        "output_format",
+        "output_type",
+        "programs",
+        "required_caps",
+        "target_version",
+        "values",
+    )
 
     def __init__(self):
         self.case_type = "Complete"
@@ -411,7 +420,7 @@ class Case:
 
 
 class Group:
-    __slots__ = ("name", "children")
+    __slots__ = ("children", "name")
 
     def __init__(self, name: str):
         self.name = name
@@ -828,7 +837,7 @@ def f32_literal(value: float) -> str:
 
 def i32_literal(value: int) -> str:
     # `parseIntLiteral` is `atoi`, so anything outside i32 would already be undefined upstream.
-    if not -(2 ** 31) <= value < 2 ** 31:
+    if not -(2**31) <= value < 2**31:
         raise ParseError(f"integer literal {value} does not fit an i32")
     return str(value)
 
@@ -843,7 +852,9 @@ def rust_string(text: str) -> str:
             h = "#" * hashes
             return f'r{h}"{text}"{h}'
 
-    escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+    escaped = (
+        text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+    )
     return f'"{escaped}"'
 
 
@@ -946,7 +957,9 @@ class Emitter:
         name = self.fresh("G")
         entries = ",\n    ".join(children)
         self.body.append(f"static {name}_CHILDREN: [Node; {len(children)}] = [\n    {entries},\n];\n")
-        self.body.append(f"static {name}: Group = Group {{ name: {rust_string(group.name)}, children: &{name}_CHILDREN }};\n")
+        self.body.append(
+            f"static {name}: Group = Group {{ name: {rust_string(group.name)}, children: &{name}_CHILDREN }};\n"
+        )
         return f"Node::Group(&{name})"
 
     def emit_node(self, node) -> str:

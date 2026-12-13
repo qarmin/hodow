@@ -78,15 +78,10 @@ fn base_type_case(
         // SAFETY: one integer out for a program this case owns.
         unsafe {
             case.gl()
-                .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut uniforms)
+                .get_programiv(program.program(), glw::GL_ACTIVE_UNIFORMS, &raw mut uniforms);
         };
 
-        if uniforms != 1 {
-            case.fail(
-                format!("Unexpected GL_ACTIVE_UNIFORMS, expected 1, got {uniforms}"),
-                "Unexpected GL_ACTIVE_UNIFORMS",
-            );
-        } else {
+        if uniforms == 1 {
             let uniform_index: GLuint = 0;
             let mut uniform_type: GLint = 0;
             // SAFETY: one index in, one integer out.
@@ -97,7 +92,7 @@ fn base_type_case(
                     &raw const uniform_index,
                     glw::GL_UNIFORM_TYPE,
                     &raw mut uniform_type,
-                )
+                );
             };
 
             #[expect(clippy::cast_possible_wrap, reason = "a GL type enum always fits in a GLint")]
@@ -108,6 +103,11 @@ fn base_type_case(
                     "Invalid type",
                 );
             }
+        } else {
+            case.fail(
+                format!("Unexpected GL_ACTIVE_UNIFORMS, expected 1, got {uniforms}"),
+                "Unexpected GL_ACTIVE_UNIFORMS",
+            );
         }
 
         case.expect_error(glw::GL_NO_ERROR);
@@ -178,7 +178,7 @@ fn shader_log_case(case: &mut ApiCase<'_>, shader_type: ShaderType) {
     // SAFETY: one GLint out, guarded on both sides.
     unsafe {
         case.gl()
-            .get_shaderiv(shader, glw::GL_INFO_LOG_LENGTH, log_len.as_mut_ptr())
+            .get_shaderiv(shader, glw::GL_INFO_LOG_LENGTH, log_len.as_mut_ptr());
     };
     if log_len.verify_validity(case) {
         // `verifyInfoLogQuery`: read the log into a larger buffer and check that the
@@ -188,7 +188,7 @@ fn shader_log_case(case: &mut ApiCase<'_>, shader_type: ShaderType) {
         // SAFETY: bufSize is the buffer's own length.
         unsafe {
             case.gl()
-                .get_shader_info_log(shader, LOG_BUF_SIZE as GLsizei, &raw mut written, buffer.as_mut_ptr())
+                .get_shader_info_log(shader, LOG_BUF_SIZE as GLsizei, &raw mut written, buffer.as_mut_ptr());
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -394,7 +394,7 @@ pub fn create_tests() -> TestCaseGroup {
         ("info_log_compute", ShaderType::Compute),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            shader_log_case(case, shader_type)
+            shader_log_case(case, shader_type);
         });
     }
 

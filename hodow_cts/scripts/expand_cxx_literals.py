@@ -9,6 +9,7 @@
 
 Usage: expand_cxx_literals.py <cxx file> <template> <output>
 """
+
 import re
 import sys
 
@@ -48,7 +49,7 @@ def tokens(text):
             yield ("str", "\\n")
             i += 2
         else:
-            raise SystemExit(f"unexpected text {text[i:i+30]!r} in a literal range")
+            raise SystemExit(f"unexpected text {text[i : i + 30]!r} in a literal range")
 
 
 def rust(parts):
@@ -109,7 +110,9 @@ def main():
         return expand(lines, a, decl_end(lines, a), m.group(1) == "LITSDECL")
 
     out = re.sub(r"@FLT\((\d+)-(\d+)\)", lambda m: expand_flt(lines, int(m.group(1)), int(m.group(2))), out)
-    out = re.sub(r"@FLTDECL\((\d+)\)", lambda m: expand_flt(lines, int(m.group(1)), flt_end(lines, int(m.group(1)))), out)
+    out = re.sub(
+        r"@FLTDECL\((\d+)\)", lambda m: expand_flt(lines, int(m.group(1)), flt_end(lines, int(m.group(1)))), out
+    )
     out = re.sub(r"@(LITS?)\((\d+)-(\d+)\)", sub, out)
     out = re.sub(r"@(LITS?DECL)\((\d+)\)", sub_decl, out)
     open(output, "w", encoding="utf-8").write(out)

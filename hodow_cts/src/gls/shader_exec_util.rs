@@ -116,7 +116,7 @@ fn check_extension(gl: &glw::Functions, extension: &str) -> Result<(), TestError
 fn check_limit(gl: &glw::Functions, pname: u32, pname_str: &str, required: i32) -> Result<(), TestError> {
     let mut implementation_limit = -1;
     // SAFETY: every pname passed here is a single-integer query.
-    unsafe { gl.get_integerv(pname, &mut implementation_limit) };
+    unsafe { gl.get_integerv(pname, &raw mut implementation_limit) };
     // SAFETY: glGetError needs nothing but the current context.
     let error = unsafe { gl.get_error() };
     if error != glw::GL_NO_ERROR {
@@ -160,7 +160,7 @@ fn check_tess_support(gl: &glw::Functions, spec: &ShaderSpec, stage: PatchStage)
 fn query_int(gl: &glw::Functions, pname: u32) -> i32 {
     let mut value = 0;
     // SAFETY: every pname passed here is a single-integer query.
-    unsafe { gl.get_integerv(pname, &mut value) };
+    unsafe { gl.get_integerv(pname, &raw mut value) };
     value
 }
 
@@ -1099,7 +1099,7 @@ impl<'gl> BufferIo<'gl> {
         // SAFETY: the buffer is this executor's own.
         unsafe {
             self.gl
-                .bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, self.input_buffer.get())
+                .bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, self.input_buffer.get());
         };
         let map = BufferMemMap::new(
             self.gl,
@@ -1389,7 +1389,7 @@ pub enum ShaderExecutor<'gl> {
     Patch(PatchExecutor<'gl>),
 }
 
-impl<'gl> ShaderExecutor<'gl> {
+impl ShaderExecutor<'_> {
     pub fn is_ok(&self) -> bool {
         match self {
             Self::FragmentOut(e) => e.program.is_ok(),

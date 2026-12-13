@@ -149,7 +149,7 @@ impl<'a> Renderer<'a> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&vertices),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -234,7 +234,7 @@ impl<'a> Renderer<'a> {
                     &[] as &[vk::MemoryBarrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[barrier],
-                )
+                );
             };
             self.attachment_layouts[image_ndx] = vk::ImageLayout::PRESENT_SRC_KHR;
         }
@@ -580,7 +580,7 @@ fn get_swapchain_size_sequence(capabilities: &vk::SurfaceCapabilitiesKHR, defaul
 struct ResizeCase;
 
 impl TestCase for ResizeCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "resize"
     }
 

@@ -604,7 +604,7 @@ impl TimelineQueueTestInstance<'_> {
     }
 
     /// `recordBarrier` - the acquiring half, which names both real stages.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_handoff_barrier(
         &self,
         device: &Device,
@@ -653,10 +653,10 @@ impl TimelineQueueTestInstance<'_> {
         }
     }
 
-    /// `recordReleaseBarrier` - the releasing half. It names BOTTOM_OF_PIPE and no
+    /// `recordReleaseBarrier` - the releasing half. It names `BOTTOM_OF_PIPE` and no
     /// access on the destination side, since the acquiring queue supplies those, and it
     /// is skipped entirely when both sides are the same family.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_release_barrier(
         &self,
         device: &Device,

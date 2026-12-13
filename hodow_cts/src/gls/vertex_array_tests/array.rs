@@ -32,16 +32,16 @@ impl Target {
     /// `ContextArray::targetToGL`
     pub fn to_gl(self) -> GLenum {
         match self {
-            Target::ElementArray => glw::GL_ELEMENT_ARRAY_BUFFER,
-            Target::Array => glw::GL_ARRAY_BUFFER,
+            Self::ElementArray => glw::GL_ELEMENT_ARRAY_BUFFER,
+            Self::Array => glw::GL_ARRAY_BUFFER,
         }
     }
 
     /// `Array::targetToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            Target::ElementArray => "element_array",
-            Target::Array => "array",
+            Self::ElementArray => "element_array",
+            Self::Array => "array",
         }
     }
 }
@@ -70,67 +70,64 @@ impl InputType {
     /// `ContextArray::inputTypeToGL`
     pub fn to_gl(self) -> GLenum {
         match self {
-            InputType::Float => glw::GL_FLOAT,
-            InputType::Fixed => glw::GL_FIXED,
-            InputType::Double => glw::GL_DOUBLE,
-            InputType::Byte => glw::GL_BYTE,
-            InputType::Short => glw::GL_SHORT,
-            InputType::UnsignedByte => glw::GL_UNSIGNED_BYTE,
-            InputType::UnsignedShort => glw::GL_UNSIGNED_SHORT,
-            InputType::Int => glw::GL_INT,
-            InputType::UnsignedInt => glw::GL_UNSIGNED_INT,
-            InputType::Half => glw::GL_HALF_FLOAT,
-            InputType::UnsignedInt2_10_10_10 => glw::GL_UNSIGNED_INT_2_10_10_10_REV,
-            InputType::Int2_10_10_10 => glw::GL_INT_2_10_10_10_REV,
+            Self::Float => glw::GL_FLOAT,
+            Self::Fixed => glw::GL_FIXED,
+            Self::Double => glw::GL_DOUBLE,
+            Self::Byte => glw::GL_BYTE,
+            Self::Short => glw::GL_SHORT,
+            Self::UnsignedByte => glw::GL_UNSIGNED_BYTE,
+            Self::UnsignedShort => glw::GL_UNSIGNED_SHORT,
+            Self::Int => glw::GL_INT,
+            Self::UnsignedInt => glw::GL_UNSIGNED_INT,
+            Self::Half => glw::GL_HALF_FLOAT,
+            Self::UnsignedInt2_10_10_10 => glw::GL_UNSIGNED_INT_2_10_10_10_REV,
+            Self::Int2_10_10_10 => glw::GL_INT_2_10_10_10_REV,
         }
     }
 
     /// `Array::inputTypeToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            InputType::Float => "float",
-            InputType::Fixed => "fixed",
-            InputType::Double => "double",
-            InputType::Byte => "byte",
-            InputType::Short => "short",
-            InputType::UnsignedByte => "unsigned_byte",
-            InputType::UnsignedShort => "unsigned_short",
-            InputType::Int => "int",
-            InputType::UnsignedInt => "unsigned_int",
-            InputType::Half => "half",
-            InputType::UnsignedInt2_10_10_10 => "usigned_int2_10_10_10",
-            InputType::Int2_10_10_10 => "int2_10_10_10",
+            Self::Float => "float",
+            Self::Fixed => "fixed",
+            Self::Double => "double",
+            Self::Byte => "byte",
+            Self::Short => "short",
+            Self::UnsignedByte => "unsigned_byte",
+            Self::UnsignedShort => "unsigned_short",
+            Self::Int => "int",
+            Self::UnsignedInt => "unsigned_int",
+            Self::Half => "half",
+            Self::UnsignedInt2_10_10_10 => "usigned_int2_10_10_10",
+            Self::Int2_10_10_10 => "int2_10_10_10",
         }
     }
 
     /// `Array::inputTypeSize`
     pub fn size(self) -> i32 {
         match self {
-            InputType::Float => size_of::<f32>() as i32,
-            InputType::Fixed => size_of::<i32>() as i32,
-            InputType::Double => size_of::<f64>() as i32,
-            InputType::Byte => size_of::<i8>() as i32,
-            InputType::Short => size_of::<i16>() as i32,
-            InputType::UnsignedByte => size_of::<u8>() as i32,
-            InputType::UnsignedShort => size_of::<u16>() as i32,
-            InputType::Int => size_of::<i32>() as i32,
-            InputType::UnsignedInt => size_of::<u32>() as i32,
-            InputType::Half => size_of::<u16>() as i32,
+            Self::Float => size_of::<f32>() as i32,
+            Self::Fixed => size_of::<i32>() as i32,
+            Self::Double => size_of::<f64>() as i32,
+            Self::Byte => size_of::<i8>() as i32,
+            Self::Short => size_of::<i16>() as i32,
+            Self::UnsignedByte => size_of::<u8>() as i32,
+            Self::UnsignedShort => size_of::<u16>() as i32,
+            Self::Int => size_of::<i32>() as i32,
+            Self::UnsignedInt => size_of::<u32>() as i32,
+            Self::Half => size_of::<u16>() as i32,
             // `(int)sizeof(uint32_t) / 4` in the original, for both packed formats -
             // the packed 2_10_10_10 formats are a single 32-bit word; upstream's own
             // comment nowhere explains why this divides by 4 rather than stating `1`
             // directly, but the literal value is what this ports.
-            InputType::UnsignedInt2_10_10_10 => (size_of::<u32>() / 4) as i32,
-            InputType::Int2_10_10_10 => (size_of::<u32>() / 4) as i32,
+            Self::UnsignedInt2_10_10_10 => (size_of::<u32>() / 4) as i32,
+            Self::Int2_10_10_10 => (size_of::<u32>() / 4) as i32,
         }
     }
 
     /// `inputTypeIsFloatType` (free function in the anonymous namespace upstream)
     pub fn is_float_type(self) -> bool {
-        matches!(
-            self,
-            InputType::Float | InputType::Fixed | InputType::Double | InputType::Half
-        )
+        matches!(self, Self::Float | Self::Fixed | Self::Double | Self::Half)
     }
 }
 
@@ -160,27 +157,24 @@ impl OutputType {
     /// verbatim, re-declared on the other class for call-site convenience).
     pub fn to_str(self) -> &'static str {
         match self {
-            OutputType::Float => "float",
-            OutputType::Vec2 => "vec2",
-            OutputType::Vec3 => "vec3",
-            OutputType::Vec4 => "vec4",
-            OutputType::Int => "int",
-            OutputType::Uint => "uint",
-            OutputType::IVec2 => "ivec2",
-            OutputType::IVec3 => "ivec3",
-            OutputType::IVec4 => "ivec4",
-            OutputType::UVec2 => "uvec2",
-            OutputType::UVec3 => "uvec3",
-            OutputType::UVec4 => "uvec4",
+            Self::Float => "float",
+            Self::Vec2 => "vec2",
+            Self::Vec3 => "vec3",
+            Self::Vec4 => "vec4",
+            Self::Int => "int",
+            Self::Uint => "uint",
+            Self::IVec2 => "ivec2",
+            Self::IVec3 => "ivec3",
+            Self::IVec4 => "ivec4",
+            Self::UVec2 => "uvec2",
+            Self::UVec3 => "uvec3",
+            Self::UVec4 => "uvec4",
         }
     }
 
     /// `outputTypeIsFloatType` (free function in the anonymous namespace upstream)
     pub fn is_float_type(self) -> bool {
-        matches!(
-            self,
-            OutputType::Float | OutputType::Vec2 | OutputType::Vec3 | OutputType::Vec4
-        )
+        matches!(self, Self::Float | Self::Vec2 | Self::Vec3 | Self::Vec4)
     }
 
     /// `ContextShaderProgram::getComponentCount`. Note `ContextShaderProgram::mapOutputType`
@@ -191,10 +185,10 @@ impl OutputType {
     /// (its own caller, `shader_program.rs`, matches on the enum directly instead).
     pub fn component_count(self) -> i32 {
         match self {
-            OutputType::Float | OutputType::Int | OutputType::Uint => 1,
-            OutputType::Vec2 | OutputType::IVec2 | OutputType::UVec2 => 2,
-            OutputType::Vec3 | OutputType::IVec3 | OutputType::UVec3 => 3,
-            OutputType::Vec4 | OutputType::IVec4 | OutputType::UVec4 => 4,
+            Self::Float | Self::Int | Self::Uint => 1,
+            Self::Vec2 | Self::IVec2 | Self::UVec2 => 2,
+            Self::Vec3 | Self::IVec3 | Self::UVec3 => 3,
+            Self::Vec4 | Self::IVec4 | Self::UVec4 => 4,
         }
     }
 }
@@ -220,30 +214,30 @@ impl Usage {
     /// `ContextArray::usageToGL`
     pub fn to_gl(self) -> GLenum {
         match self {
-            Usage::DynamicDraw => glw::GL_DYNAMIC_DRAW,
-            Usage::StaticDraw => glw::GL_STATIC_DRAW,
-            Usage::StreamDraw => glw::GL_STREAM_DRAW,
-            Usage::StreamRead => glw::GL_STREAM_READ,
-            Usage::StreamCopy => glw::GL_STREAM_COPY,
-            Usage::StaticRead => glw::GL_STATIC_READ,
-            Usage::StaticCopy => glw::GL_STATIC_COPY,
-            Usage::DynamicRead => glw::GL_DYNAMIC_READ,
-            Usage::DynamicCopy => glw::GL_DYNAMIC_COPY,
+            Self::DynamicDraw => glw::GL_DYNAMIC_DRAW,
+            Self::StaticDraw => glw::GL_STATIC_DRAW,
+            Self::StreamDraw => glw::GL_STREAM_DRAW,
+            Self::StreamRead => glw::GL_STREAM_READ,
+            Self::StreamCopy => glw::GL_STREAM_COPY,
+            Self::StaticRead => glw::GL_STATIC_READ,
+            Self::StaticCopy => glw::GL_STATIC_COPY,
+            Self::DynamicRead => glw::GL_DYNAMIC_READ,
+            Self::DynamicCopy => glw::GL_DYNAMIC_COPY,
         }
     }
 
     /// `Array::usageTypeToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            Usage::DynamicDraw => "dynamic_draw",
-            Usage::StaticDraw => "static_draw",
-            Usage::StreamDraw => "stream_draw",
-            Usage::StreamRead => "stream_read",
-            Usage::StreamCopy => "stream_copy",
-            Usage::StaticRead => "static_read",
-            Usage::StaticCopy => "static_copy",
-            Usage::DynamicRead => "dynamic_read",
-            Usage::DynamicCopy => "dynamic_copy",
+            Self::DynamicDraw => "dynamic_draw",
+            Self::StaticDraw => "static_draw",
+            Self::StreamDraw => "stream_draw",
+            Self::StreamRead => "stream_read",
+            Self::StreamCopy => "stream_copy",
+            Self::StaticRead => "static_read",
+            Self::StaticCopy => "static_copy",
+            Self::DynamicRead => "dynamic_read",
+            Self::DynamicCopy => "dynamic_copy",
         }
     }
 }
@@ -259,8 +253,8 @@ impl Storage {
     /// `Array::storageToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            Storage::User => "user_ptr",
-            Storage::Buffer => "buffer",
+            Self::User => "user_ptr",
+            Self::Buffer => "buffer",
         }
     }
 }
@@ -281,20 +275,20 @@ impl Primitive {
     /// `ContextArray::primitiveToGL`
     pub fn to_gl(self) -> GLenum {
         match self {
-            Primitive::Points => glw::GL_POINTS,
-            Primitive::Triangles => glw::GL_TRIANGLES,
-            Primitive::TriangleFan => glw::GL_TRIANGLE_FAN,
-            Primitive::TriangleStrip => glw::GL_TRIANGLE_STRIP,
+            Self::Points => glw::GL_POINTS,
+            Self::Triangles => glw::GL_TRIANGLES,
+            Self::TriangleFan => glw::GL_TRIANGLE_FAN,
+            Self::TriangleStrip => glw::GL_TRIANGLE_STRIP,
         }
     }
 
     /// `Array::primitiveToString`
     pub fn to_str(self) -> &'static str {
         match self {
-            Primitive::Points => "points",
-            Primitive::Triangles => "triangles",
-            Primitive::TriangleFan => "triangle_fan",
-            Primitive::TriangleStrip => "triangle_strip",
+            Self::Points => "points",
+            Self::Triangles => "triangles",
+            Self::TriangleFan => "triangle_fan",
+            Self::TriangleStrip => "triangle_strip",
         }
     }
 }

@@ -210,15 +210,15 @@ impl BufferLevels {
         let no_format = |what: &str| TestError::NotPorted(format!("{what} of {format:?}"));
         let pixel_size = if aspects.is_empty() || aspects.contains(vk::ImageAspectFlags::COLOR) {
             map_vk_format(format)
-                .and_then(|f| f.pixel_size())
+                .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
                 .ok_or_else(|| no_format("pixel size"))?
         } else if aspects.contains(vk::ImageAspectFlags::DEPTH) {
             get_depth_copy_format(format)
-                .and_then(|f| f.pixel_size())
+                .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
                 .ok_or_else(|| no_format("depth copy format"))?
         } else {
             get_stencil_copy_format(format)
-                .and_then(|f| f.pixel_size())
+                .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
                 .ok_or_else(|| no_format("stencil copy format"))?
         };
         let pixel_size = vk::DeviceSize::from(pixel_size);
@@ -854,7 +854,7 @@ impl ImageSubresourceLayoutInstance<'_> {
                             };
 
                             let pixel_match = if use_24_lsb {
-                                debug_assert!(pixel_size_sz == std::mem::size_of::<u32>());
+                                debug_assert_eq!(pixel_size_sz, std::mem::size_of::<u32>());
                                 let mut pixel_value = u32::from_ne_bytes([
                                     image_pixel[0],
                                     image_pixel[1],
@@ -924,11 +924,11 @@ impl ImageSubresourceLayoutInstance<'_> {
             let image_subresource_info = vk::DeviceImageSubresourceInfo {
                 s_type: vk::StructureType::DEVICE_IMAGE_SUBRESOURCE_INFO,
                 next: std::ptr::null(),
-                create_info: &image_create_info,
-                subresource: &image_subresource2,
+                create_info: &raw const image_create_info,
+                subresource: &raw const image_subresource2,
             };
             unsafe {
-                device.get_device_image_subresource_layout_khr(&image_subresource_info, &mut subresource_layout2)
+                device.get_device_image_subresource_layout_khr(&image_subresource_info, &mut subresource_layout2);
             };
 
             let same = |a: &vk::SubresourceLayout, b: &vk::SubresourceLayout| {
@@ -949,7 +949,7 @@ impl ImageSubresourceLayoutInstance<'_> {
             {
                 let mut subresource_layout3 = vk::SubresourceLayout2::default();
                 unsafe {
-                    device.get_image_subresource_layout2_khr(*image, &image_subresource2, &mut subresource_layout3)
+                    device.get_image_subresource_layout2_khr(*image, &image_subresource2, &mut subresource_layout3);
                 };
 
                 if !same(&subresource_layout1, &subresource_layout3.subresource_layout) {

@@ -42,7 +42,7 @@ pub fn device_feature_extensions_consistency_vulkan12(context: &Context<'_>) -> 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
 
@@ -120,7 +120,7 @@ pub fn device_feature_extensions_consistency_vulkan12(context: &Context<'_>) -> 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
 
@@ -320,7 +320,7 @@ pub fn device_feature_extensions_consistency_vulkan13(context: &Context<'_>) -> 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
 
@@ -358,7 +358,7 @@ pub fn device_feature_extensions_consistency_vulkan13(context: &Context<'_>) -> 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
 
@@ -456,7 +456,7 @@ pub fn device_feature_extensions_consistency_vulkan14(context: &Context<'_>) -> 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
 
@@ -491,7 +491,7 @@ pub fn device_feature_extensions_consistency_vulkan14(context: &Context<'_>) -> 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
 

@@ -140,7 +140,7 @@ fn texel_size_of(format: vk::Format) -> usize {
 }
 
 /// `vk::clearColorImage`: clears `image` and leaves it in `new_layout`, in a submission of its own.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn clear_color_image(
     context: &Context<'_>,
     image: vk::Image,
@@ -208,7 +208,7 @@ pub fn clear_color_image(
 }
 
 /// `vk::beginRendering` for one colour attachment.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn begin_rendering(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -272,16 +272,15 @@ pub fn clear_value_color(color: [f32; 4]) -> vk::ClearValue {
 
 /// A single-subpass render pass over one colour attachment, as the `AttachmentDescription` /
 /// `SubpassDescription` pair the draw tests write out by hand.
-#[allow(clippy::too_many_arguments)]
-pub fn make_color_render_pass<'a>(
-    device: &'a Device,
+pub fn make_color_render_pass(
+    device: &Device,
     format: vk::Format,
     load_op: vk::AttachmentLoadOp,
     store_op: vk::AttachmentStoreOp,
     initial_layout: vk::ImageLayout,
     final_layout: vk::ImageLayout,
     attachment_layout: vk::ImageLayout,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let attachments = [vk::AttachmentDescription::builder()
         .format(format)
         .samples(vk::SampleCountFlags::_1)
@@ -618,7 +617,7 @@ pub fn create_draw_pipeline<'a>(
             }
             let mut info = info.build();
             if let Some(mapping_info) = &heap_mapping_info {
-                info.next = (mapping_info as *const vk::ShaderDescriptorSetAndBindingMappingInfoEXT).cast();
+                info.next = std::ptr::from_ref::<vk::ShaderDescriptorSetAndBindingMappingInfoEXT>(mapping_info).cast();
             }
             info
         })
@@ -696,7 +695,7 @@ pub fn create_draw_pipeline<'a>(
         next: std::ptr::null(),
         depth_clamp_mode,
         depth_clamp_range: if depth_clamp_range.is_some() {
-            &depth_clamp_range_storage
+            &raw const depth_clamp_range_storage
         } else {
             std::ptr::null()
         },
@@ -766,14 +765,13 @@ pub fn create_draw_pipeline<'a>(
         .line_stipple_pattern(0);
     let mut rasterization = state.rasterization;
     if state.line_rasterization_mode.is_some() {
-        rasterization.next = (&*line_state as *const vk::PipelineRasterizationLineStateCreateInfoKHR).cast();
+        rasterization.next = (&raw const *line_state).cast();
     }
     let mut provoking_vertex_info = vk::PipelineRasterizationProvokingVertexStateCreateInfoEXT::default();
     if let Some(mode) = state.provoking_vertex_mode {
         provoking_vertex_info.provoking_vertex_mode = mode;
         provoking_vertex_info.next = rasterization.next;
-        rasterization.next =
-            (&provoking_vertex_info as *const vk::PipelineRasterizationProvokingVertexStateCreateInfoEXT).cast();
+        rasterization.next = (&raw const provoking_vertex_info).cast();
     }
 
     let mut flags2_info = vk::PipelineCreateFlags2CreateInfo::builder()
@@ -862,10 +860,10 @@ pub fn create_draw_pipeline<'a>(
     }
 
     // A case run with the pipelines of a library construction type has it ambient; a state that names one itself wins.
-    let construction = if state.construction != PipelineConstructionType::Monolithic {
-        state.construction
-    } else {
+    let construction = if state.construction == PipelineConstructionType::Monolithic {
         crate::vk::pipeline_construction::ambient_construction_type()
+    } else {
+        state.construction
     };
     if construction.is_shader_object() {
         return Err(TestError::NotPorted(
@@ -919,12 +917,13 @@ pub fn create_draw_pipeline<'a>(
 
     if state.check_pipeline_key {
         let create_info_khr = vk::PipelineCreateInfoKHR {
-            next: (&*info as *const vk::GraphicsPipelineCreateInfo).cast_mut().cast(),
+            next: (&raw const *info).cast_mut().cast(),
             ..Default::default()
         };
         let mut pipeline_key = vk::PipelineBinaryKeyKHR::default();
-        let result =
-            unsafe { (device.commands().get_pipeline_key_khr)(device.handle(), &create_info_khr, &mut pipeline_key) };
+        let result = unsafe {
+            (device.commands().get_pipeline_key_khr)(device.handle(), &raw const create_info_khr, &raw mut pipeline_key)
+        };
         if result != vk::Result::SUCCESS {
             return Err(TestError::Fail(format!("vkGetPipelineKeyKHR returned {result:?}")));
         }
@@ -1126,7 +1125,7 @@ pub fn pre_render_clear_general(
     }
 }
 
-/// The same clear for an image that goes UNDEFINED -> TRANSFER_DST -> COLOR_ATTACHMENT_OPTIMAL (the offscreen
+/// The same clear for an image that goes UNDEFINED -> `TRANSFER_DST` -> `COLOR_ATTACHMENT_OPTIMAL` (the offscreen
 /// viewport test clears "outside the render pass" this way).
 pub fn pre_render_clear_attachment_optimal(
     device: &Device,

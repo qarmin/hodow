@@ -43,7 +43,6 @@ pub struct MismatchedFormatPrograms {
     pub name: &'static str,
     pub kind: &'static str,
     pub spirv_format: &'static str,
-    #[allow(dead_code)]
     pub glsl_format: &'static str,
     pub programs: BinaryCollection,
 }
@@ -416,9 +415,9 @@ enum TestType {
 impl TestType {
     fn kind(self) -> &'static str {
         match self {
-            TestType::Read => "read",
-            TestType::SparseRead => "sparse_read",
-            TestType::Write => "write",
+            Self::Read => "read",
+            Self::SparseRead => "sparse_read",
+            Self::Write => "write",
         }
     }
 }
@@ -547,7 +546,7 @@ struct MismatchedFormatTestInstance<'a> {
 }
 
 impl TestInstance for MismatchedFormatTestInstance<'_> {
-    #[allow(unused_assignments)]
+    #[expect(unused_assignments)]
     fn iterate(&mut self) -> TestOutcome {
         let vk = self.context.get_device();
         let queue = self.context.get_universal_queue();
@@ -615,7 +614,9 @@ impl TestInstance for MismatchedFormatTestInstance<'_> {
                 image_create_info,
                 MemoryRequirement::ANY,
             )?);
-            normal_image.as_ref().map_or_else(vk::Image::null, |image| image.get())
+            normal_image
+                .as_ref()
+                .map_or_else(vk::Image::null, hodow_cts_base::vk::ImageWithMemory::get)
         };
 
         let subresource_range = make_image_subresource_range(get_image_aspect_flags(self.format), 0, 1, 0, 1);

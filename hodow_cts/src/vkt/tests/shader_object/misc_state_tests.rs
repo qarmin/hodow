@@ -209,7 +209,7 @@ fn query_features(context: &Context<'_>) -> StateFeatures {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -432,10 +432,10 @@ impl TestCase for StateCase {
             ));
         }
 
-        if !params.pipeline {
-            context.require_device_functionality("VK_EXT_shader_object")?;
-        } else {
+        if params.pipeline {
             context.require_device_functionality("VK_KHR_dynamic_rendering")?;
+        } else {
+            context.require_device_functionality("VK_EXT_shader_object")?;
         }
 
         if core.vertex_pipeline_stores_and_atomics == vk::FALSE {
@@ -538,7 +538,7 @@ impl TestCase for StateCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if params.sample_locations_enable
                 && !sample_locations_properties
@@ -640,7 +640,7 @@ fn mesh_shader_name(params: &StateParams) -> String {
 }
 
 /// One shader of `stage` from the test's binaries, with the cases' descriptor set layout.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn make_state_shader<'a>(
     device: &'a Device,
     binaries: BinaryCollection,
@@ -904,7 +904,7 @@ impl StateInstance<'_> {
                 sample_locations_per_pixel: vk::SampleCountFlags::_1,
                 sample_location_grid_size: vk::Extent2D { width: 1, height: 1 },
                 sample_locations_count: 1,
-                sample_locations: &sample_location,
+                sample_locations: &raw const sample_location,
             };
             if params.sample_locations && params.sample_locations_enable && has(D::SAMPLE_LOCATIONS_EXT) {
                 device.cmd_set_sample_locations_ext(cmd, &sample_locations_info);
@@ -1130,11 +1130,7 @@ fn create_state_pipeline<'a>(
             max_depth: 1.0,
         }];
         let scissor = [rect_2d(32, 32)];
-        let viewport_and_scissor_count = if features.eds.extended_dynamic_state != vk::FALSE {
-            0
-        } else {
-            1
-        };
+        let viewport_and_scissor_count = u32::from(features.eds.extended_dynamic_state == vk::FALSE);
         let mut depth_clip_control_state =
             vk::PipelineViewportDepthClipControlCreateInfoEXT::builder().negative_one_to_one(true);
         let mut viewport_state = vk::PipelineViewportStateCreateInfo::builder()
@@ -1426,7 +1422,7 @@ impl TestInstance for StateInstance<'_> {
                 0,
                 &[descriptor_set1.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         let pre_image_barrier = make_image_memory_barrier(
@@ -1504,7 +1500,7 @@ impl TestInstance for StateInstance<'_> {
             unsafe { device.cmd_bind_shaders_ext(cmd, &stages, &shaders) };
         } else {
             let null = vk::ShaderEXT::null();
-            let get = |shader: &Option<ShaderObject<'_>>| shader.as_ref().map(|shader| shader.get()).unwrap_or(null);
+            let get = |shader: &Option<ShaderObject<'_>>| shader.as_ref().map_or(null, super::util::ShaderObject::get);
             bind_graphics_shaders(
                 device,
                 cmd,

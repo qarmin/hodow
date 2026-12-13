@@ -265,7 +265,7 @@ fn make_compressed_source(
             }
         }
     } else {
-        for byte in data.iter_mut() {
+        for byte in &mut data {
             *byte = (random.get_uint32() & 0xFF) as u8;
         }
 
@@ -412,7 +412,7 @@ impl Default for BlitLayers {
 pub struct ImageBlit {
     pub src_offsets: [[i32; 3]; 2],
     pub dst_offsets: [[i32; 3]; 2],
-    /// `defaultSourceLayer`'s aspect, or the depth/stencil one the depth_stencil group
+    /// `defaultSourceLayer`'s aspect, or the depth/stencil one the `depth_stencil` group
     /// names per region.
     pub aspect_mask: vk::ImageAspectFlags,
     pub layers: BlitLayers,
@@ -473,7 +473,7 @@ impl ImageBlit {
     }
 
     /// `makeReverseBlit3D2D`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn make_reverse_3d_2d(
         src_base_size: [u32; 3],
         dst_base_size: [u32; 3],
@@ -489,7 +489,7 @@ impl ImageBlit {
     ) -> Self {
         let mut blit = Self::color([[0; 3]; 2], [[0; 3]; 2]);
         blit.layers.src_base_layer = if src_is_3d { 0 } else { src_base_slice };
-        blit.layers.dst_base_layer = if !src_is_3d { 0 } else { dst_base_slice };
+        blit.layers.dst_base_layer = if src_is_3d { dst_base_slice } else { 0 };
 
         blit.src_offsets[0][0] = (src_base_size[0] / 8) as i32;
         blit.src_offsets[0][1] = (src_base_size[1] / 4) as i32;
@@ -501,10 +501,10 @@ impl ImageBlit {
 
         blit.dst_offsets[0][0] = (dst_base_size[0] / 16) as i32;
         blit.dst_offsets[0][1] = (dst_base_size[1] / 8) as i32;
-        blit.dst_offsets[0][2] = if !src_is_3d { dst_base_slice as i32 } else { 0 };
+        blit.dst_offsets[0][2] = if src_is_3d { 0 } else { dst_base_slice as i32 };
 
-        blit.dst_offsets[1][0] = blit.dst_offsets[0][0] + (dst_base_size[0] / if !src_larger { 4 } else { 8 }) as i32;
-        blit.dst_offsets[1][1] = blit.dst_offsets[0][1] + (dst_base_size[1] / if !src_larger { 2 } else { 4 }) as i32;
+        blit.dst_offsets[1][0] = blit.dst_offsets[0][0] + (dst_base_size[0] / if src_larger { 8 } else { 4 }) as i32;
+        blit.dst_offsets[1][1] = blit.dst_offsets[0][1] + (dst_base_size[1] / if src_larger { 4 } else { 2 }) as i32;
         blit.dst_offsets[1][2] = blit.dst_offsets[0][2] + 1;
 
         if invert_src_x {
@@ -595,7 +595,7 @@ impl ImageBlit {
 /// `vkt::api::isFloatFormat`
 ///
 /// Not `vk::isFloatFormat(mapTextureFormat(format))`: a single aspect of a combined
-/// depth/stencil format has no VkFormat to map back to.
+/// depth/stencil format has no `VkFormat` to map back to.
 fn is_float_format(format: TextureFormat) -> bool {
     format.channel_class() == TextureChannelClass::FloatingPoint
 }
@@ -835,8 +835,8 @@ struct ExpectedLevels {
     unclamped: TextureLevel,
 }
 
-/// `vkCmdBlitImage` or its copy_commands2 form, whichever the group asked for.
-#[allow(clippy::too_many_arguments)]
+/// `vkCmdBlitImage` or its `copy_commands2` form, whichever the group asked for.
+#[expect(clippy::too_many_arguments)]
 unsafe fn blit_image_cmd(
     vk_device: &vulkanalia::Device,
     cmd_buffer: vk::CommandBuffer,
@@ -1813,7 +1813,7 @@ struct SimpleBlitParams {
 
 /// `addBlittingImageSimpleTests`
 ///
-/// Only the VK_FILTER_NEAREST third of it: LINEAR and CUBIC need the reference images
+/// Only the `VK_FILTER_NEAREST` third of it: LINEAR and CUBIC need the reference images
 /// that `checkNonNearestFilteredResult` compares against, which is not ported.
 fn add_blitting_image_simple_tests(
     group: &mut TestCaseGroup,
@@ -2021,7 +2021,7 @@ fn simple_without_scaling_partial(image_type: vk::ImageType) -> SimpleBlitParams
 
 /// The image parameters the array and 3D/2D-array groups start from: `R8G8B8A8_UNORM` on both sides, a gradient source and a
 /// white destination, and `layer_count` slices of the default extent.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn array_blit_case(
     gp: &GroupParams,
     name: String,
@@ -2451,7 +2451,7 @@ struct BlitColorTestParams<'a> {
 
 /// `addBlittingImageAllFormatsColorSrcFormatDstFormatTests`
 ///
-/// Only the VK_FILTER_NEAREST case of each tiling/layout combination. The `_linear`,
+/// Only the `VK_FILTER_NEAREST` case of each tiling/layout combination. The `_linear`,
 /// `_cubic` and 3D `_stripes_*` cases all need a reference image.
 fn add_blitting_image_all_formats_color_src_format_dst_format_tests(
     group: &mut TestCaseGroup,
@@ -2776,7 +2776,7 @@ fn add_blitting_image_all_formats_color_tests(group: &mut TestCaseGroup, gp: &Gr
 
 /// `addBlittingImageAllFormatsDepthStencilFormatsTests`
 ///
-/// Only the VK_FILTER_NEAREST case - upstream registers nothing else here.
+/// Only the `VK_FILTER_NEAREST` case - upstream registers nothing else here.
 fn add_blitting_image_all_formats_depth_stencil_formats_tests(
     group: &mut TestCaseGroup,
     gp: &GroupParams,
@@ -3788,7 +3788,7 @@ impl TestInstance for BlittingMipmaps<'_> {
 /// `addBlittingImageAllFormatsMipmapFormatTests`
 ///
 /// CUBIC is not registered: sampleCubic is not ported.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn add_blitting_image_all_formats_mipmap_format_tests(
     group: &mut TestCaseGroup,
     gp: &GroupParams,

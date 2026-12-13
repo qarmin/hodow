@@ -5,9 +5,14 @@
 //
 // Modifications: rewritten in Rust for hodow_cts.
 
-use super::*;
+use super::{
+    DeviceV1_0, Frame, Handle, HasBuilder, ImageAttachment, PipelineOptions, RenderPassOptions, Run, SQUARE_COUNT,
+    TestError, TestOutcome, TestStatus, TestType, VertexData, allocate_command_buffer, begin_command_buffer,
+    clear_value_color, color_table, end_command_buffer, make_command_pool, make_framebuffer, make_pipeline_layout,
+    stage_infos, submit_commands_and_wait, vk,
+};
 
-impl<'a> Run<'a> {
+impl Run<'_> {
     /// `MultiViewReadbackTestInstance::iterate`
     pub(super) fn iterate_readback(&self) -> TestOutcome {
         let context = self.context;
@@ -97,7 +102,7 @@ impl<'a> Run<'a> {
                 resolve_view: vk::ImageView::null(),
                 ds_image: vk::Image::null(),
                 ds_view: vk::ImageView::null(),
-                pipelines: pipelines.iter().map(|pipeline| pipeline.get()).collect(),
+                pipelines: pipelines.iter().map(hodow_cts_base::vk::Unique::get).collect(),
                 pipeline_layout: *pipeline_layout,
                 vertex_buffers: [vk::Buffer::null(); 2],
                 index_buffer: None,
@@ -151,7 +156,7 @@ impl<'a> Run<'a> {
         unsafe {
             self.context
                 .get_device()
-                .cmd_clear_attachments(cmd, &[clear_attachment], &[clear_rect])
+                .cmd_clear_attachments(cmd, &[clear_attachment], &[clear_rect]);
         };
     }
 
@@ -189,7 +194,7 @@ impl<'a> Run<'a> {
                     f.cmd,
                     vk::PipelineBindPoint::GRAPHICS,
                     f.pipelines[subpass_ndx as usize],
-                )
+                );
             };
 
             if self.dynamic() {

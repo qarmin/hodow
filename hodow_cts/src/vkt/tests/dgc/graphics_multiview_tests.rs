@@ -267,12 +267,12 @@ fn make_multiview_render_pass(device: &Device, view_mask: u32) -> Result<Unique<
         .attachments(&attachments)
         .subpasses(&subpasses)
         .build();
-    info.next = (&multiview_info as *const vk::RenderPassMultiviewCreateInfo).cast();
+    info.next = (&raw const multiview_info).cast();
     let render_pass = unsafe { device.create_render_pass(&info, None) }.vk_check("vkCreateRenderPass")?;
     Ok(Unique::new(device, render_pass))
 }
 
-/// `vk::copyImageToBuffer` for the depth aspect of an image left in DEPTH_STENCIL_ATTACHMENT_OPTIMAL.
+/// `vk::copyImageToBuffer` for the depth aspect of an image left in `DEPTH_STENCIL_ATTACHMENT_OPTIMAL`.
 fn copy_depth_image_to_buffer(device: &Device, cmd: vk::CommandBuffer, image: vk::Image, buffer: vk::Buffer) {
     let to_transfer = make_image_memory_barrier(
         vk::AccessFlags::DEPTH_STENCIL_ATTACHMENT_WRITE,
@@ -544,7 +544,7 @@ impl TestInstance for MultiviewInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -744,7 +744,7 @@ impl TestInstance for MultiviewInstance<'_> {
             cmd_buffer,
             preprocess_cmd_buffer
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |preprocess| preprocess.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         // Result images.

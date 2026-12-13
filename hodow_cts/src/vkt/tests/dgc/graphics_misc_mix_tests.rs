@@ -156,9 +156,9 @@ impl MixPipeline<'_> {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
-pub(super) fn make_mix_pipeline<'a>(
-    device: &'a Device,
+#[expect(clippy::too_many_arguments)]
+pub(super) fn make_mix_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
     vert: vk::ShaderModule,
@@ -171,7 +171,7 @@ pub(super) fn make_mix_pipeline<'a>(
     dynamic_stride: bool,
     indirect_bindable: bool,
     dynamic_vertex_input: bool,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let entry = c"main";
     let stages = [
         vk::PipelineShaderStageCreateInfo::builder()
@@ -294,7 +294,7 @@ pub(super) fn make_mix_pipeline<'a>(
     }
     let mut info = builder.build();
     if indirect_bindable {
-        info.next = (&flags2_info as *const vk::PipelineCreateFlags2CreateInfo).cast();
+        info.next = (&raw const flags2_info).cast();
     }
     let pipelines = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[info], None) }
         .vk_check("vkCreateGraphicsPipelines")?;
@@ -1014,7 +1014,7 @@ impl TestInstance for MixInstance<'_> {
                 let cmd_info = cmd_infos[i as usize].get();
                 if let Some(preprocess_cmd_buffer) = &preprocess_cmd_buffer {
                     unsafe {
-                        device.cmd_preprocess_generated_commands_ext(preprocess_cmd_buffer.get(), cmd_info, cmd_buffer)
+                        device.cmd_preprocess_generated_commands_ext(preprocess_cmd_buffer.get(), cmd_info, cmd_buffer);
                     };
                     preprocess_to_execute_barrier_ext(device, preprocess_cmd_buffer.get());
                 }
@@ -1046,7 +1046,7 @@ impl TestInstance for MixInstance<'_> {
             cmd_buffer,
             preprocess_cmd_buffer
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |owner| owner.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         let geom_color: Vec4 = [0.0, 0.0, 1.0, 1.0]; // Must match frag shader.

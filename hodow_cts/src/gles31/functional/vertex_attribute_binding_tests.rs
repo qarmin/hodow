@@ -176,8 +176,8 @@ fn bind_to_create_case(case: &mut ApiCase<'_>) {
 
     // SAFETY: one name in and out; the name is deliberately dead by the time it is bound.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
-        gl.delete_buffers(1, &buffer);
+        gl.gen_buffers(1, &raw mut buffer);
+        gl.delete_buffers(1, &raw const buffer);
     }
     case.expect_no_error("");
 
@@ -206,7 +206,7 @@ enum NegativeApi {
 fn one_past_limit(case: &mut ApiCase<'_>, pname: GLenum, reason: &str) -> Option<GLint> {
     let mut limit: GLint = -1;
     // SAFETY: one integer output.
-    unsafe { case.gl().get_integerv(pname, &mut limit) };
+    unsafe { case.gl().get_integerv(pname, &raw mut limit) };
     case.expect_no_error("");
 
     // skip if maximum unsigned or signed values
@@ -241,7 +241,7 @@ fn negative_api_case(case: &mut ApiCase<'_>, case_type: NegativeApi) {
             // SAFETY: the out-of-range offset is what is being checked.
             unsafe {
                 case.gl()
-                    .vertex_attrib_format(0, 4, glw::GL_FLOAT, glw::FALSE, large_offset)
+                    .vertex_attrib_format(0, 4, glw::GL_FLOAT, glw::FALSE, large_offset);
             };
         }
         NegativeApi::LargeStride => {
@@ -321,7 +321,7 @@ fn negative_group() -> TestCaseGroup {
         ),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            default_vao_case(case, case_type)
+            default_vao_case(case, case_type);
         });
     }
 
@@ -336,7 +336,7 @@ fn negative_group() -> TestCaseGroup {
         ("vertex_attrib_binding_invalid_binding", NegativeApi::InvalidBinding),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            negative_api_case(case, case_type)
+            negative_api_case(case, case_type);
         });
     }
 
@@ -367,7 +367,10 @@ struct SingleBindingSpec {
 
 /// `SingleBindingCase::genTestSpec`
 fn single_binding_gen_test_spec(flags: u32) -> SingleBindingSpec {
-    use single_binding_flags::*;
+    use single_binding_flags::{
+        ATTRIB_ALIGNED, ATTRIB_UNALIGNED, ATTRIBS_MULTIPLE_ELEMS, ATTRIBS_SHARED_ELEMS, BUF_ALIGNED_OFFSET,
+        BUF_UNALIGNED_OFFSET, BUF_UNALIGNED_STRIDE,
+    };
 
     let datum_size = 4;
     let buffer_offset = if flags & BUF_ALIGNED_OFFSET != 0 {
@@ -427,10 +430,10 @@ fn single_binding_vertex_source(spec: &SingleBindingSpec) -> String {
     let use_uniform_color = !spec.has_color_attr;
     let mut buf = String::from("#version 310 es\nin highp vec4 a_position;\n");
 
-    if !use_uniform_color {
-        buf.push_str("in highp vec4 a_color;\n");
-    } else {
+    if use_uniform_color {
         buf.push_str("uniform highp vec4 u_color;\n");
+    } else {
+        buf.push_str("in highp vec4 a_color;\n");
     }
 
     buf.push_str("out highp vec4 v_color;\nvoid main (void)\n{\n    gl_Position = a_position;\n    v_color = ");
@@ -624,12 +627,12 @@ mod multiple_binding_flags {
 }
 
 /// `MultipleBindingCase::createBuffers`
-fn multiple_binding_create_buffers<'gl>(
-    gl: &'gl glw::Functions,
+fn multiple_binding_create_buffers(
+    gl: &glw::Functions,
     zero_stride: bool,
     instanced: bool,
     aliasing_buffers: bool,
-) -> (Buffer<'gl>, Option<Buffer<'gl>>) {
+) -> (Buffer<'_>, Option<Buffer<'_>>) {
     let green = [0.0f32, 1.0, 0.0, 1.0];
     let yellow = [1.0f32, 1.0, 0.0, 1.0];
 
@@ -844,7 +847,7 @@ fn multiple_binding_case(case: &mut ApiCase<'_>, flags: u32) {
         } else {
             color_offset_buffer.as_ref().expect("built when not aliasing").get()
         };
-        let divisor = if instanced { 1 } else { 0 };
+        let divisor = u32::from(instanced);
 
         // SAFETY: as above.
         unsafe {
@@ -891,10 +894,7 @@ enum MixedBindingCaseType {
 }
 
 /// `MixedBindingCase::createBuffers`
-fn mixed_binding_create_buffers<'gl>(
-    gl: &'gl glw::Functions,
-    case_type: MixedBindingCaseType,
-) -> (Buffer<'gl>, Buffer<'gl>) {
+fn mixed_binding_create_buffers(gl: &glw::Functions, case_type: MixedBindingCaseType) -> (Buffer<'_>, Buffer<'_>) {
     let green = [0.0f32, 1.0, 0.0, 1.0];
     let yellow = [1.0f32, 1.0, 0.0, 1.0];
 
@@ -1155,7 +1155,7 @@ fn mixed_binding_case(case: &mut ApiCase<'_>, case_type: MixedBindingCaseType) {
 /// clippy refuses upstream's shared `Change*` prefix (`enum_variant_names`); the variants
 /// are `CASE_CHANGE_BUFFER` / `_BUFFER_OFFSET` / `_BUFFER_STRIDE` / `_BINDING_POINT` upstream.
 #[derive(Clone, Copy)]
-#[allow(clippy::enum_variant_names)]
+#[expect(clippy::enum_variant_names)]
 enum MixedApiCaseType {
     ChangeBuffer,
     ChangeBufferOffset,
@@ -1396,7 +1396,9 @@ fn usage_group() -> TestCaseGroup {
     let mut mixed_group = TestCaseGroup::new("mixed_usage");
 
     {
-        use single_binding_flags::*;
+        use single_binding_flags::{
+            ATTRIB_ALIGNED, ATTRIBS_MULTIPLE_ELEMS, ATTRIBS_SHARED_ELEMS, BUF_ALIGNED_OFFSET, BUF_UNALIGNED_OFFSET,
+        };
         for (name, flags) in [
             ("elements_1", 0),
             ("elements_2", ATTRIBS_MULTIPLE_ELEMS),
@@ -1413,13 +1415,13 @@ fn usage_group() -> TestCaseGroup {
             ),
         ] {
             add_api_case(&mut single_group, name, move |case: &mut ApiCase<'_>| {
-                single_binding_case(case, flags)
+                single_binding_case(case, flags);
             });
         }
     }
 
     {
-        use multiple_binding_flags::*;
+        use multiple_binding_flags::{ALIASING_BUFFERS, INSTANCED, ZERO_STRIDE};
         for (name, flags) in [
             ("basic", 0),
             ("zero_stride", ZERO_STRIDE),
@@ -1428,7 +1430,7 @@ fn usage_group() -> TestCaseGroup {
             ("aliasing_buffer_instanced", ALIASING_BUFFERS | INSTANCED),
         ] {
             add_api_case(&mut multiple_group, name, move |case: &mut ApiCase<'_>| {
-                multiple_binding_case(case, flags)
+                multiple_binding_case(case, flags);
             });
         }
     }
@@ -1442,7 +1444,7 @@ fn usage_group() -> TestCaseGroup {
         ("mixed_attribs_instanced_attrib", MixedBindingCaseType::InstancedAttrib),
     ] {
         add_api_case(&mut mixed_group, name, move |case: &mut ApiCase<'_>| {
-            mixed_binding_case(case, case_type)
+            mixed_binding_case(case, case_type);
         });
     }
 
@@ -1453,7 +1455,7 @@ fn usage_group() -> TestCaseGroup {
         ("mixed_api_change_binding_point", MixedApiCaseType::ChangeBindingPoint),
     ] {
         add_api_case(&mut mixed_group, name, move |case: &mut ApiCase<'_>| {
-            mixed_api_case(case, case_type)
+            mixed_api_case(case, case_type);
         });
     }
 

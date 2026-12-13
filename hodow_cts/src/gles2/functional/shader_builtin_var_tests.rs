@@ -74,7 +74,7 @@ impl ShaderRenderCaseSpec for BuiltinConstantSpec {
     }
 
     fn evaluate(&self, ctx: &mut ShaderEvalContext) {
-        eval_builtin_constant(ctx)
+        eval_builtin_constant(ctx);
     }
 }
 

@@ -313,8 +313,8 @@ fn graphics_pass(context: &Context<'_>, float: StorageFloat, fragment: bool) -> 
     let barycentrum_color = |a: [f32; 2], b: [f32; 2], c: [f32; 2]| -> [f32; 4] {
         let fx = (a[0] + b[0] + c[0]) / 3.0;
         let fy = (a[1] + b[1] + c[1]) / 3.0;
-        let ix = (((fx + 1.0) / 2.0) * WIDTH as f32) as usize;
-        let iy = (((fy + 1.0) / 2.0) * HEIGHT as f32) as usize;
+        let ix = (f32::midpoint(fx, 1.0) * WIDTH as f32) as usize;
+        let iy = (f32::midpoint(fy, 1.0) * HEIGHT as f32) as usize;
         let offset = (iy * WIDTH as usize + ix) * 16;
         std::array::from_fn(|k| {
             f32::from_le_bytes([

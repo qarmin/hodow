@@ -318,15 +318,17 @@ impl Renderbuffer {
     }
 
     pub fn width(&self) -> u32 {
-        self.storage.as_ref().map(|t| t.size()[0]).unwrap_or(0)
+        self.storage.as_ref().map_or(0, |t| t.size()[0])
     }
 
     pub fn height(&self) -> u32 {
-        self.storage.as_ref().map(|t| t.size()[1]).unwrap_or(0)
+        self.storage.as_ref().map_or(0, |t| t.size()[1])
     }
 
     pub fn format(&self) -> Option<crate::tcu::texture::TextureFormat> {
-        self.storage.as_ref().map(|t| t.format())
+        self.storage
+            .as_ref()
+            .map(super::super::tcu::pixel::TextureLevel::format)
     }
 
     /// `Renderbuffer::getAccess`
@@ -2679,12 +2681,11 @@ impl ReferenceContext {
     /// `switch` (its `default` case also sets `GL_INVALID_ENUM`). See `extensions`'s
     /// own doc comment for what this list always contains and why.
     pub fn get_string(&mut self, pname: GLenum) -> Option<String> {
-        match pname {
-            glw::GL_EXTENSIONS => Some(self.extensions.clone()),
-            _ => {
-                self.set_error(glw::GL_INVALID_ENUM);
-                None
-            }
+        if pname == glw::GL_EXTENSIONS {
+            Some(self.extensions.clone())
+        } else {
+            self.set_error(glw::GL_INVALID_ENUM);
+            None
         }
     }
 
@@ -2718,10 +2719,9 @@ impl ReferenceContext {
 
     /// `ReferenceContext::getBufferBinding`
     pub fn get_buffer_binding(&self, target: GLenum) -> Option<u32> {
-        let vao = self
-            .vertex_array_binding
-            .map(|n| self.vertex_arrays.find(n).expect("bound VAO must exist"))
-            .unwrap_or(&self.client_vertex_array);
+        let vao = self.vertex_array_binding.map_or(&self.client_vertex_array, |n| {
+            self.vertex_arrays.find(n).expect("bound VAO must exist")
+        });
         match target {
             glw::GL_ARRAY_BUFFER => self.array_buffer_binding,
             glw::GL_COPY_READ_BUFFER => self.copy_read_buffer_binding,
@@ -2968,7 +2968,7 @@ impl ReferenceContext {
 
     /// `ReferenceContext::vertexAttribPointer` - ES-only, so the `GL_BGRA`/non-ES
     /// branches are dropped; see this module's top doc comment.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn vertex_attrib_pointer(
         &mut self,
         index: u32,
@@ -3821,7 +3821,7 @@ impl ReferenceContext {
                 _ => {}
             }
 
-            use crate::tcu::texture::ChannelOrder::*;
+            use crate::tcu::texture::ChannelOrder::{BGRA, D, DS, R, RG, RGB, RGBA, S, sRGB, sRGBA};
             let compatible = match format.order {
                 R | RG | RGB | RGBA | sRGB | sRGBA | BGRA => point == AttachmentPoint::Color0,
                 D => point == AttachmentPoint::Depth,
@@ -3871,32 +3871,29 @@ impl ReferenceContext {
         };
 
         let new_binding = if texture != 0 {
-            match self.textures.find(texture) {
-                Some(existing) => {
-                    let type_matches = match kind {
-                        TextureTargetKind::D2 => existing.as_2d().is_some(),
-                        TextureTargetKind::Cube => existing.as_cube().is_some(),
-                        TextureTargetKind::D2Array => existing.as_2d_array().is_some(),
-                        TextureTargetKind::D3 => existing.as_3d().is_some(),
-                        TextureTargetKind::CubeArray => existing.as_cube_array().is_some(),
-                        TextureTargetKind::Buffer => existing.as_buffer().is_some(),
-                    };
-                    if !type_matches {
-                        self.set_error(glw::GL_INVALID_OPERATION);
-                        return;
-                    }
+            if let Some(existing) = self.textures.find(texture) {
+                let type_matches = match kind {
+                    TextureTargetKind::D2 => existing.as_2d().is_some(),
+                    TextureTargetKind::Cube => existing.as_cube().is_some(),
+                    TextureTargetKind::D2Array => existing.as_2d_array().is_some(),
+                    TextureTargetKind::D3 => existing.as_3d().is_some(),
+                    TextureTargetKind::CubeArray => existing.as_cube_array().is_some(),
+                    TextureTargetKind::Buffer => existing.as_buffer().is_some(),
+                };
+                if !type_matches {
+                    self.set_error(glw::GL_INVALID_OPERATION);
+                    return;
                 }
-                None => {
-                    let obj = match kind {
-                        TextureTargetKind::D2 => TextureObject::D2(Texture2D::default()),
-                        TextureTargetKind::Cube => TextureObject::Cube(TextureCube::default()),
-                        TextureTargetKind::D2Array => TextureObject::D2Array(Texture2DArray::default()),
-                        TextureTargetKind::D3 => TextureObject::D3(Texture3D::default()),
-                        TextureTargetKind::CubeArray => TextureObject::CubeArray(TextureCubeArray::default()),
-                        TextureTargetKind::Buffer => TextureObject::Buffer(TextureBuffer::default()),
-                    };
-                    self.textures.insert(texture, obj);
-                }
+            } else {
+                let obj = match kind {
+                    TextureTargetKind::D2 => TextureObject::D2(Texture2D::default()),
+                    TextureTargetKind::Cube => TextureObject::Cube(TextureCube::default()),
+                    TextureTargetKind::D2Array => TextureObject::D2Array(Texture2DArray::default()),
+                    TextureTargetKind::D3 => TextureObject::D3(Texture3D::default()),
+                    TextureTargetKind::CubeArray => TextureObject::CubeArray(TextureCubeArray::default()),
+                    TextureTargetKind::Buffer => TextureObject::Buffer(TextureBuffer::default()),
+                };
+                self.textures.insert(texture, obj);
             }
             Some(texture)
         } else {
@@ -3940,37 +3937,37 @@ impl ReferenceContext {
     /// texture to a framebuffer at all), so its own unbind loop has no FBO-detach
     /// counterpart to the one below.
     fn delete_texture(&mut self, name: u32) {
-        for unit in self.texture_2d_bindings.iter_mut() {
+        for unit in &mut self.texture_2d_bindings {
             if *unit == Some(name) {
                 self.textures.release_reference(name);
                 *unit = None;
             }
         }
-        for unit in self.texture_cube_bindings.iter_mut() {
+        for unit in &mut self.texture_cube_bindings {
             if *unit == Some(name) {
                 self.textures.release_reference(name);
                 *unit = None;
             }
         }
-        for unit in self.texture_2d_array_bindings.iter_mut() {
+        for unit in &mut self.texture_2d_array_bindings {
             if *unit == Some(name) {
                 self.textures.release_reference(name);
                 *unit = None;
             }
         }
-        for unit in self.texture_3d_bindings.iter_mut() {
+        for unit in &mut self.texture_3d_bindings {
             if *unit == Some(name) {
                 self.textures.release_reference(name);
                 *unit = None;
             }
         }
-        for unit in self.texture_cube_array_bindings.iter_mut() {
+        for unit in &mut self.texture_cube_array_bindings {
             if *unit == Some(name) {
                 self.textures.release_reference(name);
                 *unit = None;
             }
         }
-        for unit in self.texture_buffer_bindings.iter_mut() {
+        for unit in &mut self.texture_buffer_bindings {
             if *unit == Some(name) {
                 self.textures.release_reference(name);
                 *unit = None;
@@ -4048,7 +4045,7 @@ impl ReferenceContext {
     /// copy is used for every destination format). `GL_UNPACK_ALIGNMENT`/`_ROW_LENGTH`/
     /// `_SKIP_ROWS`/`_SKIP_PIXELS` are honoured via `unpack_2d_access` below - no
     /// longer assumes tightly-packed source data.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn tex_image_2d(
         &mut self,
         target: GLenum,
@@ -4149,7 +4146,7 @@ impl ReferenceContext {
     /// `ReferenceContext::texSubImage2D` - see `tex_image_2d`'s own doc comment for the
     /// pixel-store-state handling both share via `unpack_2d_access`, and for the same
     /// `GL_TEXTURE_2D`/cube-face target dispatch.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn tex_sub_image_2d(
         &mut self,
         target: GLenum,
@@ -4258,7 +4255,7 @@ impl ReferenceContext {
     /// `ReferenceContext::copyTexImage2D` - narrowed to the unsized internal formats with `GL_UNSIGNED_BYTE`
     /// storage the copy cases use: the read framebuffer region is converted into a level of that format and
     /// handed to `tex_image_2d` with the unpack state forced to its defaults.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn copy_tex_image_2d(
         &mut self,
         target: GLenum,
@@ -4326,7 +4323,7 @@ impl ReferenceContext {
 
     /// `ReferenceContext::copyTexSubImage2D` - the read framebuffer region is written straight into the bound
     /// texture's existing level (converted by `set_pixel`), for `GL_TEXTURE_2D` and the cube-map faces.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn copy_tex_sub_image_2d(
         &mut self,
         target: GLenum,
@@ -4416,7 +4413,7 @@ impl ReferenceContext {
     /// have (six square faces per array layer), and `TextureCubeArray::alloc_level`'s
     /// own `debug_assert_eq!` relies on this branch having already rejected anything
     /// where it would not hold.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn tex_image_3d(
         &mut self,
         target: GLenum,
@@ -4554,7 +4551,7 @@ impl ReferenceContext {
     /// No `width != height`/`depth % 6 != 0` re-check here - upstream's own
     /// `texSubImage3D` has none either, since a sub-image update can never change the
     /// shape an already-allocated level was given at `texImage3D` time.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn tex_sub_image_3d(
         &mut self,
         target: GLenum,
@@ -5223,8 +5220,7 @@ impl ReferenceContext {
             .attribute_names()
             .iter()
             .position(|n| n == name)
-            .map(|ndx| ndx as i32)
-            .unwrap_or(-1)
+            .map_or(-1, |ndx| ndx as i32)
     }
 
     /// `ReferenceContext::getUniformLocation`
@@ -5243,8 +5239,7 @@ impl ReferenceContext {
             .uniforms()
             .iter()
             .position(|u| u.name == name)
-            .map(|ndx| ndx as i32)
-            .unwrap_or(-1)
+            .map_or(-1, |ndx| ndx as i32)
     }
 
     /// `ReferenceContext::uniformv` narrowed to the `vec4`-of-`float` case
@@ -5731,7 +5726,7 @@ impl ReferenceContext {
     /// the same object; sRGB conversion is always on, as for an ES context. Upstream's colour branch tests
     /// `filter == tcu::Sampler::LINEAR` (the tcu enum, value 1) against a GL enum, which is never true, so
     /// a `GL_LINEAR` blit between two non-float, non-sRGB buffers copies nearest - kept as is.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn blit_framebuffer(
         &mut self,
         src_x0: i32,
@@ -6447,7 +6442,7 @@ impl ReferenceContext {
     /// accepted and ignored, matching upstream exactly (dithering is not part of this
     /// pipeline at all). The GL-core-only capabilities upstream also handles here
     /// (`GL_FRAMEBUFFER_SRGB`, `GL_DEPTH_CLAMP`, `GL_PRIMITIVE_RESTART`) are dropped -
-    /// this project has no desktop-GL root (see CLAUDE.md's "hodow_cts" section), so
+    /// this project has no desktop-GL root (see CLAUDE.md's "`hodow_cts`" section), so
     /// upstream's own `isContextTypeGLCore` branch for them is always the
     /// `GL_INVALID_ENUM` arm here.
     pub fn enable(&mut self, cap: GLenum) {
@@ -6661,12 +6656,11 @@ impl ReferenceContext {
     /// does, rather than leaving an incomplete FBO's draw silently well-defined when
     /// real GL would refuse it with `GL_INVALID_FRAMEBUFFER_OPERATION`.
     fn predraw_checks(&mut self, mode: GLenum) -> Option<PrimitiveType> {
-        let primitive_type = match map_gl_primitive_type(mode) {
-            Some(p) => p,
-            None => {
-                self.set_error(glw::GL_INVALID_ENUM);
-                return None;
-            }
+        let primitive_type = if let Some(p) = map_gl_primitive_type(mode) {
+            p
+        } else {
+            self.set_error(glw::GL_INVALID_ENUM);
+            return None;
         };
 
         if self.check_framebuffer_status(glw::GL_DRAW_FRAMEBUFFER) != glw::GL_FRAMEBUFFER_COMPLETE {
@@ -6802,7 +6796,7 @@ impl ReferenceContext {
         self.draw_elements(mode, count, type_, indices_offset);
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn draw_range_elements_base_vertex(
         &mut self,
         mode: GLenum,
@@ -7353,7 +7347,7 @@ fn attachment_level_ptr(
             .expect("attached renderbuffer must exist")
             .storage
             .as_mut()
-            .map(|t| (t as *mut TextureLevel, 0)),
+            .map(|t| (std::ptr::from_mut::<TextureLevel>(t), 0)),
         FboAttachment::Texture2D(name) => textures
             .find_mut(name)
             .expect("attached texture must exist")
@@ -7361,14 +7355,14 @@ fn attachment_level_ptr(
             .expect("GL_TEXTURE_2D attachment must name a Texture2D")
             .levels
             .get_mut(&0)
-            .map(|t| (t as *mut TextureLevel, 0)),
+            .map(|t| (std::ptr::from_mut::<TextureLevel>(t), 0)),
         FboAttachment::TextureCube(name, face_index) => textures
             .find_mut(name)
             .expect("attached texture must exist")
             .as_cube_mut()
             .expect("cube-face attachment must name a TextureCube")
             .face_mut(0, face_index as usize)
-            .map(|t| (t as *mut TextureLevel, 0)),
+            .map(|t| (std::ptr::from_mut::<TextureLevel>(t), 0)),
         FboAttachment::Texture2DArray(name, layer) => textures
             .find_mut(name)
             .expect("attached texture must exist")
@@ -7376,7 +7370,7 @@ fn attachment_level_ptr(
             .expect("GL_TEXTURE_2D_ARRAY attachment must name a Texture2DArray")
             .levels
             .get_mut(&0)
-            .map(|t| (t as *mut TextureLevel, layer)),
+            .map(|t| (std::ptr::from_mut::<TextureLevel>(t), layer)),
         FboAttachment::Texture3D(name, layer) => textures
             .find_mut(name)
             .expect("attached texture must exist")
@@ -7384,7 +7378,7 @@ fn attachment_level_ptr(
             .expect("GL_TEXTURE_3D attachment must name a Texture3D")
             .levels
             .get_mut(&0)
-            .map(|t| (t as *mut TextureLevel, layer)),
+            .map(|t| (std::ptr::from_mut::<TextureLevel>(t), layer)),
         FboAttachment::CubeArray(name, layer) => textures
             .find_mut(name)
             .expect("attached texture must exist")
@@ -7392,7 +7386,7 @@ fn attachment_level_ptr(
             .expect("GL_TEXTURE_CUBE_MAP_ARRAY attachment must name a TextureCubeArray")
             .levels
             .get_mut(&0)
-            .map(|t| (t as *mut TextureLevel, layer)),
+            .map(|t| (std::ptr::from_mut::<TextureLevel>(t), layer)),
     }
 }
 
@@ -7558,13 +7552,13 @@ enum UnpackAccessError {
 /// `self.textures` already being live at every call site (see `tex_image_2d`'s own
 /// body) - the same reason the rest of this file inlines `self.last_error` checks
 /// instead of calling `set_error` in some places.
-fn unpack_2d_access<'a>(
+fn unpack_2d_access(
     (alignment, row_length, skip_rows, skip_pixels): (i32, i32, i32, i32),
     format: crate::tcu::texture::TextureFormat,
     width: i32,
     height: i32,
-    data: &'a [u8],
-) -> Result<crate::tcu::pixel::ConstPixelBufferAccess<'a>, UnpackAccessError> {
+    data: &[u8],
+) -> Result<crate::tcu::pixel::ConstPixelBufferAccess<'_>, UnpackAccessError> {
     let pixel_size = format.pixel_size().ok_or(UnpackAccessError::BadFormat)? as usize;
     let row_len = if row_length > 0 {
         row_length as usize
@@ -7594,15 +7588,14 @@ fn unpack_2d_access<'a>(
 /// `unpack_2d_access` above, additionally honouring `GL_UNPACK_IMAGE_HEIGHT`/
 /// `_SKIP_IMAGES` (`image_height`/`skip_images`, defaulting to `height`/`0` exactly
 /// like upstream's own `getUnpack3DAccess` - "use the image's own height"/"no skip").
-#[allow(clippy::too_many_arguments)]
-fn unpack_3d_access<'a>(
+fn unpack_3d_access(
     (alignment, row_length, skip_rows, skip_pixels, image_height, skip_images): (i32, i32, i32, i32, i32, i32),
     format: crate::tcu::texture::TextureFormat,
     width: i32,
     height: i32,
     depth: i32,
-    data: &'a [u8],
-) -> Result<crate::tcu::pixel::ConstPixelBufferAccess<'a>, UnpackAccessError> {
+    data: &[u8],
+) -> Result<crate::tcu::pixel::ConstPixelBufferAccess<'_>, UnpackAccessError> {
     let pixel_size = format.pixel_size().ok_or(UnpackAccessError::BadFormat)? as usize;
     let row_len = if row_length > 0 {
         row_length as usize
@@ -7747,7 +7740,7 @@ fn resolve_unit<T, R>(
 /// which `TextureObject::as_*`/`resolve_sampler` pair to resolve it through - a sampler
 /// uniform never changes type after being declared, so this match happens once per draw
 /// per uniform, not per texture lookup.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn resolve_sampler_uniforms(
     programs: &mut ObjectManager<ProgramObject>,
     program_name: u32,
@@ -8028,19 +8021,18 @@ fn fill_tex_image_2d_level(
     height: i32,
     data: Option<&[u8]>,
 ) -> Option<GLenum> {
-    match data {
-        Some(src_bytes) => match unpack_2d_access(unpack_state, transfer_fmt, width, height, src_bytes) {
+    if let Some(src_bytes) = data {
+        match unpack_2d_access(unpack_state, transfer_fmt, width, height, src_bytes) {
             Ok(src) => {
                 copy_pixels(dst, &src);
                 None
             }
             Err(UnpackAccessError::BadFormat) => Some(glw::GL_INVALID_ENUM),
             Err(UnpackAccessError::BufferTooSmall) => Some(glw::GL_INVALID_OPERATION),
-        },
-        None => {
-            clear_to_texture_initial_value(dst);
-            None
         }
+    } else {
+        clear_to_texture_initial_value(dst);
+        None
     }
 }
 
@@ -8048,7 +8040,7 @@ fn fill_tex_image_2d_level(
 /// `fill_tex_image_2d_level` above (an existing level/face being partially overwritten
 /// rather than a freshly allocated one, hence the bounds check against the level's own
 /// size before `unpack_2d_access` ever runs).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn fill_tex_sub_image_2d(
     level: &mut TextureLevel,
     xoffset: i32,
@@ -8076,7 +8068,6 @@ fn fill_tex_sub_image_2d(
 
 /// `tex_image_3d`'s own shared tail - the `texImage3D` analogue of
 /// `fill_tex_image_2d_level` above.
-#[allow(clippy::too_many_arguments)]
 fn fill_tex_image_3d_level(
     dst: &mut PixelBufferAccess<'_>,
     unpack_state: (i32, i32, i32, i32, i32, i32),
@@ -8086,25 +8077,24 @@ fn fill_tex_image_3d_level(
     depth: i32,
     data: Option<&[u8]>,
 ) -> Option<GLenum> {
-    match data {
-        Some(src_bytes) => match unpack_3d_access(unpack_state, transfer_fmt, width, height, depth, src_bytes) {
+    if let Some(src_bytes) = data {
+        match unpack_3d_access(unpack_state, transfer_fmt, width, height, depth, src_bytes) {
             Ok(src) => {
                 copy_pixels(dst, &src);
                 None
             }
             Err(UnpackAccessError::BadFormat) => Some(glw::GL_INVALID_ENUM),
             Err(UnpackAccessError::BufferTooSmall) => Some(glw::GL_INVALID_OPERATION),
-        },
-        None => {
-            clear_to_texture_initial_value(dst);
-            None
         }
+    } else {
+        clear_to_texture_initial_value(dst);
+        None
     }
 }
 
 /// `tex_sub_image_3d`'s own shared tail - the `texSubImage3D` analogue of
 /// `fill_tex_sub_image_2d` above.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn fill_tex_sub_image_3d(
     level: &mut TextureLevel,
     xoffset: i32,
@@ -8148,7 +8138,7 @@ fn fill_tex_sub_image_3d(
 /// `size[2] == 1` access, so the `z` loop below is a no-op for them; `tex_image_3d` is
 /// the first caller where it actually does something).
 fn clear_to_texture_initial_value(access: &mut PixelBufferAccess<'_>) {
-    use crate::tcu::texture::ChannelOrder::*;
+    use crate::tcu::texture::ChannelOrder::{D, DS, S};
     let order = access.format().order;
     let has_depth = matches!(order, D | DS);
     let has_stencil = matches!(order, S | DS);
@@ -9453,7 +9443,7 @@ mod tests {
             for packet in packets.iter_mut() {
                 let mut position = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.position = position;
             }
@@ -9560,7 +9550,7 @@ mod tests {
     /// into varying slot 0 unchanged - a texture coordinate, in every caller below, but
     /// nothing here is specific to that; any per-vertex value a fragment shader wants
     /// interpolated goes through the same shape. This is what demonstrates the "Note on
-    /// the fbo.render / fragment_ops sampler-wiring question": a concrete shader pair needs no change
+    /// the fbo.render / `fragment_ops` sampler-wiring question": a concrete shader pair needs no change
     /// to `ReferenceContext` itself to read a texture during shading.
     struct TexcoordPassthroughVertexShader {
         inputs: Vec<VertexInputInfo>,
@@ -9597,13 +9587,13 @@ mod tests {
             for packet in packets.iter_mut() {
                 let mut position = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.position = position;
 
                 let mut texcoord = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut texcoord, &inputs[1], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut texcoord, &inputs[1], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.outputs[0] = GenericVec4::from_float(texcoord);
             }
@@ -9814,13 +9804,13 @@ mod tests {
             for packet in packets.iter_mut() {
                 let mut position = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.position = position;
 
                 let mut texcoord = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut texcoord, &inputs[1], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut texcoord, &inputs[1], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.outputs[0] = GenericVec4::from_float(texcoord);
             }
@@ -12099,7 +12089,7 @@ mod tests {
             for packet in packets.iter_mut() {
                 let mut position = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.position = position;
 
@@ -12144,7 +12134,7 @@ mod tests {
                 for frag_ndx in 0..4 {
                     let color = unsafe { read_varying(packet, context, 0, frag_ndx as usize) };
                     unsafe {
-                        write_fragment_output(context, packet_ndx as i32, frag_ndx, 0, GenericVec4::from_float(color))
+                        write_fragment_output(context, packet_ndx as i32, frag_ndx, 0, GenericVec4::from_float(color));
                     };
                 }
             }
@@ -14068,7 +14058,7 @@ mod tests {
             for packet in packets.iter_mut() {
                 let mut position = Vec4::splat(0.0);
                 unsafe {
-                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut position, &inputs[0], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.position = position;
             }
@@ -14495,7 +14485,7 @@ mod tests {
         );
         assert_eq!(cx.get_error(), glw::GL_NO_ERROR);
 
-        for &face in CUBE_FACES[..5].iter() {
+        for &face in &CUBE_FACES[..5] {
             cx.tex_image_2d(
                 face,
                 0,
@@ -14544,7 +14534,7 @@ mod tests {
             glw::GL_NEAREST as i32,
         );
 
-        for &face in CUBE_FACES.iter() {
+        for &face in &CUBE_FACES {
             cx.tex_image_2d(
                 face,
                 0,
@@ -14597,7 +14587,7 @@ mod tests {
         let mut tex = [0u32];
         cx.gen_textures(&mut tex);
         cx.bind_texture(glw::GL_TEXTURE_CUBE_MAP, tex[0]);
-        for &face in CUBE_FACES.iter() {
+        for &face in &CUBE_FACES {
             cx.tex_image_2d(
                 face,
                 0,
@@ -14694,7 +14684,7 @@ mod tests {
         let mut tex = [0u32];
         cx.gen_textures(&mut tex);
         cx.bind_texture(glw::GL_TEXTURE_CUBE_MAP, tex[0]);
-        for &face in CUBE_FACES.iter() {
+        for &face in &CUBE_FACES {
             cx.tex_image_2d(
                 face,
                 0,

@@ -527,10 +527,10 @@ pub fn make_clear_value(format: vk::Format) -> vk::ClearValue {
             },
         };
     }
-    let class = map_vk_format(format).map(|f| f.channel_class());
+    let class = map_vk_format(format).map(hodow_cts_base::tcu::TextureFormat::channel_class);
     if matches!(
         class,
-        Some(TextureChannelClass::SignedInteger) | Some(TextureChannelClass::UnsignedInteger)
+        Some(TextureChannelClass::SignedInteger | TextureChannelClass::UnsignedInteger)
     ) {
         vk::ClearValue {
             color: vk::ClearColorValue {
@@ -609,7 +609,7 @@ pub fn make_buffer_memory_barrier2(
 }
 
 /// `makeImageMemoryBarrier2`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn make_image_memory_barrier2(
     src_stage_mask: vk::PipelineStageFlags2,
     src_access_mask: vk::AccessFlags2,
@@ -709,7 +709,7 @@ pub fn record_simple_barrier(
 ///
 /// The legacy path takes the same barriers and lowers them: the 64-bit stage and
 /// access masks are truncated (every value these operations use has a 32-bit
-/// equivalent) and the per-barrier stage masks are ORed up into the two the old entry
+/// equivalent) and the per-barrier stage masks are `ORed` up into the two the old entry
 /// point takes.
 pub fn cmd_pipeline_barrier(
     device: &Device,
@@ -966,7 +966,7 @@ impl Operation for FillUpdateBuffer {
                     self.buffer.offset,
                     self.buffer.size,
                     self.fill_value,
-                )
+                );
             };
             // vkCmdFillBuffer is not ordered against the read that follows by the test's
             // own synchronization primitive alone, so upstream adds this.
@@ -2208,7 +2208,7 @@ impl OperationName {
             .or(self.buffer_graphics_kind().map(|(t, _)| t))
             .map(|t| (t, ()))
         {
-            Some((buffer_type, _)) if self.is_read() => match buffer_type {
+            Some((buffer_type, ())) if self.is_read() => match buffer_type {
                 BufferType::Uniform => vk::BufferUsageFlags::UNIFORM_BUFFER.bits(),
                 BufferType::UniformTexel => vk::BufferUsageFlags::UNIFORM_TEXEL_BUFFER.bits(),
                 BufferType::Storage => vk::BufferUsageFlags::STORAGE_BUFFER.bits(),
@@ -2255,8 +2255,8 @@ impl OperationName {
             // Upstream asks for the texel usage on the *read* side here, not the
             // write side, unlike the other two. Kept as it is: the flag is harmless
             // and a resource created without it would differ from upstream's.
-            Some((BufferType::UniformTexel, _)) => vk::BufferUsageFlags::UNIFORM_TEXEL_BUFFER.bits(),
-            Some((buffer_type, _)) if !self.is_read() => match buffer_type {
+            Some((BufferType::UniformTexel, ())) => vk::BufferUsageFlags::UNIFORM_TEXEL_BUFFER.bits(),
+            Some((buffer_type, ())) if !self.is_read() => match buffer_type {
                 BufferType::Uniform => vk::BufferUsageFlags::UNIFORM_BUFFER.bits(),
                 BufferType::UniformTexel => unreachable!("handled above"),
                 BufferType::Storage => vk::BufferUsageFlags::STORAGE_BUFFER.bits(),
@@ -3099,7 +3099,7 @@ impl Operation for BufferShaderAccess<'_> {
 /// `getInSyncInfo`/`getOutSyncInfo`' access mask, shared by both pipeline flavours.
 ///
 /// The `_specialized_access_flag` variants are the point of the distinction:
-/// synchronization2 splits SHADER_READ/WRITE into per-resource-kind flags, and naming
+/// synchronization2 splits `SHADER_READ/WRITE` into per-resource-kind flags, and naming
 /// the narrow one has to order the same things as naming the broad one.
 fn buffer_access_mask(buffer_type: BufferType, mode: AccessMode, specialized_access: bool) -> vk::AccessFlags2 {
     if mode == AccessMode::Write {
@@ -3224,8 +3224,8 @@ fn build_buffer_descriptors<'a>(
 
     Ok(BufferDescriptors {
         layout,
-        pool,
         set,
+        pool,
         view,
     })
 }
@@ -5329,7 +5329,8 @@ impl IndirectBufferWrite {
 }
 
 fn as_bytes<T: Copy>(value: &T) -> Vec<u8> {
-    unsafe { std::slice::from_raw_parts((value as *const T).cast::<u8>(), std::mem::size_of::<T>()) }.to_vec()
+    unsafe { std::slice::from_raw_parts(std::ptr::from_ref::<T>(value).cast::<u8>(), std::mem::size_of::<T>()) }
+        .to_vec()
 }
 
 impl Operation for IndirectBufferWrite {
@@ -6223,7 +6224,7 @@ impl ShaderCopyKind {
 
 /// `Pipeline::recordCommands` - the dispatch or the render pass and draw, shared by
 /// both shader copy operations.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn record_copy_pipeline(
     device: &Device,
     sync: SyncType,

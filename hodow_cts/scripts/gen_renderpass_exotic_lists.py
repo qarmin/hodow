@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
 """Writes src/vkt/tests/renderpass/exotic_cases/<parent>.txt from the mustpass: the case names of the renderpasses groups whose bodies need
 vendor extensions (fragment_density_map, multiview_per_view, performance_counters_by_region), one file per parent group, relative to it."""
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
-MUSTPASS = CRATE.parent / "tmp" / "VK-GL-CTS" / "external" / "vulkancts" / "mustpass" / "main" / "vk-default" / "renderpasses.txt"
+MUSTPASS = (
+    CRATE.parent
+    / "tmp"
+    / "VK-GL-CTS"
+    / "external"
+    / "vulkancts"
+    / "mustpass"
+    / "main"
+    / "vk-default"
+    / "renderpasses.txt"
+)
 OUT = CRATE / "src" / "vkt" / "tests" / "renderpass" / "exotic_cases"
 FAMILIES = ("fragment_density_map", "multiview_per_view", "performance_counters_by_region")
 PARENTS = [
@@ -25,7 +36,7 @@ def main() -> None:
         names = []
         for line in lines:
             if line.startswith(prefix):
-                rest = line[len(prefix):]
+                rest = line[len(prefix) :]
                 if rest.split(".")[0] in FAMILIES:
                     names.append(rest)
         (OUT / f"{parent}.txt").write_text("\n".join(names) + "\n")

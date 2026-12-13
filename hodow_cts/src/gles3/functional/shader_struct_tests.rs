@@ -53,7 +53,7 @@ impl ShaderRenderCaseSpec for ShaderStructCaseSpec {
     }
 
     fn evaluate(&self, ctx: &mut ShaderEvalContext) {
-        (self.eval_func)(ctx)
+        (self.eval_func)(ctx);
     }
 
     /// `ShaderStructCase::setupUniforms`
@@ -80,7 +80,7 @@ impl ShaderRenderCaseSpec for ShaderStructCaseSpec {
             unsafe {
                 context
                     .gl()
-                    .get_integerv(crate::glw::GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, &mut units)
+                    .get_integerv(crate::glw::GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, &raw mut units);
             };
             if units == 0 {
                 return Err(TestError::NotSupported(

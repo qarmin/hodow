@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import gen_graphicsfuzz_manifest as graphics  # noqa: E402
+import gen_graphicsfuzz_manifest as graphics
 
 CRATE = Path(__file__).resolve().parent.parent
 OUT = CRATE / "shaders" / "manifest" / "graphicsfuzz_compute.toml"
@@ -71,9 +71,16 @@ def parse_vkscript(lines):
             set_binding = words[2].split(":")
             if set_binding[0] != "0":
                 raise Skip("descriptor set")
-            script.put(script.uniforms, int(set_binding[1]), int(words[4]), b"".join(scalar_bytes("float", value) for value in words[5:]))
+            script.put(
+                script.uniforms,
+                int(set_binding[1]),
+                int(words[4]),
+                b"".join(scalar_bytes("float", value) for value in words[5:]),
+            )
         elif words[0] == "ssbo" and words[2] == "subdata" and words[3] == "int":
-            script.put(script.ssbo, int(words[1]), int(words[4]), b"".join(scalar_bytes("int", value) for value in words[5:]))
+            script.put(
+                script.ssbo, int(words[1]), int(words[4]), b"".join(scalar_bytes("int", value) for value in words[5:])
+            )
         elif words[0] == "compute" and len(words) == 4:
             script.groups = tuple(int(value) for value in words[1:])
         elif words[:3] == ["probe", "ssbo", "int"] and words[5] == "==":
@@ -117,7 +124,12 @@ def parse_amber(lines):
             while lines[index].strip() != "END":
                 step = lines[index].split()
                 index += 1
-                if step[:2] == ["BIND", "BUFFER"] and step[3] == "AS" and step[4] in ("storage", "uniform") and step[5:8] == ["DESCRIPTOR_SET", "0", "BINDING"]:
+                if (
+                    step[:2] == ["BIND", "BUFFER"]
+                    and step[3] == "AS"
+                    and step[4] in ("storage", "uniform")
+                    and step[5:8] == ["DESCRIPTOR_SET", "0", "BINDING"]
+                ):
                     binds[step[2]] = (int(step[8]), step[4])
             index += 1
         elif words[0] == "RUN" and len(words) == 5:
@@ -143,11 +155,17 @@ def main():
     ]
     for name in NAMES:
         lines = (root / AMBER_DIR / f"{name}.amber").read_text(encoding="utf-8", errors="replace").splitlines()
-        script = parse_vkscript(lines) if any(line.strip() == "[compute shader spirv]" for line in lines) else parse_amber(lines)
+        script = (
+            parse_vkscript(lines)
+            if any(line.strip() == "[compute shader spirv]" for line in lines)
+            else parse_amber(lines)
+        )
         if set(script.ssbo) != {0} or script.groups is None or not script.probes:
             raise Skip(name)
         ssbo = bytes(script.ssbo[0])
-        uniforms = ",".join(f"{binding}:{bytes(data).ljust(16, bytes(1)).hex()}" for binding, data in sorted(script.uniforms.items()))
+        uniforms = ",".join(
+            f"{binding}:{bytes(data).ljust(16, bytes(1)).hex()}" for binding, data in sorted(script.uniforms.items())
+        )
         probes = ",".join(f"{offset}:{value.hex()}" for binding, offset, value in script.probes if binding == 0)
         if len(probes.split(",")) != len(script.probes):
             raise Skip("probe of another buffer " + name)

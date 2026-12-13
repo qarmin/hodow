@@ -137,7 +137,7 @@ fn is_program_supported(gl: &glw::Functions, spec: &ProgramSpec, tf_mode: GLenum
     let get = |name: GLenum| {
         let mut value = 0;
         // SAFETY: every name below returns a single integer.
-        unsafe { gl.get_integerv(name, &mut value) };
+        unsafe { gl.get_integerv(name, &raw mut value) };
         value
     };
     let max_vertex_attribs = get(glw::GL_MAX_VERTEX_ATTRIBS);
@@ -570,7 +570,7 @@ fn read_u32(bytes: &[u8], offset: usize) -> u32 {
 }
 
 /// `compareTransformFeedbackOutput`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn compare_transform_feedback_output(
     primitive_type: GLenum,
     output: &Output,
@@ -917,7 +917,7 @@ impl TransformFeedbackCase {
     }
 
     /// `TransformFeedbackCase::runTest`
-    #[allow(clippy::too_many_lines)]
+    #[expect(clippy::too_many_lines)]
     fn run_test(
         &self,
         context: &Context,
@@ -1160,8 +1160,12 @@ impl TransformFeedbackCase {
                 let mut available = glw::GL_FALSE;
                 let mut num_primitives = 0;
 
-                gl.get_query_objectuiv(primitive_query.get(), glw::GL_QUERY_RESULT_AVAILABLE, &mut available);
-                gl.get_query_objectuiv(primitive_query.get(), glw::GL_QUERY_RESULT, &mut num_primitives);
+                gl.get_query_objectuiv(
+                    primitive_query.get(),
+                    glw::GL_QUERY_RESULT_AVAILABLE,
+                    &raw mut available,
+                );
+                gl.get_query_objectuiv(primitive_query.get(), glw::GL_QUERY_RESULT, &raw mut num_primitives);
                 glu::expect_no_error(gl, "glGetQueryObjectuiv()")?;
 
                 if !must_be_ready && available == glw::GL_FALSE {

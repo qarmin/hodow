@@ -131,7 +131,7 @@ impl TestInstance for ConstructionInstance<'_> {
     }
 }
 
-/// A case that checks the support of the one it wraps and then reports NotPorted: what it runs would not be what the group's construction type asks for.
+/// A case that checks the support of the one it wraps and then reports `NotPorted`: what it runs would not be what the group's construction type asks for.
 struct NotPortedCase {
     inner: Box<dyn TestCase>,
     reason: &'static str,
@@ -170,7 +170,6 @@ impl TestInstance for NotPortedInstance {
 }
 
 /// A group whose cases are registered, for their names, but are not run.
-#[allow(dead_code)]
 pub fn not_ported(group: TestCaseGroup, reason: &'static str) -> TestCaseGroup {
     group.map_cases(&mut |case| Box::new(NotPortedCase { inner: case, reason }) as Box<dyn TestCase>)
 }

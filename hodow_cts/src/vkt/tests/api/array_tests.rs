@@ -64,7 +64,7 @@ fn poison_bytes<R>() -> R {
 }
 
 fn bytes_of<R>(value: &R) -> &[u8] {
-    unsafe { std::slice::from_raw_parts((value as *const R).cast::<u8>(), size_of::<R>()) }
+    unsafe { std::slice::from_raw_parts(std::ptr::from_ref::<R>(value).cast::<u8>(), size_of::<R>()) }
 }
 
 macro_rules! plain_poison {
@@ -388,8 +388,8 @@ fn require_pipeline_executable(context: &Context<'_>, pipeline: vk::Pipeline) ->
     unsafe {
         (device.commands().get_pipeline_executable_properties_khr)(
             device.handle(),
-            &pipeline_info,
-            &mut pipeline_executable_count,
+            &raw const pipeline_info,
+            &raw mut pipeline_executable_count,
             std::ptr::null_mut(),
         )
     };
@@ -500,7 +500,9 @@ fn oversized_array_test(context: &Context<'_>, function: ArrayFunction) -> TestO
                         pipeline_binaries: array,
                         ..Default::default()
                     };
-                    let result = unsafe { create_binaries(handle, &create_info, std::ptr::null(), &mut handles_info) };
+                    let result = unsafe {
+                        create_binaries(handle, &raw const create_info, std::ptr::null(), &raw mut handles_info)
+                    };
                     *count = handles_info.pipeline_binary_count as usize;
                     result
                 },
@@ -522,7 +524,9 @@ fn oversized_array_test(context: &Context<'_>, function: ArrayFunction) -> TestO
             };
 
             oversized_array_test_impl::<vk::PipelineExecutablePropertiesKHR>(function, &|count, array| {
-                with_u32_count(count, |c| unsafe { get_properties(handle, &pipeline_info, c, array) })
+                with_u32_count(count, |c| unsafe {
+                    get_properties(handle, &raw const pipeline_info, c, array)
+                })
             })
         }
         ArrayFunction::GetPipelineExecutableStatistics => {
@@ -538,7 +542,9 @@ fn oversized_array_test(context: &Context<'_>, function: ArrayFunction) -> TestO
             };
 
             oversized_array_test_impl::<vk::PipelineExecutableStatisticKHR>(function, &|count, array| {
-                with_u32_count(count, |c| unsafe { get_statistics(handle, &executable_info, c, array) })
+                with_u32_count(count, |c| unsafe {
+                    get_statistics(handle, &raw const executable_info, c, array)
+                })
             })
         }
         ArrayFunction::GetPipelineExecutableInternalRepresentations => {
@@ -555,7 +561,7 @@ fn oversized_array_test(context: &Context<'_>, function: ArrayFunction) -> TestO
 
             oversized_array_test_impl::<vk::PipelineExecutableInternalRepresentationKHR>(function, &|count, array| {
                 with_u32_count(count, |c| unsafe {
-                    get_representations(handle, &executable_info, c, array)
+                    get_representations(handle, &raw const executable_info, c, array)
                 })
             })
         }

@@ -208,15 +208,15 @@ fn generate_test_name(param: &Param) -> String {
         },
         param.color_attachments_count,
         overlap,
-        if !param.premultiplied_src_color {
+        if param.premultiplied_src_color {
+            ""
+        } else {
             "_nonpremultipliedsrc"
-        } else {
-            ""
         },
-        if !param.premultiplied_dst_color {
-            "_nonpremultiplieddst"
-        } else {
+        if param.premultiplied_dst_color {
             ""
+        } else {
+            "_nonpremultiplieddst"
         },
         param.test_number,
         if param.format == vk::Format::R8G8B8A8_UNORM {
@@ -577,17 +577,17 @@ fn calculate_final_color(param: &Param, op: vk::BlendOp, source: Color, destinat
     if raw > vk::BlendOp::MAX.as_raw() && raw < plus_ext {
         // A premultiplied colour is divided through by its alpha to get the base colour.
         if param.premultiplied_src_color {
-            src_color = if source[3] != 0.0 {
-                src_color.map(|c| c / source[3])
-            } else {
+            src_color = if source[3] == 0.0 {
                 [0.0; 3]
+            } else {
+                src_color.map(|c| c / source[3])
             };
         }
         if param.premultiplied_dst_color {
-            dst_color = if destination[3] != 0.0 {
-                dst_color.map(|c| c / destination[3])
-            } else {
+            dst_color = if destination[3] == 0.0 {
                 [0.0; 3]
+            } else {
+                dst_color.map(|c| c / destination[3])
             };
         }
 
@@ -834,7 +834,7 @@ impl TestCase for BlendOperationAdvancedCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
 
         if blend_properties.advanced_blend_all_operations == vk::FALSE {
@@ -904,7 +904,7 @@ impl TestCase for BlendOperationAdvancedCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if param.coherent_operations && blend_features.advanced_blend_coherent_operations == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -1188,16 +1188,13 @@ fn verify_generic(
 
         for att in 0..attachments {
             let rect_color = calculate_final_color(param, param.blend_ops[att], SRC_COLORS[color], DST_COLORS[color]);
-            match unpremultiply(param, rect_color) {
-                Some(rect_color) => {
-                    if !all_normal(rect_color) {
-                        skip_color = true;
-                    }
-                }
-                None => {
+            if let Some(rect_color) = unpremultiply(param, rect_color) {
+                if !all_normal(rect_color) {
                     skip_color = true;
-                    break;
                 }
+            } else {
+                skip_color = true;
+                break;
             }
         }
 
@@ -1237,7 +1234,7 @@ fn verify_generic(
 /// `BlendOperationAdvancedTestCoherentInstance`: two consecutive advanced blend draws over the same attachment, in two render passes.
 fn run_coherent(context: &Context<'_>, param: &Param) -> TestOutcome {
     let device = context.get_device();
-    debug_assert!(param.blend_ops.len() == 2);
+    debug_assert_eq!(param.blend_ops.len(), 2);
 
     let vertices = create_points();
     let vertex_buffer = create_host_buffer(context, &vertices, vk::BufferUsageFlags::VERTEX_BUFFER)?;
@@ -1595,7 +1592,7 @@ pub fn create_blend_operation_advanced_tests() -> TestCaseGroup {
     // Independent Blend Tests: test more than one color attachment.
     let mut independent_tests = TestCaseGroup::new("independent");
     let mut test_number = 0;
-    #[allow(clippy::explicit_counter_loop)]
+    #[expect(clippy::explicit_counter_loop)]
     for &attachment_count in &color_attachment_counts[1..] {
         let blend_ops: Vec<vk::BlendOp> = (0..attachment_count).map(|_| random_blend_op(&mut rnd)).collect();
         let mut param = Param {
@@ -1621,7 +1618,7 @@ pub fn create_blend_operation_advanced_tests() -> TestCaseGroup {
     // Coherent tests, do two consecutive advanced blending operations on the same color attachment.
     let mut coherent_tests = TestCaseGroup::new("coherent");
     let mut test_number = 0;
-    #[allow(clippy::explicit_counter_loop)]
+    #[expect(clippy::explicit_counter_loop)]
     for coherent in [false, true] {
         // We do two consecutive advanced blending operations
         let blend_ops = vec![random_blend_op(&mut rnd), random_blend_op(&mut rnd)];

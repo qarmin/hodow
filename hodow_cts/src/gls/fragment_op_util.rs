@@ -344,7 +344,7 @@ impl ReferenceQuadRenderer {
 /// `gls::FragmentOpUtil::getMultisampleAccess` - takes a normally-indexed 2d pixel
 /// buffer and returns an access over the same memory using the multisample indexing
 /// convention (x = sample index, y and z = the pixel's x and y).
-pub fn get_multisample_access<'a>(original: PixelBufferAccess<'a>) -> PixelBufferAccess<'a> {
+pub fn get_multisample_access(original: PixelBufferAccess<'_>) -> PixelBufferAccess<'_> {
     let format = original.format();
     let [width, height, _] = original.size();
     let [_, row_pitch, _] = original.pitch();

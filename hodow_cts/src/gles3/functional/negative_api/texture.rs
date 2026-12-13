@@ -44,7 +44,7 @@ fn etc2_eac_data_size(width: i32, height: i32) -> i32 {
 ///
 /// The cases below list them out one by one instead, because upstream does: each face
 /// gets its own log section there, and the order it writes them in is the
-/// GL_TEXTURE_CUBE_MAP_* declaration order, not `tcu::CubeFace`'s.
+/// `GL_TEXTURE_CUBE_MAP`_* declaration order, not `tcu::CubeFace`'s.
 const CUBE_FACE_TEX_TARGETS: [GLenum; 6] = [
     glw::GL_TEXTURE_CUBE_MAP_POSITIVE_X,
     glw::GL_TEXTURE_CUBE_MAP_POSITIVE_Y,
@@ -562,7 +562,7 @@ fn compressedteximage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
     let data = [0u8; 64];
     // SAFETY: the name is this case's own and the 64-byte upload reads a 64-byte array.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         gl.buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -613,7 +613,7 @@ fn compressedteximage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buf) };
+    unsafe { gl.delete_buffers(1, &raw const buf) };
 }
 
 fn compressedteximage2d_invalid_astc_target(case: &mut ApiCase<'_>) {
@@ -839,7 +839,7 @@ fn copyteximage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
     // SAFETY: the framebuffer is this case's own and is left with no attachment on
     // purpose, which is what makes it incomplete.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
     }
@@ -860,7 +860,7 @@ fn copyteximage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
     // SAFETY: the name is this case's own.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
     }
 }
 
@@ -874,7 +874,7 @@ fn gen_2d_texture_16x16(case: &mut ApiCase<'_>) -> GLuint {
     // SAFETY: the name is the caller's to delete; the level is left with unspecified
     // contents, as upstream's null pointer asks for.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -939,7 +939,7 @@ fn copytexsubimage2d_invalid_target(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage2d_neg_level(case: &mut ApiCase<'_>) {
@@ -1005,7 +1005,7 @@ fn copytexsubimage2d_neg_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage2d_invalid_offset(case: &mut ApiCase<'_>) {
@@ -1026,7 +1026,7 @@ fn copytexsubimage2d_invalid_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage2d_neg_width_height(case: &mut ApiCase<'_>) {
@@ -1045,7 +1045,7 @@ fn copytexsubimage2d_neg_width_height(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
@@ -1090,7 +1090,7 @@ fn copytexsubimage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
     // SAFETY: the framebuffer is this case's own and is left with no attachment on
     // purpose.
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_FRAMEBUFFER);
     }
@@ -1108,7 +1108,7 @@ fn copytexsubimage2d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
         gl.delete_textures(2, texture.as_ptr());
     }
 }
@@ -1119,7 +1119,7 @@ fn deletetextures(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
-    unsafe { gl.gen_textures(1, &mut texture) };
+    unsafe { gl.gen_textures(1, &raw mut texture) };
 
     case.section("GL_INVALID_VALUE is generated if n is negative.");
     // SAFETY: the negative count is rejected before the null array is read, which is
@@ -1133,7 +1133,7 @@ fn deletetextures(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 // glGenerateMipmap
@@ -1358,7 +1358,7 @@ fn teximage2d(case: &mut ApiCase<'_>) {
             glw::GL_RGBA,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 
@@ -1375,7 +1375,7 @@ fn teximage2d(case: &mut ApiCase<'_>) {
             glw::GL_RGBA,
             0,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 
@@ -1482,7 +1482,7 @@ fn teximage2d_neg_level(case: &mut ApiCase<'_>) {
             glw::GL_RGB,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -1793,7 +1793,7 @@ fn teximage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
     // SAFETY: both names are this case's own and the 64-byte upload reads a 64-byte
     // array.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         gl.buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -1801,7 +1801,7 @@ fn teximage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
             data.as_ptr().cast(),
             glw::GL_DYNAMIC_COPY,
         );
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -1841,7 +1841,7 @@ fn teximage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
             glw::GL_RGBA,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -1868,8 +1868,8 @@ fn teximage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf);
-        gl.delete_textures(1, &texture);
+        gl.delete_buffers(1, &raw const buf);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -1883,7 +1883,7 @@ fn gen_2d_texture_32x32(case: &mut ApiCase<'_>, internal_format: GLenum, format:
     // SAFETY: the name is the caller's to delete; the level is left with unspecified
     // contents, as upstream's null pointer asks for.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -1926,7 +1926,7 @@ fn texsubimage2d(case: &mut ApiCase<'_>) {
             4,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 
@@ -2013,13 +2013,13 @@ fn texsubimage2d(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 /// The 2D + cube-map pair the two `texsubimage2d_*level` cases set up, each with a
 /// 32x32 RGB level 0.
 ///
-/// Note `texsubimage2d_neg_level` binds *both* names to GL_TEXTURE_2D, so its cube
+/// Note `texsubimage2d_neg_level` binds *both* names to `GL_TEXTURE_2D`, so its cube
 /// faces are specified against whatever cube map is bound (none) - upstream's own
 /// copy-paste, reproduced by the `cube_target` argument.
 fn gen_texsubimage2d_level_textures(case: &mut ApiCase<'_>, cube_target: GLenum) -> [GLuint; 2] {
@@ -2079,7 +2079,7 @@ fn texsubimage2d_neg_level(case: &mut ApiCase<'_>) {
             glw::GL_RGB,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_VALUE);
 
@@ -2198,7 +2198,7 @@ fn texsubimage2d_neg_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texsubimage2d_invalid_offset(case: &mut ApiCase<'_>) {
@@ -2249,7 +2249,7 @@ fn texsubimage2d_invalid_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texsubimage2d_neg_width_height(case: &mut ApiCase<'_>) {
@@ -2298,7 +2298,7 @@ fn texsubimage2d_neg_width_height(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
@@ -2309,7 +2309,7 @@ fn texsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
     // SAFETY: both names are this case's own and the 64-byte upload reads a 64-byte
     // array.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -2322,7 +2322,7 @@ fn texsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         gl.buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -2368,7 +2368,7 @@ fn texsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
             glw::GL_RGBA,
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_OPERATION);
 
@@ -2413,8 +2413,8 @@ fn texsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf);
-        gl.delete_textures(1, &texture);
+        gl.delete_buffers(1, &raw const buf);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -2451,14 +2451,14 @@ fn texparameter_case(case: &mut ApiCase<'_>, set: impl Fn(GLenum, GLenum, GLint)
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
     }
 
     texparameter_sections(case, set);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texparameteri(case: &mut ApiCase<'_>) {
@@ -2511,7 +2511,7 @@ fn compressedtexsubimage2d(case: &mut ApiCase<'_>) {
     // SAFETY: the name is this case's own and is deleted at the end; the base image is
     // allocated with a null pointer, so nothing is read.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.compressed_tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -2601,7 +2601,7 @@ fn compressedtexsubimage2d(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 /// The two textures every `compressedtexsubimage2d_*_level` case sets up: an 18x18
@@ -2737,7 +2737,7 @@ fn compressedtexsubimage2d_neg_offset(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.compressed_tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -2773,7 +2773,7 @@ fn compressedtexsubimage2d_neg_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage2d_invalid_offset(case: &mut ApiCase<'_>) {
@@ -2781,7 +2781,7 @@ fn compressedtexsubimage2d_invalid_offset(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.compressed_tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -2816,7 +2816,7 @@ fn compressedtexsubimage2d_invalid_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage2d_neg_width_height(case: &mut ApiCase<'_>) {
@@ -2824,7 +2824,7 @@ fn compressedtexsubimage2d_neg_width_height(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.compressed_tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -2859,7 +2859,7 @@ fn compressedtexsubimage2d_neg_width_height(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage2d_invalid_size(case: &mut ApiCase<'_>) {
@@ -2867,7 +2867,7 @@ fn compressedtexsubimage2d_invalid_size(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.compressed_tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -2913,7 +2913,7 @@ fn compressedtexsubimage2d_invalid_size(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
@@ -2924,7 +2924,7 @@ fn compressedtexsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own; the 128-byte upload reads a 128-byte array.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
         gl.compressed_tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -2936,7 +2936,7 @@ fn compressedtexsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
             etc2_eac_data_size(16, 16),
             std::ptr::null(),
         );
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         gl.buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -2987,8 +2987,8 @@ fn compressedtexsubimage2d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf);
-        gl.delete_textures(1, &texture);
+        gl.delete_buffers(1, &raw const buf);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -3365,7 +3365,7 @@ fn teximage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own; the 512-byte upload reads a 512-byte array.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         gl.buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -3373,7 +3373,7 @@ fn teximage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
             data.as_ptr().cast(),
             glw::GL_DYNAMIC_COPY,
         );
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -3441,8 +3441,8 @@ fn teximage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf);
-        gl.delete_textures(1, &texture);
+        gl.delete_buffers(1, &raw const buf);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -3453,7 +3453,7 @@ fn texsubimage3d(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
         gl.tex_image_3d(
             glw::GL_TEXTURE_3D,
@@ -3547,7 +3547,7 @@ fn texsubimage3d(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 /// The two textures every `texsubimage3d_*_level`/`_neg_offset` case sets up: a 4x4x4
@@ -3704,7 +3704,7 @@ fn texsubimage3d_invalid_offset(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
         gl.tex_image_3d(
             glw::GL_TEXTURE_3D,
@@ -3762,7 +3762,7 @@ fn texsubimage3d_invalid_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texsubimage3d_neg_width_height(case: &mut ApiCase<'_>) {
@@ -3797,7 +3797,7 @@ fn texsubimage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own; the 512-byte upload reads a 512-byte array.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
         gl.tex_image_3d(
             glw::GL_TEXTURE_3D,
@@ -3811,7 +3811,7 @@ fn texsubimage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         gl.buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -3906,8 +3906,8 @@ fn texsubimage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf);
-        gl.delete_textures(1, &texture);
+        gl.delete_buffers(1, &raw const buf);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -3920,7 +3920,7 @@ fn copytexsubimage3d_texture(gl: &glw::Functions) -> GLuint {
     let mut texture: GLuint = 0;
     // SAFETY: the name belongs to the caller, which deletes it; a null pixel pointer.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
         gl.tex_image_3d(
             glw::GL_TEXTURE_3D,
@@ -3948,7 +3948,7 @@ fn copytexsubimage3d(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_ENUM);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage3d_neg_level(case: &mut ApiCase<'_>) {
@@ -4003,7 +4003,7 @@ fn copytexsubimage3d_neg_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage3d_invalid_offset(case: &mut ApiCase<'_>) {
@@ -4032,7 +4032,7 @@ fn copytexsubimage3d_invalid_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage3d_neg_width_height(case: &mut ApiCase<'_>) {
@@ -4050,7 +4050,7 @@ fn copytexsubimage3d_neg_width_height(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_VALUE);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage3d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
@@ -4088,7 +4088,7 @@ fn copytexsubimage3d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
             glw::GL_UNSIGNED_BYTE,
             std::ptr::null(),
         );
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_READ_FRAMEBUFFER, fbo);
         gl.check_framebuffer_status(glw::GL_READ_FRAMEBUFFER);
     }
@@ -4107,7 +4107,7 @@ fn copytexsubimage3d_incomplete_framebuffer(case: &mut ApiCase<'_>) {
     // SAFETY: every name is this case's own.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
         gl.delete_textures(2, texture.as_ptr());
     }
 }
@@ -4319,7 +4319,7 @@ fn compressedteximage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
     // SAFETY: the name is this case's own; the 64-byte upload reads the first 64 bytes
     // of a 512-byte array, which is what upstream's oversized vector amounts to.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         gl.buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -4372,11 +4372,11 @@ fn compressedteximage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_buffers(1, &buf) };
+    unsafe { gl.delete_buffers(1, &raw const buf) };
 }
 
 /// GLES 3.0.4, Sec 3.8.6, p.147: For example, the compressed image format might be
-/// supported only for 2D textures ... result in an INVALID_OPERATION error. Also, if
+/// supported only for 2D textures ... result in an `INVALID_OPERATION` error. Also, if
 /// LDR is supported, formats cannot be invalid enums.
 fn compressedteximage3d_invalid_astc_target(case: &mut ApiCase<'_>) {
     let info = &case.context().context_info;
@@ -4426,7 +4426,7 @@ fn compressedtexsubimage3d_texture(case: &mut ApiCase<'_>, size: GLint, image_si
     let mut texture: GLuint = 0;
     // SAFETY: the name belongs to the caller, which deletes it; a null data pointer.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D_ARRAY, texture);
         gl.compressed_tex_image_3d(
             glw::GL_TEXTURE_2D_ARRAY,
@@ -4569,7 +4569,7 @@ fn compressedtexsubimage3d(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage3d_neg_level(case: &mut ApiCase<'_>) {
@@ -4596,7 +4596,7 @@ fn compressedtexsubimage3d_neg_level(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_VALUE);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage3d_max_level(case: &mut ApiCase<'_>) {
@@ -4624,7 +4624,7 @@ fn compressedtexsubimage3d_max_level(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_VALUE);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage3d_neg_offset(case: &mut ApiCase<'_>) {
@@ -4653,7 +4653,7 @@ fn compressedtexsubimage3d_neg_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage3d_invalid_offset(case: &mut ApiCase<'_>) {
@@ -4684,7 +4684,7 @@ fn compressedtexsubimage3d_invalid_offset(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage3d_neg_width_height_depth(case: &mut ApiCase<'_>) {
@@ -4713,7 +4713,7 @@ fn compressedtexsubimage3d_neg_width_height_depth(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage3d_invalid_size(case: &mut ApiCase<'_>) {
@@ -4744,7 +4744,7 @@ fn compressedtexsubimage3d_invalid_size(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn compressedtexsubimage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
@@ -4757,7 +4757,7 @@ fn compressedtexsubimage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
     // SAFETY: the name is this case's own; the upload reads exactly `buffer_size` bytes
     // of a `buffer_size`-byte vector.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         gl.buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -4817,8 +4817,8 @@ fn compressedtexsubimage3d_invalid_buffer_target(case: &mut ApiCase<'_>) {
 
     // SAFETY: both names are this case's own.
     unsafe {
-        gl.delete_buffers(1, &buf);
-        gl.delete_textures(1, &texture);
+        gl.delete_buffers(1, &raw const buf);
+        gl.delete_textures(1, &raw const texture);
     }
 }
 
@@ -4829,7 +4829,7 @@ fn texstorage2d(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
     }
 
@@ -4863,7 +4863,7 @@ fn texstorage2d(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texstorage2d_invalid_binding(case: &mut ApiCase<'_>) {
@@ -4879,14 +4879,14 @@ fn texstorage2d_invalid_binding(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
     }
 
     case.section("GL_INVALID_OPERATION is generated if the texture object currently bound to target already has GL_TEXTURE_IMMUTABLE_FORMAT set to GL_TRUE.");
     let mut immutable: GLint = -1;
     // SAFETY: GL_TEXTURE_IMMUTABLE_FORMAT writes one GLint.
-    unsafe { gl.get_tex_parameteriv(glw::GL_TEXTURE_2D, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &mut immutable) };
+    unsafe { gl.get_tex_parameteriv(glw::GL_TEXTURE_2D, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &raw mut immutable) };
     log::info!(
         "// GL_TEXTURE_IMMUTABLE_FORMAT = {}",
         if immutable != 0 { "GL_TRUE" } else { "GL_FALSE" }
@@ -4895,7 +4895,7 @@ fn texstorage2d_invalid_binding(case: &mut ApiCase<'_>) {
     unsafe { gl.tex_storage_2d(glw::GL_TEXTURE_2D, 1, glw::GL_RGBA8, 16, 16) };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
-    unsafe { gl.get_tex_parameteriv(glw::GL_TEXTURE_2D, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &mut immutable) };
+    unsafe { gl.get_tex_parameteriv(glw::GL_TEXTURE_2D, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &raw mut immutable) };
     log::info!(
         "// GL_TEXTURE_IMMUTABLE_FORMAT = {}",
         if immutable != 0 { "GL_TRUE" } else { "GL_FALSE" }
@@ -4905,7 +4905,7 @@ fn texstorage2d_invalid_binding(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texstorage2d_invalid_levels(case: &mut ApiCase<'_>) {
@@ -4913,7 +4913,7 @@ fn texstorage2d_invalid_levels(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_2D, texture);
     }
 
@@ -4941,11 +4941,11 @@ fn texstorage2d_invalid_levels(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 /// GLES 3.0.4, Sec 3.8.4, p.136: If there is no imageSize for which this command would
-/// have been valid, an INVALID_OPERATION error is generated. Also: if executing the
+/// have been valid, an `INVALID_OPERATION` error is generated. Also: if executing the
 /// pseudo-code would result in any other error, the error is generated and the command
 /// will have no effect. In conclusion: expect the same errors as with TexImage?D.
 fn texstorage2d_invalid_astc_target(case: &mut ApiCase<'_>) {
@@ -4967,23 +4967,23 @@ fn texstorage2d_invalid_astc_target(case: &mut ApiCase<'_>) {
 
         // SAFETY: the name is this case's own and is deleted right after.
         unsafe {
-            gl.gen_textures(1, &mut texture);
+            gl.gen_textures(1, &raw mut texture);
             gl.bind_texture(glw::GL_TEXTURE_2D, texture);
             gl.tex_storage_2d(glw::GL_TEXTURE_2D, 1, format, block_w, block_h);
         }
         case.expect_error2(glw::GL_INVALID_ENUM, glw::GL_INVALID_VALUE);
         // SAFETY: as above.
-        unsafe { gl.delete_textures(1, &texture) };
+        unsafe { gl.delete_textures(1, &raw const texture) };
 
         // SAFETY: as above.
         unsafe {
-            gl.gen_textures(1, &mut texture);
+            gl.gen_textures(1, &raw mut texture);
             gl.bind_texture(glw::GL_TEXTURE_CUBE_MAP, texture);
             gl.tex_storage_2d(glw::GL_TEXTURE_CUBE_MAP, 1, format, cube_size, cube_size);
         }
         case.expect_error2(glw::GL_INVALID_ENUM, glw::GL_INVALID_VALUE);
         // SAFETY: as above.
-        unsafe { gl.delete_textures(1, &texture) };
+        unsafe { gl.delete_textures(1, &raw const texture) };
     }
 }
 
@@ -4994,7 +4994,7 @@ fn texstorage3d(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
     }
 
@@ -5028,7 +5028,7 @@ fn texstorage3d(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texstorage3d_invalid_binding(case: &mut ApiCase<'_>) {
@@ -5044,14 +5044,14 @@ fn texstorage3d_invalid_binding(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
     }
 
     case.section("GL_INVALID_OPERATION is generated if the texture object currently bound to target already has GL_TEXTURE_IMMUTABLE_FORMAT set to GL_TRUE.");
     let mut immutable: GLint = -1;
     // SAFETY: GL_TEXTURE_IMMUTABLE_FORMAT writes one GLint.
-    unsafe { gl.get_tex_parameteriv(glw::GL_TEXTURE_3D, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &mut immutable) };
+    unsafe { gl.get_tex_parameteriv(glw::GL_TEXTURE_3D, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &raw mut immutable) };
     log::info!(
         "// GL_TEXTURE_IMMUTABLE_FORMAT = {}",
         if immutable != 0 { "GL_TRUE" } else { "GL_FALSE" }
@@ -5060,7 +5060,7 @@ fn texstorage3d_invalid_binding(case: &mut ApiCase<'_>) {
     unsafe { gl.tex_storage_3d(glw::GL_TEXTURE_3D, 1, glw::GL_RGBA8, 4, 4, 4) };
     case.expect_error(glw::GL_NO_ERROR);
     // SAFETY: as above.
-    unsafe { gl.get_tex_parameteriv(glw::GL_TEXTURE_3D, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &mut immutable) };
+    unsafe { gl.get_tex_parameteriv(glw::GL_TEXTURE_3D, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &raw mut immutable) };
     log::info!(
         "// GL_TEXTURE_IMMUTABLE_FORMAT = {}",
         if immutable != 0 { "GL_TRUE" } else { "GL_FALSE" }
@@ -5070,7 +5070,7 @@ fn texstorage3d_invalid_binding(case: &mut ApiCase<'_>) {
     case.expect_error(glw::GL_INVALID_OPERATION);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 fn texstorage3d_invalid_levels(case: &mut ApiCase<'_>) {
@@ -5078,7 +5078,7 @@ fn texstorage3d_invalid_levels(case: &mut ApiCase<'_>) {
     let mut texture: GLuint = 0;
     // SAFETY: the name is this case's own and is deleted at the end.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(glw::GL_TEXTURE_3D, texture);
     }
 
@@ -5104,7 +5104,7 @@ fn texstorage3d_invalid_levels(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
 }
 
 /// GLES 3.0.4, Sec 3.8.4, p.136: same reasoning as `texstorage2d_invalid_astc_target`,
@@ -5133,7 +5133,7 @@ fn texstorage3d_invalid_astc_target(case: &mut ApiCase<'_>) {
         let mut texture: GLuint = 0;
         // SAFETY: the name is this case's own and is deleted right after.
         unsafe {
-            gl.gen_textures(1, &mut texture);
+            gl.gen_textures(1, &raw mut texture);
             gl.bind_texture(glw::GL_TEXTURE_3D, texture);
             gl.tex_storage_3d(glw::GL_TEXTURE_3D, 1, format, block_w, block_h, 1);
         }
@@ -5143,7 +5143,7 @@ fn texstorage3d_invalid_astc_target(case: &mut ApiCase<'_>) {
             case.expect_error2(glw::GL_INVALID_ENUM, glw::GL_INVALID_VALUE);
         }
         // SAFETY: as above.
-        unsafe { gl.delete_textures(1, &texture) };
+        unsafe { gl.delete_textures(1, &raw const texture) };
     }
 }
 

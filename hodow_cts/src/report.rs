@@ -124,7 +124,7 @@ impl Summary {
             TestResult::Fail => self.failed += 1,
             TestResult::NotSupported => self.not_supported += 1,
             TestResult::QualityWarning | TestResult::CompatibilityWarning | TestResult::CapabilityWarning => {
-                self.warnings += 1
+                self.warnings += 1;
             }
             TestResult::Crash | TestResult::DeviceLost => self.crashed += 1,
             TestResult::Timeout => self.timed_out += 1,
@@ -138,11 +138,7 @@ impl Summary {
 
     /// Non-zero when anything needs a human to look at it.
     pub fn exit_code(&self) -> i32 {
-        if self.failed > 0 || self.crashed > 0 || self.timed_out > 0 || self.other > 0 {
-            1
-        } else {
-            0
-        }
+        i32::from(self.failed > 0 || self.crashed > 0 || self.timed_out > 0 || self.other > 0)
     }
 }
 

@@ -12,7 +12,13 @@
 // branches are folded to their false arm), matching what `astc.rs` itself covers. A child
 // module of `astc` because the block builders it drives are private there.
 
-use super::*;
+use super::{
+    AssignBlock128, BLOCK_SIZE_BYTES, IseMode, IseParams, NormalBlockIseInputs, NormalBlockParams, Random,
+    VoidExtentParams, WEIGHT_ISE_PARAMS_CANDIDATES, compute_ise_range_max, compute_maximum_range_ise_params,
+    compute_num_bits_for_color_endpoints, compute_num_color_endpoint_values_for_mode,
+    compute_num_color_endpoint_values_params, compute_num_weights_params, div_round_up, generate_normal_block,
+    generate_random_block, generate_void_extent_block, is_valid_block_params,
+};
 
 /// `tcu::astc::BlockTestType`
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -33,36 +39,36 @@ pub enum BlockTestType {
 
 impl BlockTestType {
     /// Every value, in upstream's enum order (`BLOCK_TEST_TYPE_LAST` is the length).
-    pub const ALL: [BlockTestType; 12] = [
-        BlockTestType::VoidExtentLdr,
-        BlockTestType::VoidExtentHdr,
-        BlockTestType::WeightGrid,
-        BlockTestType::WeightIse,
-        BlockTestType::Cems,
-        BlockTestType::PartitionSeed,
-        BlockTestType::EndpointValueLdr,
-        BlockTestType::EndpointValueHdrNo15,
-        BlockTestType::EndpointValueHdr15,
-        BlockTestType::EndpointIse,
-        BlockTestType::Ccs,
-        BlockTestType::Random,
+    pub const ALL: [Self; 12] = [
+        Self::VoidExtentLdr,
+        Self::VoidExtentHdr,
+        Self::WeightGrid,
+        Self::WeightIse,
+        Self::Cems,
+        Self::PartitionSeed,
+        Self::EndpointValueLdr,
+        Self::EndpointValueHdrNo15,
+        Self::EndpointValueHdr15,
+        Self::EndpointIse,
+        Self::Ccs,
+        Self::Random,
     ];
 
     /// `getBlockTestTypeName`
     pub fn name(self) -> &'static str {
         match self {
-            BlockTestType::VoidExtentLdr => "void_extent_ldr",
-            BlockTestType::VoidExtentHdr => "void_extent_hdr",
-            BlockTestType::WeightGrid => "weight_grid",
-            BlockTestType::WeightIse => "weight_ise",
-            BlockTestType::Cems => "color_endpoint_modes",
-            BlockTestType::PartitionSeed => "partition_pattern_index",
-            BlockTestType::EndpointValueLdr => "endpoint_value_ldr",
-            BlockTestType::EndpointValueHdrNo15 => "endpoint_value_hdr_cem_not_15",
-            BlockTestType::EndpointValueHdr15 => "endpoint_value_hdr_cem_15",
-            BlockTestType::EndpointIse => "endpoint_ise",
-            BlockTestType::Ccs => "color_component_selector",
-            BlockTestType::Random => "random",
+            Self::VoidExtentLdr => "void_extent_ldr",
+            Self::VoidExtentHdr => "void_extent_hdr",
+            Self::WeightGrid => "weight_grid",
+            Self::WeightIse => "weight_ise",
+            Self::Cems => "color_endpoint_modes",
+            Self::PartitionSeed => "partition_pattern_index",
+            Self::EndpointValueLdr => "endpoint_value_ldr",
+            Self::EndpointValueHdrNo15 => "endpoint_value_hdr_cem_not_15",
+            Self::EndpointValueHdr15 => "endpoint_value_hdr_cem_15",
+            Self::EndpointIse => "endpoint_ise",
+            Self::Ccs => "color_component_selector",
+            Self::Random => "random",
         }
     }
 
@@ -70,16 +76,16 @@ impl BlockTestType {
     pub fn is_hdr_only(self) -> bool {
         matches!(
             self,
-            BlockTestType::VoidExtentHdr | BlockTestType::EndpointValueHdrNo15 | BlockTestType::EndpointValueHdr15
+            Self::VoidExtentHdr | Self::EndpointValueHdrNo15 | Self::EndpointValueHdr15
         )
     }
 
     /// `getBlockTestTypeColorScale`
     pub fn color_scale(self) -> [f32; 4] {
         match self {
-            BlockTestType::VoidExtentHdr => [0.5 / 65504.0; 4],
-            BlockTestType::EndpointValueHdrNo15 => [1.0 / 65504.0, 1.0 / 65504.0, 1.0 / 65504.0, 1.0],
-            BlockTestType::EndpointValueHdr15 => [1.0 / 65504.0; 4],
+            Self::VoidExtentHdr => [0.5 / 65504.0; 4],
+            Self::EndpointValueHdrNo15 => [1.0 / 65504.0, 1.0 / 65504.0, 1.0 / 65504.0, 1.0],
+            Self::EndpointValueHdr15 => [1.0 / 65504.0; 4],
             _ => [1.0; 4],
         }
     }
@@ -87,7 +93,7 @@ impl BlockTestType {
     /// `getBlockTestTypeColorBias`
     pub fn color_bias(self) -> [f32; 4] {
         match self {
-            BlockTestType::VoidExtentHdr => [0.5; 4],
+            Self::VoidExtentHdr => [0.5; 4],
             _ => [0.0; 4],
         }
     }
@@ -171,7 +177,7 @@ pub fn generate_default_void_extent_blocks(dst: &mut [u8], num_blocks: usize) {
 }
 
 /// `generateDefaultNormalBlocks` (2D)
-#[allow(clippy::field_reassign_with_default)]
+#[expect(clippy::field_reassign_with_default)]
 pub fn generate_default_normal_blocks(dst: &mut [u8], num_blocks: usize) {
     let mut block_params = NormalBlockParams::default();
 
@@ -201,7 +207,7 @@ pub fn generate_default_normal_blocks(dst: &mut [u8], num_blocks: usize) {
 }
 
 /// `generateBlockCaseTestData` for a 2D block size.
-#[allow(clippy::field_reassign_with_default)]
+#[expect(clippy::field_reassign_with_default)]
 pub fn generate_block_case_test_data(block_width: i32, block_height: i32, test_type: BlockTestType) -> Vec<u8> {
     let (bw, bh) = (block_width, block_height);
     let mut dst: Vec<u8> = Vec::new();

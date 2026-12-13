@@ -814,7 +814,7 @@ fn upload_vertices<'a>(
             vertices.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -906,15 +906,15 @@ fn make_input_attachment_render_pass(
 
 /// The fill pipeline: depth and stencil writes enabled for whichever aspects the case
 /// copies, stencil replacing with 0xFF.
-fn make_ds_fill_pipeline<'a>(
-    device: &'a Device,
+fn make_ds_fill_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     vert: vk::ShaderModule,
     frag: vk::ShaderModule,
     render_pass: vk::RenderPass,
     samples: vk::SampleCountFlags,
     aspects: vk::ImageAspectFlags,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stencil_op = vk::StencilOpState::builder()
         .fail_op(vk::StencilOp::KEEP)
         .pass_op(vk::StencilOp::REPLACE)

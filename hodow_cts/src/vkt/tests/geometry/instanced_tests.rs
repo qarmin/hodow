@@ -153,7 +153,7 @@ fn draw<'a>(
             per_instance_attribute.as_ptr().cast::<u8>(),
             vertex_buffer.get_allocation().get_host_ptr(),
             vertex_buffer_size,
-        )
+        );
     };
     flush_alloc(device, vertex_buffer.get_allocation())?;
 

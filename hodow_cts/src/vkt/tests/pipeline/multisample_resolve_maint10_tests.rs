@@ -14,7 +14,11 @@
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::{DeviceV1_2, DeviceV1_3, InstanceV1_1};
 
-use crate::generated::shaders::pipeline_m10_resolve::*;
+use crate::generated::shaders::pipeline_m10_resolve::{
+    M10_ML0_IVEC4_D0_S0, M10_ML0_NONE_D0_S1, M10_ML0_NONE_D1_S0, M10_ML0_NONE_D1_S1, M10_ML0_UVEC4_D0_S0,
+    M10_ML0_VEC4_D0_S0, M10_ML1_IVEC4_D0_S0, M10_ML1_NONE_D0_S1, M10_ML1_NONE_D1_S0, M10_ML1_NONE_D1_S1,
+    M10_ML1_UVEC4_D0_S0, M10_ML1_VEC4_D0_S0,
+};
 use crate::tcu::image_compare::{float_threshold_compare, int_threshold_compare};
 use crate::tcu::pixel::{
     ConstPixelBufferAccess, get_texture_format_bit_depth, get_texture_format_mantissa_bit_depth, linear_to_srgb,
@@ -239,7 +243,7 @@ fn vulkan12_features(context: &Context<'_>) -> vk::PhysicalDeviceVulkan12Feature
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     features
@@ -252,7 +256,7 @@ fn maintenance10_properties(context: &Context<'_>) -> vk::PhysicalDeviceMaintena
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties
@@ -296,7 +300,7 @@ impl TestCase for Maint10ResolveCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
 
@@ -493,7 +497,7 @@ fn pipeline_image_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[barrier],
-        )
+        );
     };
 }
 
@@ -829,7 +833,7 @@ impl TestInstance for Maint10ResolveInstance<'_> {
                     pixel_data_vec.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     pixels_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -1082,7 +1086,7 @@ impl TestInstance for Maint10ResolveInstance<'_> {
             let mut flags_info = vk::RenderingAttachmentFlagsInfoKHR::default();
             match p.srgb_flags {
                 SrgbFlags::Enable => {
-                    flags_info.flags = vk::RenderingAttachmentFlagsKHR::RESOLVE_ENABLE_TRANSFER_FUNCTION
+                    flags_info.flags = vk::RenderingAttachmentFlagsKHR::RESOLVE_ENABLE_TRANSFER_FUNCTION;
                 }
                 SrgbFlags::Skip => flags_info.flags = vk::RenderingAttachmentFlagsKHR::RESOLVE_SKIP_TRANSFER_FUNCTION,
                 SrgbFlags::None => {}
@@ -1183,7 +1187,7 @@ impl TestInstance for Maint10ResolveInstance<'_> {
             if is_ds {
                 let clear_value = vk::ClearDepthStencilValue { depth: 0.0, stencil: 0 };
                 unsafe {
-                    device.cmd_clear_depth_stencil_image(cmd, ss_image.get(), ss_layout, &clear_value, &[ss_srr])
+                    device.cmd_clear_depth_stencil_image(cmd, ss_image.get(), ss_layout, &clear_value, &[ss_srr]);
                 };
             } else {
                 let clear_value = vk::ClearColorValue { float32: [0.0; 4] };
@@ -1343,7 +1347,7 @@ impl TestInstance for Maint10ResolveInstance<'_> {
                 &[host_barrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
 
         end_command_buffer(device, cmd)?;

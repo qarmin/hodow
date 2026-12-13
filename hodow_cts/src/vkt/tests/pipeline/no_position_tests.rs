@@ -122,7 +122,7 @@ impl TestCase for NoPositionCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if multiview_features.multiview == vk::FALSE {
                 return Err(TestError::NotSupported("Multiview not supported".to_string()));
@@ -143,7 +143,7 @@ impl TestCase for NoPositionCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if self.params.num_views > multiview_properties.max_multiview_view_count {
                 return Err(TestError::NotSupported("Not enough views supported".to_string()));

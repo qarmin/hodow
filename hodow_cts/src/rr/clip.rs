@@ -165,8 +165,8 @@ impl ComponentPlane {
     /// point is not on the plane. Prevent the clipping ratio from saturating by using
     /// points on the line that are (nearly) on this and (nearly) on the opposite plane.
     fn get_line_intersection_point(&self, v0: ClipVec4, v1: ClipVec4) -> ClipVec4 {
-        let plus = ComponentPlane::new(1.0, self.comp_ndx);
-        let minus = ComponentPlane::new(-1.0, self.comp_ndx);
+        let plus = Self::new(1.0, self.comp_ndx);
+        let minus = Self::new(-1.0, self.comp_ndx);
 
         let clipped_v0 = mix(v0, v1, plus.clip_line_segment_end(v0, v1));
         let clipped_v1 = mix(v0, v1, minus.clip_line_segment_end(v0, v1));
@@ -237,16 +237,16 @@ fn clip_triangle_one_vertex(
         output_degenerate = true;
     }
 
-    if !output_degenerate {
+    if output_degenerate {
+        // don't modify
+        clipped_edges.push(v1);
+        clipped_edges.push(clipped);
+        clipped_edges.push(v2);
+    } else {
         // gen quad (v1) -> mid1 -> mid2 -> (v2)
         clipped_edges.push(v1);
         clipped_edges.push(mid1.unwrap());
         clipped_edges.push(mid2.unwrap());
-        clipped_edges.push(v2);
-    } else {
-        // don't modify
-        clipped_edges.push(v1);
-        clipped_edges.push(clipped);
         clipped_edges.push(v2);
     }
 }
@@ -776,7 +776,7 @@ pub fn transform_vertex_clip_coords_to_window_coords(
     packet.position = Vec4::new(
         packet.position.x() * half_w + o_x,
         packet.position.y() * half_h + o_y,
-        packet.position.z() * (zf - zn) / 2.0 + (zn + zf) / 2.0,
+        packet.position.z() * (zf - zn) / 2.0 + f32::midpoint(zn, zf),
         packet.position.w(),
     );
 }

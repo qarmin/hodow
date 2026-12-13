@@ -37,9 +37,9 @@ Ready-made binaries are on the [Nightly release](https://github.com/qarmin/hodow
 | Windows x86_64 | `windows_hodow.zip`, `windows_hodow_no_vulkan.zip` | with and without Vulkan, both without burn and bench; ANGLE's DLLs are in the zip and must stay next to the `.exe` |
 | macOS Apple silicon and Intel | `mac_hodow_no_gpu_<arch>` | CPU tests, burn, bench and the dashboard; no GPU tests, no Vulkan and no conformance suites (macOS has no EGL, and Vulkan there would need MoltenVK) |
 
-Only these builds are published. Smaller variants with only the CPU tests or only the conformance suites are built locally (`just binaries`, `docs/building.md`). The Linux and macOS files are plain executables: `chmod +x` them.
+Only these builds are published. Smaller variants with only the CPU tests or only the conformance suites are built locally (`just binaries`, `docs/BUILDING.md`). The Linux and macOS files are plain executables: `chmod +x` them.
 
-From source (Rust 1.98+, [`just`](https://github.com/casey/just)): `just install` (or `cargo install --path hodow`). Cross-compiling, features and memory-limited builds are in [`docs/building.md`](docs/building.md).
+From source (Rust 1.98+, [`just`](https://github.com/casey/just)): `just install` (or `cargo install --path hodow`). Cross-compiling, features and memory-limited builds are in [`docs/BUILDING.md`](docs/BUILDING.md).
 
 ## Run
 
@@ -109,7 +109,7 @@ Not ported: the groups that need a reference rasteriser or tessellation/geometry
 
 ## Documentation
 
-[`docs/`](docs/README.md) is the index: building, troubleshooting, the conformance suites (`hodow_cts/README.md`), the helper scripts (`scripts/README.md`). `CLAUDE.md` describes the project's structure and rules for anyone developing it.
+[`docs/`](docs/) has: building, troubleshooting, the conformance suites (`hodow_cts/README.md`), the helper scripts (`scripts/README.md`). `CLAUDE.md` describes the project's structure and rules for anyone developing it.
 
 ## AI usage
 

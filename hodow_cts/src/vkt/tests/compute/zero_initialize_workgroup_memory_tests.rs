@@ -52,7 +52,6 @@ pub struct SharedProgramOdd {
 }
 
 /// `runCompute` - the helper every test in this file dispatches through.
-#[allow(clippy::too_many_arguments)]
 fn run_compute(
     context: &Context<'_>,
     buffer_size: u32,

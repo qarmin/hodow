@@ -31,19 +31,26 @@ def py(value) -> str:
     return json.dumps(repr(value))
 
 
-def entry(texture: tuple, info: dict, declare_reads: bool, declare_writes: bool, single_layer: bool, restrict: bool = False) -> tuple:
+def entry(
+    texture: tuple, info: dict, declare_reads: bool, declare_writes: bool, single_layer: bool, restrict: bool = False
+) -> tuple:
     type_name, dimension, layer_dimension, x_max, _, _, shader_type, single_type = texture
     used_dimension = layer_dimension if single_layer else dimension
     image_prefix = {"uint": "u", "int": "i"}.get(info["cls"], "")
     image_type_name = single_type if single_layer else shader_type
     body = {
-        1: "    int pos = int(gl_GlobalInvocationID.x);\n" f"    imageStore(u_image1, pos, imageLoad(u_image0, {x_max}-pos));\n",
-        2: "    ivec2 pos = ivec2(gl_GlobalInvocationID.xy);\n" f"    imageStore(u_image1, pos, imageLoad(u_image0, ivec2({x_max}-pos.x, pos.y)));\n",
-        3: "    ivec3 pos = ivec3(gl_GlobalInvocationID);\n" f"    imageStore(u_image1, pos, imageLoad(u_image0, ivec3({x_max}-pos.x, pos.y, pos.z)));\n",
+        1: "    int pos = int(gl_GlobalInvocationID.x);\n"
+        f"    imageStore(u_image1, pos, imageLoad(u_image0, {x_max}-pos));\n",
+        2: "    ivec2 pos = ivec2(gl_GlobalInvocationID.xy);\n"
+        f"    imageStore(u_image1, pos, imageLoad(u_image0, ivec2({x_max}-pos.x, pos.y)));\n",
+        3: "    ivec3 pos = ivec3(gl_GlobalInvocationID);\n"
+        f"    imageStore(u_image1, pos, imageLoad(u_image0, ivec3({x_max}-pos.x, pos.y, pos.z)));\n",
     }[used_dimension]
     qualifier = info["qualifier"]
     derived = {
-        "extensions": "#extension GL_EXT_shader_image_load_formatted : require\n" if (not declare_reads or not declare_writes) else "",
+        "extensions": "#extension GL_EXT_shader_image_load_formatted : require\n"
+        if (not declare_reads or not declare_writes)
+        else "",
         "read_qualifier": f", {qualifier}" if declare_reads else "",
         "write_qualifier": f", {qualifier}" if declare_writes else "",
         "image_type": f"{image_prefix}image{image_type_name}",

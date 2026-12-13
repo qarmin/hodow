@@ -114,7 +114,7 @@ fn dma_buf_buffer_info(
     external: &vk::ExternalMemoryBufferCreateInfo,
 ) -> vk::BufferCreateInfo {
     let mut info = make_buffer_create_info(size, usage);
-    info.next = (external as *const vk::ExternalMemoryBufferCreateInfo).cast();
+    info.next = std::ptr::from_ref::<vk::ExternalMemoryBufferCreateInfo>(external).cast();
     info
 }
 
@@ -250,7 +250,7 @@ fn shader_access(context: &Context<'_>, offset: vk::DeviceSize) -> TestOutcome {
                 &[] as &[vk::MemoryBarrier],
                 &[barrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
     };
 

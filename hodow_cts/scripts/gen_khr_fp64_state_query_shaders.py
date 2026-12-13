@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Extracts the shader bodies of GPUShaderFP64Test4 (gpu_shader_fp64.fp64.state_query) and the vertex shader of GPUShaderFP64Test1 (gpu_shader_fp64.fp64.errors) from gl4cGPUShaderFP64Tests.cpp into src/khr_gl/gpu_shader_fp64/state_query_shaders.rs and errors_shaders.rs. Usage: gen_khr_fp64_state_query_shaders.py <gl4cGPUShaderFP64Tests.cpp>"""
+
 import pathlib
 import re
 import sys

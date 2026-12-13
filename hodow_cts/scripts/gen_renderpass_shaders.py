@@ -46,7 +46,14 @@ def input_attachment_type(channel_class: str, multisample: bool) -> str:
     return base + "MS" if multisample else base
 
 
-def fragment_shader(channel_class: str, input_component_count: int, output_component_count: int, output_type: str, attachment_index: int, multisample: bool) -> str:
+def fragment_shader(
+    channel_class: str,
+    input_component_count: int,
+    output_component_count: int,
+    output_type: str,
+    attachment_index: int,
+    multisample: bool,
+) -> str:
     """`createSubpassShaders` for the input-reading subpass, which is always subpass 1.
 
     `index` is `subpassNdx + attachmentIndex + outputValueNdx` and outputValueNdx only
@@ -75,7 +82,9 @@ def fragment_shader(channel_class: str, input_component_count: int, output_compo
 
     index = 1 + attachment_index  # subpassNdx + attachmentIndex + outputValueNdx(0)
     for comp_ndx in range(output_component_count):
-        out.append(f"\toutputs[{comp_ndx}] = (int(gl_FragCoord.x) % 2 == {index % 2}) {bool_op(index)} (int(gl_FragCoord.y) % 2 == {(index // 2) % 2});")
+        out.append(
+            f"\toutputs[{comp_ndx}] = (int(gl_FragCoord.x) % 2 == {index % 2}) {bool_op(index)} (int(gl_FragCoord.y) % 2 == {(index // 2) % 2});"
+        )
         for i in range(inputs_per_output):
             src = (comp_ndx * inputs_per_output + i) % input_component_count
             out.append(f"\toutputs[{comp_ndx}] = outputs[{comp_ndx}] == inputs[{src}];")
@@ -107,7 +116,9 @@ def depth_fragment_shader(write_depth: bool, depth_true: int, depth_false: int) 
     return "\n".join(out) + "\n"
 
 
-def ds_input_fragment_shader(depth_input: bool, stencil_input: bool, epsilon: float, depth_true: int, depth_false: int, output: str) -> str:
+def ds_input_fragment_shader(
+    depth_input: bool, stencil_input: bool, epsilon: float, depth_true: int, depth_false: int, output: str
+) -> str:
     """`createSubpassShaders` for a subpass reading a depth/stencil attachment.
 
     Depth and stencil are separate input attachments in the shader even though the
@@ -128,7 +139,9 @@ def ds_input_fragment_shader(depth_input: bool, stencil_input: bool, epsilon: fl
         out.append(f"layout(input_attachment_index = 0, set=0, binding={binding}) uniform highp subpassInput i_depth0;")
         binding += 1
     if stencil_input:
-        out.append(f"layout(input_attachment_index = 0, set=0, binding={binding}) uniform highp usubpassInput i_stencil0;")
+        out.append(
+            f"layout(input_attachment_index = 0, set=0, binding={binding}) uniform highp usubpassInput i_stencil0;"
+        )
         binding += 1
     if output == "color":
         out.append("layout(location = 0) out highp vec4 o_color0;")
@@ -142,7 +155,8 @@ def ds_input_fragment_shader(depth_input: bool, stencil_input: bool, epsilon: fl
 
     if output_component_count > 0:
         inputs_per_output = (
-            (input_component_count // output_component_count) + (1 if input_component_count % output_component_count else 0)
+            (input_component_count // output_component_count)
+            + (1 if input_component_count % output_component_count else 0)
             if input_component_count >= output_component_count
             else 1
         )
@@ -152,7 +166,9 @@ def ds_input_fragment_shader(depth_input: bool, stencil_input: bool, epsilon: fl
 
         ndx = 0
         if depth_input:
-            out.append(f"\tinputs[{ndx}] = depthsEqual({depth_true}.0f/255.0f, float(subpassLoad(i_depth0).x), {epsilon:.12f});")
+            out.append(
+                f"\tinputs[{ndx}] = depthsEqual({depth_true}.0f/255.0f, float(subpassLoad(i_depth0).x), {epsilon:.12f});"
+            )
             ndx += 1
         if stencil_input:
             out.append(f"\tinputs[{ndx}] = 255u == subpassLoad(i_stencil0).x;")
@@ -163,7 +179,9 @@ def ds_input_fragment_shader(depth_input: bool, stencil_input: bool, epsilon: fl
         # attachment 1, the depth form attachment 0.
         index = 1 + (1 if output == "color" else 0)
         for comp_ndx in range(output_component_count):
-            out.append(f"\toutputs[{comp_ndx}] = (int(gl_FragCoord.x) % 2 == {index % 2}) {bool_op(index)} (int(gl_FragCoord.y) % 2 == {(index // 2) % 2});")
+            out.append(
+                f"\toutputs[{comp_ndx}] = (int(gl_FragCoord.x) % 2 == {index % 2}) {bool_op(index)} (int(gl_FragCoord.y) % 2 == {(index // 2) % 2});"
+            )
             for i in range(inputs_per_output):
                 src = (comp_ndx * inputs_per_output + i) % input_component_count
                 out.append(f"\toutputs[{comp_ndx}] = outputs[{comp_ndx}] == inputs[{src}];")
@@ -200,7 +218,7 @@ def classify(name: str) -> tuple[str, int]:
         channel_class = "float"
 
     # The channel letters before the type suffix, e.g. "r8g8b8a8" or "a2b10g10r10".
-    head = name.split("_")[0]
+    head = name.split("_", maxsplit=1)[0]
     letters = re.findall(r"[rgba](?=\d)", head)
     if letters == ["a"]:
         # `getShaderNumChannels` returns 4 for an alpha-only order.
@@ -272,7 +290,16 @@ def main() -> int:
 
     for v in variants:
         frag = SRC_DIR / f"{v['name']}.frag"
-        frag.write_text(fragment_shader(v["channel_class"], v["input_count"], v["output_count"], v["output_type"], v["attachment_index"], v["multisample"]))
+        frag.write_text(
+            fragment_shader(
+                v["channel_class"],
+                v["input_count"],
+                v["output_count"],
+                v["output_type"],
+                v["attachment_index"],
+                v["multisample"],
+            )
+        )
 
         lines += [
             "[[case]]",
@@ -306,7 +333,9 @@ def main() -> int:
         for d_false in depth_values:
             if d_true == d_false:
                 continue
-            ds_variants.append({"name": f"ds_write_{d_true}_{d_false}", "write_depth": True, "d_true": d_true, "d_false": d_false})
+            ds_variants.append(
+                {"name": f"ds_write_{d_true}_{d_false}", "write_depth": True, "d_true": d_true, "d_false": d_false}
+            )
 
     for v in ds_variants:
         frag = SRC_DIR / f"{v['name']}.frag"
@@ -353,7 +382,16 @@ def main() -> int:
 
     for v in ds_input_variants:
         frag = SRC_DIR / f"{v['name']}.frag"
-        frag.write_text(ds_input_fragment_shader(v["depth_input"], v["stencil_input"], epsilons[v["bits"]], v["depth_true"], v["depth_false"], v["output"]))
+        frag.write_text(
+            ds_input_fragment_shader(
+                v["depth_input"],
+                v["stencil_input"],
+                epsilons[v["bits"]],
+                v["depth_true"],
+                v["depth_false"],
+                v["output"],
+            )
+        )
 
         lines += [
             "[[case]]",

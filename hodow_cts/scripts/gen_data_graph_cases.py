@@ -6,16 +6,19 @@ they are read from the mustpass list of the pinned revision instead, which holds
 
 Run from hodow_cts/:  python3 scripts/gen_data_graph_cases.py
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MUSTPASS = ROOT.parent / "tmp" / "VK-GL-CTS" / "external" / "vulkancts" / "mustpass" / "main" / "vk-default" / "data-graph.txt"
+MUSTPASS = (
+    ROOT.parent / "tmp" / "VK-GL-CTS" / "external" / "vulkancts" / "mustpass" / "main" / "vk-default" / "data-graph.txt"
+)
 OUT = ROOT / "src" / "vkt" / "tests" / "data_graph" / "cases.txt"
 PREFIX = "dEQP-VK.data_graph."
 
 
 def main():
-    names = [line.strip()[len(PREFIX):] for line in MUSTPASS.read_text().splitlines() if line.startswith(PREFIX)]
+    names = [line.strip()[len(PREFIX) :] for line in MUSTPASS.read_text().splitlines() if line.startswith(PREFIX)]
     OUT.write_text("\n".join(names) + "\n")
     print(len(names), "cases")
 

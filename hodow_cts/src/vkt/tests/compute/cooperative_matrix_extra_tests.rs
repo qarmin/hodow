@@ -50,7 +50,7 @@ impl TestCase for ExtraCase {
                     unsafe {
                         context
                             .get_instance()
-                            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                            .get_physical_device_features2(context.get_physical_device(), &mut features2);
                     };
                 }
                 if features.cooperative_matrix == vk::FALSE {

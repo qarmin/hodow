@@ -67,17 +67,17 @@ enum BasicType {
 impl BasicType {
     fn programs(self) -> BinaryCollection {
         match self {
-            BasicType::MaxInputAttachments => LRB_MAX_INPUT.programs,
-            BasicType::MaxAttachmentsRemappedRepeatedly => LRB_MAX_REMAPPED.programs,
-            BasicType::InputAttachmentsWithoutMapping => LRB_WITHOUT_MAPPING.programs,
-            BasicType::UnusedWritenDiscarded => LRB_UNUSED_WRITTEN.programs,
-            BasicType::DepthStencilMappingToNoIndex => LRB_DS_NO_INDEX.programs,
-            BasicType::DepthStencilMappingToNoIndexDepthClear => LRB_DS_DEPTH_CLEAR.programs,
-            BasicType::DepthStencilMappingToNoIndexStencilClear => LRB_DS_STENCIL_CLEAR.programs,
-            BasicType::DepthStencilMappingToSameIndex => LRB_SAME_INDEX.programs,
-            BasicType::DepthStencilMappingToLargeIndex => LRB_LARGE_INDEX.programs,
-            BasicType::DepthMappingStencilNot => LRB_DEPTH_NOT_STENCIL.programs,
-            BasicType::InteractionWithColorWriteEnable | BasicType::InteractionWithExtendedDynamicState3 => {
+            Self::MaxInputAttachments => LRB_MAX_INPUT.programs,
+            Self::MaxAttachmentsRemappedRepeatedly => LRB_MAX_REMAPPED.programs,
+            Self::InputAttachmentsWithoutMapping => LRB_WITHOUT_MAPPING.programs,
+            Self::UnusedWritenDiscarded => LRB_UNUSED_WRITTEN.programs,
+            Self::DepthStencilMappingToNoIndex => LRB_DS_NO_INDEX.programs,
+            Self::DepthStencilMappingToNoIndexDepthClear => LRB_DS_DEPTH_CLEAR.programs,
+            Self::DepthStencilMappingToNoIndexStencilClear => LRB_DS_STENCIL_CLEAR.programs,
+            Self::DepthStencilMappingToSameIndex => LRB_SAME_INDEX.programs,
+            Self::DepthStencilMappingToLargeIndex => LRB_LARGE_INDEX.programs,
+            Self::DepthMappingStencilNot => LRB_DEPTH_NOT_STENCIL.programs,
+            Self::InteractionWithColorWriteEnable | Self::InteractionWithExtendedDynamicState3 => {
                 LRB_COLOR_WRITE.programs
             }
         }
@@ -86,12 +86,12 @@ impl BasicType {
     fn reads_depth_stencil(self) -> bool {
         matches!(
             self,
-            BasicType::DepthStencilMappingToSameIndex
-                | BasicType::DepthStencilMappingToNoIndex
-                | BasicType::DepthStencilMappingToLargeIndex
-                | BasicType::DepthMappingStencilNot
-                | BasicType::DepthStencilMappingToNoIndexDepthClear
-                | BasicType::DepthStencilMappingToNoIndexStencilClear
+            Self::DepthStencilMappingToSameIndex
+                | Self::DepthStencilMappingToNoIndex
+                | Self::DepthStencilMappingToLargeIndex
+                | Self::DepthMappingStencilNot
+                | Self::DepthStencilMappingToNoIndexDepthClear
+                | Self::DepthStencilMappingToNoIndexStencilClear
         )
     }
 }
@@ -103,7 +103,7 @@ fn drlr_vulkan14_properties(context: &Context<'_>) -> vk::PhysicalDeviceVulkan14
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties14
@@ -175,7 +175,7 @@ impl TestCase for BasicLocalReadTestCase {
                     unsafe {
                         context
                             .get_instance()
-                            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                            .get_physical_device_features2(context.get_physical_device(), &mut features2);
                     };
                 }
                 if features3.extended_dynamic_state3_rasterization_samples == vk::FALSE {
@@ -249,7 +249,7 @@ impl Config {
     fn new(context: &Context<'_>, test_type: BasicType) -> Self {
         let limits = &context.get_device_properties().limits;
 
-        let mut config = Config {
+        let mut config = Self {
             ds_format: vk::Format::D24_UNORM_S8_UINT,
             ds_aspect_mask: vk::ImageAspectFlags::DEPTH | vk::ImageAspectFlags::STENCIL,
             ds_clear_value: vk::ClearDepthStencilValue { depth: 0.0, stencil: 0 },
@@ -554,7 +554,7 @@ pub(super) fn write_input_attachment(device: &Device, set: vk::DescriptorSet, bi
         dst_array_element: 0,
         descriptor_count: 1,
         descriptor_type: vk::DescriptorType::INPUT_ATTACHMENT,
-        image_info: &info,
+        image_info: &raw const info,
         buffer_info: std::ptr::null(),
         texel_buffer_view: std::ptr::null(),
     };
@@ -576,7 +576,7 @@ pub(super) fn write_storage_buffer(device: &Device, set: vk::DescriptorSet, buff
         descriptor_count: 1,
         descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
         image_info: std::ptr::null(),
-        buffer_info: &info,
+        buffer_info: &raw const info,
         texel_buffer_view: std::ptr::null(),
     };
     unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -711,7 +711,7 @@ pub(super) fn begin_secondary_rendering_buffer(
         s_type: vk::StructureType::COMMAND_BUFFER_BEGIN_INFO,
         next: std::ptr::null(),
         flags: vk::CommandBufferUsageFlags::RENDER_PASS_CONTINUE,
-        inheritance_info: &inheritance,
+        inheritance_info: &raw const inheritance,
     };
     unsafe { device.begin_command_buffer(cmd, &info) }.vk_check("vkBeginCommandBuffer")
 }
@@ -1034,12 +1034,12 @@ fn run_basic(context: &Context<'_>, test_type: BasicType, mut config: Config, se
             color_attachment_count: config.color_attachment_count,
             color_attachment_input_indices: ptr_or_null(&config.color_attachment_input_indices[pipeline_index]),
             depth_input_attachment_index: if pass_ds_input_indices {
-                &config.depth_input_attachment_index
+                &raw const config.depth_input_attachment_index
             } else {
                 std::ptr::null()
             },
             stencil_input_attachment_index: if pass_ds_input_indices {
-                &config.stencil_input_attachment_index
+                &raw const config.stencil_input_attachment_index
             } else {
                 std::ptr::null()
             },
@@ -1103,12 +1103,12 @@ fn run_basic(context: &Context<'_>, test_type: BasicType, mut config: Config, se
         color_attachment_count: config.color_attachment_count,
         color_attachments: ptr_or_null(&color_attachments),
         depth_attachment: if use_depth_aspect {
-            &depth_stencil_attachment
+            &raw const depth_stencil_attachment
         } else {
             std::ptr::null()
         },
         stencil_attachment: if use_stencil_aspect {
-            &depth_stencil_attachment
+            &raw const depth_stencil_attachment
         } else {
             std::ptr::null()
         },
@@ -1158,12 +1158,12 @@ fn run_basic(context: &Context<'_>, test_type: BasicType, mut config: Config, se
         color_attachment_count: config.color_attachment_count,
         color_attachment_input_indices: ptr_or_null(&config.color_attachment_input_indices[index]),
         depth_input_attachment_index: if pass_ds_input_indices {
-            &config.depth_input_attachment_index
+            &raw const config.depth_input_attachment_index
         } else {
             std::ptr::null()
         },
         stencil_input_attachment_index: if pass_ds_input_indices {
-            &config.stencil_input_attachment_index
+            &raw const config.stencil_input_attachment_index
         } else {
             std::ptr::null()
         },
@@ -1299,7 +1299,7 @@ fn run_basic(context: &Context<'_>, test_type: BasicType, mut config: Config, se
             &[memory_barrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 
     if config.use_mapping {

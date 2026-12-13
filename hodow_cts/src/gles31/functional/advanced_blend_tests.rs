@@ -163,7 +163,7 @@ fn state_query_group() -> TestCaseGroup {
         ("blend_advanced_coherent_getfloat", QueryType::Float),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            blend_advanced_coherent_state_case(case, verifier)
+            blend_advanced_coherent_state_case(case, verifier);
         });
     }
 
@@ -174,7 +174,7 @@ fn state_query_group() -> TestCaseGroup {
         ("blend_equation_getfloat", QueryType::Float),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            blend_equation_state_case(case, verifier)
+            blend_equation_state_case(case, verifier);
         });
     }
 
@@ -184,7 +184,7 @@ fn state_query_group() -> TestCaseGroup {
         ("blend_equation_getinteger64i_v", QueryType::IndexedInteger64),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            blend_equation_indexed_state_case(case, verifier)
+            blend_equation_indexed_state_case(case, verifier);
         });
     }
 
@@ -309,7 +309,7 @@ fn random_color(rnd: &mut Random) -> [f32; 4] {
 
 /// `getLinearAccess` - upstream's sRGB target holds encoded bytes it never decodes for
 /// the comparison; this only relabels the format the same way, rather than reaching for
-/// `srgb_to_linear`. Everything else is compared as raw UNORM_INT8 bytes on both sides.
+/// `srgb_to_linear`. Everything else is compared as raw `UNORM_INT8` bytes on both sides.
 fn get_linear_access(access: ConstPixelBufferAccess<'_>) -> ConstPixelBufferAccess<'_> {
     if access.format().order == ChannelOrder::sRGBA {
         let size = access.size();
@@ -341,16 +341,16 @@ fn delete_fbo_objects(
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
         if color_rbo != 0 {
-            gl.delete_renderbuffers(1, &color_rbo);
+            gl.delete_renderbuffers(1, &raw const color_rbo);
         }
         if fbo != 0 {
-            gl.delete_framebuffers(1, &fbo);
+            gl.delete_framebuffers(1, &raw const fbo);
         }
         if resolve_color_rbo != 0 {
-            gl.delete_renderbuffers(1, &resolve_color_rbo);
+            gl.delete_renderbuffers(1, &raw const resolve_color_rbo);
         }
         if resolve_fbo != 0 {
-            gl.delete_framebuffers(1, &resolve_fbo);
+            gl.delete_framebuffers(1, &raw const resolve_fbo);
         }
     }
 }
@@ -462,7 +462,7 @@ fn advanced_blend_case(
 
         // SAFETY: plain object creation and binding on a current context.
         unsafe {
-            gl.gen_renderbuffers(1, &mut color_rbo);
+            gl.gen_renderbuffers(1, &raw mut color_rbo);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, color_rbo);
             gl.renderbuffer_storage_multisample(glw::GL_RENDERBUFFER, num_samples, format, render_width, render_height);
         }
@@ -474,7 +474,7 @@ fn advanced_blend_case(
 
         // SAFETY: as above.
         unsafe {
-            gl.gen_framebuffers(1, &mut fbo);
+            gl.gen_framebuffers(1, &raw mut fbo);
             gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
             gl.framebuffer_renderbuffer(
                 glw::GL_FRAMEBUFFER,
@@ -498,7 +498,7 @@ fn advanced_blend_case(
         if num_samples > 0 {
             // SAFETY: as above.
             unsafe {
-                gl.gen_renderbuffers(1, &mut resolve_color_rbo);
+                gl.gen_renderbuffers(1, &raw mut resolve_color_rbo);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, resolve_color_rbo);
                 gl.renderbuffer_storage_multisample(glw::GL_RENDERBUFFER, 0, format, render_width, render_height);
             }
@@ -510,7 +510,7 @@ fn advanced_blend_case(
 
             // SAFETY: as above.
             unsafe {
-                gl.gen_framebuffers(1, &mut resolve_fbo);
+                gl.gen_framebuffers(1, &raw mut resolve_fbo);
                 gl.bind_framebuffer(glw::GL_FRAMEBUFFER, resolve_fbo);
                 gl.framebuffer_renderbuffer(
                     glw::GL_FRAMEBUFFER,
@@ -767,16 +767,15 @@ fn advanced_blend_case(
 
         let compare_pass = if is_hsl_mode {
             // Compensate for more demanding HSL code by using fuzzy comparison.
-            match fuzzy_compare_ok(
+            if let Some(ok) = fuzzy_compare_ok(
                 &get_linear_access(ref_color_buffer.get_const_access()),
                 &rendered_img.get_const_access(),
                 0.002,
             ) {
-                Some(ok) => ok,
-                None => {
-                    case.fail("unsupported format for fuzzy compare".to_string(), "Fail");
-                    break;
-                }
+                ok
+            } else {
+                case.fail("unsupported format for fuzzy compare".to_string(), "Fail");
+                break;
             }
         } else {
             let base = (if use_fbo {
@@ -823,22 +822,22 @@ fn add_render_cases(
     for mode in BLEND_EQUATIONS {
         let name = equation_name(mode);
         add_api_case(basic, name, move |case: &mut ApiCase<'_>| {
-            advanced_blend_case(case, mode, 1, false, RenderTargetType::Default)
+            advanced_blend_case(case, mode, 1, false, RenderTargetType::Default);
         });
         add_api_case(srgb, name, move |case: &mut ApiCase<'_>| {
-            advanced_blend_case(case, mode, 1, false, RenderTargetType::SrgbFbo)
+            advanced_blend_case(case, mode, 1, false, RenderTargetType::SrgbFbo);
         });
         add_api_case(msaa, name, move |case: &mut ApiCase<'_>| {
-            advanced_blend_case(case, mode, 1, false, RenderTargetType::MsaaFbo)
+            advanced_blend_case(case, mode, 1, false, RenderTargetType::MsaaFbo);
         });
         add_api_case(barrier, name, move |case: &mut ApiCase<'_>| {
-            advanced_blend_case(case, mode, 4, false, RenderTargetType::Default)
+            advanced_blend_case(case, mode, 4, false, RenderTargetType::Default);
         });
         add_api_case(coherent, name, move |case: &mut ApiCase<'_>| {
-            advanced_blend_case(case, mode, 4, true, RenderTargetType::Default)
+            advanced_blend_case(case, mode, 4, true, RenderTargetType::Default);
         });
         add_api_case(coherent_msaa, name, move |case: &mut ApiCase<'_>| {
-            advanced_blend_case(case, mode, 4, true, RenderTargetType::MsaaFbo)
+            advanced_blend_case(case, mode, 4, true, RenderTargetType::MsaaFbo);
         });
     }
 }

@@ -49,7 +49,7 @@ def geometry_shader(topology: str, transform_feedback: bool) -> str:
     primitive_size, input_topology, output_topology_default = TOPOLOGIES[topology]
     xfb_stream = 1 if transform_feedback else VERTEX_STREAM_NONE
     non_zero_streams = PGQ_STREAM != 0 or xfb_stream != 0
-    multiple_streams = PGQ_STREAM != xfb_stream
+    multiple_streams = xfb_stream != PGQ_STREAM
     output_points = non_zero_streams or topology == "point_list"
     output_topology = "points" if output_points else output_topology_default
     output_prim_size = 1 if output_points else primitive_size
@@ -143,7 +143,9 @@ def main() -> int:
                 "",
             ]
     MANIFEST.write_text("\n".join(lines))
-    print(f"wrote {MANIFEST.relative_to(REPO_DIR)} and {len(list(SRC_DIR.glob('*')))} sources in {SRC_DIR.relative_to(REPO_DIR)}")
+    print(
+        f"wrote {MANIFEST.relative_to(REPO_DIR)} and {len(list(SRC_DIR.glob('*')))} sources in {SRC_DIR.relative_to(REPO_DIR)}"
+    )
     return 0
 
 

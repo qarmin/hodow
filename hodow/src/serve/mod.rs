@@ -65,7 +65,7 @@ pub struct AppState {
 
 impl AppState {
     pub fn live(&self) -> MutexGuard<'_, Live> {
-        self.live.lock().unwrap_or_else(|e| e.into_inner())
+        self.live.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
     /// Wakes every connected dashboard; they coalesce the wake-ups themselves.

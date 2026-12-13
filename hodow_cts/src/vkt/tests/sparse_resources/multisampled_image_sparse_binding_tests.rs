@@ -57,7 +57,7 @@ fn get_elem_count(img_size: [u32; 3]) -> u32 {
     img_size[0] * img_size[1] * img_size[2]
 }
 
-/// `calculateBufferSize` - the format is R32_UINT.
+/// `calculateBufferSize` - the format is `R32_UINT`.
 fn calculate_buffer_size(img_size: [u32; 3]) -> u32 {
     get_elem_count(img_size) * 4
 }
@@ -236,7 +236,7 @@ impl TestInstance for MultisampledImageSparseBindingInstance<'_> {
             ));
         }
 
-        assert!(sparse_mem_requirements.size % sparse_mem_requirements.alignment == 0);
+        assert_eq!(sparse_mem_requirements.size % sparse_mem_requirements.alignment, 0);
 
         // Binding sparse image
         let mut device_memory: Vec<Unique<'_, vk::DeviceMemory>> = Vec::new();
@@ -438,7 +438,7 @@ impl TestInstance for MultisampledImageSparseBindingInstance<'_> {
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &init_zero_value,
                 &[image_srr()],
-            )
+            );
         };
 
         // Pre read barrier
@@ -479,7 +479,7 @@ impl TestInstance for MultisampledImageSparseBindingInstance<'_> {
                 0,
                 &[descriptor_set.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         // Dispatch
@@ -520,7 +520,7 @@ impl TestInstance for MultisampledImageSparseBindingInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 result_buffer.get(),
                 &cpy_info,
-            )
+            );
         };
 
         end_command_buffer(device, cmd)?;

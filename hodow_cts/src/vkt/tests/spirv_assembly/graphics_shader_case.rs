@@ -160,7 +160,7 @@ impl TestInstance for SpvAsmGraphicsShaderInstance<'_> {
         };
         let fill = |buffer: &BufferWithMemory<'_>, bytes: &[u8]| -> Result<(), TestError> {
             unsafe {
-                std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.get_allocation().get_host_ptr(), bytes.len())
+                std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.get_allocation().get_host_ptr(), bytes.len());
             };
             flush_alloc(device, buffer.get_allocation())
         };

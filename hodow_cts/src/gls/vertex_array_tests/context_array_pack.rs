@@ -116,10 +116,10 @@ fn gen_vertex_source(context_type: ContextType, arrays: &[&ContextArray]) -> Str
                 OutputType::Vec4 => src.push_str("\tcoord = a_0.xy;\n\tcoord += a_0.zw;\n"),
                 OutputType::IVec2 | OutputType::UVec2 => src.push_str("\tcoord = vec2(a_0.xy);\n"),
                 OutputType::IVec3 | OutputType::UVec3 => {
-                    src.push_str("\tcoord = vec2(a_0.xy);\n\tcoord.x = coord.x + float(a_0.z);\n")
+                    src.push_str("\tcoord = vec2(a_0.xy);\n\tcoord.x = coord.x + float(a_0.z);\n");
                 }
                 OutputType::IVec4 | OutputType::UVec4 => {
-                    src.push_str("\tcoord = vec2(a_0.xy);\n\tcoord += vec2(a_0.zw);\n")
+                    src.push_str("\tcoord = vec2(a_0.xy);\n\tcoord += vec2(a_0.zw);\n");
                 }
                 OutputType::Int | OutputType::Uint => unreachable!("ContextShaderProgram: scalar integer position"),
             }
@@ -313,7 +313,7 @@ impl FragmentShader for ContextShaderProgram {
             for frag_ndx in 0..4 {
                 // SAFETY: as above.
                 unsafe {
-                    write_fragment_output(context, packet_ndx as i32, frag_ndx, 0, GenericVec4::from_float(color))
+                    write_fragment_output(context, packet_ndx as i32, frag_ndx, 0, GenericVec4::from_float(color));
                 };
             }
         }
@@ -385,7 +385,7 @@ impl ContextArrayPack {
     }
 
     /// `ContextArrayPack::render`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn render(
         &mut self,
         ctx: &mut dyn Context,

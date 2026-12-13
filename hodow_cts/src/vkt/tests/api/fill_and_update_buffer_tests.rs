@@ -452,7 +452,7 @@ fn fill_whole_buffer(context: &Context<'_>, params: &TestParams) -> TestOutcome 
     Ok(TestStatus::pass("Pass"))
 }
 
-/// `FillBufferTestInstance::generateBuffer` for the 1-row R8G8B8A8_UINT level
+/// `FillBufferTestInstance::generateBuffer` for the 1-row `R8G8B8A8_UINT` level
 /// `(x, y, z, 255)`, in bytes.
 fn generate_destination_buffer(width: usize) -> Vec<u8> {
     let mut out = Vec::with_capacity(width * 4);
@@ -501,7 +501,7 @@ fn fill_or_update_buffer(context: &Context<'_>, params: &TestParams, update: boo
             destination_data.as_ptr(),
             destination_alloc.host_ptr(),
             destination_data.len(),
-        )
+        );
     };
     destination_alloc.flush(vk)?;
 
@@ -533,7 +533,7 @@ fn fill_or_update_buffer(context: &Context<'_>, params: &TestParams, update: boo
                 }
                 (commands.update_memory)(
                     *cmd_buffer,
-                    &dst_range,
+                    &raw const dst_range,
                     dst_flags,
                     params.size,
                     test_data_bytes.as_ptr().cast(),
@@ -546,7 +546,7 @@ fn fill_or_update_buffer(context: &Context<'_>, params: &TestParams, update: boo
                 if params.size < vk::WHOLE_SIZE {
                     dst_flags |= ADDRESS_COMMAND_UNKNOWN_STORAGE_BUFFER_USAGE;
                 }
-                (commands.fill_memory)(*cmd_buffer, &dst_range, dst_flags, params.test_data[0]);
+                (commands.fill_memory)(*cmd_buffer, &raw const dst_range, dst_flags, params.test_data[0]);
             }
         } else if update {
             vk.cmd_update_buffer(

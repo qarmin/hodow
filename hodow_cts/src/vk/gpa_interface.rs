@@ -189,7 +189,7 @@ impl Default for GpaFeatures {
 unsafe impl vk::ExtendsPhysicalDeviceFeatures2 for GpaFeatures {}
 
 unsafe impl vk::Cast for GpaFeatures {
-    type Target = GpaFeatures;
+    type Target = Self;
 
     fn into(self) -> Self::Target {
         self
@@ -226,7 +226,7 @@ impl Default for GpaProperties {
 unsafe impl vk::ExtendsPhysicalDeviceProperties2 for GpaProperties {}
 
 unsafe impl vk::Cast for GpaProperties {
-    type Target = GpaProperties;
+    type Target = Self;
 
     fn into(self) -> Self::Target {
         self
@@ -264,7 +264,7 @@ macro_rules! load_command {
     }};
 }
 
-/// The entry points of VK_AMD_gpa_interface, loaded with `vkGetDeviceProcAddr`.
+/// The entry points of `VK_AMD_gpa_interface`, loaded with `vkGetDeviceProcAddr`.
 pub struct Commands {
     create_session: CreateSessionFn,
     destroy_session: DestroySessionFn,
@@ -301,7 +301,7 @@ impl Commands {
     pub fn device_clock_info(&self, device: &Device) -> Result<GpaDeviceGetClockInfo, TestError> {
         let mut info = GpaDeviceGetClockInfo::default();
         check(
-            unsafe { (self.get_clock_info)(device.handle(), &mut info) },
+            unsafe { (self.get_clock_info)(device.handle(), &raw mut info) },
             "vkGetGpaDeviceClockInfoAMD",
         )?;
         Ok(info)
@@ -342,7 +342,7 @@ impl Commands {
     ) -> Result<u32, TestError> {
         let mut sample_id = u32::MAX;
         check(
-            unsafe { (self.cmd_begin_sample)(cmd_buffer, session, info, &mut sample_id) },
+            unsafe { (self.cmd_begin_sample)(cmd_buffer, session, info, &raw mut sample_id) },
             "vkCmdBeginGpaSampleAMD",
         )?;
         Ok(sample_id)
@@ -371,7 +371,7 @@ impl Commands {
             None => (0, std::ptr::null_mut()),
         };
         check(
-            unsafe { (self.get_session_results)(device.handle(), session, sample_id, &mut size, pointer) },
+            unsafe { (self.get_session_results)(device.handle(), session, sample_id, &raw mut size, pointer) },
             "vkGetGpaSessionResultsAMD",
         )?;
         Ok(size)
@@ -406,7 +406,7 @@ impl<'a> GpaSession<'a> {
         let info = GpaSessionCreateInfo::new(secondary_copy_source);
         let mut handle: GpaSessionHandle = 0;
         check(
-            unsafe { (commands.create_session)(device.handle(), &info, std::ptr::null(), &mut handle) },
+            unsafe { (commands.create_session)(device.handle(), &raw const info, std::ptr::null(), &raw mut handle) },
             "vkCreateGpaSessionAMD",
         )?;
         Ok(Self {
@@ -440,7 +440,7 @@ pub fn check_feature_support(context: &Context<'_>, flags: u32) -> Result<(), Te
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     let missing = |flag: u32, value: vk::Bool32, name: &str| {
         if flags & flag != 0 && value == vk::FALSE {

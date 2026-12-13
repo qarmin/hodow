@@ -116,7 +116,9 @@ def tess_shaders(mode: str, patch: int, point: bool) -> tuple[str, str]:
     if mode == "triangles":
         tc += "vec4 positions[3] = vec4[](\n    vec4(-0.5f, -0.5f, 0.0f, 1.0f),\n    vec4( 0.5f, -0.5f, 0.0f, 1.0f),\n    vec4( 0.0f,  0.5f, 0.0f, 1.0f)\n);\n"
     elif mode == "isolines":
-        tc += "vec4 positions[2] = vec4[](\n    vec4(-0.5f,  0.0f, 0.0f, 1.0f),\n    vec4( 0.5f,  0.0f, 0.0f, 1.0f)\n);\n"
+        tc += (
+            "vec4 positions[2] = vec4[](\n    vec4(-0.5f,  0.0f, 0.0f, 1.0f),\n    vec4( 0.5f,  0.0f, 0.0f, 1.0f)\n);\n"
+        )
     else:
         tc += "vec4 positions[4] = vec4[](\n    vec4(-1.0f, -1.0f, 0.0f, 1.0f),\n    vec4( 1.0f, -1.0f, 0.0f, 1.0f),\n    vec4(-1.0f,  1.0f, 0.0f, 1.0f),\n    vec4( 1.0f,  1.0f, 0.0f, 1.0f)\n);\n"
     tc += "layout(location = 0) in vec4 in_color[];\nlayout(location = 0) out vec4 out_color[];\n\nvoid main (void)\n{\n    if( gl_InvocationID == 0 )\n    {\n"
@@ -188,9 +190,7 @@ def geometry_shader(topology: str, point_size: bool) -> str:
         "    out_color = in_color[0];\n"
         + ps
         + "    gl_Position = gl_in[0].gl_Position;\n    EmitVertex();\n    EndPrimitive();\n\n"
-        "    out_color = in_color[0];\n"
-        + ps
-        + "    gl_Position = vec4(1.0, 1.0, 1.0, 1.0);\n    EmitVertex();\n"
+        "    out_color = in_color[0];\n" + ps + "    gl_Position = vec4(1.0, 1.0, 1.0, 1.0);\n    EmitVertex();\n"
         "    out_color = in_color[0];\n"
         + ps
         + "    gl_Position = vec4(-1.0, -1.0, 1.0, 1.0);\n    EmitVertex();\n    EndPrimitive();\n\n"
@@ -205,7 +205,11 @@ def geometry_shader(topology: str, point_size: bool) -> str:
         )
     else:
         for x, y in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
-            src += f"    out_color = in_color[0];\n" + ps + f"    gl_Position = vec4({x}.0, {y}.0, 1.0, 1.0);\n    EmitVertex();\n"
+            src += (
+                "    out_color = in_color[0];\n"
+                + ps
+                + f"    gl_Position = vec4({x}.0, {y}.0, 1.0, 1.0);\n    EmitVertex();\n"
+            )
         src += "    EndPrimitive();\n"
     src += "}\n"
     return src
@@ -216,9 +220,17 @@ def fragment_shader(depth: bool) -> str:
         "#version 450\n"
         "layout(location = 0) in vec4 in_color;\n"
         "layout(location = 0) out vec4 out_color;\n"
-        + ("layout (set=0, binding=0, std430) readonly buffer DepthsBlock { float depths[5]; } depthsBuffer;\n" if depth else "")
+        + (
+            "layout (set=0, binding=0, std430) readonly buffer DepthsBlock { float depths[5]; } depthsBuffer;\n"
+            if depth
+            else ""
+        )
         + "void main()\n{\n    out_color = in_color;\n"
-        + ("    gl_FragDepth = depthsBuffer.depths[((int(gl_FragCoord.x) + int(gl_FragCoord.y)) % 5)];\n" if depth else "")
+        + (
+            "    gl_FragDepth = depthsBuffer.depths[((int(gl_FragCoord.x) + int(gl_FragCoord.y)) % 5)];\n"
+            if depth
+            else ""
+        )
         + "}\n"
     )
 
@@ -289,7 +301,11 @@ def multiple_geom_stats_shaders() -> list[tuple[str, str, str]]:
         "    outColor = vec4(0.0, 0.0, 1.0, 1.0);\n"
         "}\n"
     )
-    return [("vert", write(vert, "vert"), "vert"), ("geom", write(geom, "geom"), "geom"), ("frag", write(frag, "frag"), "frag")]
+    return [
+        ("vert", write(vert, "vert"), "vert"),
+        ("geom", write(geom, "geom"), "geom"),
+        ("frag", write(frag, "frag"), "frag"),
+    ]
 
 
 def program_key(vertex: str, tess: str, geometry: str, fragment: str) -> str:
@@ -337,7 +353,7 @@ def graphic_sets() -> dict[str, list[tuple[str, str, str]]]:
 
     # With tessellation: the vertex shader is the quad one when the test sets a patch size, with or without a geometry stage.
     for mode in MODES:
-        for patch in range(0, MAX_TESS_PATCH_SIZE + 1):
+        for patch in range(MAX_TESS_PATCH_SIZE + 1):
             for point in (False, True):
                 vertex_kind = "v" if patch == 0 else ("t3" if mode == "triangles" else "t4")
                 for geometry in (None, "patch_list"):
@@ -387,7 +403,10 @@ def main() -> int:
             f'rust_const = "STATISTICS_{name.upper()}"',
             'rust_type = "StatisticsProgram"',
             "programs = [",
-            *[f'    {{ name = "{pname}", template = "{template}", stage = "{stage}" }},' for pname, template, stage in programs],
+            *[
+                f'    {{ name = "{pname}", template = "{template}", stage = "{stage}" }},'
+                for pname, template, stage in programs
+            ],
             "]",
             "[case.params]",
             f'key = {{ type = "str", value = "{key}" }}',
@@ -395,7 +414,9 @@ def main() -> int:
         ]
 
     MANIFEST.write_text("\n".join(lines))
-    print(f"{len(entries)} program sets, {len(list(SRC_DIR.glob('stat_*')))} shaders -> {MANIFEST.relative_to(REPO_DIR)}")
+    print(
+        f"{len(entries)} program sets, {len(list(SRC_DIR.glob('stat_*')))} shaders -> {MANIFEST.relative_to(REPO_DIR)}"
+    )
     return 0
 
 

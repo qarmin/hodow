@@ -129,7 +129,7 @@ impl<const N: usize> Vector<f32, N> {
     }
 
     /// `tcu::Vector::toWidth` - drops or zero-fills components.
-    #[allow(clippy::wrong_self_convention)]
+    #[expect(clippy::wrong_self_convention)]
     pub fn to_width<const M: usize>(&self) -> Vector<f32, M> {
         let mut out = [0.0f32; M];
         for (dst, &src) in out.iter_mut().zip(self.m_data.iter()) {

@@ -799,7 +799,7 @@ impl MultiQueueTestInstance<'_> {
         }
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn submit_timeline(
         &self,
         device: &Device,
@@ -901,8 +901,8 @@ impl MultiQueueTestInstance<'_> {
         unsafe {
             (instance.commands().get_physical_device_queue_family_properties2)(
                 self.context.get_physical_device(),
-                &mut count,
-                &mut properties,
+                &raw mut count,
+                &raw mut properties,
             );
         }
 
@@ -913,7 +913,7 @@ impl MultiQueueTestInstance<'_> {
     /// `createBarrierMultiQueue`
     ///
     /// Returns the pipeline stage the semaphore is signalled or waited at.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn create_barrier_multi_queue(
         &self,
         device: &Device,
@@ -1057,7 +1057,7 @@ impl MultiQueueTestInstance<'_> {
         self.submit_with_fence(device, queue, cmd_buffer, wait, signal, stage_mask, vk::Fence::null())
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn submit_with_fence(
         &self,
         device: &Device,
@@ -1440,8 +1440,8 @@ mod tests {
     }
 
     /// One family with one queue can produce no pair at all: the two halves would have
-    /// to be the same queue object. This is the SwiftShader case, and the reason the
-    /// binary-semaphore cases report NotSupported there.
+    /// to be the same queue object. This is the `SwiftShader` case, and the reason the
+    /// binary-semaphore cases report `NotSupported` there.
     #[test]
     fn single_queue_yields_no_pairs() {
         let families = [family(

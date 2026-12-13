@@ -96,7 +96,7 @@ pub(crate) fn verify_image_yellow_green(image: &Surface) -> bool {
     true
 }
 
-/// A GL error as the verdict upstream gives it: out of memory is NotSupported.
+/// A GL error as the verdict upstream gives it: out of memory is `NotSupported`.
 fn check_gl(gl: &glw::Functions, message: &str) -> Result<(), TestError> {
     // SAFETY: glGetError needs only a current context.
     let error = unsafe { gl.get_error() };
@@ -138,13 +138,11 @@ impl ComputeShaderGeneratedCase {
     /// `genComputeSource`
     fn gen_compute_source(&self, compute_cmd: bool, compute_data: bool, compute_indices: bool) -> String {
         let cmd_layout_binding = 0;
-        let data_layout_binding = if compute_cmd { 1 } else { 0 };
+        let data_layout_binding = i32::from(compute_cmd);
         let index_layout_binding = if compute_cmd && compute_data {
             2
-        } else if compute_cmd || compute_data {
-            1
         } else {
-            0
+            i32::from(compute_cmd || compute_data)
         };
         let grid_size = self.grid_size;
         let num_draw_cmds = self.num_draw_cmds;
@@ -346,8 +344,8 @@ impl ComputeShaderGeneratedCase {
                 // Elements are indexed by index buffer. Interleave color. Two vertices per position since 2 colors
                 let mut buffer = vec![[0.0f32; 4]; ((grid + 1) * (grid + 1) * 4) as usize];
 
-                for y in 0..grid + 1 {
-                    for x in 0..grid + 1 {
+                for y in 0..=grid {
+                    for x in 0..=grid {
                         let pos_x = (x as f32 / grid as f32) * 2.0 - 1.0;
                         let pos_y = (y as f32 / grid as f32) * 2.0 - 1.0;
                         let base = ((y * (grid + 1) + x) * 4) as usize;
@@ -476,7 +474,7 @@ impl ComputeShaderGeneratedCase {
         }
 
         if self.compute_data {
-            let binding_point = if self.compute_cmd { 1 } else { 0 };
+            let binding_point = u32::from(self.compute_cmd);
             Self::alloc_ssbo(
                 gl,
                 binding_point,
@@ -488,10 +486,8 @@ impl ComputeShaderGeneratedCase {
         if self.compute_indices {
             let binding_point = if self.compute_cmd && self.compute_data {
                 2
-            } else if self.compute_cmd || self.compute_data {
-                1
             } else {
-                0
+                u32::from(self.compute_cmd || self.compute_data)
             };
             Self::alloc_ssbo(
                 gl,
@@ -510,14 +506,14 @@ impl ComputeShaderGeneratedCase {
                 dispatch_size[0] as GLuint,
                 dispatch_size[1] as GLuint,
                 dispatch_size[2] as GLuint,
-            )
+            );
         };
 
         check_gl(gl, "calculate")
     }
 
     /// `ComputeShaderGeneratedSeparateCase::runComputeShader`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_separate(
         &self,
         gl: &glw::Functions,
@@ -543,7 +539,7 @@ impl ComputeShaderGeneratedCase {
                     command_dispatch_size[0] as GLuint,
                     command_dispatch_size[1] as GLuint,
                     command_dispatch_size[2] as GLuint,
-                )
+                );
             };
 
             check_gl(gl, "calculate cmd")?;
@@ -573,7 +569,7 @@ impl ComputeShaderGeneratedCase {
                     data_dispatch_size[0] as GLuint,
                     data_dispatch_size[1] as GLuint,
                     data_dispatch_size[2] as GLuint,
-                )
+                );
             };
 
             check_gl(gl, "calculate data")?;
@@ -599,7 +595,7 @@ impl ComputeShaderGeneratedCase {
                     index_dispatch_size[0] as GLuint,
                     index_dispatch_size[1] as GLuint,
                     index_dispatch_size[2] as GLuint,
-                )
+                );
             };
 
             check_gl(gl, "calculate indices")?;
@@ -675,7 +671,7 @@ impl ComputeShaderGeneratedCase {
 
                 match self.draw_method {
                     DrawMethod::DrawElements => {
-                        gl.draw_elements_indirect(glw::GL_TRIANGLES, glw::GL_UNSIGNED_INT, offset)
+                        gl.draw_elements_indirect(glw::GL_TRIANGLES, glw::GL_UNSIGNED_INT, offset);
                     }
                     DrawMethod::DrawArrays => gl.draw_arrays_indirect(glw::GL_TRIANGLES, offset),
                 }
@@ -786,7 +782,7 @@ impl TestCase for ComputeShaderGeneratedCase {
             let mut max_ssbo_size: i64 = 0;
 
             // SAFETY: one 64-bit integer of output.
-            unsafe { gl.get_integer_64v(glw::GL_MAX_SHADER_STORAGE_BLOCK_SIZE, &mut max_ssbo_size) };
+            unsafe { gl.get_integer_64v(glw::GL_MAX_SHADER_STORAGE_BLOCK_SIZE, &raw mut max_ssbo_size) };
             let max_ssbo_size = max_ssbo_size as u64;
 
             if self.compute_data && u64::from(self.calc_draw_buffer_size()) * draw_buffer_element_size > max_ssbo_size {

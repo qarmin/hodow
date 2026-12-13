@@ -217,7 +217,11 @@ def basic_vert(pc_token):
     return (
         "#version 460\n"
         "layout (location=0) in vec4 inPos;\n"
-        + ("layout (push_constant, std430) uniform PCBlock { layout(offset=16) float ptSize; } pc;\n" if pc_token else "")
+        + (
+            "layout (push_constant, std430) uniform PCBlock { layout(offset=16) float ptSize; } pc;\n"
+            if pc_token
+            else ""
+        )
         + "void main (void) {\n"
         "    gl_Position = inPos;\n"
         f"    const float pointSize = {'pc.ptSize' if pc_token else '1.0'};\n"

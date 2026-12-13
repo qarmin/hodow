@@ -71,27 +71,27 @@ impl Program {
     /// `getProgramName`
     pub fn name(self) -> &'static str {
         match self {
-            Program::Float2D => "2D_FLOAT",
-            Program::FloatBias2D => "2D_FLOAT_BIAS",
-            Program::Int2D => "2D_INT",
-            Program::IntBias2D => "2D_INT_BIAS",
-            Program::Uint2D => "2D_UINT",
-            Program::Shadow2D => "2D_SHADOW",
-            Program::Float3D => "3D_FLOAT",
-            Program::FloatBias3D => "3D_FLOAT_BIAS",
-            Program::Uint3D => "3D_UINT",
-            Program::Float2DArray => "2D_ARRAY_FLOAT",
-            Program::Uint2DArray => "2D_ARRAY_UINT",
-            Program::FloatCube => "CUBE_FLOAT",
-            Program::FloatBiasCube => "CUBE_FLOAT_BIAS",
-            Program::UintCube => "CUBE_UINT",
-            Program::Shadow2DArray => "2D_ARRAY_SHADOW",
-            Program::ShadowCube => "CUBE_SHADOW",
-            Program::ShadowCubeArray => "CUBE_ARRAY_SHADOW",
-            Program::ShadowD1 => "1D_SHADOW",
-            Program::ShadowD1Array => "1D_ARRAY_SHADOW",
-            Program::Fetch2D => "2D_FETCH_LOD",
-            Program::Fetch3D => "3D_FETCH_LOD",
+            Self::Float2D => "2D_FLOAT",
+            Self::FloatBias2D => "2D_FLOAT_BIAS",
+            Self::Int2D => "2D_INT",
+            Self::IntBias2D => "2D_INT_BIAS",
+            Self::Uint2D => "2D_UINT",
+            Self::Shadow2D => "2D_SHADOW",
+            Self::Float3D => "3D_FLOAT",
+            Self::FloatBias3D => "3D_FLOAT_BIAS",
+            Self::Uint3D => "3D_UINT",
+            Self::Float2DArray => "2D_ARRAY_FLOAT",
+            Self::Uint2DArray => "2D_ARRAY_UINT",
+            Self::FloatCube => "CUBE_FLOAT",
+            Self::FloatBiasCube => "CUBE_FLOAT_BIAS",
+            Self::UintCube => "CUBE_UINT",
+            Self::Shadow2DArray => "2D_ARRAY_SHADOW",
+            Self::ShadowCube => "CUBE_SHADOW",
+            Self::ShadowCubeArray => "CUBE_ARRAY_SHADOW",
+            Self::ShadowD1 => "1D_SHADOW",
+            Self::ShadowD1Array => "1D_ARRAY_SHADOW",
+            Self::Fetch2D => "2D_FETCH_LOD",
+            Self::Fetch3D => "3D_FETCH_LOD",
         }
     }
 }
@@ -121,7 +121,7 @@ pub struct SamplerParams {
     /// `Some` turns the depth comparison on
     pub compare_op: Option<vk::CompareOp>,
     pub unnormalized: bool,
-    /// VK_EXT_non_seamless_cube_map
+    /// `VK_EXT_non_seamless_cube_map`
     pub non_seamless: bool,
     /// `Some` turns anisotropic filtering on with this maximum
     pub max_anisotropy: Option<f32>,
@@ -191,7 +191,7 @@ pub struct RenderRequest<'t> {
     pub view_levels: Option<(u32, u32)>,
     /// `Some(minLod)` chains a `VkImageViewMinLodCreateInfoEXT` into the view (`updateTextureViewMipLevels`'s third argument)
     pub view_min_lod: Option<f32>,
-    /// the format of the render target: RGBA8 or R32G32B32A32_SFLOAT
+    /// the format of the render target: RGBA8 or `R32G32B32A32_SFLOAT`
     pub output_format: vk::Format,
     pub program: Program,
     pub parameters: ShaderParameters,

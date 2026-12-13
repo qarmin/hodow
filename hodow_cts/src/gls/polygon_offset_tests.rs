@@ -400,7 +400,7 @@ impl<'a> GlPass<'a> {
             gl.disable_vertex_attrib_array(self.position_loc);
             gl.use_program(0);
             gl.finish();
-            gl.get_integerv(glw::GL_SUBPIXEL_BITS, &mut subpixel_bits);
+            gl.get_integerv(glw::GL_SUBPIXEL_BITS, &raw mut subpixel_bits);
         }
 
         let mut test_image = Surface::new(size, size);
@@ -477,7 +477,7 @@ struct PolygonOffsetCase {
 }
 
 impl PolygonOffsetCase {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     fn new(
         kind: Kind,
         version: GlslVersion,
@@ -537,7 +537,7 @@ impl PolygonOffsetCase {
                     let offset = if offset_direction { -1.0f32 } else { 1.0 };
                     let mut triangle: Triangle = [[0.0; 4]; 3];
 
-                    for vertex in triangle.iter_mut() {
+                    for vertex in &mut triangle {
                         // w >= 1.0 and z in (-0.9, 0.9): never clipped, nowhere near the depth planes.
                         let x = rnd.get_float_range(-1.0, 1.0);
                         let y = rnd.get_float_range(-1.0, 1.0);
@@ -757,12 +757,12 @@ impl TestCase for PolygonOffsetCase {
 
             // SAFETY: plain object creation and attachment calls with a current context.
             let fbo_complete = unsafe {
-                gl.gen_renderbuffers(1, &mut color_rbo_id);
+                gl.gen_renderbuffers(1, &raw mut color_rbo_id);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, color_rbo_id);
                 gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGBA4, self.target_size, self.target_size);
                 verify_error(gl, glw::GL_NO_ERROR, &mut fail);
 
-                gl.gen_renderbuffers(1, &mut depth_rbo_id);
+                gl.gen_renderbuffers(1, &raw mut depth_rbo_id);
                 gl.bind_renderbuffer(glw::GL_RENDERBUFFER, depth_rbo_id);
                 gl.renderbuffer_storage(
                     glw::GL_RENDERBUFFER,
@@ -772,7 +772,7 @@ impl TestCase for PolygonOffsetCase {
                 );
                 verify_error(gl, glw::GL_NO_ERROR, &mut fail);
 
-                gl.gen_framebuffers(1, &mut fbo_id);
+                gl.gen_framebuffers(1, &raw mut fbo_id);
                 gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo_id);
                 gl.framebuffer_renderbuffer(
                     glw::GL_FRAMEBUFFER,
@@ -800,9 +800,9 @@ impl TestCase for PolygonOffsetCase {
             // SAFETY: deleting the objects created above.
             unsafe {
                 gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-                gl.delete_framebuffers(1, &fbo_id);
-                gl.delete_renderbuffers(1, &depth_rbo_id);
-                gl.delete_renderbuffers(1, &color_rbo_id);
+                gl.delete_framebuffers(1, &raw const fbo_id);
+                gl.delete_renderbuffers(1, &raw const depth_rbo_id);
+                gl.delete_renderbuffers(1, &raw const color_rbo_id);
             }
 
             result?;

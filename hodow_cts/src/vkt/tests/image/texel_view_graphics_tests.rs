@@ -52,7 +52,7 @@ fn is_compressed_format(format: vk::Format) -> bool {
 fn get_compressed_image_resolution_block_ceil(format: vk::Format, size: [u32; 3]) -> [u32; 3] {
     let block_width = get_block_width(format);
     let block_height = get_block_height(format);
-    debug_assert!(size[2] == 1);
+    debug_assert_eq!(size[2], 1);
     let width_in_blocks = size[0].div_ceil(block_width);
     let height_in_blocks = size[1].div_ceil(block_height);
     [block_width * width_in_blocks, block_height * height_in_blocks, 1]
@@ -171,9 +171,9 @@ fn make_empty_render_pass(device: &Device) -> Result<Unique<'_, vk::RenderPass>,
 }
 
 /// `vkt::image::makeGraphicsPipeline`
-#[allow(clippy::too_many_arguments)]
-fn make_graphics_pipeline<'a>(
-    device: &'a Device,
+#[expect(clippy::too_many_arguments)]
+fn make_graphics_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
     vertex_module: vk::ShaderModule,
@@ -181,7 +181,7 @@ fn make_graphics_pipeline<'a>(
     render_size: (u32, u32),
     color_attachment_count: u32,
     dynamic_size: bool,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let mut state = DrawPipelineState::new(vk::PrimitiveTopology::TRIANGLE_LIST);
     if dynamic_size {
         state.dynamic_states = vec![vk::DynamicState::VIEWPORT, vk::DynamicState::SCISSOR];
@@ -332,7 +332,10 @@ impl<'a> GraphicsTestInstance<'a> {
         let layer_count = self.base.get_layer_count() as usize;
         for level_ndx in 0..level_count {
             for layer_ndx in 0..layer_count {
-                debug_assert!(self.src_data[level_ndx][layer_ndx].len() == self.dst_data[level_ndx][layer_ndx].len());
+                debug_assert_eq!(
+                    self.src_data[level_ndx][layer_ndx].len(),
+                    self.dst_data[level_ndx][layer_ndx].len()
+                );
             }
         }
 
@@ -342,7 +345,7 @@ impl<'a> GraphicsTestInstance<'a> {
         let compressed_image = self
             .compressed_image
             .as_ref()
-            .map(|image| image.get())
+            .map(hodow_cts_base::vk::ImageWithMemory::get)
             .expect("transcode creates the compressed image");
         let mut pass = true;
         for level_ndx in 0..level_count {
@@ -478,7 +481,10 @@ impl<'a> GraphicsTestInstance<'a> {
                         )
                     ];
                 }
-                debug_assert!(self.src_data[level_ndx][layer_ndx].len() == self.dst_data[level_ndx][layer_ndx].len());
+                debug_assert_eq!(
+                    self.src_data[level_ndx][layer_ndx].len(),
+                    self.dst_data[level_ndx][layer_ndx].len()
+                );
             }
         }
     }
@@ -505,7 +511,7 @@ impl<'a> GraphicsTestInstance<'a> {
                     vertex_array.as_ptr().cast::<u8>(),
                     vertex_buffer_alloc.get_host_ptr(),
                     size_in_bytes,
-                )
+                );
             };
             flush_alloc(device, vertex_buffer_alloc)?;
         }
@@ -654,7 +660,7 @@ impl<'a> GraphicsTestInstance<'a> {
             *vert_shader_module,
             *frag_shader_module,
             (1, 1),
-            if texture { 0 } else { 1 },
+            u32::from(!texture),
             true,
         )?;
 
@@ -868,7 +874,7 @@ impl<'a> GraphicsTestInstance<'a> {
                             self.src_data[level_ndx as usize][layer_ndx as usize].as_ptr(),
                             buffer_alloc.get_host_ptr(),
                             src_image_size_in_bytes,
-                        )
+                        );
                     };
                     flush_alloc(device, buffer_alloc)?;
                 }
@@ -892,7 +898,7 @@ impl<'a> GraphicsTestInstance<'a> {
                         src_image,
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &[src_copy_region],
-                    )
+                    );
                 };
                 pipeline_barrier(
                     device,
@@ -1013,7 +1019,7 @@ impl<'a> GraphicsTestInstance<'a> {
                         vk::ImageLayout::GENERAL,
                         dst_image_buffer.get(),
                         &[dst_copy_region],
-                    )
+                    );
                 };
                 pipeline_barrier(
                     device,
@@ -1297,7 +1303,7 @@ impl<'a> GraphicsTestInstance<'a> {
                     ref_compressed_data.as_ptr(),
                     buffer_alloc.get_host_ptr(),
                     ref_compressed_data.len(),
-                )
+                );
             };
             flush_alloc(device, buffer_alloc)?;
         }
@@ -1321,7 +1327,7 @@ impl<'a> GraphicsTestInstance<'a> {
                 ref_src_image.get(),
                 vk::ImageLayout::GENERAL,
                 &[copy_buffer_to_image_region],
-            )
+            );
         };
         pipeline_barrier(
             device,
@@ -1431,7 +1437,7 @@ impl<'a> GraphicsTestInstance<'a> {
                 &[dst_image_barrier],
             );
             unsafe {
-                device.cmd_copy_image_to_buffer(cmd, dst_image, vk::ImageLayout::GENERAL, dst_buffer, &[copy_region])
+                device.cmd_copy_image_to_buffer(cmd, dst_image, vk::ImageLayout::GENERAL, dst_buffer, &[copy_region]);
             };
             pipeline_barrier(
                 device,

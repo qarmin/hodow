@@ -308,8 +308,16 @@ def shuffle_shaders() -> dict[str, list[tuple[str, str, str]]]:
         ("frag_shader_ref2", ref2[1], "frag"),
         ("vert_shader_verify", write(verify_vert, "vert"), "vert"),
         ("frag_shader_verify_vec4", write(verify_frag("sampler2D", "vec4", "", "result != ref"), "frag"), "frag"),
-        ("frag_shader_verify_float", write(verify_frag("sampler2D", "float", ".x", "distance(result, ref) > 0.1"), "frag"), "frag"),
-        ("frag_shader_verify_uvec2", write(verify_frag("usampler2D", "uvec2", ".xy", "distance(result, ref) > 5"), "frag"), "frag"),
+        (
+            "frag_shader_verify_float",
+            write(verify_frag("sampler2D", "float", ".x", "distance(result, ref) > 0.1"), "frag"),
+            "frag",
+        ),
+        (
+            "frag_shader_verify_uvec2",
+            write(verify_frag("usampler2D", "uvec2", ".xy", "distance(result, ref) > 5"), "frag"),
+            "frag",
+        ),
     ]
     return {"inputs-outputs": first, "inputs-outputs-mod": second}
 
@@ -340,7 +348,10 @@ def main() -> int:
                     f'rust_const = "{const}"',
                     'rust_type = "SharedProgram"',
                     "programs = [",
-                    *[f'    {{ name = "{pname}", template = "{template}", stage = "{stage}" }},' for pname, template, stage in programs],
+                    *[
+                        f'    {{ name = "{pname}", template = "{template}", stage = "{stage}" }},'
+                        for pname, template, stage in programs
+                    ],
                     "]",
                     "",
                 ]
@@ -353,7 +364,10 @@ def main() -> int:
             f'rust_const = "OUTPUT_LOCATION_SHUFFLE_{name.upper().replace("-", "_")}"',
             'rust_type = "SharedProgram"',
             "programs = [",
-            *[f'    {{ name = "{pname}", template = "{template}", stage = "{stage}" }},' for pname, template, stage in programs],
+            *[
+                f'    {{ name = "{pname}", template = "{template}", stage = "{stage}" }},'
+                for pname, template, stage in programs
+            ],
             "]",
             "",
         ]

@@ -55,7 +55,7 @@ impl Default for Config {
             min_rate: 0.25,
             miss_chance: 0.05,
             budget_calls: 40,
-            budget_wall: Duration::from_secs(3 * 3600),
+            budget_wall: Duration::from_hours(3),
             park_quarantine_max: 10,
             alone_runs: 3,
             once: false,
@@ -148,7 +148,7 @@ impl<B: Board> Tester<B> {
                     self.findings.list[i].id,
                     self.findings.list[i].status.label()
                 );
-                if let Action::Split = self.pipeline(i)?
+                if matches!(self.pipeline(i)?, Action::Split)
                     && let Some(unit) = self.state.active.take()
                 {
                     self.split(unit);
@@ -297,7 +297,7 @@ impl<B: Board> Tester<B> {
                                 warn!("{} died twice in {label} - stepping over it", fatal.case);
                                 unit.from = at + 1;
                             } else {
-                                unit.died.push(fatal.case.clone());
+                                unit.died.push(fatal.case);
                                 unit.from = at;
                             }
                         }
@@ -758,7 +758,7 @@ impl<B: Board> Tester<B> {
         if f.kind.fatal().is_some() && len <= self.cfg.park_quarantine_max {
             let cases = f.cases.clone();
             let keep = if cases.len() == 1 {
-                cases.clone()
+                cases
             } else {
                 cases[..cases.len() - 1].to_vec()
             };

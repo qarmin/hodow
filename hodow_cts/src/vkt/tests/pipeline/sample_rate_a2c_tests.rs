@@ -85,7 +85,7 @@ impl TestCase for SampleRateA2cCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if eds3_features.extended_dynamic_state3_alpha_to_coverage_enable == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -222,7 +222,7 @@ fn sample_rate_a2c_iterate<'a>(context: &'a Context<'a>, dynamic_state: bool) ->
                 bytes.as_ptr(),
                 coverage_buffer.get_allocation().get_host_ptr(),
                 bytes.len(),
-            )
+            );
         };
         flush_alloc(device, coverage_buffer.get_allocation())?;
     }

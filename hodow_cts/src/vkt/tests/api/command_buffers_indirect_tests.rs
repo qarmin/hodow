@@ -108,7 +108,7 @@ impl TestInstance for IndirectDispatchAlignmentInstance<'_> {
                 buffer_values.as_ptr().cast::<u8>(),
                 sb_alloc.get_host_ptr(),
                 sb_size as usize,
-            )
+            );
         };
         flush_alloc(device, sb_alloc)?;
 
@@ -170,7 +170,7 @@ impl TestInstance for IndirectDispatchAlignmentInstance<'_> {
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: desc_type,
-            buffer_info: &db_desc_info,
+            buffer_info: &raw const db_desc_info,
             ..Default::default()
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -314,7 +314,7 @@ fn check_nothing(_context: &Context<'_>) -> Result<(), TestError> {
     Ok(())
 }
 
-/// `checkManyIndirectDispatchesSupport`: getComputeQueue() throws NotSupportedError if the device has no compute queue.
+/// `checkManyIndirectDispatchesSupport`: `getComputeQueue()` throws `NotSupportedError` if the device has no compute queue.
 fn check_compute_queue(context: &Context<'_>) -> Result<(), TestError> {
     context
         .get_compute_queue()
@@ -387,7 +387,7 @@ fn many_indirect_draws_test(context: &Context<'_>) -> TestOutcome {
             vertices.as_ptr().cast::<u8>(),
             vertex_buffer.get_allocation().get_host_ptr(),
             std::mem::size_of_val(vertices.as_slice()),
-        )
+        );
     };
     flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -408,7 +408,7 @@ fn many_indirect_draws_test(context: &Context<'_>) -> TestOutcome {
             indirect_commands.as_ptr().cast::<u8>(),
             indirect_buffer.get_allocation().get_host_ptr(),
             std::mem::size_of_val(indirect_commands.as_slice()),
-        )
+        );
     };
     flush_alloc(device, indirect_buffer.get_allocation())?;
 
@@ -502,7 +502,7 @@ fn many_indirect_draws_test(context: &Context<'_>) -> TestOutcome {
     invalidate_alloc(device, color_buffer.get_allocation())?;
     let bytes = unsafe {
         std::slice::from_raw_parts(
-            color_buffer.get_allocation().get_host_ptr() as *const u8,
+            color_buffer.get_allocation().get_host_ptr().cast_const(),
             (pixel_count * 4) as usize,
         )
     };
@@ -540,7 +540,7 @@ fn many_indirect_dispatches_test(context: &Context<'_>) -> TestOutcome {
             buffer_values.as_ptr().cast::<u8>(),
             sb_alloc.get_host_ptr(),
             sb_size as usize,
-        )
+        );
     };
     flush_alloc(device, sb_alloc)?;
 
@@ -561,7 +561,7 @@ fn many_indirect_dispatches_test(context: &Context<'_>) -> TestOutcome {
             indirect_commands.as_ptr().cast::<u8>(),
             indirect_buffer.get_allocation().get_host_ptr(),
             std::mem::size_of_val(indirect_commands.as_slice()),
-        )
+        );
     };
     flush_alloc(device, indirect_buffer.get_allocation())?;
 
@@ -581,7 +581,7 @@ fn many_indirect_dispatches_test(context: &Context<'_>) -> TestOutcome {
         dst_binding: 0,
         descriptor_count: 1,
         descriptor_type: desc_type,
-        buffer_info: &db_desc_info,
+        buffer_info: &raw const db_desc_info,
         ..Default::default()
     };
     unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -773,7 +773,7 @@ fn sec_cmd_extra_case_test(context: &Context<'_>, extra_case: SecCmdExtraCase) -
                 ref_data.as_ptr().cast::<u8>(),
                 buffer.get_allocation().get_host_ptr(),
                 pc_size as usize,
-            )
+            );
         };
         flush_alloc(device, buffer.get_allocation())?;
         Some(buffer)
@@ -821,7 +821,9 @@ fn sec_cmd_extra_case_test(context: &Context<'_>, extra_case: SecCmdExtraCase) -
 
     let out_desc_info = make_descriptor_buffer_info(out_buffer.get(), 0, vk::WHOLE_SIZE);
     let in_desc_info = make_descriptor_buffer_info(
-        in_buffer.as_ref().map_or(vk::Buffer::null(), |b| b.get()),
+        in_buffer
+            .as_ref()
+            .map_or(vk::Buffer::null(), hodow_cts_base::vk::obj_util::BufferWithMemory::get),
         0,
         vk::WHOLE_SIZE,
     );
@@ -832,7 +834,7 @@ fn sec_cmd_extra_case_test(context: &Context<'_>, extra_case: SecCmdExtraCase) -
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: desc_type,
-            buffer_info: &out_desc_info,
+            buffer_info: &raw const out_desc_info,
             ..Default::default()
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -884,7 +886,7 @@ fn sec_cmd_extra_case_test(context: &Context<'_>, extra_case: SecCmdExtraCase) -
                 layout: *pipeline_layout,
                 set: 0,
                 descriptor_write_count: 1,
-                descriptor_writes: &descriptor_write,
+                descriptor_writes: &raw const descriptor_write,
                 ..Default::default()
             };
             unsafe { device.cmd_push_descriptor_set2_khr(*secondary, &pds_info) };
@@ -897,7 +899,7 @@ fn sec_cmd_extra_case_test(context: &Context<'_>, extra_case: SecCmdExtraCase) -
                     *pipeline_layout,
                     0,
                     desc_buffer_infos.as_ptr().cast(),
-                )
+                );
             };
         } else {
             unsafe {
@@ -908,7 +910,7 @@ fn sec_cmd_extra_case_test(context: &Context<'_>, extra_case: SecCmdExtraCase) -
                     0,
                     &[**desc_set.as_ref().expect("the push constant case has a set")],
                     &[] as &[u32],
-                )
+                );
             };
         }
 

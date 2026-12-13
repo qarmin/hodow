@@ -845,7 +845,7 @@ impl TestInstance for DepthClampTestInstance<'_> {
 }
 
 impl DepthClampTestInstance<'_> {
-    /// The transition of the depth image to TRANSFER_SRC and the copy of its depth aspect into `buffer` that `draw` ends with.
+    /// The transition of the depth image to `TRANSFER_SRC` and the copy of its depth aspect into `buffer` that `draw` ends with.
     fn finish_and_copy(
         device: &Device,
         cmd: vk::CommandBuffer,

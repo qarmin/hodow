@@ -13,7 +13,11 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use crate::generated::shaders::image_non_uniform_offset_sample::*;
+use crate::generated::shaders::image_non_uniform_offset_sample::{
+    NUO_COMP_TEXEL_FETCH, NUO_COMP_TEXTURE_LOD, NUO_COMP_TEXTURE_PROJ_LOD, NUO_FRAG_TEXEL_FETCH, NUO_FRAG_TEXTURE,
+    NUO_FRAG_TEXTURE_LOD, NUO_FRAG_TEXTURE_PROJ, NUO_FRAG_TEXTURE_PROJ_LOD, NUO_VERT_TEXEL_FETCH, NUO_VERT_TEXTURE,
+    NUO_VERT_TEXTURE_LOD, NUO_VERT_TEXTURE_PROJ, NUO_VERT_TEXTURE_PROJ_LOD,
+};
 use crate::tcu::{Random, TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{DescriptorPoolBuilder, DescriptorSetLayoutBuilder};
@@ -390,7 +394,7 @@ impl TestInstance for NonUniformOffsetInstance<'_> {
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::UNIFORM_BUFFER,
                 image_info: std::ptr::null(),
-                buffer_info: &buffer_info,
+                buffer_info: &raw const buffer_info,
                 texel_buffer_view: std::ptr::null(),
             },
             vk::WriteDescriptorSet {
@@ -401,7 +405,7 @@ impl TestInstance for NonUniformOffsetInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                image_info: &sampler_info,
+                image_info: &raw const sampler_info,
                 buffer_info: std::ptr::null(),
                 texel_buffer_view: std::ptr::null(),
             },
@@ -415,7 +419,7 @@ impl TestInstance for NonUniformOffsetInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_IMAGE,
-                image_info: &output_img_info,
+                image_info: &raw const output_img_info,
                 buffer_info: std::ptr::null(),
                 texel_buffer_view: std::ptr::null(),
             });
@@ -525,7 +529,7 @@ impl TestInstance for NonUniformOffsetInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_color_value,
                     &[fb_srr],
-                )
+                );
             };
             let post_clear_barrier = make_image_memory_barrier(
                 vk::AccessFlags::TRANSFER_WRITE,
@@ -568,7 +572,7 @@ impl TestInstance for NonUniformOffsetInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_color_value,
                     &[tex_srr],
-                )
+                );
             };
             let write_wait_barrier = make_image_memory_barrier(
                 vk::AccessFlags::TRANSFER_WRITE,
@@ -593,7 +597,7 @@ impl TestInstance for NonUniformOffsetInstance<'_> {
                     tex_img.get(),
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[copy_region],
-                )
+                );
             };
             let post_clear_barrier = make_image_memory_barrier(
                 vk::AccessFlags::TRANSFER_WRITE,

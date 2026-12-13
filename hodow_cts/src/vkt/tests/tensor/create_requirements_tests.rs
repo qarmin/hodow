@@ -80,7 +80,7 @@ fn get_max_tensor_parameters(
         let max_stride_aligned = max_tensor_stride - (max_tensor_stride % element_size_i);
         let max_size_aligned = props.max_tensor_size - (props.max_tensor_size % element_size);
 
-        let max_size_aligned_fits_in_stride = max_size_aligned <= i64::MAX as u64;
+        let max_size_aligned_fits_in_stride = i64::try_from(max_size_aligned).is_ok();
         let max_stride = if max_size_aligned_fits_in_stride && (max_size_aligned as i64) < max_stride_aligned {
             max_size_aligned as i64
         } else {

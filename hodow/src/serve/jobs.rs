@@ -117,7 +117,7 @@ mod tests {
     use super::*;
 
     fn check(args: &[&str]) -> Result<Validated, String> {
-        validate(&args.iter().map(|s| s.to_string()).collect::<Vec<_>>())
+        validate(&args.iter().map(std::string::ToString::to_string).collect::<Vec<_>>())
     }
 
     #[test]

@@ -5,6 +5,7 @@ Replays `populateSingleVecSizeTests` of vktSpvAsmTypeTests.cpp for every vector 
 depends on the order of the createTests calls), `getDataset`, the element counts `combine` produces (needed for the `%c_u32_N` declarations) and the assembly
 `createStageTests` composes for the compute template. The case `spec` carries what the Rust side needs to redo the data: vector size, type, operation key, widths,
 the number of draws of the type's random stream that precede the case, and the element count (checked against Rust's own `combine`)."""
+
 import json
 import re
 import sys
@@ -18,7 +19,15 @@ SOURCE = "external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsmTypeTests.cp
 
 M32 = 0xFFFFFFFF
 
-VEC_SIZES = [("scalar", 1, False), ("vec2", 2, True), ("vec3", 3, True), ("vec4", 4, True), ("vec8", 8, True), ("vec12", 12, True), ("vec1", 1, True)]
+VEC_SIZES = [
+    ("scalar", 1, False),
+    ("vec2", 2, True),
+    ("vec3", 3, True),
+    ("vec4", 4, True),
+    ("vec8", 8, True),
+    ("vec12", 12, True),
+    ("vec1", 1, True),
+]
 
 # name: (bits, signed, device feature, capability, OpTypeInt, switch cases)
 TYPES = {
@@ -125,10 +134,42 @@ def build_oplines(vec_idx, is_scalar):
         line("I", "8136", "spec_constant_composite_initializer", "const", "OpSpecConstantComposite")
 
 
-CONST_OPS = {"OpConstant", "OpConstantComposite", "OpConstantNull", "OpVariable", "OpSpecConstant", "OpSpecConstantComposite"}
-BOOL_OPS = {"OpIEqual", "OpINotEqual", "OpUGreaterThan", "OpSGreaterThan", "OpUGreaterThanEqual", "OpSGreaterThanEqual", "OpULessThan", "OpSLessThan", "OpULessThanEqual", "OpSLessThanEqual"}
+CONST_OPS = {
+    "OpConstant",
+    "OpConstantComposite",
+    "OpConstantNull",
+    "OpVariable",
+    "OpSpecConstant",
+    "OpSpecConstantComposite",
+}
+BOOL_OPS = {
+    "OpIEqual",
+    "OpINotEqual",
+    "OpUGreaterThan",
+    "OpSGreaterThan",
+    "OpUGreaterThanEqual",
+    "OpSGreaterThanEqual",
+    "OpULessThan",
+    "OpSLessThan",
+    "OpULessThanEqual",
+    "OpSLessThanEqual",
+}
 BIT_MANIP_OPS = {"OpBitCount", "OpBitReverse", "OpBitFieldInsert", "OpBitFieldSExtract", "OpBitFieldUExtract"}
-KEY_ARITY = {"negate": 1, "abs": 1, "sign": 1, "not": 1, "lsb": 1, "msb": 1, "bitrev": 1, "bitcnt": 1, "const": 1, "clamp": 3, "bfse": 3, "bfue": 3, "bfi": 4}
+KEY_ARITY = {
+    "negate": 1,
+    "abs": 1,
+    "sign": 1,
+    "not": 1,
+    "lsb": 1,
+    "msb": 1,
+    "bitrev": 1,
+    "bitcnt": 1,
+    "const": 1,
+    "clamp": 3,
+    "bfse": 3,
+    "bfue": 3,
+    "bfi": 4,
+}
 
 
 def arity(key):
@@ -517,11 +558,15 @@ def compose(c):
         specs["constant_zero"] = f"%c_zero = OpConstantComposite %v{vec_s}u32" + " %c_u32_0" * vec
         specs["constant_one"] = f"%c_one = OpConstantComposite %v{vec_s}u32" + " %c_u32_1" * vec
     specs["other_size_types"] = other_size_types(ty, vec, is_vector, widths)
-    specs["u32_function_pointer"] = "" if test_type == "i32" else f"%fp_{test_type} = OpTypePointer Function %{test_type}\n"
+    specs["u32_function_pointer"] = (
+        "" if test_type == "i32" else f"%fp_{test_type} = OpTypePointer Function %{test_type}\n"
+    )
     is32 = bits == 32
     name32 = ("i32" if signed else "u32") if is32 else ""
     has_scalar_inputs = c.key in ("bfi", "bfse", "bfue")
-    specs["scalar_type_name"] = (name32 if is32 else ("scalartype" if is_vector else "testtype")) if has_scalar_inputs else "u32"
+    specs["scalar_type_name"] = (
+        (name32 if is32 else ("scalartype" if is_vector else "testtype")) if has_scalar_inputs else "u32"
+    )
 
     decorations = []
     pre_mains = []
@@ -601,11 +646,10 @@ def compose(c):
                     operation = f"{result} = {op} %{test_type} %input0_val %input1_val %input2_val\n"
             else:
                 operation = different_width_operation(result, op, ty, test_type, vec, widths, False)
+        elif not widths:
+            operation = f"{result} = {op} %{test_type} %input0_val %input1_val %input2_val %input3_val\n"
         else:
-            if not widths:
-                operation = f"{result} = {op} %{test_type} %input0_val %input1_val %input2_val %input3_val\n"
-            else:
-                operation = different_width_operation(result, op, ty, test_type, vec, widths, True)
+            operation = different_width_operation(result, op, ty, test_type, vec, widths, True)
     operation = finalize_full_operation(c, operation, result, test_type, op in BOOL_OPS)
 
     # createStageTests
@@ -630,7 +674,9 @@ def compose(c):
     )
     pre_testfun = (
         "%test_code = OpFunction %v4f32 None %v4f32_v4f32_function\n%param = OpFunctionParameter %v4f32\n%entry = OpLabel\n"
-        "%op_constant = OpVariable %fp_${testtype} Function\n" + fun_variables + "%counter = OpVariable %fp_i32 Function\nOpStore %counter %c_i32_0\nOpBranch %loop\n"
+        "%op_constant = OpVariable %fp_${testtype} Function\n"
+        + fun_variables
+        + "%counter = OpVariable %fp_i32 Function\nOpStore %counter %c_i32_0\nOpBranch %loop\n"
         "%loop = OpLabel\n%counter_val = OpLoad %i32 %counter\n%lt = OpSLessThan %bool %counter_val %c_i32_${num_elements}\nOpLoopMerge %exit %inc None\n"
         "OpBranchConditional %lt %write %exit\n%write = OpLabel\n%output_loc = OpAccessChain %up_testtype %output %c_i32_0 %counter_val\n"
     )
@@ -653,10 +699,27 @@ def compose(c):
     testfun = spec_text(pre_testfun, specs) + "".join(testfuns) + operation + spec_text(post_testfun, specs)
     capability = capability_str(cap, widths, vec, is_vector)
 
-    c.frags = {"capability": capability, "extension": ext_text, "decoration": decoration, "pre_main": pre_main, "testfun": testfun}
+    c.frags = {
+        "capability": capability,
+        "extension": ext_text,
+        "decoration": decoration,
+        "pre_main": pre_main,
+        "testfun": testfun,
+    }
     text = "OpCapability Shader\n" + capability + ext_text + "\n"
     text += 'OpMemoryModel Logical GLSL450\nOpEntryPoint GLCompute %BP_main "main"\nOpExecutionMode %BP_main LocalSize 1 1 1\n'
-    text += decoration + ASM_TYPES + ASM_CONSTANTS + ASM_ARRAYS + COMPUTE_MAIN_PREFIX + pre_main + COMPUTE_MAIN + COMPUTE_MAIN_END + "\n" + testfun
+    text += (
+        decoration
+        + ASM_TYPES
+        + ASM_CONSTANTS
+        + ASM_ARRAYS
+        + COMPUTE_MAIN_PREFIX
+        + pre_main
+        + COMPUTE_MAIN
+        + COMPUTE_MAIN_END
+        + "\n"
+        + testfun
+    )
     return text
 
 
@@ -792,8 +855,23 @@ def compose_switch(c):
     }
     text = "OpCapability Shader\n" + capability_str(cap, [], 1, False) + ext_text + "\n"
     text += 'OpMemoryModel Logical GLSL450\nOpEntryPoint GLCompute %BP_main "main"\nOpExecutionMode %BP_main LocalSize 1 1 1\n'
-    text += SWITCH_HEAD_DECOR + spec_text(decoration, specs) + ASM_TYPES + ASM_CONSTANTS + ASM_ARRAYS + SWITCH_BLOCK + COMPUTE_MAIN_PREFIX + pre_main
-    text += "%up_i32 = OpTypePointer Uniform %i32\n" + COMPUTE_MAIN + COMPUTE_MAIN_SWITCH_END + "\n" + spec_text(testfun, specs)
+    text += (
+        SWITCH_HEAD_DECOR
+        + spec_text(decoration, specs)
+        + ASM_TYPES
+        + ASM_CONSTANTS
+        + ASM_ARRAYS
+        + SWITCH_BLOCK
+        + COMPUTE_MAIN_PREFIX
+        + pre_main
+    )
+    text += (
+        "%up_i32 = OpTypePointer Uniform %i32\n"
+        + COMPUTE_MAIN
+        + COMPUTE_MAIN_SWITCH_END
+        + "\n"
+        + spec_text(testfun, specs)
+    )
     return text
 
 
@@ -831,7 +909,23 @@ def build_cases():
                     if ty in ("i16", "u16") and variant in ("8136", "W", "1", "163264"):
                         highs = [False, True]
                     for high in highs:
-                        add_case(cases, group, vec, is_vector, ty, rnds[ty], base + ("_test_high_part_zero" if high else ""), base, key, op, filt, rng, ext, widths, high)
+                        add_case(
+                            cases,
+                            group,
+                            vec,
+                            is_vector,
+                            ty,
+                            rnds[ty],
+                            base + ("_test_high_part_zero" if high else ""),
+                            base,
+                            key,
+                            op,
+                            filt,
+                            rng,
+                            ext,
+                            widths,
+                            high,
+                        )
         if not is_vector:
             for ty in TYPE_ORDER:
                 add_switch(cases, group, ty, rnds[ty])
@@ -841,7 +935,17 @@ def build_cases():
 def add_case(cases, group, vec, is_vector, ty, rnd, name, base, key, op, filt, rng, ext, widths, high):
     c = Case()
     c.group, c.vec, c.is_vector, c.ty = group, vec, is_vector, ty
-    c.name, c.base_name, c.key, c.spv_op, c.filt, c.rng, c.ext, c.widths, c.high = name, base, key, op, filt, rng, ext, widths, high
+    c.name, c.base_name, c.key, c.spv_op, c.filt, c.rng, c.ext, c.widths, c.high = (
+        name,
+        base,
+        key,
+        op,
+        filt,
+        rng,
+        ext,
+        widths,
+        high,
+    )
     c.seed = de_string_hash(ty)
     c.skip = rnd.draws
     ds_size = 10 * vec if vec <= 4 else 60
@@ -858,7 +962,17 @@ def add_case(cases, group, vec, is_vector, ty, rnd, name, base, key, op, filt, r
 def add_switch(cases, group, ty, rnd):
     c = Case()
     c.group, c.vec, c.is_vector, c.ty = group, 1, False, ty
-    c.name, c.base_name, c.key, c.spv_op, c.filt, c.rng, c.ext, c.widths, c.high = "switch", "switch", "switch", None, "none", "full", None, (), False
+    c.name, c.base_name, c.key, c.spv_op, c.filt, c.rng, c.ext, c.widths, c.high = (
+        "switch",
+        "switch",
+        "switch",
+        None,
+        "none",
+        "full",
+        None,
+        (),
+        False,
+    )
     c.seed = de_string_hash(ty)
     c.skip = rnd.draws
     data = get_dataset(ty, rnd, 10)
@@ -867,14 +981,25 @@ def add_switch(cases, group, ty, rnd):
     cases.append(c)
 
 
-GRAPHICS_CPP = CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "spirv_assembly" / "vktSpvAsmGraphicsShaderTestUtil.cpp"
+GRAPHICS_CPP = (
+    CRATE
+    / "upstream"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "spirv_assembly"
+    / "vktSpvAsmGraphicsShaderTestUtil.cpp"
+)
 GRAPHICS_OUT = CRATE / "shaders" / "manifest" / "spirv_assembly_type_graphics.toml"
 TEMPLATE_DIR = CRATE / "shaders" / "src" / "spirv_assembly"
 FRAGMENT_KEYS = ("capability", "extension", "decoration", "pre_main", "testfun")
-PASSTHRU_TESTFUN = (
-    "%test_code = OpFunction %v4f32 None %v4f32_v4f32_function\n%param1 = OpFunctionParameter %v4f32\n%label_testfun = OpLabel\nOpReturnValue %param1\nOpFunctionEnd\n"
-)
-MACROS = {"SPIRV_ASSEMBLY_TYPES": ASM_TYPES, "SPIRV_ASSEMBLY_CONSTANTS": ASM_CONSTANTS, "SPIRV_ASSEMBLY_ARRAYS": ASM_ARRAYS}
+PASSTHRU_TESTFUN = "%test_code = OpFunction %v4f32 None %v4f32_v4f32_function\n%param1 = OpFunctionParameter %v4f32\n%label_testfun = OpLabel\nOpReturnValue %param1\nOpFunctionEnd\n"
+MACROS = {
+    "SPIRV_ASSEMBLY_TYPES": ASM_TYPES,
+    "SPIRV_ASSEMBLY_CONSTANTS": ASM_CONSTANTS,
+    "SPIRV_ASSEMBLY_ARRAYS": ASM_ARRAYS,
+}
 GRAPHICS_STAGES = (
     ("vert", "vertexShaderBoilerplate"),
     ("tessc", "tessControlShaderBoilerplate"),
@@ -945,8 +1070,15 @@ def write_graphics(cases):
             out = CRATE / "shaders" / "manifest" / f"spirv_assembly_type_{group}.toml"
             out.write_text(header + "".join(entries))
             print(f"{len(entries)} cases -> {out}", file=sys.stderr)
-    want = {line.strip() for line in CASES.read_text().splitlines() if line.strip().endswith(("_vert", "_frag", "_geom", "_tessc", "_tesse"))}
-    print(f"graphics: {len(all_names)} generated, {len(want)} in the mustpass, missing {len(want - all_names)}, extra {len(all_names - want)}", file=sys.stderr)
+    want = {
+        line.strip()
+        for line in CASES.read_text().splitlines()
+        if line.strip().endswith(("_vert", "_frag", "_geom", "_tessc", "_tesse"))
+    }
+    print(
+        f"graphics: {len(all_names)} generated, {len(want)} in the mustpass, missing {len(want - all_names)}, extra {len(all_names - want)}",
+        file=sys.stderr,
+    )
 
 
 def py(value):
@@ -961,14 +1093,17 @@ def main():
     cases = build_cases()
     for c in cases:
         c.text = compose_switch(c) if getattr(c, "switch", False) else compose(c)
-        c.spec = ("switch" if getattr(c, "switch", False) else make_spec(c))
+        c.spec = "switch" if getattr(c, "switch", False) else make_spec(c)
         if getattr(c, "switch", False):
             c.spec = f"switch=1;vg=0;vec=1;ty={c.ty};seed={c.seed};skip={c.skip};n={c.num_elements}"
     want = {line.strip() for line in CASES.read_text().splitlines() if line.strip().endswith("_comp")}
     got = {f"{c.group}.{c.ty}.{c.name}_comp" for c in cases}
     names = [f"{c.group}.{c.ty}.{c.name}_comp" for c in cases]
     assert len(names) == len(got), "duplicate case names"
-    print(f"{len(got)} generated, {len(want)} in the mustpass, missing {len(want - got)}, extra {len(got - want)}", file=sys.stderr)
+    print(
+        f"{len(got)} generated, {len(want)} in the mustpass, missing {len(want - got)}, extra {len(got - want)}",
+        file=sys.stderr,
+    )
     for name in sorted(want - got)[:10]:
         print("  missing", name, file=sys.stderr)
     for name in sorted(got - want)[:10]:

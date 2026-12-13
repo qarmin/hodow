@@ -360,7 +360,7 @@ pub fn compute_random_quad(rnd: &mut Random, target_width: i32, target_height: i
         pos_b: [pos_b.x(), pos_b.y()],
         ..IntegerQuad::default()
     };
-    for c in quad.color.iter_mut() {
+    for c in &mut quad.color {
         let color = get_random_color(rnd);
         *c = [color.x(), color.y(), color.z(), color.w()];
     }

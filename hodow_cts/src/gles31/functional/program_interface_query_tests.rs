@@ -316,7 +316,7 @@ pub fn resource_test_case(
 }
 
 /// `ResourceListTestCase` - checks the whole resource list of one interface against what
-/// the definition says it must be, plus the index query and MAX_NAME_LENGTH that have to
+/// the definition says it must be, plus the index query and `MAX_NAME_LENGTH` that have to
 /// agree with it.
 pub struct ResourceListTestCase {
     name: String,
@@ -365,13 +365,13 @@ impl ResourceListTestCase {
                 program,
                 program_interface,
                 glw::GL_ACTIVE_RESOURCES,
-                &mut num_active_resources,
+                &raw mut num_active_resources,
             );
             gl.get_program_interfaceiv(
                 program,
                 program_interface,
                 glw::GL_MAX_NAME_LENGTH,
-                &mut max_name_length,
+                &raw mut max_name_length,
             );
         }
 
@@ -390,7 +390,7 @@ impl ResourceListTestCase {
                     program_interface,
                     resource_ndx as GLuint,
                     max_name_length,
-                    &mut written,
+                    &raw mut written,
                     buffer.as_mut_ptr().cast(),
                 );
             }
@@ -530,7 +530,7 @@ impl ResourceListTestCase {
                 program,
                 program_interface,
                 glw::GL_MAX_NAME_LENGTH,
-                &mut max_name_length,
+                &raw mut max_name_length,
             );
         }
 
@@ -753,7 +753,7 @@ impl TestCase for ResourceNameBufferLimitCase {
                     uniform_index,
                     query.query_size,
                     if query.return_length {
-                        &mut written
+                        &raw mut written
                     } else {
                         std::ptr::null_mut()
                     },
@@ -888,7 +888,7 @@ impl TestCase for ResourceQueryBufferLimitCase {
                     props.as_ptr(),
                     query.buffer_size,
                     if query.return_length {
-                        &mut written
+                        &raw mut written
                     } else {
                         std::ptr::null_mut()
                     },
@@ -1077,8 +1077,8 @@ fn block_program_interface(storage: Storage) -> ProgramInterface {
     }
 }
 
-/// `InterfaceBlockActiveVariablesTestCase` - GL_ACTIVE_VARIABLES of each block must name
-/// exactly the members the definition puts in it, and MAX_NUM_ACTIVE_VARIABLES must match
+/// `InterfaceBlockActiveVariablesTestCase` - `GL_ACTIVE_VARIABLES` of each block must name
+/// exactly the members the definition puts in it, and `MAX_NUM_ACTIVE_VARIABLES` must match
 /// the largest of them.
 pub struct InterfaceBlockActiveVariablesTestCase {
     name: String,
@@ -1153,7 +1153,7 @@ impl TestCase for InterfaceBlockActiveVariablesTestCase {
                         props.len() as glw::GLsizei,
                         props.as_ptr(),
                         1,
-                        &mut written,
+                        &raw mut written,
                         ret_buffer.as_mut_ptr(),
                     );
                 }
@@ -1194,7 +1194,7 @@ impl TestCase for InterfaceBlockActiveVariablesTestCase {
                         props.len() as glw::GLsizei,
                         props.as_ptr(),
                         active_variable_indices.len() as glw::GLsizei,
-                        &mut written,
+                        &raw mut written,
                         active_variable_indices.as_mut_ptr(),
                     );
                 }
@@ -1239,10 +1239,10 @@ impl TestCase for InterfaceBlockActiveVariablesTestCase {
                             member_interface,
                             variable_index as GLuint,
                             1,
-                            &name_prop,
+                            &raw const name_prop,
                             1,
-                            &mut written,
-                            &mut name_length,
+                            &raw mut written,
+                            &raw mut name_length,
                         );
                     }
 
@@ -1262,7 +1262,7 @@ impl TestCase for InterfaceBlockActiveVariablesTestCase {
                             member_interface,
                             variable_index as GLuint,
                             name_length + 1,
-                            &mut written,
+                            &raw mut written,
                             name_buffer.as_mut_ptr().cast(),
                         );
                     }
@@ -1349,17 +1349,17 @@ impl TestCase for InterfaceBlockActiveVariablesTestCase {
                     program.program(),
                     gl_interface,
                     glw::GL_MAX_NUM_ACTIVE_VARIABLES,
-                    &mut max_num_active_variables,
+                    &raw mut max_num_active_variables,
                 );
             }
 
             log::debug!("MAX_NUM_ACTIVE_VARIABLES = {max_num_active_variables}");
 
-            if expected_max_num_active_variables != max_num_active_variables {
+            if expected_max_num_active_variables == max_num_active_variables {
+                log::debug!("MAX_NUM_ACTIVE_VARIABLES valid");
+            } else {
                 log::debug!("Error, got unexpected MAX_NUM_ACTIVE_VARIABLES");
                 failure = failure.or(Some("unexpected MAX_NUM_ACTIVE_VARIABLES"));
-            } else {
-                log::debug!("MAX_NUM_ACTIVE_VARIABLES valid");
             }
         }
 
@@ -1370,7 +1370,7 @@ impl TestCase for InterfaceBlockActiveVariablesTestCase {
     }
 }
 
-/// `InterfaceBlockDataSizeTestCase` - BUFFER_DATA_SIZE must be at least what a tightly
+/// `InterfaceBlockDataSizeTestCase` - `BUFFER_DATA_SIZE` must be at least what a tightly
 /// packed block of the same members would need.
 pub struct InterfaceBlockDataSizeTestCase {
     name: String,
@@ -1439,10 +1439,10 @@ impl TestCase for InterfaceBlockDataSizeTestCase {
                     gl_interface,
                     resource_ndx,
                     1,
-                    &prop,
+                    &raw const prop,
                     1,
                     std::ptr::null_mut(),
-                    &mut query_data_size,
+                    &raw mut query_data_size,
                 );
             }
 
@@ -1576,14 +1576,21 @@ fn query_resource_prop(
     let mut written: glw::GLsizei = -1;
     // SAFETY: one property in, one GLint out.
     unsafe {
-        context
-            .gl()
-            .get_program_resourceiv(program, interface, index, 1, &prop, 1, &mut written, &mut value);
+        context.gl().get_program_resourceiv(
+            program,
+            interface,
+            index,
+            1,
+            &raw const prop,
+            1,
+            &raw mut written,
+            &raw mut value,
+        );
     }
     (value, written)
 }
 
-/// `gl.getProgramResourceName` for one resource, sized from its own GL_NAME_LENGTH.
+/// `gl.getProgramResourceName` for one resource, sized from its own `GL_NAME_LENGTH`.
 fn query_resource_name(context: &Context, program: GLuint, interface: GLenum, index: GLuint) -> Option<String> {
     let (name_length, written) = query_resource_prop(context, program, interface, index, glw::GL_NAME_LENGTH);
     if written <= 0 || name_length == -1 {
@@ -1600,7 +1607,7 @@ fn query_resource_name(context: &Context, program: GLuint, interface: GLenum, in
             interface,
             index,
             name_buf.len() as glw::GLsizei,
-            &mut written,
+            &raw mut written,
             name_buf.as_mut_ptr().cast(),
         );
     }
@@ -1667,7 +1674,7 @@ impl TestCase for AtomicCounterCase {
                     program.program(),
                     glw::GL_ATOMIC_COUNTER_BUFFER,
                     glw::GL_ACTIVE_RESOURCES,
-                    &mut num_active_resources,
+                    &raw mut num_active_resources,
                 );
             }
             log::debug!("ACTIVE_RESOURCES = {num_active_resources}");
@@ -1691,13 +1698,13 @@ impl TestCase for AtomicCounterCase {
                     program.program(),
                     glw::GL_ATOMIC_COUNTER_BUFFER,
                     glw::GL_ACTIVE_RESOURCES,
-                    &mut query_active_resources,
+                    &raw mut query_active_resources,
                 );
                 gl.get_program_interfaceiv(
                     program.program(),
                     glw::GL_ATOMIC_COUNTER_BUFFER,
                     glw::GL_MAX_NUM_ACTIVE_VARIABLES,
-                    &mut query_max_num_active_variables,
+                    &raw mut query_max_num_active_variables,
                 );
             }
 
@@ -1758,9 +1765,9 @@ impl TestCase for AtomicCounterCase {
                             glw::GL_ATOMIC_COUNTER_BUFFER,
                             buffer_ndx,
                             1,
-                            &prop,
+                            &raw const prop,
                             num_active_variables,
-                            &mut written,
+                            &raw mut written,
                             active_variables.as_mut_ptr(),
                         );
                     }
@@ -1791,13 +1798,13 @@ impl TestCase for AtomicCounterCase {
                     // collect member names
                     let mut member_names = Vec::new();
                     for &variable_index in &active_variables {
-                        match query_resource_name(context, program.program(), glw::GL_UNIFORM, variable_index as GLuint)
+                        if let Some(name) =
+                            query_resource_name(context, program.program(), glw::GL_UNIFORM, variable_index as GLuint)
                         {
-                            Some(name) => member_names.push(name),
-                            None => {
-                                log::debug!("Error, query for a resource name returned no name");
-                                failure = failure.or_else(|| Some("Name query failed".to_string()));
-                            }
+                            member_names.push(name)
+                        } else {
+                            log::debug!("Error, query for a resource name returned no name");
+                            failure = failure.or_else(|| Some("Name query failed".to_string()));
                         }
                     }
 
@@ -1882,7 +1889,7 @@ impl TestCase for AtomicCounterCase {
                             props.len() as glw::GLsizei,
                             props.as_ptr(),
                             values.len() as glw::GLsizei,
-                            &mut written,
+                            &raw mut written,
                             values.as_mut_ptr(),
                         );
                     }
@@ -1949,7 +1956,7 @@ const REFERENCED_BY_PROPS: [(GLenum, ShaderType, Option<&str>); 6] = [
 ];
 
 /// `AtomicCounterReferencedByCase` - one atomic counter, declared in some stages and only
-/// present in others, so REFERENCED_BY_* must answer for the declaring ones alone.
+/// present in others, so `REFERENCED_BY`_* must answer for the declaring ones alone.
 pub struct AtomicCounterReferencedByCase {
     name: String,
     separable: bool,
@@ -3294,7 +3301,7 @@ fn generate_uniform_matrix_order_case_block_content_cases(
 }
 
 /// `generateUniformMatrixStrideCaseBlockContentCases` - \note the aggregate cases here ask
-/// for MATRIX_ROW_MAJOR, not MATRIX_STRIDE, which is upstream's own choice.
+/// for `MATRIX_ROW_MAJOR`, not `MATRIX_STRIDE`, which is upstream's own choice.
 fn generate_uniform_matrix_stride_case_block_content_cases(
     parent: &NodePtr,
     target_group: &mut TestCaseGroup,
@@ -3846,6 +3853,10 @@ fn generate_random_variable_definition(
 }
 
 /// `generateRandomCoreShaderSet`
+#[expect(
+    clippy::same_functions_in_if_condition,
+    reason = "each call advances the random generator"
+)]
 fn generate_random_core_shader_set(rnd: &mut crate::tcu::Random) -> NodePtr {
     use crate::gles31::functional::program_interface_resource_definition::shader_set_with_stage;
 

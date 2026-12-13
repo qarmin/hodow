@@ -9,6 +9,7 @@ of the constant and uniform cases are written into the table, so the Rust side o
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_matrix.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -19,21 +20,78 @@ MANIFEST = ROOT / "shaders" / "manifest" / "shader_render_matrix.toml"
 TABLE = ROOT / "src" / "vkt" / "tests" / "glsl" / "shader_render_matrix_cases.rs"
 
 OPS = [
-    ("add", "OP_ADD", True, True), ("sub", "OP_SUB", True, True), ("mul", "OP_MUL", True, True), ("div", "OP_DIV", True, True),
-    ("matrixcompmult", "OP_COMP_MUL", False, True), ("outerproduct", "OP_OUTER_PRODUCT", False, True), ("transpose", "OP_TRANSPOSE", False, True),
-    ("determinant", "OP_DETERMINANT", False, True), ("inverse", "OP_INVERSE", False, True), ("unary_addition", "OP_UNARY_PLUS", False, False),
-    ("negation", "OP_NEGATION", False, False), ("pre_increment", "OP_PRE_INCREMENT", False, False), ("pre_decrement", "OP_PRE_DECREMENT", False, False),
-    ("post_increment", "OP_POST_INCREMENT", False, False), ("post_decrement", "OP_POST_DECREMENT", False, False), ("add_assign", "OP_ADD_INTO", False, False),
-    ("sub_assign", "OP_SUBTRACT_FROM", False, False), ("mul_assign", "OP_MULTIPLY_INTO", False, False), ("div_assign", "OP_DIVIDE_INTO", False, False),
+    ("add", "OP_ADD", True, True),
+    ("sub", "OP_SUB", True, True),
+    ("mul", "OP_MUL", True, True),
+    ("div", "OP_DIV", True, True),
+    ("matrixcompmult", "OP_COMP_MUL", False, True),
+    ("outerproduct", "OP_OUTER_PRODUCT", False, True),
+    ("transpose", "OP_TRANSPOSE", False, True),
+    ("determinant", "OP_DETERMINANT", False, True),
+    ("inverse", "OP_INVERSE", False, True),
+    ("unary_addition", "OP_UNARY_PLUS", False, False),
+    ("negation", "OP_NEGATION", False, False),
+    ("pre_increment", "OP_PRE_INCREMENT", False, False),
+    ("pre_decrement", "OP_PRE_DECREMENT", False, False),
+    ("post_increment", "OP_POST_INCREMENT", False, False),
+    ("post_decrement", "OP_POST_DECREMENT", False, False),
+    ("add_assign", "OP_ADD_INTO", False, False),
+    ("sub_assign", "OP_SUBTRACT_FROM", False, False),
+    ("mul_assign", "OP_MULTIPLY_INTO", False, False),
+    ("div_assign", "OP_DIVIDE_INTO", False, False),
 ]
-OP_NAME = {"OP_ADD": "+", "OP_SUB": "-", "OP_MUL": "*", "OP_DIV": "/", "OP_COMP_MUL": "matrixCompMult", "OP_OUTER_PRODUCT": "outerProduct", "OP_TRANSPOSE": "transpose",
-           "OP_INVERSE": "inverse", "OP_DETERMINANT": "determinant", "OP_UNARY_PLUS": "+", "OP_NEGATION": "-", "OP_PRE_INCREMENT": "++", "OP_PRE_DECREMENT": "--",
-           "OP_POST_INCREMENT": "++", "OP_POST_DECREMENT": "--", "OP_ADD_INTO": "+=", "OP_SUBTRACT_FROM": "-=", "OP_MULTIPLY_INTO": "*=", "OP_DIVIDE_INTO": "/="}
-OP_TYPE = {"OP_ADD": "bop", "OP_SUB": "bop", "OP_MUL": "bop", "OP_DIV": "bop", "OP_COMP_MUL": "bfn", "OP_OUTER_PRODUCT": "bfn", "OP_TRANSPOSE": "ufn", "OP_INVERSE": "ufn",
-           "OP_DETERMINANT": "ufn", "OP_UNARY_PLUS": "pre", "OP_NEGATION": "pre", "OP_PRE_INCREMENT": "pre", "OP_PRE_DECREMENT": "pre", "OP_POST_INCREMENT": "post",
-           "OP_POST_DECREMENT": "post", "OP_ADD_INTO": "assign", "OP_SUBTRACT_FROM": "assign", "OP_MULTIPLY_INTO": "assign", "OP_DIVIDE_INTO": "assign"}
-TEST_MATRIX_TYPE = {"OP_UNARY_PLUS": "dec", "OP_NEGATION": "neginc", "OP_PRE_INCREMENT": "neg", "OP_PRE_DECREMENT": "inc", "OP_POST_INCREMENT": "neg", "OP_SUBTRACT_FROM": "incless",
-                    "OP_MULTIPLY_INTO": "neg", "OP_DIVIDE_INTO": "dec"}
+OP_NAME = {
+    "OP_ADD": "+",
+    "OP_SUB": "-",
+    "OP_MUL": "*",
+    "OP_DIV": "/",
+    "OP_COMP_MUL": "matrixCompMult",
+    "OP_OUTER_PRODUCT": "outerProduct",
+    "OP_TRANSPOSE": "transpose",
+    "OP_INVERSE": "inverse",
+    "OP_DETERMINANT": "determinant",
+    "OP_UNARY_PLUS": "+",
+    "OP_NEGATION": "-",
+    "OP_PRE_INCREMENT": "++",
+    "OP_PRE_DECREMENT": "--",
+    "OP_POST_INCREMENT": "++",
+    "OP_POST_DECREMENT": "--",
+    "OP_ADD_INTO": "+=",
+    "OP_SUBTRACT_FROM": "-=",
+    "OP_MULTIPLY_INTO": "*=",
+    "OP_DIVIDE_INTO": "/=",
+}
+OP_TYPE = {
+    "OP_ADD": "bop",
+    "OP_SUB": "bop",
+    "OP_MUL": "bop",
+    "OP_DIV": "bop",
+    "OP_COMP_MUL": "bfn",
+    "OP_OUTER_PRODUCT": "bfn",
+    "OP_TRANSPOSE": "ufn",
+    "OP_INVERSE": "ufn",
+    "OP_DETERMINANT": "ufn",
+    "OP_UNARY_PLUS": "pre",
+    "OP_NEGATION": "pre",
+    "OP_PRE_INCREMENT": "pre",
+    "OP_PRE_DECREMENT": "pre",
+    "OP_POST_INCREMENT": "post",
+    "OP_POST_DECREMENT": "post",
+    "OP_ADD_INTO": "assign",
+    "OP_SUBTRACT_FROM": "assign",
+    "OP_MULTIPLY_INTO": "assign",
+    "OP_DIVIDE_INTO": "assign",
+}
+TEST_MATRIX_TYPE = {
+    "OP_UNARY_PLUS": "dec",
+    "OP_NEGATION": "neginc",
+    "OP_PRE_INCREMENT": "neg",
+    "OP_PRE_DECREMENT": "inc",
+    "OP_POST_INCREMENT": "neg",
+    "OP_SUBTRACT_FROM": "incless",
+    "OP_MULTIPLY_INTO": "neg",
+    "OP_DIVIDE_INTO": "dec",
+}
 MATRIX_TYPES = [(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4), (4, 2), (4, 3), (4, 4)]
 PRECISIONS = ["mediump", "highp"]
 
@@ -49,15 +107,17 @@ def type_name(cols, rows, kind):
 def parse_consts():
     text = CPP.read_text()
     consts = {}
-    consts["float"] = [float(v) for v in re.search(r"s_constInFloat\[2\]\s*=\s*\{([^}]*)\}", text).group(1).replace("f", "").split(",")]
+    consts["float"] = [
+        float(v) for v in re.search(r"s_constInFloat\[2\]\s*=\s*\{([^}]*)\}", text).group(1).replace("f", "").split(",")
+    ]
     for size in (2, 3, 4):
-        body = re.search(rf"s_constInVec{size}\[2\]\s*=\s*\{{(.*?)\}};", text, re.S).group(1)
+        body = re.search(rf"s_constInVec{size}\[2\]\s*=\s*\{{(.*?)\}};", text, re.DOTALL).group(1)
         values = [float(v) for v in re.findall(r"-?\d+\.\d+f?", body.replace("f", ""))]
         consts[f"vec{size}"] = [values[:size], values[size : 2 * size]]
     for cols, rows in MATRIX_TYPES:
         name = f"s_constInMat{cols}x{rows}"
-        body = re.search(rf"{name}\[2\]\[\d+\]\s*=\s*\{{(.*?)\n\}};", text, re.S).group(1)
-        halves = re.findall(r"\{(.*?)\}", body, re.S)
+        body = re.search(rf"{name}\[2\]\[\d+\]\s*=\s*\{{(.*?)\n\}};", text, re.DOTALL).group(1)
+        halves = re.findall(r"\{(.*?)\}", body, re.DOTALL)
         mats = []
         for half in halves:
             values = [float(v) for v in re.findall(r"-?\d+\.\d+f?", half.replace("f", ""))]
@@ -171,7 +231,7 @@ def setup_shader(is_vertex, op, in0, in1, consts):
                 flat = data[ndx] if kind == "m" else None
                 columns = [[0.0] * 4 for _ in range(4)]
                 if kind == "v":
-                    columns[0][: rows] = data[ndx]
+                    columns[0][:rows] = data[ndx]
                 else:
                     for col in range(cols):
                         columns[col][:rows] = flat[col * rows : (col + 1) * rows]
@@ -270,7 +330,19 @@ def build_cases(consts):
                     def add(name, in0, in1):
                         for shader, is_vertex in (("vertex", True), ("fragment", False)):
                             vtx, frag, uniforms = setup_shader(is_vertex, op, in0, in1, consts)
-                            cases.append(dict(path=path, name=f"{name}_{shader}", is_vertex=is_vertex, op=op, in0=in0, in1=in1, uniforms=uniforms, vtx=vtx, frag=frag))
+                            cases.append(
+                                dict(
+                                    path=path,
+                                    name=f"{name}_{shader}",
+                                    is_vertex=is_vertex,
+                                    op=op,
+                                    in0=in0,
+                                    in1=in1,
+                                    uniforms=uniforms,
+                                    vtx=vtx,
+                                    frag=frag,
+                                )
+                            )
 
                     if op in ("OP_ADD", "OP_SUB", "OP_MUL", "OP_DIV"):
                         add(base + "float", mat_in, ("uniform" if op == "OP_DIV" else "dynamic", 1, 1, "s", prec))
@@ -282,15 +354,35 @@ def build_cases(consts):
                             other_in = ("uniform" if in_type == "dynamic" else in_type, other_cols, cols, "m", prec)
                             add(base + type_name(other_cols, cols, "m"), mat_in, other_in)
                     elif op in ("OP_ADD", "OP_SUB", "OP_DIV", "OP_COMP_MUL"):
-                        add(base + mat_name, mat_in, ("uniform" if in_type == "dynamic" else in_type, cols, rows, "m", prec))
+                        add(
+                            base + mat_name,
+                            mat_in,
+                            ("uniform" if in_type == "dynamic" else in_type, cols, rows, "m", prec),
+                        )
                     if op == "OP_OUTER_PRODUCT":
-                        add(base + "float", (in_type, 1, rows, "v", prec), ("uniform" if in_type == "dynamic" else in_type, 1, cols, "v", prec))
-                    if op in ("OP_TRANSPOSE", "OP_UNARY_PLUS", "OP_NEGATION", "OP_PRE_INCREMENT", "OP_PRE_DECREMENT", "OP_POST_INCREMENT", "OP_POST_DECREMENT") or (
-                        op in ("OP_INVERSE", "OP_DETERMINANT") and cols == rows
-                    ):
+                        add(
+                            base + "float",
+                            (in_type, 1, rows, "v", prec),
+                            ("uniform" if in_type == "dynamic" else in_type, 1, cols, "v", prec),
+                        )
+                    if op in (
+                        "OP_TRANSPOSE",
+                        "OP_UNARY_PLUS",
+                        "OP_NEGATION",
+                        "OP_PRE_INCREMENT",
+                        "OP_PRE_DECREMENT",
+                        "OP_POST_INCREMENT",
+                        "OP_POST_DECREMENT",
+                    ) or (op in ("OP_INVERSE", "OP_DETERMINANT") and cols == rows):
                         add(base + "float", mat_in, None)
-                    if op in ("OP_ADD_INTO", "OP_SUBTRACT_FROM", "OP_DIVIDE_INTO") or (op == "OP_MULTIPLY_INTO" and cols == rows):
-                        add(base + "float", mat_in, ("uniform" if in_type == "dynamic" else in_type, cols, rows, "m", prec))
+                    if op in ("OP_ADD_INTO", "OP_SUBTRACT_FROM", "OP_DIVIDE_INTO") or (
+                        op == "OP_MULTIPLY_INTO" and cols == rows
+                    ):
+                        add(
+                            base + "float",
+                            mat_in,
+                            ("uniform" if in_type == "dynamic" else in_type, cols, rows, "m", prec),
+                        )
     return cases
 
 
@@ -333,21 +425,33 @@ def main():
         if key in seen:
             raise SystemExit("duplicate " + key)
         seen.add(key)
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for program_name, stage, source in (("vert", "vert", c["vtx"]), ("frag", "frag", c["frag"])):
             (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-            out.append(f'    {{ name = "{program_name}", template = "shader_render_matrix/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "shader_render_matrix/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
         uniforms = []
         for binding, kind, value in c["uniforms"]:
             if kind == "Float":
                 uniforms.append(f"({binding}, UniformValue::Float({value!r}_f32))")
             else:
-                uniforms.append(f"({binding}, UniformValue::Vec4s([" + ", ".join("[" + ", ".join(repr(v) + "_f32" for v in col) + "]" for col in value) + "]))")
+                uniforms.append(
+                    f"({binding}, UniformValue::Vec4s(["
+                    + ", ".join("[" + ", ".join(repr(v) + "_f32" for v in col) + "]" for col in value)
+                    + "]))"
+                )
         path = ", ".join(f'"{p}"' for p in c["path"])
         table.append(
             f'    MatrixCaseData {{ path: &[{path}], name: "{c["name"]}", is_vertex: {str(c["is_vertex"]).lower()}, op: "{c["op"]}", in0: {rust_input(c["in0"], consts, 0)}, '
-            f'in1: {rust_input(c["in1"], consts, 1)}, uniforms: &[{", ".join(uniforms)}] }},'
+            f"in1: {rust_input(c['in1'], consts, 1)}, uniforms: &[{', '.join(uniforms)}] }},"
         )
     table.append("];")
     MANIFEST.write_text("\n".join(out))

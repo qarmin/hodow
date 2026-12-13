@@ -142,7 +142,7 @@ impl<'a> ConditionBuffer<'a> {
             .vk_check("vkBindBufferMemory")?;
 
         // Fill buffer data.
-        let fill_value: u32 = if cond_value != 0 { 0 } else { 1 };
+        let fill_value: u32 = u32::from(cond_value == 0);
         unsafe {
             let host_ptr = allocation.get_host_ptr();
             std::ptr::write_bytes(host_ptr, 0, actual_mem_reqs.size as usize);
@@ -190,7 +190,7 @@ impl TestCase for ConditionalRenderingCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if cond_rendering_features.inherited_conditional_rendering == vk::FALSE {
@@ -330,7 +330,9 @@ impl TestInstance for ConditionalRenderingInstance<'_> {
         )?;
 
         // Create the indirect buffers if needed.
-        let indirect_draw_args_buffer = if params.draw_type != DrawType::Draw {
+        let indirect_draw_args_buffer = if params.draw_type == DrawType::Draw {
+            None
+        } else {
             let draw_args = vk::DrawMeshTasksIndirectCommandEXT {
                 group_count_x: 1,
                 group_count_y: 1,
@@ -341,8 +343,6 @@ impl TestInstance for ConditionalRenderingInstance<'_> {
                 &[draw_args],
                 vk::BufferUsageFlags::INDIRECT_BUFFER,
             )?)
-        } else {
-            None
         };
         let indirect_draw_count_buffer = if params.draw_type == DrawType::DrawIndirectWithCount {
             Some(create_host_buffer(

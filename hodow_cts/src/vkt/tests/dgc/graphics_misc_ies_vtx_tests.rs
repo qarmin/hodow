@@ -63,14 +63,14 @@ enum ConstructionType {
 impl ConstructionType {
     fn pipeline_construction(self) -> Construction {
         match self {
-            ConstructionType::Monolithic | ConstructionType::ShaderObjectUnlinkedSpirv => Construction::Monolithic,
-            ConstructionType::FastLinked => Construction::FastLinked,
-            ConstructionType::LinkTimeOptimized => Construction::LinkTimeOptimized,
+            Self::Monolithic | Self::ShaderObjectUnlinkedSpirv => Construction::Monolithic,
+            Self::FastLinked => Construction::FastLinked,
+            Self::LinkTimeOptimized => Construction::LinkTimeOptimized,
         }
     }
 
     fn is_shader_object(self) -> bool {
-        self == ConstructionType::ShaderObjectUnlinkedSpirv
+        self == Self::ShaderObjectUnlinkedSpirv
     }
 }
 
@@ -346,10 +346,7 @@ impl TestInstance for IesInputBindingsInstance<'_> {
         let mut ies_manager = if use_shader_objects {
             // We will be using PIPELINE_COUNT vertex shaders, 1 fragment shader, no set layouts and the vertex shaders have push constants.
             // In the IES we store the fragment shader first, followed by vertex shaders.
-            let frag_handle = frag_shader
-                .as_ref()
-                .map(ShaderObject::get)
-                .unwrap_or(vk::ShaderEXT::null());
+            let frag_handle = frag_shader.as_ref().map_or(vk::ShaderEXT::null(), ShaderObject::get);
             let no_layouts: Vec<vk::DescriptorSetLayout> = Vec::new();
             let stage_infos = [(frag_handle, no_layouts.clone()), (vert_shaders[0].get(), no_layouts)];
             let max_shader_count = PIPELINE_COUNT + 1;
@@ -507,7 +504,7 @@ impl TestInstance for IesInputBindingsInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -552,7 +549,7 @@ impl TestInstance for IesInputBindingsInstance<'_> {
                     &[] as &[vk::MemoryBarrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[to_attachment],
-                )
+                );
             };
             begin_rendering(
                 device,
@@ -584,10 +581,7 @@ impl TestInstance for IesInputBindingsInstance<'_> {
 
         // Initial shader state.
         if use_shader_objects {
-            let frag_handle = frag_shader
-                .as_ref()
-                .map(ShaderObject::get)
-                .unwrap_or(vk::ShaderEXT::null());
+            let frag_handle = frag_shader.as_ref().map_or(vk::ShaderEXT::null(), ShaderObject::get);
             bind_shaders_with_nulls(
                 context,
                 cmd_buffer,

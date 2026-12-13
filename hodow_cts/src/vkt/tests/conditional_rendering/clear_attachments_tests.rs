@@ -34,7 +34,7 @@ struct ConditionalClearAttachmentCase {
 }
 
 impl TestCase for ConditionalClearAttachmentCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "clear_attachments"
     }
 
@@ -226,7 +226,7 @@ impl TestInstance for ConditionalClearAttachmentTest<'_> {
 pub fn create_conditional_clear_attachment_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("clear_attachments");
 
-    for condition_data in TESTS_DATA.iter() {
+    for condition_data in &TESTS_DATA {
         if condition_data.clear_in_render_pass {
             continue;
         }

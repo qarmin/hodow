@@ -56,7 +56,7 @@ fn check_image_compression_control_support(context: &Context<'_>) -> Result<(), 
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
 
     if compression_control.image_compression_control == vk::FALSE {
@@ -264,7 +264,7 @@ fn image_create_test(context: &Context<'_>, params: &TestParams) -> TestOutcome 
             usage: vk::ImageUsageFlags::COLOR_ATTACHMENT,
             sharing_mode: vk::SharingMode::EXCLUSIVE,
             queue_family_index_count: 1,
-            queue_family_indices: &queue_family_index,
+            queue_family_indices: &raw const queue_family_index,
             initial_layout: vk::ImageLayout::UNDEFINED,
             ..Default::default()
         };
@@ -351,7 +351,7 @@ fn add_image_compression_control_tests(
     group
 }
 
-/// `addAhbCompressionControlTests` - Android hardware buffers exist only on Android, so these end in NotSupported elsewhere.
+/// `addAhbCompressionControlTests` - Android hardware buffers exist only on Android, so these end in `NotSupported` elsewhere.
 struct AhbCompressionCase {
     name: &'static str,
 }

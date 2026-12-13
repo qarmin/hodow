@@ -284,7 +284,7 @@ impl Verifier {
     }
 
     /// `verifyIntegerGreaterOrEqual2` - a two-component minimum, for
-    /// GL_MAX_VIEWPORT_DIMS.
+    /// `GL_MAX_VIEWPORT_DIMS`.
     fn verify_integer_greater_or_equal2(self, case: &mut ApiCase<'_>, name: GLenum, reference: [i32; 2]) {
         let gl = case.gl();
         match self {
@@ -448,7 +448,7 @@ impl Verifier {
     }
 
     /// `gls::StateQueryUtil::verifyStateInteger` - the binding cases' check. Unlike
-    /// `verify_integer` it rejects a boolean that is neither GL_TRUE nor GL_FALSE, and
+    /// `verify_integer` it rejects a boolean that is neither `GL_TRUE` nor `GL_FALSE`, and
     /// accepts a float anywhere between the reference rounded down and rounded up.
     fn verify_state_integer(self, case: &mut ApiCase<'_>, name: GLenum, reference: i32) {
         let gl = case.gl();
@@ -1011,7 +1011,7 @@ fn implementation_array(
 
     let mut length = 0;
     // SAFETY: the length target writes one integer.
-    unsafe { gl.get_integerv(length_target, &mut length) };
+    unsafe { gl.get_integerv(length_target, &raw mut length) };
     case.expect_error(glw::GL_NO_ERROR);
 
     if length > 0 {
@@ -1047,7 +1047,7 @@ fn active_texture(case: &mut ApiCase<'_>, verifier: Verifier) {
 
     let mut texture_units = 0;
     // SAFETY: the limit writes one integer.
-    unsafe { gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &mut texture_units) };
+    unsafe { gl.get_integerv(glw::GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS, &raw mut texture_units) };
     case.expect_error(glw::GL_NO_ERROR);
 
     for ndx in 0..texture_units as u32 {
@@ -1127,12 +1127,12 @@ fn buffer_binding(case: &mut ApiCase<'_>, verifier: Verifier, binding_target: GL
     let mut buffer = 0;
     // SAFETY: every handle here is this case's own.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         gl.bind_buffer(buffer_target, buffer);
     }
     verifier.verify_state_integer(case, binding_target, buffer as i32);
 
-    unsafe { gl.delete_buffers(1, &buffer) };
+    unsafe { gl.delete_buffers(1, &raw const buffer) };
     verifier.verify_state_integer(case, binding_target, 0);
     case.expect_error(glw::GL_NO_ERROR);
 }
@@ -1168,12 +1168,12 @@ fn renderbuffer_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     let mut renderbuffer = 0;
     // SAFETY: as above.
     unsafe {
-        gl.gen_renderbuffers(1, &mut renderbuffer);
+        gl.gen_renderbuffers(1, &raw mut renderbuffer);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, renderbuffer);
     }
     verifier.verify_state_integer(case, glw::GL_RENDERBUFFER_BINDING, renderbuffer as i32);
 
-    unsafe { gl.delete_renderbuffers(1, &renderbuffer) };
+    unsafe { gl.delete_renderbuffers(1, &raw const renderbuffer) };
     verifier.verify_state_integer(case, glw::GL_RENDERBUFFER_BINDING, 0);
     case.expect_error(glw::GL_NO_ERROR);
 }
@@ -1186,12 +1186,12 @@ fn texture_binding(case: &mut ApiCase<'_>, verifier: Verifier, binding_target: G
     let mut texture = 0;
     // SAFETY: as above.
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         gl.bind_texture(texture_type, texture);
     }
     verifier.verify_state_integer(case, binding_target, texture as i32);
 
-    unsafe { gl.delete_textures(1, &texture) };
+    unsafe { gl.delete_textures(1, &raw const texture) };
     verifier.verify_state_integer(case, binding_target, 0);
     case.expect_error(glw::GL_NO_ERROR);
 }
@@ -1204,7 +1204,7 @@ fn framebuffer_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     let mut framebuffer = 0;
     // SAFETY: as above.
     unsafe {
-        gl.gen_framebuffers(1, &mut framebuffer);
+        gl.gen_framebuffers(1, &raw mut framebuffer);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, framebuffer);
     }
     verifier.verify_state_integer(case, glw::GL_FRAMEBUFFER_BINDING, framebuffer as i32);
@@ -1215,7 +1215,7 @@ fn framebuffer_binding(case: &mut ApiCase<'_>, verifier: Verifier) {
     // Deleting the framebuffer while it is bound unbinds it, which is the point.
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, framebuffer);
-        gl.delete_framebuffers(1, &framebuffer);
+        gl.delete_framebuffers(1, &raw const framebuffer);
     }
     verifier.verify_state_integer(case, glw::GL_FRAMEBUFFER_BINDING, 0);
     case.expect_error(glw::GL_NO_ERROR);
@@ -1266,7 +1266,7 @@ pub fn create_tests() -> TestCaseGroup {
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("samples{}", verifier.postfix()), move |case| {
-            samples(case, verifier)
+            samples(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
@@ -1280,7 +1280,7 @@ pub fn create_tests() -> TestCaseGroup {
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("depth_func{}", verifier.postfix()), move |case| {
-            depth_func(case, verifier)
+            depth_func(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
@@ -1299,12 +1299,12 @@ pub fn create_tests() -> TestCaseGroup {
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("viewport{}", verifier.postfix()), move |case| {
-            viewport(case, verifier)
+            viewport(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("scissor_box{}", verifier.postfix()), move |case| {
-            scissor_box(case, verifier)
+            scissor_box(case, verifier);
         });
     }
     for verifier in NORMAL_VERIFIERS {
@@ -1331,7 +1331,7 @@ pub fn create_tests() -> TestCaseGroup {
     ] {
         for verifier in NORMAL_VERIFIERS {
             add_api_case(&mut group, format!("{name}{}", verifier.postfix()), move |case| {
-                stencil_ref(case, verifier, target)
+                stencil_ref(case, verifier, target);
             });
         }
     }
@@ -1427,7 +1427,7 @@ pub fn create_tests() -> TestCaseGroup {
     // Stencil functions.
     for verifier in NORMAL_VERIFIERS {
         add_api_case(&mut group, format!("stencil_func{}", verifier.postfix()), move |case| {
-            stencil_func(case, verifier)
+            stencil_func(case, verifier);
         });
     }
     for (name, target, face) in [
@@ -1458,7 +1458,7 @@ pub fn create_tests() -> TestCaseGroup {
     ] {
         for verifier in NORMAL_VERIFIERS {
             add_api_case(&mut group, format!("{name}{}", verifier.postfix()), move |case| {
-                stencil_mask(case, verifier, target)
+                stencil_mask(case, verifier, target);
             });
         }
     }

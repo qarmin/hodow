@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the case name lists of the groups registered by name only (NotPorted) from the mustpass of the pinned upstream revision:
 src/vkt/tests/{glsl,texture,ycbcr}/not_ported_cases/*.txt. Each line is the dotted path below the group the list is added to."""
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
@@ -9,7 +10,12 @@ TESTS = CRATE / "src" / "vkt" / "tests"
 
 # (mustpass file, prefix after dEQP-VK., prefix kept in the name or not, skipped first components, output file)
 LISTS = [
-    ("glsl.txt", "glsl.texture_functions.", ("truncation", "loop_unroll_hoisting"), "glsl/not_ported_cases/texture_functions.txt"),
+    (
+        "glsl.txt",
+        "glsl.texture_functions.",
+        ("truncation", "loop_unroll_hoisting"),
+        "glsl/not_ported_cases/texture_functions.txt",
+    ),
     ("glsl.txt", "glsl.texture_gather.", (), "glsl/not_ported_cases/texture_gather.txt"),
     ("glsl.txt", "glsl.builtin.", ("function", "precision_fconvert"), "glsl/not_ported_cases/builtin_precision.txt"),
     ("texture.txt", "texture.explicit_lod.", (), "texture/not_ported_cases/explicit_lod.txt"),
@@ -24,7 +30,7 @@ def main() -> None:
             line = line.strip()
             if not line.startswith("dEQP-VK." + prefix):
                 continue
-            rest = line[len("dEQP-VK." + prefix):]
+            rest = line[len("dEQP-VK." + prefix) :]
             if rest.split(".")[0] in skip:
                 continue
             names.append(rest)

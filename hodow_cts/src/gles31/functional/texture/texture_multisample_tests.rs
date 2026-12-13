@@ -47,8 +47,13 @@ fn format_samples(case: &mut ApiCase<'_>, target: GLenum, internal_format: GLenu
     let mut sample_count: GLint = 0;
     // SAFETY: one integer output; the count query is what sizes the array below.
     unsafe {
-        case.gl()
-            .get_internalformativ(target, internal_format, glw::GL_NUM_SAMPLE_COUNTS, 1, &mut sample_count)
+        case.gl().get_internalformativ(
+            target,
+            internal_format,
+            glw::GL_NUM_SAMPLE_COUNTS,
+            1,
+            &raw mut sample_count,
+        );
     };
 
     if sample_count <= 0 {
@@ -195,8 +200,8 @@ fn negative_framebuffer_case(case: &mut ApiCase<'_>, case_type: NegativeFramebuf
             glw::GL_TEXTURE_2D_MULTISAMPLE,
             0,
             glw::GL_TEXTURE_SAMPLES,
-            &mut texture_samples,
-        )
+            &raw mut texture_samples,
+        );
     };
 
     if case_type == C::NonZeroLevel {
@@ -229,7 +234,7 @@ fn negative_framebuffer_case(case: &mut ApiCase<'_>, case_type: NegativeFramebuf
             glw::GL_TEXTURE_2D_MULTISAMPLE,
             tex0.get(),
             0,
-        )
+        );
     };
     case.expect_no_error("attach to c0");
 
@@ -259,7 +264,7 @@ fn negative_framebuffer_case(case: &mut ApiCase<'_>, case_type: NegativeFramebuf
                 glw::GL_TEXTURE_2D_MULTISAMPLE,
                 0,
                 glw::GL_TEXTURE_SAMPLES,
-                &mut fb_samples,
+                &raw mut fb_samples,
             );
             gl.framebuffer_texture_2d(
                 glw::GL_FRAMEBUFFER,
@@ -291,7 +296,7 @@ fn negative_framebuffer_case(case: &mut ApiCase<'_>, case_type: NegativeFramebuf
         case.expect_no_error("gen rb");
         // SAFETY: one integer output, then the attach.
         unsafe {
-            gl.get_renderbuffer_parameteriv(glw::GL_RENDERBUFFER, glw::GL_RENDERBUFFER_SAMPLES, &mut fb_samples);
+            gl.get_renderbuffer_parameteriv(glw::GL_RENDERBUFFER, glw::GL_RENDERBUFFER_SAMPLES, &raw mut fb_samples);
             gl.framebuffer_renderbuffer(
                 glw::GL_FRAMEBUFFER,
                 glw::GL_COLOR_ATTACHMENT1,
@@ -523,13 +528,13 @@ fn negative_group() -> TestCaseGroup {
         ("fbo_attach_non_zero_level", NegativeFramebuffer::NonZeroLevel),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            negative_framebuffer_case(case, case_type)
+            negative_framebuffer_case(case, case_type);
         });
     }
 
     for (name, pname, value, expected_error) in TEX_PARAMS {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            negative_tex_parameter_case(case, pname, value, expected_error)
+            negative_tex_parameter_case(case, pname, value, expected_error);
         });
     }
 
@@ -649,8 +654,8 @@ fn get_max_conformant_sample_count(
                 internal_format,
                 glw::GL_NUM_SAMPLE_COUNTS,
                 1,
-                &mut gl_sample_counts,
-            )
+                &raw mut gl_sample_counts,
+            );
         };
         glu::expect_no_error(gl, "glGetInternalformativ() failed for GL_NUM_SAMPLE_COUNTS pname")?;
 
@@ -663,7 +668,7 @@ fn get_max_conformant_sample_count(
                 glw::GL_SAMPLES,
                 gl_sample_counts,
                 gl_supported_samples.as_mut_ptr(),
-            )
+            );
         };
 
         for &samples in &gl_supported_samples {
@@ -677,8 +682,8 @@ fn get_max_conformant_sample_count(
                     samples,
                     glw::GL_CONFORMANT_NV,
                     1,
-                    &mut is_conformant,
-                )
+                    &raw mut is_conformant,
+                );
             };
             glu::expect_no_error(gl, "glGetInternalformatSampleivNV() call(s) failed")?;
 
@@ -688,7 +693,15 @@ fn get_max_conformant_sample_count(
         }
     } else {
         // SAFETY: one integer of output, which is what GL_SAMPLES' first element is.
-        unsafe { gl.get_internalformativ(target, internal_format, glw::GL_SAMPLES, 1, &mut max_texture_samples) };
+        unsafe {
+            gl.get_internalformativ(
+                target,
+                internal_format,
+                glw::GL_SAMPLES,
+                1,
+                &raw mut max_texture_samples,
+            )
+        };
     }
 
     Ok(max_texture_samples)
@@ -728,7 +741,7 @@ fn sample_mask_bitmask(flags: MaskFlags, samples: i32, effective_word_count: i32
 }
 
 /// `SampleMaskCase::genSamplerProgram`
-fn gen_mask_sampler_program<'gl>(context: &'gl Context, samples: i32) -> ShaderProgram<'gl> {
+fn gen_mask_sampler_program(context: &Context, samples: i32) -> ShaderProgram<'_> {
     let version = glsl_version_decl(context);
     let vertex_source = format!(
         "{version}\n\
@@ -1018,7 +1031,7 @@ impl TestCase for SampleMaskCase {
 
         let mut max_sample_mask_words: GLint = 0;
         // SAFETY: one integer of output.
-        unsafe { gl.get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &mut max_sample_mask_words) };
+        unsafe { gl.get_integerv(glw::GL_MAX_SAMPLE_MASK_WORDS, &raw mut max_sample_mask_words) };
         if effective_word_count > max_sample_mask_words {
             return Err(TestError::NotSupported(
                 "Test requires larger GL_MAX_SAMPLE_MASK_WORDS".to_string(),
@@ -1188,7 +1201,7 @@ const USAGE_TEXTURE_TYPES: [(&str, UsageTextureType); 8] = [
 /// `TextureMultisampleTests::init`'s `sampleCounts[]` - a fixed list upstream itself
 /// hardcodes, not one this port derived; every case checks its own requested count
 /// against `glGetInternalformativ(..., GL_SAMPLES, ...)` at run time and reports
-/// NotSupported rather than assuming the list matches every driver.
+/// `NotSupported` rather than assuming the list matches every driver.
 const SAMPLE_COUNTS: [i32; 10] = [1, 2, 3, 4, 8, 10, 12, 13, 16, 64];
 
 const USAGE_TEXTURE_SIZE: i32 = 256;
@@ -1309,7 +1322,7 @@ struct SamplePosRasterizationTest {
 }
 
 impl TestCase for SamplePosRasterizationTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "sample_position"
     }
 
@@ -1324,7 +1337,7 @@ impl TestCase for SamplePosRasterizationTest {
 
         let mut max_samples: GLint = 0;
         // SAFETY: one integer of output.
-        unsafe { gl.get_integerv(glw::GL_MAX_COLOR_TEXTURE_SAMPLES, &mut max_samples) };
+        unsafe { gl.get_integerv(glw::GL_MAX_COLOR_TEXTURE_SAMPLES, &raw mut max_samples) };
         if self.samples > max_samples {
             return Err(TestError::NotSupported(
                 "Requested sample count is greater than GL_MAX_COLOR_TEXTURE_SAMPLES".to_string(),
@@ -1333,7 +1346,7 @@ impl TestCase for SamplePosRasterizationTest {
 
         let mut subpixel_bits: GLint = 0;
         // SAFETY: one integer of output.
-        unsafe { gl.get_integerv(glw::GL_SUBPIXEL_BITS, &mut subpixel_bits) };
+        unsafe { gl.get_integerv(glw::GL_SUBPIXEL_BITS, &raw mut subpixel_bits) };
 
         let texture = Texture::new(gl);
         // SAFETY: a name this case just generated, given a sample count already checked
@@ -1586,7 +1599,15 @@ impl TestCase for MultisampleTextureUsageCase {
 
         let mut max_samples: GLint = 0;
         // SAFETY: one integer of output.
-        unsafe { gl.get_internalformativ(texture_target, internal_format, glw::GL_SAMPLES, 1, &mut max_samples) };
+        unsafe {
+            gl.get_internalformativ(
+                texture_target,
+                internal_format,
+                glw::GL_SAMPLES,
+                1,
+                &raw mut max_samples,
+            )
+        };
         if self.samples > max_samples {
             return Err(TestError::NotSupported(
                 "Requested sample count is greater than supported".to_string(),
@@ -1595,7 +1616,7 @@ impl TestCase for MultisampleTextureUsageCase {
 
         let mut max_texture_size: GLint = 0;
         // SAFETY: one integer of output.
-        unsafe { gl.get_integerv(glw::GL_MAX_TEXTURE_SIZE, &mut max_texture_size) };
+        unsafe { gl.get_integerv(glw::GL_MAX_TEXTURE_SIZE, &raw mut max_texture_size) };
         if USAGE_TEXTURE_SIZE > max_texture_size {
             return Err(TestError::NotSupported(
                 "Larger GL_MAX_TEXTURE_SIZE is required".to_string(),
@@ -1605,7 +1626,7 @@ impl TestCase for MultisampleTextureUsageCase {
         if self.ty.is_array() {
             let mut max_texture_layers: GLint = 0;
             // SAFETY: one integer of output.
-            unsafe { gl.get_integerv(glw::GL_MAX_ARRAY_TEXTURE_LAYERS, &mut max_texture_layers) };
+            unsafe { gl.get_integerv(glw::GL_MAX_ARRAY_TEXTURE_LAYERS, &raw mut max_texture_layers) };
             if USAGE_TEXTURE_ARRAY_SIZE > max_texture_layers {
                 return Err(TestError::NotSupported(
                     "Larger GL_MAX_ARRAY_TEXTURE_LAYERS is required".to_string(),
@@ -1719,7 +1740,7 @@ impl TestCase for MultisampleTextureUsageCase {
 }
 
 /// `MultisampleTextureUsageCase::genDrawShader`
-fn gen_draw_shader<'gl>(context: &'gl Context, ty: UsageTextureType) -> ShaderProgram<'gl> {
+fn gen_draw_shader(context: &Context, ty: UsageTextureType) -> ShaderProgram<'_> {
     let version = glsl_version_decl(context);
     let vertex_source = format!(
         "{version}\n\
@@ -1764,11 +1785,7 @@ fn gen_draw_shader<'gl>(context: &'gl Context, ty: UsageTextureType) -> ShaderPr
 }
 
 /// `MultisampleTextureUsageCase::genSamplerShader`
-fn gen_sampler_shader<'gl>(
-    context: &'gl Context,
-    ty: UsageTextureType,
-    supports_es32_or_gl45: bool,
-) -> ShaderProgram<'gl> {
+fn gen_sampler_shader(context: &Context, ty: UsageTextureType, supports_es32_or_gl45: bool) -> ShaderProgram<'_> {
     let version = glsl_version_decl(context);
     let vertex_source = format!(
         "{version}\n\
@@ -1881,7 +1898,7 @@ fn render_to_texture(
     } else {
         let clear_depth = 0.5f32;
         // SAFETY: one float for a depth clear.
-        unsafe { gl.clear_bufferfv(glw::GL_DEPTH, 0, &clear_depth) };
+        unsafe { gl.clear_bufferfv(glw::GL_DEPTH, 0, &raw const clear_depth) };
     }
     glu::expect_no_error(gl, "clear buffer")?;
 

@@ -232,7 +232,7 @@ pub enum UniformValue {
     F32Vec3([f32; 3]),
     F32Vec4([f32; 4]),
     /// Row-major, same convention upstream's own doc comment states
-    /// ("can be fed directly to tcu::Matrix constructor").
+    /// ("can be fed directly to `tcu::Matrix` constructor").
     Mat3([f32; 9]),
     Mat4([f32; 16]),
 }

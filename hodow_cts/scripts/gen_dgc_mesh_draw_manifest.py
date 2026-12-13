@@ -79,21 +79,14 @@ def mesh(task_shader, indirect, red, green):
         "\n"
         "layout(set=0, binding=0, std430) readonly buffer VertexDataBlock {\n"
         "    VertexData vertexData[];\n"
-        "} vtxData;\n"
-        + DIRECT_DRAW_DATA_DECL
-        + "\n"
-        + (TASK_DATA_DECL if task_shader else "")
-        + PC_DECL
-        + "\n"
+        "} vtxData;\n" + DIRECT_DRAW_DATA_DECL + "\n" + (TASK_DATA_DECL if task_shader else "") + PC_DECL + "\n"
         f"layout(local_size_x={local_size}) in;\n"
         "layout(triangles) out;\n"
         f"layout(max_vertices={max_vertices}, max_primitives={max_primitives}) out;\n"
         "\n"
         "layout (location=0) out perprimitiveEXT float redColor[];\n"
         "layout (location=1) out flat float greenColor[];\n"
-        "\n"
-        + WG_INDEX_FUNC
-        + "\n"
+        "\n" + WG_INDEX_FUNC + "\n"
         "void main() {\n"
         f"    const uint triangleVertices = {PER_TRIANGLE_VERTICES};\n"
         "    const uint wgIndex = getWorkGroupIndex();\n"
@@ -130,15 +123,9 @@ def task(indirect, index):
         "\n"
         + DIRECT_DRAW_DATA_DECL
         + f"layout (set=0, binding=2, std430) readonly buffer CoverageBlock {{ uint colsPerRow[{HEIGHT}]; }} cb;\n"
-        "\n"
-        + TASK_DATA_DECL
-        + "\n"
-        + PC_DECL
-        + "\n"
+        "\n" + TASK_DATA_DECL + "\n" + PC_DECL + "\n"
         f"layout(local_size_x={local_size}) in;\n"
-        "\n"
-        + WG_INDEX_FUNC
-        + "\n"
+        "\n" + WG_INDEX_FUNC + "\n"
         "void main() {\n"
         "    const uint wgIndex = getWorkGroupIndex();\n"
         f"    const uint rowIndex = directDrawData.baseRow[pc.baseDrawIndex{draw_id}] + wgIndex;\n"
@@ -160,7 +147,7 @@ def entry(name, file, stage):
 
 
 def fmt(value):
-    return ("%g" % value)
+    return "%g" % value
 
 
 def main():

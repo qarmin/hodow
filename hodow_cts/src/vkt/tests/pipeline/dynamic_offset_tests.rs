@@ -196,7 +196,7 @@ fn descriptor_location(params: &TestParams, binding: u32) -> (usize, u32, u32) {
         GroupingStrategy::SingleSet => (0, binding, 0),
         GroupingStrategy::Multiset => (binding as usize, 0, 0),
         GroupingStrategy::Arrays => (
-            if dynamic_desc { 0 } else { 1 },
+            usize::from(!dynamic_desc),
             0,
             if dynamic_desc {
                 binding
@@ -266,7 +266,7 @@ fn create_color_buffer<'a>(
             host_buffer.as_ptr(),
             buffer.get_allocation().get_host_ptr(),
             host_buffer.len(),
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -475,8 +475,10 @@ impl DynamicOffsetInstance<'_> {
         // Create pipeline layout
         let entries = layout_entries(&params);
         let descriptor_set_layouts = create_set_layouts(device, &params, &entries, vk::ShaderStageFlags::VERTEX)?;
-        let set_layout_handles: Vec<vk::DescriptorSetLayout> =
-            descriptor_set_layouts.iter().map(|layout| layout.get()).collect();
+        let set_layout_handles: Vec<vk::DescriptorSetLayout> = descriptor_set_layouts
+            .iter()
+            .map(hodow_cts_base::vk::Unique::get)
+            .collect();
         let pipeline_layout_info = vk::PipelineLayoutCreateInfo::builder().set_layouts(&set_layout_handles);
         let pipeline_layout = Unique::new(
             device,
@@ -499,7 +501,10 @@ impl DynamicOffsetInstance<'_> {
         for layout in &descriptor_set_layouts {
             descriptor_sets.push(make_descriptor_set(device, *descriptor_pool, layout.get())?);
         }
-        let descriptor_sets_plain: Vec<vk::DescriptorSet> = descriptor_sets.iter().map(|set| set.get()).collect();
+        let descriptor_sets_plain: Vec<vk::DescriptorSet> = descriptor_sets
+            .iter()
+            .map(hodow_cts_base::vk::UniqueDescriptorSet::get)
+            .collect();
 
         // Update descriptor sets
         update_color_descriptors(device, &params, &descriptor_sets, buffer.get(), binding_offset);
@@ -567,7 +572,7 @@ impl DynamicOffsetInstance<'_> {
                 vertex_bytes.as_ptr(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_bytes.len(),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -690,7 +695,7 @@ impl DynamicOffsetInstance<'_> {
         for quad_idx in 0..num_quads {
             let texel = reference_color(&params, quad_idx).map(|c| (c * 255.0).round() as u8);
             let x_offset = -0.5 + quad_idx as f32;
-            let to_pixels = |ndc: f32| ((ndc + 1.0) / 2.0 * RENDER_SIZE as f32).round() as i32;
+            let to_pixels = |ndc: f32| (f32::midpoint(ndc, 1.0) * RENDER_SIZE as f32).round() as i32;
             let (x_begin, x_end) = (
                 to_pixels(-0.25 + x_offset).max(0),
                 to_pixels(0.25 + x_offset).min(RENDER_SIZE as i32),
@@ -746,8 +751,10 @@ impl DynamicOffsetInstance<'_> {
         };
         entries.push((binding_number_output, vk::DescriptorType::STORAGE_BUFFER_DYNAMIC, 1));
         let descriptor_set_layouts = create_set_layouts(device, &params, &entries, vk::ShaderStageFlags::COMPUTE)?;
-        let set_layout_handles: Vec<vk::DescriptorSetLayout> =
-            descriptor_set_layouts.iter().map(|layout| layout.get()).collect();
+        let set_layout_handles: Vec<vk::DescriptorSetLayout> = descriptor_set_layouts
+            .iter()
+            .map(hodow_cts_base::vk::Unique::get)
+            .collect();
         let pipeline_layout_info = vk::PipelineLayoutCreateInfo::builder().set_layouts(&set_layout_handles);
         let pipeline_layout = Unique::new(
             device,
@@ -775,7 +782,10 @@ impl DynamicOffsetInstance<'_> {
         for layout in &descriptor_set_layouts {
             descriptor_sets.push(make_descriptor_set(device, *descriptor_pool, layout.get())?);
         }
-        let descriptor_sets_plain: Vec<vk::DescriptorSet> = descriptor_sets.iter().map(|set| set.get()).collect();
+        let descriptor_sets_plain: Vec<vk::DescriptorSet> = descriptor_sets
+            .iter()
+            .map(hodow_cts_base::vk::UniqueDescriptorSet::get)
+            .collect();
 
         update_color_descriptors(device, &params, &descriptor_sets, buffer.get(), binding_offset);
 

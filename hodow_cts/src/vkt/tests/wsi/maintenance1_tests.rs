@@ -333,7 +333,7 @@ pub(super) fn create_device(
     })
 }
 
-/// `getPhysicalDeviceSurfaceCapabilities` and the per-present-mode queries: VkSurfaceCapabilities2KHR with an optional VkSurfacePresentModeKHR in the input
+/// `getPhysicalDeviceSurfaceCapabilities` and the per-present-mode queries: `VkSurfaceCapabilities2KHR` with an optional `VkSurfacePresentModeKHR` in the input
 /// chain and `out_chain` (a pointer to the structure the caller wants filled, or null) in the output chain
 pub(super) fn query_surface_capabilities2(
     instance: &Instance,
@@ -432,7 +432,7 @@ fn pick_composite_alpha(supported: vk::CompositeAlphaFlagsKHR) -> vk::CompositeA
     if bits == 0 {
         return vk::CompositeAlphaFlagsKHR::OPAQUE;
     }
-    vk::CompositeAlphaFlagsKHR::from_bits_truncate(bits.isolate_lowest_one())
+    vk::CompositeAlphaFlagsKHR::from_bits_truncate(bits & bits.wrapping_neg())
 }
 
 /// `getBasicSwapchainParameters`
@@ -610,7 +610,7 @@ impl<'a> Resources<'a> {
         Ok(fence)
     }
 
-    /// `createBufferAndBindMemory`: a TRANSFER_SRC buffer of `count` copies of `color32`
+    /// `createBufferAndBindMemory`: a `TRANSFER_SRC` buffer of `count` copies of `color32`
     pub(super) fn create_host_buffer(
         &mut self,
         instance: &Instance,
@@ -731,7 +731,7 @@ fn copy_buffer_to_image(
             image,
             vk::ImageLayout::TRANSFER_DST_OPTIMAL,
             &[region],
-        )
+        );
     };
 }
 
@@ -1334,7 +1334,7 @@ fn scaling_test(context: &Context<'_>, config: &ScalingConfig) -> TestOutcome {
         // Present the frame, signal the present fence on the last present.
         let present_fence_info = vk::SwapchainPresentFenceInfoKHR {
             swapchain_count: 1,
-            fences: &present_fence,
+            fences: &raw const present_fence,
             ..Default::default()
         };
         let mut result = vk::Result::SUCCESS;
@@ -1345,11 +1345,11 @@ fn scaling_test(context: &Context<'_>, config: &ScalingConfig) -> TestOutcome {
                 ptr::null()
             },
             wait_semaphore_count: 1,
-            wait_semaphores: &present_sem,
+            wait_semaphores: &raw const present_sem,
             swapchain_count: 1,
-            swapchains: &swapchain,
-            image_indices: &image_index,
-            results: &mut result,
+            swapchains: &raw const swapchain,
+            image_indices: &raw const image_index,
+            results: &raw mut result,
             ..Default::default()
         };
         let code = unsafe { device.queue_present_khr(dev.queue, &present_info) }.vk_check("vkQueuePresentKHR")?;

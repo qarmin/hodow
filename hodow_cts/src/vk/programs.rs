@@ -82,7 +82,7 @@ impl BinaryCollection {
     }
 
     /// `BinaryCollection::get`. Upstream aborts on a missing name; this reports it as
-    /// a NotPorted error so a manifest that forgot a program is legible rather than a
+    /// a `NotPorted` error so a manifest that forgot a program is legible rather than a
     /// bare panic.
     pub fn get(&self, name: &str) -> Result<ProgramBinary, TestError> {
         self.programs

@@ -8,24 +8,42 @@ import sys
 DIM = 8
 BASE_UBO, BASE_SSBO = 0, 1
 STAGE_COMPUTE, STAGE_VERTEX, STAGE_FRAGMENT = 0, 1, 2
-(CONVERT_NONE, CONVERT_UINT64, CONVERT_UVEC2, CONVERT_U64CMP, CONVERT_UVEC2CMP, CONVERT_UVEC2TOU64, CONVERT_U64TOUVEC2) = range(7)
+(
+    CONVERT_NONE,
+    CONVERT_UINT64,
+    CONVERT_UVEC2,
+    CONVERT_U64CMP,
+    CONVERT_UVEC2CMP,
+    CONVERT_UVEC2TOU64,
+    CONVERT_U64TOUVEC2,
+) = range(7)
 BT_SINGLE, BT_MULTI, BT_REPLAY = 0, 1, 2
 LAYOUT_STD140, LAYOUT_SCALAR = 0, 1
 
 SETS = [0, 3, 7, 15, 31]
 DEPTHS = [1, 2, 3]
 BASES = [BASE_UBO, BASE_SSBO]
-CVTS = [CONVERT_NONE, CONVERT_UINT64, CONVERT_UVEC2, CONVERT_U64CMP, CONVERT_UVEC2CMP, CONVERT_UVEC2TOU64, CONVERT_U64TOUVEC2]
+CVTS = [
+    CONVERT_NONE,
+    CONVERT_UINT64,
+    CONVERT_UVEC2,
+    CONVERT_U64CMP,
+    CONVERT_UVEC2CMP,
+    CONVERT_UVEC2TOU64,
+    CONVERT_U64TOUVEC2,
+]
 STORES = [0, 1]
 BTS = [BT_SINGLE, BT_MULTI, BT_REPLAY]
 LAYOUTS = [LAYOUT_STD140, LAYOUT_SCALAR]
 STAGES = [STAGE_COMPUTE, STAGE_FRAGMENT, STAGE_VERTEX]
 OFFSETS = [0, 1]
 
-EXTENSIONS = ("#extension GL_EXT_shader_explicit_arithmetic_types_int64 : enable\n"
-              "#extension GL_EXT_buffer_reference : enable\n"
-              "#extension GL_EXT_scalar_block_layout : enable\n"
-              "#extension GL_EXT_buffer_reference_uvec2 : enable\n")
+EXTENSIONS = (
+    "#extension GL_EXT_shader_explicit_arithmetic_types_int64 : enable\n"
+    "#extension GL_EXT_buffer_reference : enable\n"
+    "#extension GL_EXT_scalar_block_layout : enable\n"
+    "#extension GL_EXT_buffer_reference_uvec2 : enable\n"
+)
 
 
 def check_buffer(c, buf_num, cur_depth, prefix):
@@ -67,21 +85,26 @@ def check_buffer(c, buf_num, cur_depth, prefix):
 
     if cur_depth != c["depth"]:
         if cvt == CONVERT_U64CMP:
-            out += ("   if (%sc0 == zero ||\n       %sc1 == zero ||\n       %sd  == zero ||\n       %sc0 == %sc1 ||\n"
-                    "       %sc1 == %sd  ||\n       %sc0 == %sd  ) {\n     accum |= 1;\n   }\n") % (lp, lp, lp, lp, lp, lp, lp, lp, lp)
+            out += (
+                "   if (%sc0 == zero ||\n       %sc1 == zero ||\n       %sd  == zero ||\n       %sc0 == %sc1 ||\n"
+                "       %sc1 == %sd  ||\n       %sc0 == %sd  ) {\n     accum |= 1;\n   }\n"
+            ) % (lp, lp, lp, lp, lp, lp, lp, lp, lp)
         elif cvt == CONVERT_UVEC2CMP:
-            out += ("   if (all(equal(%sc0, zero)) ||\n       all(equal(%sc1, zero)) ||\n       all(equal(%sd , zero)) ||\n"
-                    "       all(equal(%sc0, %sc1)) ||\n       all(equal(%sc1, %sd )) ||\n       all(equal(%sc0, %sd )) ) {\n     accum |= 1;\n   }\n") % (
-                lp, lp, lp, lp, lp, lp, lp, lp, lp)
+            out += (
+                "   if (all(equal(%sc0, zero)) ||\n       all(equal(%sc1, zero)) ||\n       all(equal(%sd , zero)) ||\n"
+                "       all(equal(%sc0, %sc1)) ||\n       all(equal(%sc1, %sd )) ||\n       all(equal(%sc0, %sd )) ) {\n     accum |= 1;\n   }\n"
+            ) % (lp, lp, lp, lp, lp, lp, lp, lp, lp)
         out += check_buffer(c, buf_num * 3 + 1, cur_depth + 1, new_prefix + ".c[0]")
         out += check_buffer(c, buf_num * 3 + 2, cur_depth + 1, new_prefix + ".c[pc.identity[1]]")
         out += check_buffer(c, buf_num * 3 + 3, cur_depth + 1, new_prefix + ".d")
-    else:
-        if cvt == CONVERT_U64CMP:
-            out += ("   if (!(%sc0 == %sc1 &&\n         %sc1 == %sd  &&\n         %sc0 == %sd  )) {\n     accum |= 1;\n   }\n") % (lp, lp, lp, lp, lp, lp)
-        elif cvt == CONVERT_UVEC2CMP:
-            out += ("   if (!(all(equal(%sc0, %sc1)) &&\n         all(equal(%sc1, %sd )) &&\n         all(equal(%sc0, %sd )) )) {\n     accum |= 1;\n   }\n") % (
-                lp, lp, lp, lp, lp, lp)
+    elif cvt == CONVERT_U64CMP:
+        out += (
+            "   if (!(%sc0 == %sc1 &&\n         %sc1 == %sd  &&\n         %sc0 == %sd  )) {\n     accum |= 1;\n   }\n"
+        ) % (lp, lp, lp, lp, lp, lp)
+    elif cvt == CONVERT_UVEC2CMP:
+        out += (
+            "   if (!(all(equal(%sc0, %sc1)) &&\n         all(equal(%sc1, %sd )) &&\n         all(equal(%sc0, %sd )) )) {\n     accum |= 1;\n   }\n"
+        ) % (lp, lp, lp, lp, lp, lp)
     return out
 
 
@@ -101,11 +124,16 @@ def gen_shader(c):
 
     layout = "scalar" if c["layout"] == LAYOUT_SCALAR else "std140"
     f_line = "   layout(offset = 36) ivec3 f;\n" if c["layout"] == LAYOUT_SCALAR else ""
-    body = ("   layout(offset = 0) int a[2]; // stride = 4 for scalar, 16 for std140\n"
-            "   layout(offset = 32) int b;\n" + f_line + "   layout(offset = 48) " + ref_type +
-            " c[2]; // stride = 8 for scalar, 16 for std140\n"
-            "   layout(offset = 80) " + ref_type + " d;\n"
-            "   layout(offset = 96, row_major) mat2 e; // tightly packed for scalar, 16 byte matrix stride for std140\n")
+    body = (
+        "   layout(offset = 0) int a[2]; // stride = 4 for scalar, 16 for std140\n"
+        "   layout(offset = 32) int b;\n"
+        + f_line
+        + "   layout(offset = 48) "
+        + ref_type
+        + " c[2]; // stride = 8 for scalar, 16 for std140\n"
+        "   layout(offset = 80) " + ref_type + " d;\n"
+        "   layout(offset = 96, row_major) mat2 e; // tightly packed for scalar, 16 byte matrix stride for std140\n"
+    )
     decls += "layout(set = %d, binding = 1, %s) %s T2 {\n" % (c["set"], layout, base_storage) + body + "} x;\n"
     decls += "layout(buffer_reference, %s) %s T1 {\n" % (layout, member_storage) + body + "};\n"
 
@@ -117,22 +145,51 @@ def gen_shader(c):
 
     checks = check_buffer(c, 0, 0, "x")
     pushdecl = "layout (push_constant, std430) uniform Block { int identity[32]; } pc;\n"
-    head = ("  int accum = 0, temp;\n  ivec3 f;\n" + local_decls + checks +
-            "  uvec4 color = (accum != 0) ? uvec4(0,0,0,0) : uvec4(1,0,0,1);\n")
+    head = (
+        "  int accum = 0, temp;\n  ivec3 f;\n"
+        + local_decls
+        + checks
+        + "  uvec4 color = (accum != 0) ? uvec4(0,0,0,0) : uvec4(1,0,0,1);\n"
+    )
 
     stage = c["stage"]
     if stage == STAGE_COMPUTE:
-        css = ("#version 450 core\n" + EXTENSIONS + pushdecl + decls + "layout(local_size_x = 1, local_size_y = 1) in;\nvoid main()\n{\n" + head +
-               "  imageStore(image0_0, ivec2(gl_GlobalInvocationID.xy), color);\n}\n")
+        css = (
+            "#version 450 core\n"
+            + EXTENSIONS
+            + pushdecl
+            + decls
+            + "layout(local_size_x = 1, local_size_y = 1) in;\nvoid main()\n{\n"
+            + head
+            + "  imageStore(image0_0, ivec2(gl_GlobalInvocationID.xy), color);\n}\n"
+        )
         return {"test": ("comp", css)}
     if stage == STAGE_VERTEX:
-        vss = ("#version 450 core\n" + EXTENSIONS + pushdecl + decls + "void main()\n{\n" + head +
-               "  imageStore(image0_0, ivec2(gl_VertexIndex % %d, gl_VertexIndex / %d), color);\n  gl_PointSize = 1.0f;\n}\n".replace("%d", str(DIM)))
+        vss = (
+            "#version 450 core\n"
+            + EXTENSIONS
+            + pushdecl
+            + decls
+            + "void main()\n{\n"
+            + head
+            + "  imageStore(image0_0, ivec2(gl_VertexIndex % %d, gl_VertexIndex / %d), color);\n  gl_PointSize = 1.0f;\n}\n".replace(
+                "%d", str(DIM)
+            )
+        )
         return {"test": ("vert", vss)}
-    vss = ("#version 450 core\nvoid main()\n{\n"
-           "  gl_Position = vec4( 2.0*float(gl_VertexIndex&2) - 1.0, 4.0*(gl_VertexIndex&1)-1.0, 1.0 - 2.0 * float(gl_VertexIndex&1), 1);\n}\n")
-    fss = ("#version 450 core\n" + EXTENSIONS + pushdecl + decls + "void main()\n{\n" + head +
-           "  imageStore(image0_0, ivec2(gl_FragCoord.x, gl_FragCoord.y), color);\n}\n")
+    vss = (
+        "#version 450 core\nvoid main()\n{\n"
+        "  gl_Position = vec4( 2.0*float(gl_VertexIndex&2) - 1.0, 4.0*(gl_VertexIndex&1)-1.0, 1.0 - 2.0 * float(gl_VertexIndex&1), 1);\n}\n"
+    )
+    fss = (
+        "#version 450 core\n"
+        + EXTENSIONS
+        + pushdecl
+        + decls
+        + "void main()\n{\n"
+        + head
+        + "  imageStore(image0_0, ivec2(gl_FragCoord.x, gl_FragCoord.y), color);\n}\n"
+    )
     return {"vert": ("vert", vss), "test": ("frag", fss)}
 
 
@@ -178,7 +235,19 @@ def all_cases():
                                             continue
                                         if off == 1 and bt != BT_SINGLE:
                                             continue
-                                        out.append(dict(set=s, depth=d, base=b, stage=stage, cvt=cvt, store=st, layout=lay, bt=bt, offset=off))
+                                        out.append(
+                                            dict(
+                                                set=s,
+                                                depth=d,
+                                                base=b,
+                                                stage=stage,
+                                                cvt=cvt,
+                                                store=st,
+                                                layout=lay,
+                                                bt=bt,
+                                                offset=off,
+                                            )
+                                        )
     return out
 
 
@@ -196,7 +265,7 @@ def write_all(root):
             written[rel] = 1
         return rel
 
-    head = '''# Shader manifest for dEQP-VK.binding_model.buffer_device_address.set*.* and misc.copy_struct
+    head = """# Shader manifest for dEQP-VK.binding_model.buffer_device_address.set*.* and misc.copy_struct
 #
 # `BufferAddressTestCase::initPrograms`, pre-expanded by hodow_cts/scripts/gen_binding_model_bda.py over the loops of
 # createBufferDeviceAddressTests(). The shader depends on the descriptor set number, the pointer depth, the base storage, the
@@ -216,7 +285,7 @@ rust_const = "BDA_COPY_STRUCT"
 rust_type = "SharedProgram"
 programs = [{ name = "comp", template = "%s", stage = "comp" }]
 
-''' % put("comp", COPY_STRUCT)
+""" % put("comp", COPY_STRUCT)
     out = [head]
     seen = {}
     n = 0
@@ -230,11 +299,24 @@ programs = [{ name = "comp", template = "%s", stage = "comp" }]
             rel = put(stage, text)
             version = ', spirv_version = "spirv1.5"' if c["cvt"] == CONVERT_UVEC2CMP else ""
             progs.append('    { name = "%s", template = "%s", stage = "%s"%s },' % (name, rel, stage, version))
-        out.append('[[case]]\nname = "bda%d"\nrust_const = "BDA_%d"\nrust_type = "BufferAddressPrograms"\nprograms = [\n%s\n]\n'
-                   'params = { set = { type = "u32", value = %d }, depth = { type = "u32", value = %d }, base = { type = "u32", value = %d }, '
-                   'stage = { type = "u32", value = %d }, convert = { type = "u32", value = %d }, store = { type = "bool", value = %s }, '
-                   'layout = { type = "u32", value = %d } }\n'
-                   % (n, n, "\n".join(progs), c["set"], c["depth"], c["base"], c["stage"], c["cvt"], "true" if c["store"] else "false", c["layout"]))
+        out.append(
+            '[[case]]\nname = "bda%d"\nrust_const = "BDA_%d"\nrust_type = "BufferAddressPrograms"\nprograms = [\n%s\n]\n'
+            'params = { set = { type = "u32", value = %d }, depth = { type = "u32", value = %d }, base = { type = "u32", value = %d }, '
+            'stage = { type = "u32", value = %d }, convert = { type = "u32", value = %d }, store = { type = "bool", value = %s }, '
+            'layout = { type = "u32", value = %d } }\n'
+            % (
+                n,
+                n,
+                "\n".join(progs),
+                c["set"],
+                c["depth"],
+                c["base"],
+                c["stage"],
+                c["cvt"],
+                "true" if c["store"] else "false",
+                c["layout"],
+            )
+        )
         n += 1
     with open(os.path.join(root, "hodow_cts/shaders/manifest/binding_model_buffer_device_address.toml"), "w") as f:
         f.write("\n".join(out))

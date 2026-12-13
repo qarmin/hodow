@@ -17,7 +17,16 @@ from pathlib import Path
 
 CRATE_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = CRATE_DIR.parent
-DEFAULT_CPP = REPO_DIR / "tmp" / "glcts-src" / "external" / "openglcts" / "modules" / "gles31" / "es31cSeparateShaderObjsTests.cpp"
+DEFAULT_CPP = (
+    REPO_DIR
+    / "tmp"
+    / "glcts-src"
+    / "external"
+    / "openglcts"
+    / "modules"
+    / "gles31"
+    / "es31cSeparateShaderObjsTests.cpp"
+)
 DEFAULT_OUT = CRATE_DIR / "src" / "khr_gl" / "sepshaderobjs" / "shaders.rs"
 
 ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\", "'": "'"}

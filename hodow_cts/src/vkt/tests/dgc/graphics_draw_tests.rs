@@ -64,7 +64,7 @@ enum TestType {
     /// No vertex or index buffer tokens.
     DrawSimple,
     DrawIndexed,
-    /// Using VK_INDIRECT_COMMANDS_INPUT_MODE_DXGI_INDEX_BUFFER_EXT.
+    /// Using `VK_INDIRECT_COMMANDS_INPUT_MODE_DXGI_INDEX_BUFFER_EXT`.
     DrawIndexedDx,
 }
 
@@ -98,19 +98,19 @@ enum PipelineType {
 
 impl PipelineType {
     fn is_gpl(self) -> bool {
-        !matches!(self, PipelineType::Monolithic | PipelineType::ShaderObjects)
+        !matches!(self, Self::Monolithic | Self::ShaderObjects)
     }
 
     fn is_shader_objects(self) -> bool {
-        self == PipelineType::ShaderObjects
+        self == Self::ShaderObjects
     }
 
     /// `getGeneralConstructionType`
     fn general_construction(self) -> Construction {
         match self {
-            PipelineType::Monolithic | PipelineType::ShaderObjects => Construction::Monolithic,
-            PipelineType::GplFast | PipelineType::GplMixBaseFast => Construction::FastLinked,
-            PipelineType::GplOptimized | PipelineType::GplMixBaseOpt => Construction::LinkTimeOptimized,
+            Self::Monolithic | Self::ShaderObjects => Construction::Monolithic,
+            Self::GplFast | Self::GplMixBaseFast => Construction::FastLinked,
+            Self::GplOptimized | Self::GplMixBaseOpt => Construction::LinkTimeOptimized,
         }
     }
 
@@ -118,8 +118,8 @@ impl PipelineType {
     fn construction_types(self) -> [Construction; 3] {
         let mut types = [self.general_construction(); 3];
         match self {
-            PipelineType::GplMixBaseOpt => types[1] = Construction::FastLinked,
-            PipelineType::GplMixBaseFast => types[1] = Construction::LinkTimeOptimized,
+            Self::GplMixBaseOpt => types[1] = Construction::FastLinked,
+            Self::GplMixBaseFast => types[1] = Construction::LinkTimeOptimized,
             _ => {}
         }
         types
@@ -127,12 +127,12 @@ impl PipelineType {
 
     fn name(self) -> &'static str {
         match self {
-            PipelineType::Monolithic => "monolithic",
-            PipelineType::ShaderObjects => "shader_objects",
-            PipelineType::GplFast => "gpl_fast",
-            PipelineType::GplOptimized => "gpl_optimized",
-            PipelineType::GplMixBaseFast => "gpl_mix_base_fast",
-            PipelineType::GplMixBaseOpt => "gpl_mix_base_opt",
+            Self::Monolithic => "monolithic",
+            Self::ShaderObjects => "shader_objects",
+            Self::GplFast => "gpl_fast",
+            Self::GplOptimized => "gpl_optimized",
+            Self::GplMixBaseFast => "gpl_mix_base_fast",
+            Self::GplMixBaseOpt => "gpl_mix_base_opt",
         }
     }
 }
@@ -284,7 +284,7 @@ impl TestCase for DrawCase {
     }
 }
 
-/// VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE and `vkCmdBindVertexBuffers2` are core in 1.3 and VK_EXT_extended_dynamic_state before.
+/// `VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE` and `vkCmdBindVertexBuffers2` are core in 1.3 and `VK_EXT_extended_dynamic_state` before.
 fn require_dynamic_vertex_stride(context: &Context<'_>) -> Result<(), TestError> {
     if context.api_version() >= (1, 3, 0) {
         return Ok(());
@@ -324,7 +324,7 @@ pub(super) fn push_back_element<T: Copy>(data: &mut Vec<u32>, element: &T) {
     let size = std::mem::size_of::<T>();
     debug_assert_eq!(size % 4, 0);
     // SAFETY: `element` is a live value of `size` bytes; the types used here have no padding.
-    let bytes = unsafe { std::slice::from_raw_parts((element as *const T).cast::<u8>(), size) };
+    let bytes = unsafe { std::slice::from_raw_parts(std::ptr::from_ref::<T>(element).cast::<u8>(), size) };
     data.extend(
         bytes
             .chunks_exact(4)
@@ -344,7 +344,7 @@ pub(super) fn write_host_buffer<T: Copy>(
             data.as_ptr().cast::<u8>(),
             alloc.get_host_ptr(),
             std::mem::size_of_val(data),
-        )
+        );
     };
     flush_alloc(device, alloc)
 }
@@ -572,7 +572,7 @@ pub(super) struct PipelineOptions {
     pub extra_attribute: bool,
     pub indirect_bindable: bool,
     pub construction: Construction,
-    /// Depth test and write enabled, compare op GREATER_OR_EQUAL.
+    /// Depth test and write enabled, compare op `GREATER_OR_EQUAL`.
     pub depth_test: bool,
     /// Dynamic rendering: the pipeline is created without a render pass with these formats (and `render_pass` null).
     pub rendering: Option<RenderingFormats>,
@@ -611,7 +611,7 @@ pub(super) fn build_draw_pipeline<'a>(
 pub(super) struct ExtraState {
     /// The descriptor heap pipeline flag (monolithic pipelines only; the layout is then usually null).
     pub descriptor_heap: bool,
-    /// The compare op of the depth test, when `PipelineOptions::depth_test` is set (GREATER_OR_EQUAL otherwise).
+    /// The compare op of the depth test, when `PipelineOptions::depth_test` is set (`GREATER_OR_EQUAL` otherwise).
     pub depth_compare_op: Option<vk::CompareOp>,
     /// The whole vertex input state is dynamic (`VK_EXT_vertex_input_dynamic_state`).
     pub dynamic_vertex_input: bool,
@@ -836,14 +836,14 @@ pub(super) fn build_draw_pipeline_with_input<'a>(
                     ..Default::default()
                 };
                 let mut flags2 = flags2_info;
-                flags2.next = (&library_info as *const vk::GraphicsPipelineLibraryCreateInfoEXT).cast();
+                flags2.next = (&raw const library_info).cast();
                 // The rendering info goes to the libraries that need the attachment formats; it chains to the library info.
                 let mut rendering_copy = rendering_info;
-                rendering_copy.next = (&library_info as *const vk::GraphicsPipelineLibraryCreateInfoEXT).cast();
+                rendering_copy.next = (&raw const library_info).cast();
                 let uses_rendering =
                     rendering.is_some() && library != vk::GraphicsPipelineLibraryFlagsEXT::VERTEX_INPUT_INTERFACE;
                 if uses_rendering {
-                    flags2.next = (&rendering_copy as *const vk::PipelineRenderingCreateInfo).cast();
+                    flags2.next = (&raw const rendering_copy).cast();
                 }
 
                 let mut info = vk::GraphicsPipelineCreateInfo::builder()
@@ -883,11 +883,11 @@ pub(super) fn build_draw_pipeline_with_input<'a>(
                 }
                 let mut info = info.build();
                 info.next = if indirect_bindable {
-                    (&flags2 as *const vk::PipelineCreateFlags2CreateInfo).cast()
+                    (&raw const flags2).cast()
                 } else if uses_rendering {
-                    (&rendering_copy as *const vk::PipelineRenderingCreateInfo).cast()
+                    (&raw const rendering_copy).cast()
                 } else {
-                    (&library_info as *const vk::GraphicsPipelineLibraryCreateInfoEXT).cast()
+                    (&raw const library_info).cast()
                 };
 
                 let pipelines = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[info], None) }
@@ -904,7 +904,7 @@ pub(super) fn build_draw_pipeline_with_input<'a>(
         let handles: Vec<vk::Pipeline> = libraries.iter().map(|library| **library).collect();
         let link_info = vk::PipelineLibraryCreateInfoKHR::builder().libraries(&handles).build();
         let mut flags2_link = flags2_info;
-        flags2_link.next = (&link_info as *const vk::PipelineLibraryCreateInfoKHR).cast();
+        flags2_link.next = (&raw const link_info).cast();
 
         let link_flags = if link_time_optimized {
             vk::PipelineCreateFlags::LINK_TIME_OPTIMIZATION_EXT
@@ -917,9 +917,9 @@ pub(super) fn build_draw_pipeline_with_input<'a>(
             .base_pipeline_index(0)
             .build();
         info.next = if indirect_bindable {
-            (&flags2_link as *const vk::PipelineCreateFlags2CreateInfo).cast()
+            (&raw const flags2_link).cast()
         } else {
-            (&link_info as *const vk::PipelineLibraryCreateInfoKHR).cast()
+            (&raw const link_info).cast()
         };
         let pipelines = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[info], None) }
             .vk_check("vkCreateGraphicsPipelines")?;
@@ -959,13 +959,13 @@ pub(super) fn build_draw_pipeline_with_input<'a>(
     }
     let chain_needed = indirect_bindable || descriptor_heap;
     if rendering.is_some() {
-        info.next = (&chain_rendering as *const vk::PipelineRenderingCreateInfo).cast();
+        info.next = (&raw const chain_rendering).cast();
         if chain_needed {
             chain_flags2.next = info.next;
-            info.next = (&chain_flags2 as *const vk::PipelineCreateFlags2CreateInfo).cast();
+            info.next = (&raw const chain_flags2).cast();
         }
     } else if chain_needed {
-        info.next = (&chain_flags2 as *const vk::PipelineCreateFlags2CreateInfo).cast();
+        info.next = (&raw const chain_flags2).cast();
     }
 
     let pipelines = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[info], None) }
@@ -994,7 +994,7 @@ pub(super) fn create_empty_resource_heap<'a>(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     let resource_heap_size = heap_props.min_resource_heap_reserved_range;
@@ -1127,7 +1127,7 @@ pub(super) fn bind_shaders_with_nulls_on(
     unsafe { device.cmd_bind_shaders_ext(cmd_buffer, &candidates, &shaders) };
 }
 
-/// `vk::copyImageToBuffer` for a colour image left in COLOR_ATTACHMENT_OPTIMAL by a render pass.
+/// `vk::copyImageToBuffer` for a colour image left in `COLOR_ATTACHMENT_OPTIMAL` by a render pass.
 pub(super) fn copy_image_to_buffer(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -1183,7 +1183,7 @@ pub(super) fn copy_image_to_buffer(
     }
 }
 
-/// `tcu::floatThresholdCompare` over R8G8B8A8_UNORM bytes against float references (row-major pixels).
+/// `tcu::floatThresholdCompare` over `R8G8B8A8_UNORM` bytes against float references (row-major pixels).
 pub(super) fn float_threshold_compare(result: &[u8], reference: &[Vec4], threshold: Vec4) -> bool {
     let mut ok = true;
     for (pixel, expected) in reference.iter().enumerate() {
@@ -1500,7 +1500,7 @@ impl TestInstance for DrawInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -1592,7 +1592,7 @@ impl TestInstance for DrawInstance<'_> {
                     max_shader_count += 3;
                 }
                 if params.extra_stages == ExtraStages::Geometry {
-                    stage_infos.push((required_handle(&geom_normal_shader, "geom_normal")?, no_layouts.clone()));
+                    stage_infos.push((required_handle(&geom_normal_shader, "geom_normal")?, no_layouts));
                     max_shader_count += 2;
                 }
 
@@ -1788,7 +1788,7 @@ impl TestInstance for DrawInstance<'_> {
                         rec_cmd_buffer,
                         generated_commands_info.get(),
                         state_cmd_buffer,
-                    )
+                    );
                 };
                 // Delete the state command buffer right away as allowed by the spec.
                 separate_state_cmd_buffer = None;
@@ -1893,7 +1893,7 @@ impl TestInstance for DrawInstance<'_> {
                     &[] as &[vk::MemoryBarrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[to_attachment],
-                )
+                );
             };
             crate::vkt::tests::draw::util::begin_rendering(
                 device,
@@ -1922,7 +1922,11 @@ impl TestInstance for DrawInstance<'_> {
             );
         }
         unsafe {
-            device.cmd_execute_generated_commands_ext(cmd_buffer, params.do_preprocess(), generated_commands_info.get())
+            device.cmd_execute_generated_commands_ext(
+                cmd_buffer,
+                params.do_preprocess(),
+                generated_commands_info.get(),
+            );
         };
         if use_eso {
             crate::vkt::tests::draw::util::end_rendering(device, cmd_buffer);
@@ -2195,7 +2199,7 @@ impl TestInstance for IndexedDrawWithoutIndexTokenInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -2232,7 +2236,7 @@ impl TestInstance for IndexedDrawWithoutIndexTokenInstance<'_> {
                     pc_range.stage_flags,
                     pc_range.offset,
                     &pt_sz.to_ne_bytes(),
-                )
+                );
             };
         } else {
             // A fixed geometry color in this case, for the fragment shader.
@@ -2248,7 +2252,7 @@ impl TestInstance for IndexedDrawWithoutIndexTokenInstance<'_> {
                     pc_range.stage_flags,
                     pc_range.offset,
                     &bytes,
-                )
+                );
             };
         }
         begin_render_pass(

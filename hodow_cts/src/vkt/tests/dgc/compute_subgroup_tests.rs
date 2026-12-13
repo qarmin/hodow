@@ -72,7 +72,7 @@ impl TestCase for SubgroupCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
         }
 
@@ -241,7 +241,7 @@ impl TestInstance for SubgroupInstance<'_> {
                     gen_cmds_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     gen_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -319,7 +319,7 @@ impl TestInstance for SubgroupInstance<'_> {
                     alloc.get_host_ptr().cast::<u32>(),
                     output_values.as_mut_ptr(),
                     output_values.len(),
-                )
+                );
             };
 
             for (j, &result) in output_values.iter().enumerate() {

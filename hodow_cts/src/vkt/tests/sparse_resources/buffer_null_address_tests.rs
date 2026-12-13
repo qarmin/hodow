@@ -135,7 +135,7 @@ impl TestCase for NullAddressCase {
 
         match p.access_type {
             ResourceAccessType::DeviceAddress => {
-                context.require_device_functionality("VK_KHR_buffer_device_address")?
+                context.require_device_functionality("VK_KHR_buffer_device_address")?;
             }
             ResourceAccessType::DescriptorHeap => context.require_device_functionality("VK_EXT_descriptor_heap")?,
             ResourceAccessType::DescriptorSet => {}
@@ -148,7 +148,7 @@ impl TestCase for NullAddressCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if bda_features.buffer_device_address_capture_replay == vk::FALSE {
@@ -238,7 +238,7 @@ fn write_values(device: &Device, buffer: &BufferWithMemory<'_>, values: &[u32]) 
             values.as_ptr().cast::<u8>(),
             alloc.get_host_ptr(),
             std::mem::size_of_val(values),
-        )
+        );
     };
     flush_alloc(device, alloc)
 }
@@ -250,7 +250,7 @@ fn read_values(device: &Device, alloc: &crate::vk::mem_util::Allocation<'_>, out
             alloc.get_host_ptr().cast_const(),
             out.as_mut_ptr().cast::<u8>(),
             std::mem::size_of_val(out),
-        )
+        );
     };
     Ok(())
 }
@@ -267,11 +267,11 @@ fn check_values_match(error_prefix: &str, result: &[u32], reference: &[u32]) -> 
     matches
 }
 
-fn make_buffer_view<'a>(
-    device: &'a Device,
+fn make_buffer_view(
+    device: &Device,
     buffer: vk::Buffer,
     size: vk::DeviceSize,
-) -> Result<Unique<'a, vk::BufferView>, TestError> {
+) -> Result<Unique<'_, vk::BufferView>, TestError> {
     let info = vk::BufferViewCreateInfo::builder()
         .buffer(buffer)
         .format(vk::Format::R32_UINT)
@@ -311,8 +311,12 @@ fn write_buffer_descriptor(
         descriptor_count: 1,
         descriptor_type,
         image_info: std::ptr::null(),
-        buffer_info: if texel { std::ptr::null() } else { &buffer_info },
-        texel_buffer_view: if texel { &view } else { std::ptr::null() },
+        buffer_info: if texel {
+            std::ptr::null()
+        } else {
+            &raw const buffer_info
+        },
+        texel_buffer_view: if texel { &raw const view } else { std::ptr::null() },
     };
     unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
 }
@@ -345,10 +349,10 @@ fn run_test(context: &Context<'_>, p: &Params, replay_params: &mut ReplayParams)
     let buffer_size = (value_count * 4) as vk::DeviceSize;
 
     // Regular buffer data will be copied to or from.
-    let extra_usage_flag = if p.access_type != ResourceAccessType::DescriptorSet {
-        vk::BufferUsageFlags::SHADER_DEVICE_ADDRESS
-    } else {
+    let extra_usage_flag = if p.access_type == ResourceAccessType::DescriptorSet {
         vk::BufferUsageFlags::empty()
+    } else {
+        vk::BufferUsageFlags::SHADER_DEVICE_ADDRESS
     };
 
     // Sparse buffer.
@@ -456,13 +460,13 @@ fn run_test(context: &Context<'_>, p: &Params, replay_params: &mut ReplayParams)
     };
 
     // Pipeline, passing buffer addresses as push constants, or using descriptors.
-    let (src_buffer_address, dst_buffer_address) = if p.access_type != ResourceAccessType::DescriptorSet {
+    let (src_buffer_address, dst_buffer_address) = if p.access_type == ResourceAccessType::DescriptorSet {
+        (0, 0)
+    } else {
         (
             buffer_device_address(device, src_buffer),
             buffer_device_address(device, dst_buffer),
         )
-    } else {
-        (0, 0)
     };
 
     let mut push_constants = [0u8; 16];
@@ -573,7 +577,7 @@ fn run_test(context: &Context<'_>, p: &Params, replay_params: &mut ReplayParams)
                     &[barrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[] as &[vk::ImageMemoryBarrier],
-                )
+                );
             };
         }
         unsafe {
@@ -686,7 +690,7 @@ fn run_test(context: &Context<'_>, p: &Params, replay_params: &mut ReplayParams)
                 values.as_ptr().cast::<u8>(),
                 memory.get_host_ptr(),
                 std::mem::size_of_val(values.as_slice()),
-            )
+            );
         };
         flush_alloc(device, &memory)?;
 

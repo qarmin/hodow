@@ -19,10 +19,10 @@ Usage:
 Without --archs: processes every architecture in ARCHITECTURES.
 """
 
-import re
-import sys
 import argparse
+import re
 import subprocess
+import sys
 from pathlib import Path
 from typing import NamedTuple
 
@@ -41,12 +41,26 @@ def default_src(toolchain: str | None) -> Path:
     """stdarch inside the active (or given) toolchain's sysroot."""
     return sysroot(toolchain) / STDARCH_SUBPATH
 
+
 # Architecture directories to scan
 ARCHITECTURES = [
-    "x86", "x86_64", "arm", "aarch64",
-    "riscv32", "riscv64", "riscv_shared",
-    "arm_shared", "loongarch32", "loongarch64", "loongarch_shared",
-    "mips", "nvptx", "powerpc", "powerpc64", "s390x", "wasm32"
+    "x86",
+    "x86_64",
+    "arm",
+    "aarch64",
+    "riscv32",
+    "riscv64",
+    "riscv_shared",
+    "arm_shared",
+    "loongarch32",
+    "loongarch64",
+    "loongarch_shared",
+    "mips",
+    "nvptx",
+    "powerpc",
+    "powerpc64",
+    "s390x",
+    "wasm32",
 ]
 
 # Files to skip (not intrinsic modules). NOTE: `generated.rs` was here too until this was
@@ -85,7 +99,7 @@ def collapse_signature(lines: list[str], start: int) -> tuple[str, int] | None:
             sig = re.sub(r"\s+", " ", joined).strip()
             # Clean up spaces inside parens from multi-line joins
             sig = re.sub(r"\(\s+", "(", sig)
-            sig = re.sub(r",\s*\)", ")", sig)   # trailing comma before )
+            sig = re.sub(r",\s*\)", ")", sig)  # trailing comma before )
             sig = re.sub(r"\s+\)", ")", sig)
             if not sig.endswith("{"):
                 sig = sig.rstrip(";").rstrip() + " {"
@@ -183,8 +197,11 @@ FIXED_SET_MACROS: dict[str, list[tuple[int, int]]] = {
 # the generator prefers 8 (round-to-nearest | no-exception) over the numerically smallest
 # valid value. Written into the marker so generate_tests.py does not have to re-derive it.
 ROUNDING_KIND_MACROS = {
-    "static_assert_sae", "static_assert_rounding", "static_assert_mantissas_sae",
-    "static_assert_round_mode", "static_assert_extended_rounding",
+    "static_assert_sae",
+    "static_assert_rounding",
+    "static_assert_mantissas_sae",
+    "static_assert_round_mode",
+    "static_assert_extended_rounding",
 }
 
 _STATIC_ASSERT_RE = re.compile(r"\bstatic_assert(_\w+)?!\(")
@@ -192,7 +209,7 @@ _STATIC_ASSERT_RE = re.compile(r"\bstatic_assert(_\w+)?!\(")
 # the largest literal any of them mentions (IMM_ROTATION == 270); the lower bound is 0 because
 # a bare `N < 8` bounds only one side and nothing here takes a negative immediate except the
 # `simm_bits`/`range` forms, which are parsed directly rather than evaluated.
-_EXPR_DOMAIN = range(0, 1025)
+_EXPR_DOMAIN = range(1025)
 _IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 
 
@@ -328,8 +345,9 @@ def find_const_constraints(lines: list[str], body_start: int) -> dict[str, tuple
     return found
 
 
-def format_const_constraints(constraints: dict[str, tuple[list[tuple[int, int]], bool]],
-                             lane_indices: set[str] = frozenset()) -> str:
+def format_const_constraints(
+    constraints: dict[str, tuple[list[tuple[int, int]], bool]], lane_indices: set[str] = frozenset()
+) -> str:
     """`IMM8=0-255,SAE=4|8~r,LANE=0-3~l` - `~r` marks a rounding-control field (see
     ROUNDING_KIND_MACROS), `~l` one that indexes a vector lane (see find_lane_index_consts)."""
     return ",".join(
@@ -347,7 +365,9 @@ def format_const_constraints(constraints: dict[str, tuple[list[tuple[int, int]],
 # containing the name) is deliberate: `_mm_shuffle_ps`'s IMM8 is four 2-bit selectors packed
 # into 0..=255 and appears as `(IMM8 >> 2) & 0b11`, which is not a lane index and must not be
 # clamped to the lane count.
-_LANE_INDEX_RE = re.compile(r"\bsimd_(?:extract|insert)!\(\s*[^,()]*(?:\([^()]*\))?[^,()]*,\s*(\w+)(?:\s+as\s+\w+)?\s*[,)]")
+_LANE_INDEX_RE = re.compile(
+    r"\bsimd_(?:extract|insert)!\(\s*[^,()]*(?:\([^()]*\))?[^,()]*,\s*(\w+)(?:\s+as\s+\w+)?\s*[,)]"
+)
 
 
 def find_lane_index_consts(lines: list[str], body_start: int, names: list[str]) -> set[str]:
@@ -450,14 +470,14 @@ def resolve_delegated_constraints(sections: dict[str, list["Sig"]]) -> tuple[int
 
 
 class Sig(NamedTuple):
-    lineno: int                              # 1-based
-    text: str                                # collapsed one-line signature
-    arch_only: str | None                    # hard `#[cfg(target_arch = ...)]` gate, if any
-    features: tuple[list[str], list[str]]    # (unconditional, arm-only) target_feature sets
+    lineno: int  # 1-based
+    text: str  # collapsed one-line signature
+    arch_only: str | None  # hard `#[cfg(target_arch = ...)]` gate, if any
+    features: tuple[list[str], list[str]]  # (unconditional, arm-only) target_feature sets
     consts: dict[str, tuple[list[tuple[int, int]], bool]]  # const generic → (ranges, rounding?)
-    delegations: dict[str, list[str]]        # const generic → functions it is forwarded to
-    examples: dict[str, int]                 # const generic → `assert_instr` example value
-    lane_indices: set[str]                   # const generics used directly as a lane index
+    delegations: dict[str, list[str]]  # const generic → functions it is forwarded to
+    examples: dict[str, int]  # const generic → `assert_instr` example value
+    lane_indices: set[str]  # const generics used directly as a lane index
 
 
 def extract_file(path: Path, rel_prefix: str) -> list[Sig]:
@@ -572,27 +592,35 @@ def write_detectable_features(detect_dir: Path, out_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--archs", nargs="*", metavar="ARCH",
+        "--archs",
+        nargs="*",
+        metavar="ARCH",
         help="Specific architectures to extract (e.g. x86 arm aarch64). Default: all.",
     )
     parser.add_argument(
-        "--files", nargs="*", metavar="FILE",
+        "--files",
+        nargs="*",
+        metavar="FILE",
         help="Specific filenames (e.g. avx2.rs sse2.rs neon.rs) to extract. Default: all files.",
     )
     parser.add_argument(
-        "--out", metavar="PATH",
+        "--out",
+        metavar="PATH",
         help="Write output to this file. Default: data/cpu/signatures.txt",
     )
     parser.add_argument(
-        "--src", metavar="DIR",
+        "--src",
+        metavar="DIR",
         help="stdarch core_arch/src to read. Default: the toolchain's own, via `rustc --print sysroot`.",
     )
     parser.add_argument(
-        "--toolchain", metavar="NAME",
+        "--toolchain",
+        metavar="NAME",
         help="Toolchain to take stdarch from (e.g. nightly-2026-09-11). Default: the active one.",
     )
     parser.add_argument(
-        "--detect-out", metavar="PATH",
+        "--detect-out",
+        metavar="PATH",
         help=f"Write the runtime-detectable feature strings here. Default: {DETECTABLE_FEATURES_FILE}",
     )
     args = parser.parse_args()
@@ -614,7 +642,7 @@ def main() -> None:
         only_stems = {Path(f).stem for f in args.files}
 
     # Determine which architectures to process
-    archs_to_process = args.archs if args.archs else ARCHITECTURES
+    archs_to_process = args.archs or ARCHITECTURES
 
     sections: dict[str, list[Sig]] = {}
 
@@ -627,13 +655,17 @@ def main() -> None:
         sections.update(process_dir(arch_dir, f"{arch}", only_stems))
 
     delegated, examples = resolve_delegated_constraints(sections)
-    print(f"Const-generic ranges: {delegated} resolved through a delegating call, "
-          f"{examples} taken from an assert_instr example", file=sys.stderr)
+    print(
+        f"Const-generic ranges: {delegated} resolved through a delegating call, "
+        f"{examples} taken from an assert_instr example",
+        file=sys.stderr,
+    )
 
     # Which compiler's stdarch this is. Ends up in `hodow coverage`'s header, so a report
     # pasted into a bug always says what it was measured against.
-    version = subprocess.run(["rustc", *([f"+{args.toolchain}"] if args.toolchain else []), "--version"],
-                             capture_output=True, text=True).stdout.strip()
+    version = subprocess.run(
+        ["rustc", *([f"+{args.toolchain}"] if args.toolchain else []), "--version"], capture_output=True, text=True
+    ).stdout.strip()
     lines_out: list[str] = [f"# stdarch: {version or 'unknown'}", ""]
     with_consts = 0
     for file_key, sigs in sorted(sections.items()):
@@ -663,8 +695,7 @@ def main() -> None:
     out_path.write_text(output)
 
     total = sum(len(v) for v in sections.values())
-    print(f"Wrote {total} signatures ({with_consts} with const-generic ranges) "
-          f"from {len(sections)} files → {out_path}")
+    print(f"Wrote {total} signatures ({with_consts} with const-generic ranges) from {len(sections)} files → {out_path}")
 
     if not args.src and not args.archs and not args.files:
         # Only a full extraction can rewrite this file - a partial one would drop

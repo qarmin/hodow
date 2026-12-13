@@ -584,7 +584,7 @@ impl TestCase for InterInvocationTestCase {
             if self.storage == StorageType::Buffer {
                 let zero_buffer = vec![0u32; storage_elements];
 
-                gl.gen_buffers(1, &mut storage_buf);
+                gl.gen_buffers(1, &raw mut storage_buf);
                 gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, storage_buf);
                 gl.buffer_data(
                     glw::GL_SHADER_STORAGE_BUFFER,
@@ -594,7 +594,7 @@ impl TestCase for InterInvocationTestCase {
                 );
                 expect_no_error(gl, "gen storage buf")?;
             } else {
-                gl.gen_textures(1, &mut storage_tex);
+                gl.gen_textures(1, &raw mut storage_tex);
                 gl.bind_texture(glw::GL_TEXTURE_2D, storage_tex);
                 gl.tex_storage_2d(
                     glw::GL_TEXTURE_2D,
@@ -627,7 +627,7 @@ impl TestCase for InterInvocationTestCase {
             let result_elements = (WORK_WIDTH * WORK_HEIGHT) as usize;
             let negative_buffer = vec![-1i32; result_elements];
 
-            gl.gen_buffers(1, &mut result_buf);
+            gl.gen_buffers(1, &raw mut result_buf);
             gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, result_buf);
             gl.buffer_data(
                 glw::GL_SHADER_STORAGE_BUFFER,
@@ -649,13 +649,13 @@ impl TestCase for InterInvocationTestCase {
         // SAFETY: deleting this case's own objects, whether or not the run succeeded.
         unsafe {
             if storage_buf != 0 {
-                gl.delete_buffers(1, &storage_buf);
+                gl.delete_buffers(1, &raw const storage_buf);
             }
             if storage_tex != 0 {
-                gl.delete_textures(1, &storage_tex);
+                gl.delete_textures(1, &raw const storage_tex);
             }
             if result_buf != 0 {
-                gl.delete_buffers(1, &result_buf);
+                gl.delete_buffers(1, &raw const result_buf);
             }
         }
 
@@ -996,7 +996,7 @@ impl InterCallTestCase {
                         "sb_out.values[((groupNdx + {}) % {}) * 2 + {}]",
                         seed + write_ndx * INVOCATION_GRID_SIZE * INVOCATION_GRID_SIZE / 2,
                         INVOCATION_GRID_SIZE * INVOCATION_GRID_SIZE / 2 * PER_INVOCATION_SIZE,
-                        if even_odd { 0 } else { 1 }
+                        i32::from(!even_odd)
                     ));
 
                     if self.use_atomic {
@@ -1019,7 +1019,7 @@ impl InterCallTestCase {
                         "(u_imageOut, ivec2(((int(gl_GlobalInvocationID.x) + {}) % {}) * 2 + {}, int(gl_GlobalInvocationID.y) + {}), ",
                         seed + write_ndx * 100,
                         INVOCATION_GRID_SIZE / 2,
-                        if even_odd { 0 } else { 1 },
+                        i32::from(!even_odd),
                         write_ndx * INVOCATION_GRID_SIZE
                     ));
 
@@ -1159,7 +1159,7 @@ impl InterCallTestCase {
                     let num_elements = (INVOCATION_GRID_SIZE * INVOCATION_GRID_SIZE * PER_INVOCATION_SIZE) as usize;
                     let buffer_size = num_elements * size_of::<u32>();
 
-                    gl.gen_buffers(1, &mut ret_val);
+                    gl.gen_buffers(1, &raw mut ret_val);
                     gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, ret_val);
 
                     // The float branch fills with 0.0f, which has the same bit pattern.
@@ -1176,7 +1176,7 @@ impl InterCallTestCase {
                     let image_width = INVOCATION_GRID_SIZE;
                     let image_height = INVOCATION_GRID_SIZE * PER_INVOCATION_SIZE;
 
-                    gl.gen_textures(1, &mut ret_val);
+                    gl.gen_textures(1, &raw mut ret_val);
                     gl.bind_texture(glw::GL_TEXTURE_2D, ret_val);
                     gl.tex_storage_2d(glw::GL_TEXTURE_2D, 1, self.gl_image_format(), image_width, image_height);
                     gl.tex_parameteri(glw::GL_TEXTURE_2D, glw::GL_TEXTURE_MIN_FILTER, glw::GL_NEAREST as GLint);
@@ -1220,7 +1220,7 @@ impl InterCallTestCase {
 
         // SAFETY: a fresh buffer of this case's own, deleted in `deinit`.
         unsafe {
-            gl.gen_buffers(1, &mut ret_val);
+            gl.gen_buffers(1, &raw mut ret_val);
             gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, ret_val);
             gl.buffer_data(
                 glw::GL_SHADER_STORAGE_BUFFER,
@@ -1458,10 +1458,10 @@ impl TestCase for InterCallTestCase {
                 unsafe {
                     match *cmd {
                         Command::WriteData { target_handle, .. } => {
-                            self.run_write(gl, program, storage_ids[&target_handle], false)?
+                            self.run_write(gl, program, storage_ids[&target_handle], false)?;
                         }
                         Command::ReadData { target_handle, .. } => {
-                            self.run_read(gl, program, &[storage_ids[&target_handle]], result_storages[step])?
+                            self.run_read(gl, program, &[storage_ids[&target_handle]], result_storages[step])?;
                         }
                         Command::Barrier => self.run_barrier(gl),
                         Command::ReadMultipleData {
@@ -1475,13 +1475,13 @@ impl TestCase for InterCallTestCase {
                             result_storages[step],
                         )?,
                         Command::WriteDataInterleaved { target_handle, .. } => {
-                            self.run_write(gl, program, storage_ids[&target_handle], true)?
+                            self.run_write(gl, program, storage_ids[&target_handle], true)?;
                         }
                         Command::ReadDataInterleaved { target_handle, .. } => {
-                            self.run_read(gl, program, &[storage_ids[&target_handle]], result_storages[step])?
+                            self.run_read(gl, program, &[storage_ids[&target_handle]], result_storages[step])?;
                         }
                         Command::ReadZeroData { target_handle } => {
-                            self.run_read(gl, program, &[storage_ids[&target_handle]], result_storages[step])?
+                            self.run_read(gl, program, &[storage_ids[&target_handle]], result_storages[step])?;
                         }
                     }
                 }
@@ -1498,7 +1498,7 @@ impl TestCase for InterCallTestCase {
         unsafe {
             for &result_storage in &result_storages {
                 if result_storage != 0 {
-                    gl.delete_buffers(1, &result_storage);
+                    gl.delete_buffers(1, &raw const result_storage);
                 }
             }
             for storage in storage_ids.values() {
@@ -1659,7 +1659,7 @@ impl TestCase for SsboConcurrentAtomicCase {
         unsafe {
             let zero_data = vec![0u32; work_elements];
 
-            gl.gen_buffers(1, &mut buffer_id);
+            gl.gen_buffers(1, &raw mut buffer_id);
             gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, buffer_id);
             gl.buffer_data(
                 glw::GL_SHADER_STORAGE_BUFFER,
@@ -1671,7 +1671,7 @@ impl TestCase for SsboConcurrentAtomicCase {
             for _ in 0..self.num_calls {
                 let mut buffer: GLuint = 0;
 
-                gl.gen_buffers(1, &mut buffer);
+                gl.gen_buffers(1, &raw mut buffer);
                 gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, buffer);
                 gl.buffer_data(
                     glw::GL_SHADER_STORAGE_BUFFER,
@@ -1742,7 +1742,7 @@ impl TestCase for SsboConcurrentAtomicCase {
         // `deinit`
         // SAFETY: deleting this case's own objects, whether or not the run succeeded.
         unsafe {
-            gl.delete_buffers(1, &buffer_id);
+            gl.delete_buffers(1, &raw const buffer_id);
             for buffer in &intermediate_result_buffers {
                 gl.delete_buffers(1, buffer);
             }
@@ -1772,7 +1772,7 @@ impl ConcurrentAtomicCounterCase {
             "${{GLSL_VERSION_DECL}}\nlayout (local_size_x = 1, local_size_y = 1, local_size_z = 1) in;\nlayout (binding = 1, std430) writeonly buffer IntermediateResults\n{{\n    highp uint values[{}];\n}} sb_ires;\n\nlayout (binding = 0, offset = 0) uniform atomic_uint u_counter;\nuniform highp uint u_callNdx;\n\nvoid main ()\n{{\n    highp uint dataNdx = u_callNdx * {}u + gl_GlobalInvocationID.x;\n    if ((dataNdx % 2u) == {}u)\n        sb_ires.values[dataNdx] = atomicCounterIncrement(u_counter);\n}}",
             self.work_size * self.num_calls,
             self.work_size,
-            if even_odd { 0 } else { 1 }
+            i32::from(!even_odd)
         )
     }
 }
@@ -1793,7 +1793,7 @@ impl TestCase for ConcurrentAtomicCounterCase {
         unsafe {
             let zero_data = vec![0u32; intermediate_elements];
 
-            gl.gen_buffers(1, &mut counter_buffer);
+            gl.gen_buffers(1, &raw mut counter_buffer);
             gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, counter_buffer);
             gl.buffer_data(
                 glw::GL_SHADER_STORAGE_BUFFER,
@@ -1802,7 +1802,7 @@ impl TestCase for ConcurrentAtomicCounterCase {
                 glw::GL_DYNAMIC_COPY,
             );
 
-            gl.gen_buffers(1, &mut intermediate_result_buffer);
+            gl.gen_buffers(1, &raw mut intermediate_result_buffer);
             gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, intermediate_result_buffer);
             gl.buffer_data(
                 glw::GL_SHADER_STORAGE_BUFFER,
@@ -1890,8 +1890,8 @@ impl TestCase for ConcurrentAtomicCounterCase {
         // `deinit`
         // SAFETY: deleting this case's own objects, whether or not the run succeeded.
         unsafe {
-            gl.delete_buffers(1, &counter_buffer);
-            gl.delete_buffers(1, &intermediate_result_buffer);
+            gl.delete_buffers(1, &raw const counter_buffer);
+            gl.delete_buffers(1, &raw const intermediate_result_buffer);
         }
 
         match outcome? {
@@ -1950,7 +1950,7 @@ impl ConcurrentImageAtomicCase {
 
         // SAFETY: `result_buffer` is created and deleted here; the rest belongs to the case.
         unsafe {
-            gl.gen_buffers(1, &mut result_buffer);
+            gl.gen_buffers(1, &raw mut result_buffer);
 
             // Read image to an ssbo
             let zero_data = vec![0u32; elements];
@@ -1981,7 +1981,7 @@ impl ConcurrentImageAtomicCase {
             let result = expect_no_error(gl, "read")
                 .and_then(|()| read_buffer::<u32>(gl, glw::GL_SHADER_STORAGE_BUFFER, elements));
 
-            gl.delete_buffers(1, &result_buffer);
+            gl.delete_buffers(1, &raw const result_buffer);
 
             result
         }
@@ -2016,7 +2016,7 @@ impl TestCase for ConcurrentImageAtomicCase {
             // SAFETY: fresh objects of this case's own, deleted below.
             unsafe {
                 // gen image
-                gl.gen_textures(1, &mut image_id);
+                gl.gen_textures(1, &raw mut image_id);
                 gl.bind_texture(glw::GL_TEXTURE_2D, image_id);
                 gl.tex_storage_2d(glw::GL_TEXTURE_2D, 1, glw::GL_R32UI, self.work_size, self.work_size);
                 gl.tex_parameteri(glw::GL_TEXTURE_2D, glw::GL_TEXTURE_MIN_FILTER, glw::GL_NEAREST as GLint);
@@ -2029,7 +2029,7 @@ impl TestCase for ConcurrentImageAtomicCase {
                 for _ in 0..self.num_calls {
                     let mut buffer: GLuint = 0;
 
-                    gl.gen_buffers(1, &mut buffer);
+                    gl.gen_buffers(1, &raw mut buffer);
                     gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, buffer);
                     gl.buffer_data(
                         glw::GL_SHADER_STORAGE_BUFFER,
@@ -2138,7 +2138,7 @@ impl TestCase for ConcurrentImageAtomicCase {
         // SAFETY: deleting this case's own objects, whether or not the run succeeded.
         unsafe {
             if image_id != 0 {
-                gl.delete_textures(1, &image_id);
+                gl.delete_textures(1, &raw const image_id);
             }
             for buffer in &intermediate_result_buffers {
                 gl.delete_buffers(1, buffer);
@@ -2193,7 +2193,7 @@ impl TestCase for ConcurrentSsboAtomicCounterMixedCase {
         unsafe {
             let zero_buf = [0u32; 2];
 
-            gl.gen_buffers(1, &mut buffer_id);
+            gl.gen_buffers(1, &raw mut buffer_id);
             gl.bind_buffer(glw::GL_SHADER_STORAGE_BUFFER, buffer_id);
             gl.buffer_data(
                 glw::GL_SHADER_STORAGE_BUFFER,
@@ -2256,7 +2256,7 @@ impl TestCase for ConcurrentSsboAtomicCounterMixedCase {
 
         // `deinit`
         // SAFETY: deleting this case's own buffer, whether or not the run succeeded.
-        unsafe { gl.delete_buffers(1, &buffer_id) };
+        unsafe { gl.delete_buffers(1, &raw const buffer_id) };
 
         match outcome? {
             None => Ok(TestStatus::pass("Pass")),

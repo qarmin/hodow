@@ -272,7 +272,7 @@ impl TestCase for ShaderTileImageTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         let features = context.get_device_features();
@@ -303,7 +303,7 @@ impl TestCase for ShaderTileImageTestCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties);
         };
         let limits = context.get_device_properties().limits;
 
@@ -384,7 +384,7 @@ struct ShaderTileImageTestInstance<'a> {
 }
 
 /// `transition2DImage`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn transition_2d_image(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -675,7 +675,7 @@ impl TestInstance for ShaderTileImageTestInstance<'_> {
                 vertex_bytes.as_ptr(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_bytes.len(),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -764,7 +764,7 @@ impl TestInstance for ShaderTileImageTestInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::SAMPLED_IMAGE,
-                image_info: &image_info,
+                image_info: &raw const image_info,
                 buffer_info: std::ptr::null(),
                 texel_buffer_view: std::ptr::null(),
             };
@@ -777,7 +777,7 @@ impl TestInstance for ShaderTileImageTestInstance<'_> {
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
                 image_info: std::ptr::null(),
-                buffer_info: &buffer_info,
+                buffer_info: &raw const buffer_info,
                 texel_buffer_view: std::ptr::null(),
             };
             unsafe { device.update_descriptor_sets(&[image_write, buffer_write], &[] as &[vk::CopyDescriptorSet]) };

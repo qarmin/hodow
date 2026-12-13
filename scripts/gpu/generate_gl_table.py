@@ -16,22 +16,41 @@ import csv
 import re
 import sys
 from collections import defaultdict
-from datetime import datetime
 from pathlib import Path
 
 # Use current working directory as repo root when script is invoked from repo root
 ROOT = Path.cwd()
-CSV_PATH = ROOT / 'data' / 'gpu' / 'gl_functions.csv'
-SUPPORTED_CSV_PATH = ROOT / 'data' / 'gpu' / 'gl_glutin_supported_functions.csv'
-OUT_MD = ROOT / 'hodow_gpu' / 'src' / 'opengl' / 'FUNCTIONS_TABLE.md'
-OUT_UNIMPLEMENTED = ROOT / 'hodow_gpu' / 'src' / 'opengl' / 'unimplemented.txt'
-TESTS_DIR = ROOT / 'hodow_gpu' / 'src' / 'opengl' / 'tests'
-OUT_REQUIREMENTS = ROOT / 'hodow_gpu' / 'src' / 'opengl' / 'generated_requirements.rs'
+CSV_PATH = ROOT / "data" / "gpu" / "gl_functions.csv"
+SUPPORTED_CSV_PATH = ROOT / "data" / "gpu" / "gl_glutin_supported_functions.csv"
+OUT_MD = ROOT / "hodow_gpu" / "src" / "opengl" / "FUNCTIONS_TABLE.md"
+OUT_UNIMPLEMENTED = ROOT / "hodow_gpu" / "src" / "opengl" / "unimplemented.txt"
+TESTS_DIR = ROOT / "hodow_gpu" / "src" / "opengl" / "tests"
+OUT_REQUIREMENTS = ROOT / "hodow_gpu" / "src" / "opengl" / "generated_requirements.rs"
 
-FUNC_PATTERN = re.compile(r'gl::([A-Z][a-z][a-zA-Z0-9_]*)')
+FUNC_PATTERN = re.compile(r"gl::([A-Z][a-z][a-zA-Z0-9_]*)")
 
-EXCLUDE_DIRS = {'target', '.git', '__pycache__'}
-TEXT_EXTS = {'.rs', '.py', '.md', '.txt', '.toml', '.csv', '.c', '.h', '.cpp', '.hpp', '.java', '.js', '.html', '.css', '.yml', '.yaml', '.xml', '.sh', '.json'}
+EXCLUDE_DIRS = {"target", ".git", "__pycache__"}
+TEXT_EXTS = {
+    ".rs",
+    ".py",
+    ".md",
+    ".txt",
+    ".toml",
+    ".csv",
+    ".c",
+    ".h",
+    ".cpp",
+    ".hpp",
+    ".java",
+    ".js",
+    ".html",
+    ".css",
+    ".yml",
+    ".yaml",
+    ".xml",
+    ".sh",
+    ".json",
+}
 WORD_RE = re.compile(r"\b[A-Za-z_]\w*\b")
 
 
@@ -41,18 +60,18 @@ def read_gl_functions(csv_path: Path):
     if not csv_path.exists():
         print(f"ERROR: {csv_path} not found", file=sys.stderr)
         sys.exit(2)
-    with csv_path.open(newline='', encoding='utf-8') as f:
+    with csv_path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            sig = (row.get('signature') or '').strip()
-            core = (row.get('core_version') or '').strip()
-            exts = (row.get('extensions') or '').strip()
-            name = sig.split('(', 1)[0].strip() if sig else ''
+            sig = (row.get("signature") or "").strip()
+            core = (row.get("core_version") or "").strip()
+            exts = (row.get("extensions") or "").strip()
+            name = sig.split("(", 1)[0].strip() if sig else ""
             if name.startswith('"') and name.endswith('"'):
                 name = name[1:-1]
             if not name:
                 continue
-            key = core if core else 'extension-only'
+            key = core or "extension-only"
             groups[key].append((name, sig, exts))
             functions.append((name, sig, key, exts))
     return groups, functions
@@ -64,11 +83,11 @@ def read_supported_functions(csv_path: Path) -> set[str]:
     if not csv_path.exists():
         print(f"WARNING: {csv_path} not found, treating all functions as unsupported", file=sys.stderr)
         return supported
-    with csv_path.open(newline='', encoding='utf-8') as f:
+    with csv_path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            sig = (row.get('signature') or '').strip()
-            name = sig.split('(', 1)[0].strip() if sig else ''
+            sig = (row.get("signature") or "").strip()
+            name = sig.split("(", 1)[0].strip() if sig else ""
             if name:
                 supported.add(name)
     return supported
@@ -86,55 +105,86 @@ def discover_tests(tests_dir: Path):
     tests = []  # list of (test_id, display, version, functions_set)
     if not tests_dir.exists():
         return tests
-    for path in sorted(tests_dir.glob('gl*.rs')):
-        if path.name == 'mod.rs':
+    for path in sorted(tests_dir.glob("gl*.rs")):
+        if path.name == "mod.rs":
             continue
         try:
-            content = path.read_text(encoding='utf-8')
+            content = path.read_text(encoding="utf-8")
         except Exception:
             continue
-        version_match = re.search(r'//!\s*GL_VERSION:\s*([\d.]+)', content)
-        gl_version = version_match.group(1) if version_match else ''
-        name_match = re.search(r'pub struct (\w+);', content)
+        version_match = re.search(r"//!\s*GL_VERSION:\s*([\d.]+)", content)
+        gl_version = version_match.group(1) if version_match else ""
+        name_match = re.search(r"pub struct (\w+);", content)
         test_name = name_match.group(1) if name_match else path.stem
-        readable = re.sub(r'GL\d+(\w+)Test', r'\1', test_name)
+        readable = re.sub(r"GL\d+(\w+)Test", r"\1", test_name)
         functions = extract_gl_functions_from_text(content)
         tests.append((path.stem, readable, gl_version, functions))
     return tests
 
 
 def ver_key(v: str):
-    if v == 'extension-only':
+    if v == "extension-only":
         return (9999, 9999)
     try:
-        major, minor = v.split('.')
+        major, minor = v.split(".")
         return (int(major), int(minor))
     except Exception:
         return (9998, 0)
 
 
 def format_percent(n, total):
-    return f"{(n/total*100):.1f}%" if total else '0.0%'
+    return f"{(n / total * 100):.1f}%" if total else "0.0%"
 
 
 def extract_suffix(func_name: str) -> str:
     """Extract vendor suffix from function name (e.g., glFunctionNV -> NV)"""
     # Common vendor suffixes
     suffixes = [
-        'ARB', 'EXT', 'NV', 'AMD', 'INTEL', 'ATI', 'APPLE', 'SGI', 'SGIS', 'SGIX',
-        'IBM', 'HP', 'SUN', 'MESA', 'OES', 'KHR', 'ANDROID', 'ANGLE',
-        'IMG', 'QCOM', 'VIV', 'NVX', 'OVR', 'REND', 'PGI', 'GREMEDY',
-        '3DFX', 'INGR', 'WIN', 'EGL', 'DMP', 'FJ', 'OML'
+        "ARB",
+        "EXT",
+        "NV",
+        "AMD",
+        "INTEL",
+        "ATI",
+        "APPLE",
+        "SGI",
+        "SGIS",
+        "SGIX",
+        "IBM",
+        "HP",
+        "SUN",
+        "MESA",
+        "OES",
+        "KHR",
+        "ANDROID",
+        "ANGLE",
+        "IMG",
+        "QCOM",
+        "VIV",
+        "NVX",
+        "OVR",
+        "REND",
+        "PGI",
+        "GREMEDY",
+        "3DFX",
+        "INGR",
+        "WIN",
+        "EGL",
+        "DMP",
+        "FJ",
+        "OML",
     ]
 
     for suffix in suffixes:
         if func_name.endswith(suffix):
             return suffix
 
-    return 'core'  # No vendor suffix, it's a core function
+    return "core"  # No vendor suffix, it's a core function
 
 
-def generate_markdown(groups: dict[str, list], functions: list[tuple], tests: list[tuple], supported_funcs: set[str]) -> str:
+def generate_markdown(
+    groups: dict[str, list], functions: list[tuple], tests: list[tuple], supported_funcs: set[str]
+) -> str:
     lines: list[str] = []
     total_all = sum(len(v) for v in groups.values())
 
@@ -166,22 +216,26 @@ def generate_markdown(groups: dict[str, list], functions: list[tuple], tests: li
         used_all += used_in_version
 
     # Print global stats at the top
-    lines.append(f'# OpenGL functions coverage summary')
-    lines.append('')
-    lines.append(f'Total functions in registry: **{total_all}**')
-    lines.append(f'- Supported (can be tested): **{total_supported}** ({format_percent(total_supported, total_all)})')
-    lines.append(f'- Unsupported (not in bindings): **{total_unsupported}** ({format_percent(total_unsupported, total_all)})')
-    lines.append('')
-    lines.append(f'Supported functions used at least once: **{used_all}/{total_supported}** ({format_percent(used_all, total_supported)})')
-    lines.append('')
+    lines.append("# OpenGL functions coverage summary")
+    lines.append("")
+    lines.append(f"Total functions in registry: **{total_all}**")
+    lines.append(f"- Supported (can be tested): **{total_supported}** ({format_percent(total_supported, total_all)})")
+    lines.append(
+        f"- Unsupported (not in bindings): **{total_unsupported}** ({format_percent(total_unsupported, total_all)})"
+    )
+    lines.append("")
+    lines.append(
+        f"Supported functions used at least once: **{used_all}/{total_supported}** ({format_percent(used_all, total_supported)})"
+    )
+    lines.append("")
 
     # ============================================================
     # SECTION 1: SUPPORTED FUNCTIONS
     # ============================================================
-    lines.append('# Supported functions')
-    lines.append('')
-    lines.append('Functions that are available in the OpenGL bindings and can be tested.')
-    lines.append('')
+    lines.append("# Supported functions")
+    lines.append("")
+    lines.append("Functions that are available in the OpenGL bindings and can be tested.")
+    lines.append("")
 
     # prepare test columns
     test_cols = [(tid, f"{display} <br/> GL {ver}" if ver else display, funcs) for tid, display, ver, funcs in tests]
@@ -195,19 +249,19 @@ def generate_markdown(groups: dict[str, list], functions: list[tuple], tests: li
         # compute used in this version (based on union of all tests)
         used_in_version = sum(1 for name, _sig, _exts in entries if name in union_funcs)
 
-        lines.append(f'## Version {version}')
-        lines.append('')
-        lines.append(f'- Supported: **{total}**')
-        lines.append(f'- Unsupported: **{unsupported_count}**')
-        lines.append(f'- Used at least once: **{used_in_version}/{total}** ({format_percent(used_in_version, total)})')
-        lines.append('')
+        lines.append(f"## Version {version}")
+        lines.append("")
+        lines.append(f"- Supported: **{total}**")
+        lines.append(f"- Unsupported: **{unsupported_count}**")
+        lines.append(f"- Used at least once: **{used_in_version}/{total}** ({format_percent(used_in_version, total)})")
+        lines.append("")
 
         if total == 0:
-            lines.append('*No supported functions in this version.*')
-            lines.append('')
+            lines.append("*No supported functions in this version.*")
+            lines.append("")
             continue
 
-        col_names = ['Function name'] + [tc[1] for tc in test_cols]
+        col_names = ["Function name"] + [tc[1] for tc in test_cols]
         # compute widths: at least header width, but expand if any cell longer
         widths = [len(c) for c in col_names]
         # name column width from function names
@@ -220,9 +274,9 @@ def generate_markdown(groups: dict[str, list], functions: list[tuple], tests: li
 
         # build header line with padding to widths
         header_cells = [col_names[i].ljust(widths[i]) for i in range(len(col_names))]
-        header = '| ' + ' | '.join(header_cells) + ' |'
-        sep_cells = ['-' * widths[i] for i in range(len(col_names))]
-        sep = '| ' + ' | '.join(sep_cells) + ' |'
+        header = "| " + " | ".join(header_cells) + " |"
+        sep_cells = ["-" * widths[i] for i in range(len(col_names))]
+        sep = "| " + " | ".join(sep_cells) + " |"
         lines.append(header)
         lines.append(sep)
 
@@ -230,20 +284,20 @@ def generate_markdown(groups: dict[str, list], functions: list[tuple], tests: li
         for name, sig, exts in sorted(entries, key=lambda x: x[0].lower()):
             row_cells = [name.ljust(widths[0])]
             for col_idx, (_tid, _hdr, funcs) in enumerate(test_cols, start=1):
-                cell = 'x' if name in funcs else ''
+                cell = "x" if name in funcs else ""
                 row_cells.append(cell.ljust(widths[col_idx]))
-            lines.append('| ' + ' | '.join(row_cells) + ' |')
+            lines.append("| " + " | ".join(row_cells) + " |")
 
-        lines.append('')
+        lines.append("")
 
     # ============================================================
     # SECTION 2: UNSUPPORTED FUNCTIONS
     # ============================================================
-    lines.append('# Unsupported functions')
-    lines.append('')
-    lines.append('Functions that are NOT available in the OpenGL bindings and cannot be tested.')
-    lines.append('Grouped by vendor suffix.')
-    lines.append('')
+    lines.append("# Unsupported functions")
+    lines.append("")
+    lines.append("Functions that are NOT available in the OpenGL bindings and cannot be tested.")
+    lines.append("Grouped by vendor suffix.")
+    lines.append("")
 
     # Group unsupported functions by suffix across all versions
     suffix_groups = defaultdict(lambda: defaultdict(list))  # suffix -> version -> functions
@@ -255,24 +309,24 @@ def generate_markdown(groups: dict[str, list], functions: list[tuple], tests: li
             suffix_groups[suffix][version].append(name)
 
     # Sort suffixes: 'core' first, then alphabetically
-    sorted_suffixes = sorted(suffix_groups.keys(), key=lambda s: (s != 'core', s))
+    sorted_suffixes = sorted(suffix_groups.keys(), key=lambda s: (s != "core", s))
 
     for suffix in sorted_suffixes:
         versions_dict = suffix_groups[suffix]
         total_in_suffix = sum(len(funcs) for funcs in versions_dict.values())
 
-        lines.append(f'## {suffix} ({total_in_suffix} functions)')
-        lines.append('')
+        lines.append(f"## {suffix} ({total_in_suffix} functions)")
+        lines.append("")
 
         for version in sorted(versions_dict.keys(), key=ver_key):
             funcs = sorted(versions_dict[version], key=str.lower)
-            lines.append(f'### Version {version} ({len(funcs)} functions)')
-            lines.append('')
+            lines.append(f"### Version {version} ({len(funcs)} functions)")
+            lines.append("")
             for func in funcs:
-                lines.append(f'- `{func}`')
-            lines.append('')
+                lines.append(f"- `{func}`")
+            lines.append("")
 
-    return '\n'.join(lines)
+    return "\n".join(lines)
 
 
 def generate_unimplemented(groups: dict[str, list], tests: list[tuple]) -> str:
@@ -290,9 +344,9 @@ def generate_unimplemented(groups: dict[str, list], tests: list[tuple]) -> str:
             continue
         lines.append(version)
         lines.extend(missing)
-        lines.append('')
+        lines.append("")
 
-    return '\n'.join(lines)
+    return "\n".join(lines)
 
 
 def _test_chunks(tests_dir: Path):
@@ -307,7 +361,7 @@ def _test_chunks(tests_dir: Path):
         if path.name == "mod.rs":
             continue
         content = path.read_text(encoding="utf-8")
-        starts = [m.start() for m in re.finditer(r"^impl GLTest for ", content, re.M)]
+        starts = [m.start() for m in re.finditer(r"^impl GLTest for ", content, re.MULTILINE)]
         if not starts:
             continue
         preamble = content[: starts[0]]
@@ -390,27 +444,27 @@ def generate_requirements(tests_dir: Path) -> str:
 
 def main():
     groups, functions = read_gl_functions(CSV_PATH)
-    print(f'Read {sum(len(v) for v in groups.values())} functions from {CSV_PATH}')
+    print(f"Read {sum(len(v) for v in groups.values())} functions from {CSV_PATH}")
 
     supported_funcs = read_supported_functions(SUPPORTED_CSV_PATH)
-    print(f'Read {len(supported_funcs)} supported functions from {SUPPORTED_CSV_PATH}')
+    print(f"Read {len(supported_funcs)} supported functions from {SUPPORTED_CSV_PATH}")
 
     tests = discover_tests(TESTS_DIR)
-    print(f'Discovered {len(tests)} tests in {TESTS_DIR}')
+    print(f"Discovered {len(tests)} tests in {TESTS_DIR}")
 
     md = generate_markdown(groups, functions, tests, supported_funcs)
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
-    OUT_MD.write_text(md, encoding='utf-8')
-    print(f'Wrote {OUT_MD}')
+    OUT_MD.write_text(md, encoding="utf-8")
+    print(f"Wrote {OUT_MD}")
 
     unimplemented = generate_unimplemented(groups, tests)
-    OUT_UNIMPLEMENTED.write_text(unimplemented, encoding='utf-8')
-    print(f'Wrote {OUT_UNIMPLEMENTED}')
+    OUT_UNIMPLEMENTED.write_text(unimplemented, encoding="utf-8")
+    print(f"Wrote {OUT_UNIMPLEMENTED}")
 
     requirements = generate_requirements(TESTS_DIR)
-    OUT_REQUIREMENTS.write_text(requirements, encoding='utf-8')
-    print(f'Wrote {OUT_REQUIREMENTS}')
+    OUT_REQUIREMENTS.write_text(requirements, encoding="utf-8")
+    print(f"Wrote {OUT_REQUIREMENTS}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

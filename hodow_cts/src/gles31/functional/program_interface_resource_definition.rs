@@ -238,7 +238,10 @@ pub fn data_type_default_precision(data_type: DataType) -> Option<Precision> {
 
 /// The `layout(format)` qualifier an image variable of this type needs.
 fn image_format_layout(data_type: DataType) -> FormatLayout {
-    use DataType::*;
+    use DataType::{
+        Image2D, Image2DArray, Image3D, ImageCube, IntImage2D, IntImage2DArray, IntImage3D, IntImageCube, UintImage2D,
+        UintImage2DArray, UintImage3D, UintImageCube,
+    };
 
     match data_type {
         Image2D | ImageCube | Image2DArray | Image3D => FormatLayout::Rgba8,
@@ -350,7 +353,7 @@ pub fn generate_program_definition(resource: &Node, glsl_version: GlslVersion) -
 
                         match bound_object {
                             BindingType::Variable => {
-                                variable.var_type = VarType::array(variable.var_type.clone(), array_size)
+                                variable.var_type = VarType::array(variable.var_type.clone(), array_size);
                             }
                             BindingType::InterfaceBlock => interface_block.dimensions.push(array_size),
                             BindingType::DefaultBlock => unreachable!("an array element outside any object"),

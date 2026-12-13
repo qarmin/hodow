@@ -257,11 +257,11 @@ impl ShaderRenderCaseSpec for ShaderLoopCaseSpec {
     }
 
     fn evaluate(&self, ctx: &mut ShaderEvalContext) {
-        (self.eval_func)(ctx)
+        (self.eval_func)(ctx);
     }
 
     /// `ShaderLoopCase::init` - a case whose loop the driver need not support at all
-    /// reports NotSupported rather than a compile failure.
+    /// reports `NotSupported` rather than a compile failure.
     fn on_compile_failed(&self, context: &Context, failure: &str) -> TestError {
         let gl = context.gl();
         let is_supported = match self.requirement {
@@ -627,7 +627,7 @@ fn create_special_loop_case(
                     op.push_str("    ${FOR_LOOP} { res = res.yzwx; break; }\n");
                 }
                 LoopCase::PreIncrement => {
-                    op.push_str("    for (int i = 0; i < ${ITER_COUNT}; ++i) { res = res.yzwx; }\n")
+                    op.push_str("    for (int i = 0; i < ${ITER_COUNT}; ++i) { res = res.yzwx; }\n");
                 }
                 LoopCase::PostIncrement => op.push_str("    ${FOR_LOOP} { res = res.yzwx; }\n"),
                 LoopCase::MixedBreakContinue => {
@@ -945,7 +945,7 @@ fn create_special_loop_case(
                     );
                 }
                 LoopCase::UnconditionalContinue => {
-                    op.push_str("    ${DO_WHILE_PRE} { res = res.yzwx; continue; } ${DO_WHILE_POST}\n")
+                    op.push_str("    ${DO_WHILE_PRE} { res = res.yzwx; continue; } ${DO_WHILE_POST}\n");
                 }
                 LoopCase::OnlyContinue => {
                     num_iters = 0;

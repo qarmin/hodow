@@ -71,11 +71,11 @@ enum Stage {
 impl Stage {
     fn name(self) -> &'static str {
         match self {
-            Stage::Host => "host",
-            Stage::Transfer => "transfer",
-            Stage::Task => "task",
-            Stage::Mesh => "mesh",
-            Stage::Frag => "frag",
+            Self::Host => "host",
+            Self::Transfer => "transfer",
+            Self::Task => "task",
+            Self::Mesh => "mesh",
+            Self::Frag => "frag",
         }
     }
 }
@@ -534,8 +534,8 @@ fn create_custom_render_passes<'a>(
 }
 
 /// One of the pipelines of a case: task (optional), mesh and fragment (optional) stages over one colour attachment.
-fn build_sync_pipeline<'a>(
-    device: &'a Device,
+fn build_sync_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     extent: vk::Extent3D,
     render_pass: vk::RenderPass,
@@ -543,7 +543,7 @@ fn build_sync_pipeline<'a>(
     task: Option<vk::ShaderModule>,
     mesh: vk::ShaderModule,
     frag: Option<vk::ShaderModule>,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let mut stages = Vec::new();
     if let Some(task) = task {
         stages.push((vk::ShaderStageFlags::TASK_EXT, task));
@@ -736,7 +736,9 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
             }
             _ => {
                 let image_info = [vk::DescriptorImageInfo {
-                    sampler: sampler.as_ref().map_or(vk::Sampler::null(), |sampler| sampler.get()),
+                    sampler: sampler
+                        .as_ref()
+                        .map_or(vk::Sampler::null(), hodow_cts_base::vk::Unique::get),
                     image_view: image_resource_view.as_ref().expect("image resource view").get(),
                     image_layout: image_descriptor_layout,
                 }];
@@ -936,7 +938,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                     params.test_value.to_ne_bytes().as_ptr(),
                     resource_buffer_alloc.get_host_ptr(),
                     4,
-                )
+                );
             };
             flush_alloc(device, resource_buffer_alloc)?;
         } else if params.from_stage == Stage::Transfer {
@@ -947,7 +949,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                     params.test_value.to_ne_bytes().as_ptr(),
                     host_coherent.get_allocation().get_host_ptr(),
                     4,
-                )
+                );
             };
             memory_barrier_cmd(
                 vk::PipelineStageFlags::HOST,
@@ -967,7 +969,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                         host_coherent.get(),
                         buffer_resource.as_ref().expect("buffer resource").get(),
                         &[copy_region],
-                    )
+                    );
                 };
             } else {
                 // Move image to the right layout for transfer.
@@ -1001,7 +1003,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                         image,
                         current_layout,
                         &[copy_region],
-                    )
+                    );
                 };
             }
         } else if is_shader_stage(params.from_stage) {
@@ -1088,7 +1090,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                 0,
                 &[descriptor_set.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         for iteration_idx in 0..iteration_count {
@@ -1106,7 +1108,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                         cmd_buffer,
                         vk::PipelineBindPoint::GRAPHICS,
                         pipelines[iteration_idx].get(),
-                    )
+                    );
                 };
             }
 
@@ -1239,7 +1241,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                         buffer_resource.as_ref().expect("buffer resource").get(),
                         host_coherent.get(),
                         &[copy_region],
-                    )
+                    );
                 };
             } else {
                 let copy_region = make_buffer_image_copy(image_extent, color_srl);
@@ -1250,7 +1252,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                         current_layout,
                         host_coherent.get(),
                         &[copy_region],
-                    )
+                    );
                 };
             }
 
@@ -1295,7 +1297,7 @@ impl TestInstance for MeshShaderSyncInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     buffer.get(),
                     &[copy_region],
-                )
+                );
             };
 
             memory_barrier_cmd(

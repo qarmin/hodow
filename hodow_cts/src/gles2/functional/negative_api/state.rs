@@ -107,7 +107,7 @@ fn get_attached_shaders(case: &mut ApiCase<'_>) {
 fn shader_compiler_supported(gl: &glw::Functions) -> bool {
     let mut supported = glw::FALSE;
     // SAFETY: GL_SHADER_COMPILER is a single boolean.
-    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &mut supported) };
+    unsafe { gl.get_booleanv(glw::GL_SHADER_COMPILER, &raw mut supported) };
     supported != glw::FALSE
 }
 
@@ -212,7 +212,7 @@ fn get_shader_precision_format(case: &mut ApiCase<'_>) {
         (BAD_ENUM, BAD_ENUM),
     ] {
         unsafe {
-            gl.get_shader_precision_format(shader_type, precision_type, range.as_mut_ptr(), precision.as_mut_ptr())
+            gl.get_shader_precision_format(shader_type, precision_type, range.as_mut_ptr(), precision.as_mut_ptr());
         };
         case.expect_error(expected);
     }
@@ -224,7 +224,7 @@ fn get_shader_precision_format(case: &mut ApiCase<'_>) {
             glw::GL_MEDIUM_FLOAT,
             range.as_mut_ptr(),
             precision.as_mut_ptr(),
-        )
+        );
     };
     case.expect_error(if supported {
         glw::GL_NO_ERROR
@@ -446,7 +446,7 @@ fn get_vertex_attribfv(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
     let mut max_vertex_attribs = 0;
     unsafe {
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         gl.get_vertex_attribfv(
             max_vertex_attribs as u32,
             glw::GL_VERTEX_ATTRIB_ARRAY_ENABLED,
@@ -468,7 +468,7 @@ fn get_vertex_attribiv(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
     let mut max_vertex_attribs = 0;
     unsafe {
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         gl.get_vertex_attribiv(
             max_vertex_attribs as u32,
             glw::GL_VERTEX_ATTRIB_ARRAY_ENABLED,
@@ -490,7 +490,7 @@ fn get_vertex_attrib_pointerv(case: &mut ApiCase<'_>) {
     case.section("GL_INVALID_VALUE is generated if index is greater than or equal to GL_MAX_VERTEX_ATTRIBS.");
     let mut max_vertex_attribs = 0;
     unsafe {
-        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &mut max_vertex_attribs);
+        gl.get_integerv(glw::GL_MAX_VERTEX_ATTRIBS, &raw mut max_vertex_attribs);
         gl.get_vertex_attrib_pointerv(
             max_vertex_attribs as u32,
             glw::GL_VERTEX_ATTRIB_ARRAY_POINTER,
@@ -506,7 +506,7 @@ fn get_buffer_parameteriv(case: &mut ApiCase<'_>) {
     let mut buf = 0;
     // SAFETY: the output is one integer.
     unsafe {
-        gl.gen_buffers(1, &mut buf);
+        gl.gen_buffers(1, &raw mut buf);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buf);
     }
 
@@ -527,7 +527,7 @@ fn get_buffer_parameteriv(case: &mut ApiCase<'_>) {
     }
     case.expect_error(glw::GL_INVALID_OPERATION);
 
-    unsafe { gl.delete_buffers(1, &buf) };
+    unsafe { gl.delete_buffers(1, &raw const buf) };
 }
 
 fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
@@ -538,13 +538,13 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
     // the checks below are allowed to return. Upstream probes exactly this way.
     let mut major_version = 0;
     // SAFETY: the output is one integer; a context that rejects the name writes none.
-    unsafe { gl.get_integerv(glw::GL_MAJOR_VERSION, &mut major_version) };
+    unsafe { gl.get_integerv(glw::GL_MAJOR_VERSION, &raw mut major_version) };
     let is_es3_compatible = unsafe { gl.get_error() } == glw::GL_NO_ERROR;
 
     let mut params = [-1i32; 1];
     let mut fbo = 0;
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
     }
 
@@ -555,7 +555,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
             glw::GL_COLOR_ATTACHMENT0,
             glw::GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE,
             params.as_mut_ptr(),
-        )
+        );
     };
     case.expect_error(glw::GL_INVALID_ENUM);
 
@@ -568,7 +568,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
                 glw::GL_COLOR_ATTACHMENT0,
                 glw::GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME,
                 params.as_mut_ptr(),
-            )
+            );
         };
         case.expect_error(glw::GL_NO_ERROR);
         unsafe {
@@ -577,7 +577,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
                 glw::GL_COLOR_ATTACHMENT0,
                 glw::GL_FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE,
                 params.as_mut_ptr(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_OPERATION);
     } else {
@@ -587,7 +587,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
                 glw::GL_COLOR_ATTACHMENT0,
                 glw::GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME,
                 params.as_mut_ptr(),
-            )
+            );
         };
         case.expect_error(glw::GL_INVALID_ENUM);
     }
@@ -600,8 +600,8 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
                 glw::GL_FRAMEBUFFER,
                 glw::GL_COLOR_ATTACHMENT0,
                 glw::GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE,
-                &mut attachment_object_type,
-            )
+                &raw mut attachment_object_type,
+            );
         };
         case.expect_error(glw::GL_NO_ERROR);
 
@@ -612,7 +612,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
                     glw::GL_COLOR_ATTACHMENT0,
                     glw::GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL,
                     params.as_mut_ptr(),
-                )
+                );
             },
             glw::GL_TEXTURE => unsafe {
                 gl.get_framebuffer_attachment_parameteriv(
@@ -620,7 +620,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
                     glw::GL_COLOR_ATTACHMENT0,
                     BAD_ENUM,
                     params.as_mut_ptr(),
-                )
+                );
             },
             glw::GL_NONE => unsafe {
                 gl.get_framebuffer_attachment_parameteriv(
@@ -628,7 +628,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
                     glw::GL_COLOR_ATTACHMENT0,
                     glw::GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME,
                     params.as_mut_ptr(),
-                )
+                );
             },
             other => case.fail(
                 format!("attachment object type {other:#x}"),
@@ -654,7 +654,7 @@ fn get_framebuffer_attachment_parameteriv(case: &mut ApiCase<'_>) {
         case.expect_error(glw::GL_INVALID_OPERATION);
     }
 
-    unsafe { gl.delete_framebuffers(1, &fbo) };
+    unsafe { gl.delete_framebuffers(1, &raw const fbo) };
 }
 
 fn get_renderbuffer_parameteriv(case: &mut ApiCase<'_>) {
@@ -663,7 +663,7 @@ fn get_renderbuffer_parameteriv(case: &mut ApiCase<'_>) {
     let mut rbo = 0;
     // SAFETY: the output is one integer.
     unsafe {
-        gl.gen_renderbuffers(1, &mut rbo);
+        gl.gen_renderbuffers(1, &raw mut rbo);
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo);
     }
 
@@ -682,7 +682,7 @@ fn get_renderbuffer_parameteriv(case: &mut ApiCase<'_>) {
     }
     case.expect_error(glw::GL_INVALID_OPERATION);
 
-    unsafe { gl.delete_renderbuffers(1, &rbo) };
+    unsafe { gl.delete_renderbuffers(1, &raw const rbo) };
 }
 
 fn get_is_enabled(case: &mut ApiCase<'_>) {
@@ -719,7 +719,7 @@ fn is_buffer(case: &mut ApiCase<'_>) {
     case.check_booleans(i32::from(is_buffer), glw::FALSE);
 
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         is_buffer = gl.is_buffer(buffer);
     }
     case.check_booleans(i32::from(is_buffer), glw::FALSE);
@@ -732,7 +732,7 @@ fn is_buffer(case: &mut ApiCase<'_>) {
 
     unsafe {
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, 0);
-        gl.delete_buffers(1, &buffer);
+        gl.delete_buffers(1, &raw const buffer);
         is_buffer = gl.is_buffer(buffer);
     }
     case.check_booleans(i32::from(is_buffer), glw::FALSE);
@@ -750,7 +750,7 @@ fn is_framebuffer(case: &mut ApiCase<'_>) {
     case.check_booleans(i32::from(is_fbo), glw::FALSE);
 
     unsafe {
-        gl.gen_framebuffers(1, &mut fbo);
+        gl.gen_framebuffers(1, &raw mut fbo);
         is_fbo = gl.is_framebuffer(fbo);
     }
     case.check_booleans(i32::from(is_fbo), glw::FALSE);
@@ -763,7 +763,7 @@ fn is_framebuffer(case: &mut ApiCase<'_>) {
 
     unsafe {
         gl.bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        gl.delete_framebuffers(1, &fbo);
+        gl.delete_framebuffers(1, &raw const fbo);
         is_fbo = gl.is_framebuffer(fbo);
     }
     case.check_booleans(i32::from(is_fbo), glw::FALSE);
@@ -809,7 +809,7 @@ fn is_renderbuffer(case: &mut ApiCase<'_>) {
     case.check_booleans(i32::from(is_rbo), glw::FALSE);
 
     unsafe {
-        gl.gen_renderbuffers(1, &mut rbo);
+        gl.gen_renderbuffers(1, &raw mut rbo);
         is_rbo = gl.is_renderbuffer(rbo);
     }
     case.check_booleans(i32::from(is_rbo), glw::FALSE);
@@ -822,7 +822,7 @@ fn is_renderbuffer(case: &mut ApiCase<'_>) {
 
     unsafe {
         gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
-        gl.delete_renderbuffers(1, &rbo);
+        gl.delete_renderbuffers(1, &raw const rbo);
         is_rbo = gl.is_renderbuffer(rbo);
     }
     case.check_booleans(i32::from(is_rbo), glw::FALSE);
@@ -869,7 +869,7 @@ fn is_texture(case: &mut ApiCase<'_>) {
     case.check_booleans(i32::from(is_texture), glw::FALSE);
 
     unsafe {
-        gl.gen_textures(1, &mut texture);
+        gl.gen_textures(1, &raw mut texture);
         is_texture = gl.is_texture(texture);
     }
     case.check_booleans(i32::from(is_texture), glw::FALSE);
@@ -882,7 +882,7 @@ fn is_texture(case: &mut ApiCase<'_>) {
 
     unsafe {
         gl.bind_texture(glw::GL_TEXTURE_2D, 0);
-        gl.delete_textures(1, &texture);
+        gl.delete_textures(1, &raw const texture);
         is_texture = gl.is_texture(texture);
     }
     case.check_booleans(i32::from(is_texture), glw::FALSE);

@@ -29,8 +29,13 @@ upstream_source = "external/vulkancts/modules/vulkan/ubo/vktUniformBlockCase.cpp
 rust_module = "ubo"
 """
 
-REQUIREMENTS = [(uc.LAYOUT_16BIT_STORAGE, "REQ_16BIT_STORAGE", 1 << 0), (uc.LAYOUT_8BIT_STORAGE, "REQ_8BIT_STORAGE", 1 << 1), (uc.LAYOUT_STD430, "REQ_STD430", 1 << 2),
-                (uc.LAYOUT_SCALAR, "REQ_SCALAR", 1 << 3), (uc.LAYOUT_DESCRIPTOR_INDEXING, "REQ_DESCRIPTOR_INDEXING", 1 << 4)]
+REQUIREMENTS = [
+    (uc.LAYOUT_16BIT_STORAGE, "REQ_16BIT_STORAGE", 1 << 0),
+    (uc.LAYOUT_8BIT_STORAGE, "REQ_8BIT_STORAGE", 1 << 1),
+    (uc.LAYOUT_STD430, "REQ_STD430", 1 << 2),
+    (uc.LAYOUT_SCALAR, "REQ_SCALAR", 1 << 3),
+    (uc.LAYOUT_DESCRIPTOR_INDEXING, "REQ_DESCRIPTOR_INDEXING", 1 << 4),
+]
 
 
 def py(value) -> str:
@@ -53,17 +58,25 @@ def main() -> None:
             digest = hashlib.sha1(repr(signature).encode()).hexdigest()[:12]
             const = f"UB_{digest.upper()}"
             by_signature[signature] = const
-            programs = ", ".join(f'{{ name = "{name}", template = "ubo/{templates[name][0]}.glsl", stage = "{stage}" }}' for name, stage, _ in signature)
+            programs = ", ".join(
+                f'{{ name = "{name}", template = "ubo/{templates[name][0]}.glsl", stage = "{stage}" }}'
+                for name, stage, _ in signature
+            )
             derived = ", ".join(f"{templates[name][0]} = {py(src)}" for name, _, src in signature)
-            entries.append(f'\n[[case]]\nname = "ub_{digest}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ {derived} }}\n')
+            entries.append(
+                f'\n[[case]]\nname = "ub_{digest}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{programs}]\nderived = {{ {derived} }}\n'
+            )
         requirements = 0
         for flag, _, bit in REQUIREMENTS:
             if case.uses(flag):
                 requirements |= bit
-        blocks = ", ".join(f"BlockDef {{ binding: {b.binding_ndx}, instance: {b.instance_ndx}, size: {b.size} }}" for b in case.layout.blocks)
+        blocks = ", ".join(
+            f"BlockDef {{ binding: {b.binding_ndx}, instance: {b.instance_ndx}, size: {b.size} }}"
+            for b in case.layout.blocks
+        )
         rows.append(
             f'    UboCaseDef {{ name: "{".".join(case.path)}", per_block_buffer: {str(case.buffer_mode == uc.BUFFERMODE_PER_BLOCK).lower()}, compute: {str(case.is_compute).lower()}, '
-            f'requirements: {requirements}, unsized_array: {str(case.unsized).lower()}, blocks: &[{blocks}], programs: &{by_signature[signature]} }},'
+            f"requirements: {requirements}, unsized_array: {str(case.unsized).lower()}, blocks: &[{blocks}], programs: &{by_signature[signature]} }},"
         )
 
     MANIFEST.write_text(HEADER + "".join(entries))

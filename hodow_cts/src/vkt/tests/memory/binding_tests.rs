@@ -225,7 +225,7 @@ fn make_binding_case_parameters_image(
 }
 
 /// `makeBindingCaseParameters(targetsCount, usage, sharing, bufferSize, ...)` - the buffer overload.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn make_binding_case_parameters_buffer(
     targets_count: u32,
     usage: vk::BufferUsageFlags,
@@ -306,7 +306,7 @@ fn make_memory_allocate_info(mem_reqs: &vk::MemoryRequirements, next: *const c_v
 
 /// `MemoryHostVisibility`
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[allow(dead_code)] // MemoryAny is upstream's other option; no case in this file asks for it.
+#[expect(dead_code)] // MemoryAny is upstream's other option; no case in this file asks for it.
 enum MemoryHostVisibility {
     /// `MemoryAny`
     MemoryAny,
@@ -491,7 +491,7 @@ fn make_memory_barrier_info_image(
 
 /// `vk::createCommandPool(vk, device, VK_COMMAND_POOL_CREATE_TRANSIENT_BIT, ...)`
 ///
-/// `vk::obj_util::make_command_pool` asks for RESET_COMMAND_BUFFER instead, so the
+/// `vk::obj_util::make_command_pool` asks for `RESET_COMMAND_BUFFER` instead, so the
 /// pool is built here to keep upstream's flags.
 fn create_command_pool(vk: &Device, queue_family_index: u32) -> Result<Unique<'_, vk::CommandPool>, TestError> {
     let info = vk::CommandPoolCreateInfo::builder()
@@ -630,7 +630,7 @@ enum Target {
 /// `targets` and `memory` from upstream's `iterate`, held together.
 ///
 /// Rust drops struct fields in declaration order, so listing the targets first is what
-/// guarantees every buffer/image is destroyed before the VkDeviceMemory it is bound
+/// guarantees every buffer/image is destroyed before the `VkDeviceMemory` it is bound
 /// to. `targets` holds one list for `MemoryBindingInstance` and two for
 /// `AliasedMemoryBindingInstance`, matching `targets[2]` upstream.
 struct BoundResources<'a> {
@@ -675,10 +675,10 @@ impl<'a> BaseTestInstance<'a> {
     /// nowhere to report that: `Ok(Some(status))` is the verdict to return right away,
     /// which is what the two `TCU_FAIL`s become.
     ///
-    /// Upstream builds a custom device only for PRIORITY_MODE_DYNAMIC, because its
-    /// DefaultDevice already enables every feature the physical device reports. This
+    /// Upstream builds a custom device only for `PRIORITY_MODE_DYNAMIC`, because its
+    /// `DefaultDevice` already enables every feature the physical device reports. This
     /// port's Context enables a fixed set of feature structs instead, so the
-    /// maintenance6 cases need one too - a VkBindMemoryStatus in a bind pNext chain
+    /// maintenance6 cases need one too - a `VkBindMemoryStatus` in a bind pNext chain
     /// requires the maintenance6 feature to be *enabled*, not merely supported.
     fn init(&mut self) -> Result<Option<TestStatus>, TestError> {
         if self.m_params.priority_mode == PriorityMode::Dynamic || self.m_params.check_individual_result {
@@ -718,7 +718,7 @@ impl<'a> BaseTestInstance<'a> {
             };
 
             unsafe {
-                instance_driver.get_physical_device_features2(self.m_context.get_physical_device(), &mut features2)
+                instance_driver.get_physical_device_features2(self.m_context.get_physical_device(), &mut features2);
             };
 
             if self.m_params.priority_mode == PriorityMode::Dynamic
@@ -996,10 +996,10 @@ impl<'a> BaseTestInstance<'a> {
             // dynamic mode gets the priority struct chained in as well. Kept as is.
             let mem_alloc = make_memory_allocate_info(
                 &mem_reqs,
-                if self.m_params.priority_mode != PriorityMode::Default {
-                    std::ptr::from_ref(&priority).cast()
-                } else {
+                if self.m_params.priority_mode == PriorityMode::Default {
                     std::ptr::from_ref(&dedicated_allocation_info).cast()
+                } else {
+                    std::ptr::from_ref(&priority).cast()
                 },
             );
 
@@ -1494,7 +1494,7 @@ fn get_memory_priority_features_ext(ctx: &Context<'_>) -> vk::PhysicalDeviceMemo
     let mut features2 = vk::PhysicalDeviceFeatures2::builder().push_next(&mut memory_priority_features);
     unsafe {
         ctx.get_instance()
-            .get_physical_device_features2(ctx.get_physical_device(), &mut features2)
+            .get_physical_device_features2(ctx.get_physical_device(), &mut features2);
     };
 
     memory_priority_features
@@ -1502,7 +1502,7 @@ fn get_memory_priority_features_ext(ctx: &Context<'_>) -> vk::PhysicalDeviceMemo
 
 /// `Context::requireDeviceFunctionality("VK_KHR_bind_memory2")`
 ///
-/// The Context's promotion table does not list VK_KHR_bind_memory2, and a Vulkan 1.1
+/// The Context's promotion table does not list `VK_KHR_bind_memory2`, and a Vulkan 1.1
 /// driver need not still advertise an extension it has absorbed into core, so core 1.1
 /// is accepted here the way upstream's requireDeviceFunctionality does.
 fn require_bind_memory2(ctx: &Context<'_>) -> Result<(), TestError> {
@@ -1730,7 +1730,10 @@ pub fn create_memory_binding_tests() -> TestCaseGroup {
         } else {
             &mut group
         };
-        if priority_mode != PriorityMode::Default {
+        if priority_mode == PriorityMode::Default {
+            parent.add_child(regular);
+            parent.add_child(aliasing);
+        } else {
             // Using VK_EXT_pageable_device_local_memory / VK_EXT_memory_priority.
             let mut priority = TestCaseGroup::new(if priority_mode == PriorityMode::Dynamic {
                 "priority_dynamic"
@@ -1740,9 +1743,6 @@ pub fn create_memory_binding_tests() -> TestCaseGroup {
             priority.add_child(regular);
             priority.add_child(aliasing);
             parent.add_child(priority);
-        } else {
-            parent.add_child(regular);
-            parent.add_child(aliasing);
         }
     }
     group.add_child(maint6);

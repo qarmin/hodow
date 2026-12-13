@@ -9,6 +9,7 @@ Each script is read for its vertex shader (`vert_shader_lod`) and fragment shade
 
 Run from hodow_cts/:  python3 scripts/gen_subgroup_lod_amber.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -60,19 +61,39 @@ def main():
         key = f"subgroup_lod_{name}"
         mip_levels = int(re.search(r"BUFFER texture FORMAT B8G8R8A8_UNORM MIP_LEVELS (\d+)", text).group(1))
         max_lod = float(re.search(r"SAMPLER sampler MAX_LOD ([\d.]+)", text).group(1))
-        clears = [tuple(int(v) for v in m.groups()) for m in re.finditer(r"CLEAR_COLOR mipclear_pipeline\d (\d+) (\d+) (\d+) (\d+)", text)]
+        clears = [
+            tuple(int(v) for v in m.groups())
+            for m in re.finditer(r"CLEAR_COLOR mipclear_pipeline\d (\d+) (\d+) (\d+) (\d+)", text)
+        ]
         assert len(clears) == mip_levels
         expects = []
-        for m in re.finditer(r"EXPECT framebuffer IDX (\d+) +(\d+) +SIZE 1 1 EQ_RGBA +(\d+) +(\d+) +(\d+) +(\d+)", text):
+        for m in re.finditer(
+            r"EXPECT framebuffer IDX (\d+) +(\d+) +SIZE 1 1 EQ_RGBA +(\d+) +(\d+) +(\d+) +(\d+)", text
+        ):
             x, y, r, g, b, a = (int(v) for v in m.groups())
-            expects.append(f"Expectation {{ x: {x}, y: {y}, width: 1, height: 1, rgba: [{r}, {g}, {b}, {a}], tolerance: 0 }}")
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
-        for program_name, stage, source in (("vert", "vert", shader(text, "vertex", "vert_shader_lod")), ("frag", "frag", shader(text, "fragment", "frag_shader"))):
+            expects.append(
+                f"Expectation {{ x: {x}, y: {y}, width: 1, height: 1, rgba: [{r}, {g}, {b}, {a}], tolerance: 0 }}"
+            )
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
+        for program_name, stage, source in (
+            ("vert", "vert", shader(text, "vertex", "vert_shader_lod")),
+            ("frag", "frag", shader(text, "fragment", "frag_shader")),
+        ):
             (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-            out.append(f'    {{ name = "{program_name}", template = "texture_subgroup_lod/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "texture_subgroup_lod/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
         clear_literal = ", ".join(f"[{c[0]}, {c[1]}, {c[2]}, {c[3]}]" for c in clears)
-        table.append(f'    SubgroupLodCase {{ name: "{name}", key: "{key}", clears: &[{clear_literal}], max_lod: {max_lod!r}_f32, expectations: &[{", ".join(expects)}] }},')
+        table.append(
+            f'    SubgroupLodCase {{ name: "{name}", key: "{key}", clears: &[{clear_literal}], max_lod: {max_lod!r}_f32, expectations: &[{", ".join(expects)}] }},'
+        )
     table.append("];")
     MANIFEST.write_text("\n".join(out))
     TABLE.write_text("\n".join(table) + "\n")

@@ -6,6 +6,7 @@ shader is Amber's PASSTHROUGH. Written: shaders/manifest/texture_texel_offset.to
 
 Run from hodow_cts/:  python3 scripts/gen_texel_offset_amber.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,7 +14,9 @@ AMBER = ROOT / "upstream/external/vulkancts/data/vulkan/amber/texture/texel_offs
 SRC = ROOT / "shaders" / "src" / "texture_texel_offset"
 MANIFEST = ROOT / "shaders" / "manifest" / "texture_texel_offset.toml"
 
-PASSTHROUGH_VERTEX = "#version 430\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+PASSTHROUGH_VERTEX = (
+    "#version 430\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+)
 
 
 def shader(text, name):
@@ -31,7 +34,11 @@ def shader(text, name):
 def main():
     SRC.mkdir(parents=True, exist_ok=True)
     text = AMBER.read_text()
-    programs = [("vert", "vert", PASSTHROUGH_VERTEX), ("frag_setup", "frag", shader(text, "frag_setup")), ("frag", "frag", shader(text, "frag_shader"))]
+    programs = [
+        ("vert", "vert", PASSTHROUGH_VERTEX),
+        ("frag_setup", "frag", shader(text, "frag_setup")),
+        ("frag", "frag", shader(text, "frag_shader")),
+    ]
     out = [
         "# Shader manifest for dEQP-VK.texture.texel_offset.",
         "#",
@@ -48,7 +55,9 @@ def main():
     ]
     for name, stage, source in programs:
         (SRC / f"texel_offset_{name}.{stage}").write_text(source)
-        out.append(f'    {{ name = "{name}", template = "texture_texel_offset/texel_offset_{name}.{stage}", stage = "{stage}" }},')
+        out.append(
+            f'    {{ name = "{name}", template = "texture_texel_offset/texel_offset_{name}.{stage}", stage = "{stage}" }},'
+        )
     out += ["]", ""]
     MANIFEST.write_text("\n".join(out))
 

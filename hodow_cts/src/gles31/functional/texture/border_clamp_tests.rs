@@ -116,7 +116,7 @@ impl<'gl> GlSampler<'gl> {
     fn new(gl: &'gl glw::Functions) -> Self {
         let mut name = 0;
         // SAFETY: one name is asked for and one GLuint of output is given.
-        unsafe { gl.gen_samplers(1, &mut name) };
+        unsafe { gl.gen_samplers(1, &raw mut name) };
         Self { gl, name }
     }
 }
@@ -124,7 +124,7 @@ impl<'gl> GlSampler<'gl> {
 impl Drop for GlSampler<'_> {
     fn drop(&mut self) {
         // SAFETY: the name is this wrapper's own and is deleted exactly once.
-        unsafe { self.gl.delete_samplers(1, &self.name) };
+        unsafe { self.gl.delete_samplers(1, &raw const self.name) };
     }
 }
 
@@ -159,10 +159,10 @@ unsafe fn set_texture_border_color(
                 gl.tex_parameterfv(target, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr().cast());
             }
             TextureChannelClass::SignedInteger => {
-                gl.tex_parameter_iiv(target, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr().cast())
+                gl.tex_parameter_iiv(target, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr().cast());
             }
             TextureChannelClass::UnsignedInteger => {
-                gl.tex_parameter_iuiv(target, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr())
+                gl.tex_parameter_iuiv(target, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr());
             }
             TextureChannelClass::Last => {
                 return Err(TestError::InternalError(
@@ -192,10 +192,10 @@ unsafe fn set_sampler_border_color(
                 gl.sampler_parameterfv(sampler, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr().cast());
             }
             TextureChannelClass::SignedInteger => {
-                gl.sampler_parameter_iiv(sampler, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr().cast())
+                gl.sampler_parameter_iiv(sampler, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr().cast());
             }
             TextureChannelClass::UnsignedInteger => {
-                gl.sampler_parameter_iuiv(sampler, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr())
+                gl.sampler_parameter_iuiv(sampler, glw::GL_TEXTURE_BORDER_COLOR, border.0.as_ptr());
             }
             TextureChannelClass::Last => {
                 return Err(TestError::InternalError(
@@ -230,7 +230,7 @@ fn generate_default_compressed_data(format: vulkanalia::vk::Format, width: u32, 
     } else {
         // any data is ok
         let mut rnd = Random::new(0xabc);
-        for byte in data.iter_mut() {
+        for byte in &mut data {
             *byte = (rnd.get_uint32() & 0xff) as u8;
         }
     }
@@ -238,12 +238,12 @@ fn generate_default_compressed_data(format: vulkanalia::vk::Format, width: u32, 
 }
 
 /// `genDefaultTexture<glu::Texture2D>`
-fn gen_default_texture_2d<'a>(
-    context: &'a Context,
+fn gen_default_texture_2d(
+    context: &Context,
     tex_format: GLenum,
     width: u32,
     height: u32,
-) -> Result<Texture2D<'a>, TestError> {
+) -> Result<Texture2D<'_>, TestError> {
     let render_ctx = &context.render_context;
 
     if is_depth_format(tex_format, Some(DepthStencilMode::Depth))
@@ -318,11 +318,7 @@ fn gen_default_texture_2d<'a>(
 }
 
 /// `genDefaultTexture<glu::Texture3D>` - only the uncompressed colour path is reachable (no 3D depth/compressed case).
-fn gen_default_texture_3d<'a>(
-    context: &'a Context,
-    tex_format: GLenum,
-    size: [u32; 3],
-) -> Result<Texture3D<'a>, TestError> {
+fn gen_default_texture_3d(context: &Context, tex_format: GLenum, size: [u32; 3]) -> Result<Texture3D<'_>, TestError> {
     let mut texture = Texture3D::new_sized(&context.render_context, tex_format, size[0], size[1], size[2])?;
 
     texture.ref_texture_mut().alloc_level(0);
@@ -357,7 +353,7 @@ fn render_reference_2d(
         for x in 0..dw {
             let yf = (y as f32 + 0.5) / dh as f32;
             let xf = (x as f32 + 0.5) / dw as f32;
-            let tri_ndx = if xf + yf >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(xf + yf >= 1.0);
             let tri_x = if tri_ndx == 1 { 1.0 - xf } else { xf };
             let tri_y = if tri_ndx == 1 { 1.0 - yf } else { yf };
 
@@ -389,7 +385,7 @@ fn render_reference_3d(
         for x in 0..dw {
             let yf = (y as f32 + 0.5) / dh as f32;
             let xf = (x as f32 + 0.5) / dw as f32;
-            let tri_ndx = if xf + yf >= 1.0 { 1 } else { 0 };
+            let tri_ndx = usize::from(xf + yf >= 1.0);
             let tri_x = if tri_ndx == 1 { 1.0 - xf } else { xf };
             let tri_y = if tri_ndx == 1 { 1.0 - yf } else { yf };
 
@@ -461,7 +457,7 @@ impl BorderClampCase2D {
                     ..Default::default()
                 });
 
-                for iteration in iterations.iter_mut() {
+                for iteration in &mut iterations {
                     if self.sampling == SamplingFunction::Gather {
                         iteration.lookup_scale = [info.look_up_scale[0]; 4];
                         iteration.lookup_bias = [info.look_up_bias[0]; 4];
@@ -609,7 +605,7 @@ impl BorderClampCase2D {
                 }
 
                 // common parameters
-                for iteration in iterations.iter_mut() {
+                for iteration in &mut iterations {
                     iteration.min_filter = self.filter;
                     iteration.mag_filter = self.filter;
                     iteration.s_wrap = glw::GL_CLAMP_TO_BORDER;
@@ -675,7 +671,7 @@ impl BorderClampCase2D {
                 ));
 
                 // common parameters
-                for iteration in iterations.iter_mut() {
+                for iteration in &mut iterations {
                     iteration.lookup_scale = [1.0; 4];
                     iteration.lookup_bias = [0.0; 4];
                     iteration.min_filter = self.filter;
@@ -752,17 +748,17 @@ impl BorderClampCase2D {
         sampler.wrap_t = map_gl_wrap(config.t_wrap)?;
         sampler.normalized_coords = true;
         sampler.seamless_cube_map = false;
-        sampler.compare = if !self.use_shadow_sampler() {
-            crate::tcu::pixel::CompareMode::None
-        } else {
+        sampler.compare = if self.use_shadow_sampler() {
             map_gl_compare_func(config.compare_mode)
+        } else {
+            crate::tcu::pixel::CompareMode::None
         };
 
         let mut ref_params = ReferenceParams::new(TextureType::Texture2D, sampler, LodMode::Exact);
-        ref_params.base.sampler_type = if !self.use_shadow_sampler() {
-            get_sampler_type(tex_format)
-        } else {
+        ref_params.base.sampler_type = if self.use_shadow_sampler() {
             SamplerType::Shadow
+        } else {
+            get_sampler_type(tex_format)
         };
         ref_params.base.color_scale = Vec4::from_array(config.lookup_scale);
         ref_params.base.color_bias = Vec4::from_array(config.lookup_bias);
@@ -863,7 +859,7 @@ impl BorderClampCase2D {
     }
 
     /// `renderTo` + `renderQuad`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn render_to(
         &self,
         context: &Context,
@@ -1010,7 +1006,7 @@ impl BorderClampCase2D {
     }
 
     /// `verifyImage`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn verify_image(
         &self,
         context: &Context,
@@ -1028,7 +1024,7 @@ impl BorderClampCase2D {
             lod_bits: 5,
         };
         let border = lookup_border(tex_format, &config.border_color);
-        #[allow(clippy::needless_late_init)]
+        #[expect(clippy::needless_late_init)]
         let verification_ok;
 
         if sampler_params.sampler.compare == crate::tcu::pixel::CompareMode::None {
@@ -1127,7 +1123,7 @@ impl BorderClampCase2D {
     }
 
     /// `verifyTextureSampleResult`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn verify_texture_sample_result(
         &self,
         pixel_format: PixelFormat,
@@ -1150,7 +1146,7 @@ impl BorderClampCase2D {
                 sampler_params.base.color_scale.m_data,
                 sampler_params.base.color_bias.m_data,
                 |s, t| sample_2d(level, sampler.wrap_s, sampler.wrap_t, sampler.filter, border, s, t),
-            )
+            );
         })?;
 
         let levels = [level_view(level)];
@@ -1177,7 +1173,7 @@ impl BorderClampCase2D {
     }
 
     /// `verifyTextureCompareResult`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn verify_texture_compare_result(
         &self,
         pixel_format: PixelFormat,
@@ -1224,7 +1220,7 @@ impl BorderClampCase2D {
                     );
                     [value, 0.0, 0.0, 1.0]
                 },
-            )
+            );
         })?;
 
         let levels = [level_view(level)];
@@ -1274,7 +1270,7 @@ impl BorderClampCase2D {
     }
 
     /// `verifyTextureGatherResult`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn verify_texture_gather_result(
         &self,
         pixel_format: PixelFormat,
@@ -1345,7 +1341,7 @@ impl BorderClampCase2D {
     }
 
     /// `verifyTextureGatherCmpResult`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn verify_texture_gather_cmp_result(
         &self,
         pixel_format: PixelFormat,
@@ -1751,7 +1747,7 @@ impl TestCase for BorderClampCase3D {
         SurfaceAccess::new(&mut reference, pixel_format).write_with(|access| {
             render_reference_3d(access, tex_coords, lookup_scale, lookup_bias, |s, t, r| {
                 sample_3d(&level, wraps, sampler.filter, border, s, t, r)
-            })
+            });
         })?;
 
         let levels = [level_view(&level)];
@@ -1794,7 +1790,7 @@ const FILTERS: [(&str, GLenum, SamplingFunction); 3] = [
     ("gather", glw::GL_NEAREST, SamplingFunction::Gather),
 ];
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn case_2d(
     name: &str,
     kind: CaseKind,
@@ -1910,13 +1906,13 @@ fn create_formats_group() -> TestCaseGroup {
     let mut formats_group = TestCaseGroup::new("formats");
 
     // .format
-    for &(format_name, format, sample_mode) in FORMATS.iter() {
+    for &(format_name, format, sample_mode) in FORMATS {
         let is_compressed = is_compressed_format(format);
         let core_filterable = is_core_filterable_format(format, sample_mode, true);
         let mut format_group = TestCaseGroup::new(format_name);
 
         // .nearest .linear .gather
-        for &(filter_name, filter, sampling) in FILTERS.iter() {
+        for &(filter_name, filter, sampling) in &FILTERS {
             // [not-compressed] .size_pot .size_npot  [compressed] .size_tile_multiple (also pot) .size_not_tile_multiple (also npot)
             for size_type in [SizeType::Pot, SizeType::Npot] {
                 let is_npot_case = size_type == SizeType::Npot;
@@ -1982,8 +1978,8 @@ fn create_range_clamp_group() -> TestCaseGroup {
 
     let mut range_clamp_group = TestCaseGroup::new("range_clamp");
 
-    for &(format_name, format, sample_mode) in FORMATS.iter() {
-        for &(filter_name, filter, sampling) in FILTERS.iter() {
+    for &(format_name, format, sample_mode) in FORMATS {
+        for &(filter_name, filter, sampling) in &FILTERS {
             let case_name = format!("{filter_name}_{format_name}");
             let core_filterable = is_core_filterable_format(format, sample_mode, true);
 
@@ -2024,7 +2020,7 @@ fn create_sampler_group() -> TestCaseGroup {
 
     let mut sampler_group = TestCaseGroup::new("sampler");
 
-    for &(case_name, format, sample_mode) in FORMATS.iter() {
+    for &(case_name, format, sample_mode) in FORMATS {
         sampler_group.add_child(case_2d(
             case_name,
             CaseKind::Format,
@@ -2141,11 +2137,11 @@ fn create_per_axis_group() -> TestCaseGroup {
     let mut per_axis_group = TestCaseGroup::new("per_axis_wrap_mode");
 
     // .texture_nd
-    for &(target_name, is_3d) in TARGETS.iter() {
+    for &(target_name, is_3d) in &TARGETS {
         let mut target_group = TestCaseGroup::new(target_name);
 
         // .format
-        for format in FORMATS.iter() {
+        for format in FORMATS {
             if is_3d && !format.supports_3d {
                 continue;
             }
@@ -2154,7 +2150,7 @@ fn create_per_axis_group() -> TestCaseGroup {
             let mut format_group = TestCaseGroup::new(format.name);
 
             // .linear .nearest .gather
-            for &(filter_name, filter, sampling) in FILTERS.iter() {
+            for &(filter_name, filter, sampling) in &FILTERS {
                 if !core_filterable && filter_requires_filterability(filter) {
                     // skip linear on pure integers
                     continue;
@@ -2166,7 +2162,7 @@ fn create_per_axis_group() -> TestCaseGroup {
                 let mut filtering_group = TestCaseGroup::new(filter_name);
 
                 // .s_XXX_t_XXX(_r_XXX)
-                for wrap_config in WRAP_CONFIGS.iter() {
+                for wrap_config in WRAP_CONFIGS {
                     if wrap_config.is_3d != is_3d {
                         continue;
                     }
@@ -2176,7 +2172,18 @@ fn create_per_axis_group() -> TestCaseGroup {
                         let size_name_extension = if is_npot_case { "_npot" } else { "_pot" };
                         let case_name = format!("{}{}", wrap_config.name, size_name_extension);
 
-                        if !is_3d {
+                        if is_3d {
+                            let size = if is_npot_case { [13, 5, 7] } else { [8, 16, 4] };
+                            filtering_group.add_child(Box::new(BorderClampCase3D {
+                                name: case_name,
+                                tex_format: format.format,
+                                size,
+                                filter,
+                                s_wrap: wrap_config.s_wrap,
+                                t_wrap: wrap_config.t_wrap,
+                                r_wrap: wrap_config.r_wrap,
+                            }) as Box<dyn TestCase>);
+                        } else {
                             let size = if is_npot_case { (7, 9) } else { (16, 8) };
                             filtering_group.add_child(case_2d(
                                 &case_name,
@@ -2192,17 +2199,6 @@ fn create_per_axis_group() -> TestCaseGroup {
                                 filter,
                                 FLAG_TEST_FLOAT_FILTERABLE,
                             ));
-                        } else {
-                            let size = if is_npot_case { [13, 5, 7] } else { [8, 16, 4] };
-                            filtering_group.add_child(Box::new(BorderClampCase3D {
-                                name: case_name,
-                                tex_format: format.format,
-                                size,
-                                filter,
-                                s_wrap: wrap_config.s_wrap,
-                                t_wrap: wrap_config.t_wrap,
-                                r_wrap: wrap_config.r_wrap,
-                            }) as Box<dyn TestCase>);
                         }
                     }
                 }
@@ -2228,11 +2224,11 @@ fn create_depth_compare_group() -> TestCaseGroup {
 
     let mut compare_group = TestCaseGroup::new("depth_compare_mode");
 
-    for &(format_name, format) in FORMATS.iter() {
+    for &(format_name, format) in FORMATS {
         let mut format_group = TestCaseGroup::new(format_name);
 
         // (format).(linear|nearest|gather)_(pot|npot)
-        for &(filter_name, filter, sampling) in FILTERS.iter() {
+        for &(filter_name, filter, sampling) in &FILTERS {
             for size_type in [SizeType::Pot, SizeType::Npot] {
                 let is_npot_case = size_type == SizeType::Npot;
                 let size_name = if is_npot_case { "size_npot" } else { "size_pot" };
@@ -2280,7 +2276,7 @@ fn create_unused_channels_group() -> TestCaseGroup {
 
     let mut unused_group = TestCaseGroup::new("unused_channels");
 
-    for &(name, format, mode) in FORMATS.iter() {
+    for &(name, format, mode) in FORMATS {
         unused_group.add_child(case_2d(
             name,
             CaseKind::UnusedChannel,

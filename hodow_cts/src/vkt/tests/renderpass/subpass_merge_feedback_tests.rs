@@ -133,22 +133,26 @@ impl SubpassMergeFeedbackInstance<'_> {
         let subpass_feedback_create_infos: Vec<vk::RenderPassSubpassFeedbackCreateInfoEXT> = (0..count)
             .map(|i| vk::RenderPassSubpassFeedbackCreateInfoEXT {
                 s_type: vk::StructureType::RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT,
-                next: &subpass_merge_controls[i] as *const _ as *const std::ffi::c_void,
-                subpass_feedback: &subpass_feedback_infos[i] as *const _ as *mut vk::RenderPassSubpassFeedbackInfoEXT,
+                next: (&raw const subpass_merge_controls[i]).cast::<std::ffi::c_void>(),
+                subpass_feedback: (&raw const subpass_feedback_infos[i]).cast_mut(),
             })
             .collect();
 
         let subpass_descriptions: Vec<vk::SubpassDescription2> = (0..count)
             .map(|i| vk::SubpassDescription2 {
                 s_type: vk::StructureType::SUBPASS_DESCRIPTION_2,
-                next: &subpass_feedback_create_infos[i] as *const _ as *const std::ffi::c_void,
+                next: (&raw const subpass_feedback_create_infos[i]).cast::<std::ffi::c_void>(),
                 flags: vk::SubpassDescriptionFlags::empty(),
                 pipeline_bind_point: vk::PipelineBindPoint::GRAPHICS,
                 view_mask: 0,
                 input_attachment_count: u32::from(i > 0),
-                input_attachments: if i > 0 { &input_attachments[i - 1] } else { ptr::null() },
+                input_attachments: if i > 0 {
+                    &raw const input_attachments[i - 1]
+                } else {
+                    ptr::null()
+                },
                 color_attachment_count: 1,
-                color_attachments: &result_attachments[i],
+                color_attachments: &raw const result_attachments[i],
                 resolve_attachments: ptr::null(),
                 depth_stencil_attachment: ptr::null(),
                 preserve_attachment_count: 0,
@@ -182,13 +186,13 @@ impl SubpassMergeFeedbackInstance<'_> {
 
         let renderpass_feedback_create_info = vk::RenderPassCreationFeedbackCreateInfoEXT {
             s_type: vk::StructureType::RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT,
-            next: &renderpass_control as *const _ as *const std::ffi::c_void,
-            render_pass_feedback: &renderpass_feedback_info as *const _ as *mut vk::RenderPassCreationFeedbackInfoEXT,
+            next: (&raw const renderpass_control).cast::<std::ffi::c_void>(),
+            render_pass_feedback: (&raw const renderpass_feedback_info).cast_mut(),
         };
 
         let render_pass_info = vk::RenderPassCreateInfo2 {
             s_type: vk::StructureType::RENDER_PASS_CREATE_INFO_2,
-            next: &renderpass_feedback_create_info as *const _ as *const std::ffi::c_void,
+            next: (&raw const renderpass_feedback_create_info).cast::<std::ffi::c_void>(),
             flags: vk::RenderPassCreateFlags::empty(),
             attachment_count: attachment_descriptions.len() as u32,
             attachments: attachment_descriptions.as_ptr(),
@@ -211,9 +215,11 @@ impl SubpassMergeFeedbackInstance<'_> {
         // The driver wrote through the const pointers above; read the same memory back volatilely
         // so the compiler cannot assume the zero/MERGED initial values are still there.
         let post_merge_subpass_count =
-            unsafe { ptr::read_volatile(&renderpass_feedback_info.post_merge_subpass_count) };
-        let status = |i: usize| unsafe { ptr::read_volatile(&subpass_feedback_infos[i].subpass_merge_status) };
-        let post_merge_index = |i: usize| unsafe { ptr::read_volatile(&subpass_feedback_infos[i].post_merge_index) };
+            unsafe { ptr::read_volatile(&raw const renderpass_feedback_info.post_merge_subpass_count) };
+        let status =
+            |i: usize| unsafe { ptr::read_volatile(&raw const subpass_feedback_infos[i].subpass_merge_status) };
+        let post_merge_index =
+            |i: usize| unsafe { ptr::read_volatile(&raw const subpass_feedback_infos[i].post_merge_index) };
 
         let fail = || Ok(TestStatus::fail("Fail"));
 

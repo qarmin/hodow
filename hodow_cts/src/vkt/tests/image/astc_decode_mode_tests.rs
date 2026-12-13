@@ -16,7 +16,9 @@
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::InstanceV1_1;
 
-use crate::generated::shaders::image_astc_decode_mode::*;
+use crate::generated::shaders::image_astc_decode_mode::{
+    ASTC_2D_PLAIN, ASTC_2D_UNORM_E5, ASTC_3D_PLAIN, ASTC_3D_SFLOAT_E5, ASTC_3D_UNORM_E5,
+};
 use crate::tcu::{TestError, TestOutcome, TestStatus, astc};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{DescriptorPoolBuilder, DescriptorSetLayoutBuilder};
@@ -384,7 +386,7 @@ impl TestInstance for BasicComputeTestInstance<'_> {
 
             let alloc = in_buffer.get_allocation();
             unsafe {
-                std::ptr::copy_nonoverlapping(generated_data.as_ptr(), alloc.get_host_ptr(), generated_data.len())
+                std::ptr::copy_nonoverlapping(generated_data.as_ptr(), alloc.get_host_ptr(), generated_data.len());
             };
             flush_alloc(vk, alloc)?;
         }
@@ -472,7 +474,7 @@ impl TestInstance for BasicComputeTestInstance<'_> {
                         **image,
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &[copy_region],
-                    )
+                    );
                 };
             }
 
@@ -486,7 +488,7 @@ impl TestInstance for BasicComputeTestInstance<'_> {
                     0,
                     &[*descriptor_set],
                     &[],
-                )
+                );
             };
 
             {
@@ -536,7 +538,7 @@ impl TestInstance for BasicComputeTestInstance<'_> {
                     extent_uncompressed.width,
                     extent_uncompressed.height,
                     extent_uncompressed.depth,
-                )
+                );
             };
 
             {
@@ -573,7 +575,7 @@ impl TestInstance for BasicComputeTestInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     *result_buffer,
                     &[copy_region],
-                )
+                );
             };
 
             {

@@ -42,7 +42,7 @@ const COLOR_FORMAT: vk::Format = vk::Format::R8G8B8A8_UNORM;
 const CLEAR_COLOR: [f32; 4] = [0.5, 0.5, 0.5, 1.0];
 const PATTERN_SIZE: u32 = 1 << 4;
 
-/// The number of `ExecutionModeEarlyAndLate` values: the six stencil reference modes of VK_AMD_shader_early_and_late_fragment_tests.
+/// The number of `ExecutionModeEarlyAndLate` values: the six stencil reference modes of `VK_AMD_shader_early_and_late_fragment_tests`.
 const MODE_COUNT_AMD: u32 = 6;
 
 const EXECUTION_MODE_STENCIL: [&str; MODE_COUNT_AMD as usize] = [
@@ -89,7 +89,7 @@ impl TestCase for StencilExportCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if early_late_features.shader_early_and_late_fragment_tests == vk::FALSE {
@@ -125,11 +125,11 @@ struct StencilExportInstance<'a> {
 }
 
 /// `makeTestRenderPass`: subpass 0 writes the stencil only, subpass 1 writes the colour while testing against it.
-fn make_test_render_pass<'a>(
-    device: &'a Device,
+fn make_test_render_pass(
+    device: &Device,
     color_format: vk::Format,
     stencil_format: vk::Format,
-) -> Result<crate::vk::ref_util::Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<crate::vk::ref_util::Unique<'_, vk::RenderPass>, TestError> {
     let attachment_descriptions = [
         vk::AttachmentDescription::builder()
             .format(color_format)
@@ -248,13 +248,13 @@ fn pipeline_state(subpass: u32, use_color: bool, early_late: bool) -> DrawPipeli
         .line_width(1.0)
         .build();
     state.subpass = subpass;
-    state.color_attachment_count = if use_color { 1 } else { 0 };
+    state.color_attachment_count = u32::from(use_color);
     state
 }
 
 /// `preparePipelineWrapper` for a monolithic pipeline.
-fn prepare_pipeline<'a>(
-    device: &'a Device,
+fn prepare_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
     subpass: u32,
@@ -262,7 +262,7 @@ fn prepare_pipeline<'a>(
     fragment_module: vk::ShaderModule,
     use_color: bool,
     early_late: bool,
-) -> Result<crate::vk::ref_util::Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<crate::vk::ref_util::Unique<'_, vk::Pipeline>, TestError> {
     let state = pipeline_state(subpass, use_color, early_late);
     create_draw_pipeline(
         device,
@@ -401,7 +401,7 @@ impl TestInstance for StencilExportInstance<'_> {
 
             begin_command_buffer(device, cmd)?;
             // With the early and late tests the stencil is cleared to 1, which the modes' EQUAL compare then keeps or replaces.
-            let stencil_clear = if self.early_and_late { 1 } else { 0 };
+            let stencil_clear = u32::from(self.early_and_late);
             let clear_values = [
                 clear_value_color(CLEAR_COLOR),
                 vk::ClearValue {

@@ -27,7 +27,7 @@ use crate::tcu::{Random, de_string_hash};
 /// `ReadPixelsTest`'s constructor arguments, which upstream keeps as members.
 #[derive(Clone, Copy)]
 struct ReadPixelsParams {
-    /// `FLAG_CHOOSE_FORMAT` - ask the driver for GL_IMPLEMENTATION_COLOR_READ_*.
+    /// `FLAG_CHOOSE_FORMAT` - ask the driver for `GL_IMPLEMENTATION_COLOR_READ`_*.
     choose_format: bool,
     /// `FLAG_USE_RBO` - render into an integer renderbuffer instead of the default target.
     use_render_buffer: bool,
@@ -377,7 +377,7 @@ fn add_case(group: &mut TestCaseGroup, name: &str, params: ReadPixelsParams) {
     // `m_seed(deStringHash(name))` - the case's own name is its rng seed.
     let seed = de_string_hash(name);
     add_api_case(group, name.to_string(), move |case: &mut ApiCase<'_>| {
-        read_pixels_test(case, params, seed)
+        read_pixels_test(case, params, seed);
     });
 }
 

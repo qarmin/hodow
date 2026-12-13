@@ -46,10 +46,28 @@ USER_UNIFORM_BINDING = 1
 INPUT_STORAGE_BINDING = 2
 RESULT_STORAGE_BINDING = 3
 
-VERSION_DECLARATIONS = {"Es100": "#version 100", "Es300": "#version 300 es", "Es310": "#version 310 es", "Es320": "#version 320 es", "Glsl440": "#version 440"}
+VERSION_DECLARATIONS = {
+    "Es100": "#version 100",
+    "Es300": "#version 300 es",
+    "Es310": "#version 310 es",
+    "Es320": "#version 320 es",
+    "Glsl440": "#version 440",
+}
 
-STAGE_NAME = {"Vertex": "vertex", "Fragment": "fragment", "Geometry": "geometry", "TessControl": "tess_control", "TessEvaluation": "tess_eval"}
-STAGE_GLSLANG = {"Vertex": "vert", "Fragment": "frag", "Geometry": "geom", "TessControl": "tesc", "TessEvaluation": "tese"}
+STAGE_NAME = {
+    "Vertex": "vertex",
+    "Fragment": "fragment",
+    "Geometry": "geometry",
+    "TessControl": "tess_control",
+    "TessEvaluation": "tess_eval",
+}
+STAGE_GLSLANG = {
+    "Vertex": "vert",
+    "Fragment": "frag",
+    "Geometry": "geom",
+    "TessControl": "tesc",
+    "TessEvaluation": "tese",
+}
 STAGE_BIT = {"Vertex": 1, "Fragment": 2, "Geometry": 4, "TessControl": 8, "TessEvaluation": 16}
 
 # `glu::DataType` variant -> (GLSL name, scalar kind, columns, rows)
@@ -155,7 +173,9 @@ def specialize(template: str, params: dict) -> str:
 
 
 def inject_extension_requirements(base: str, extensions: list, stage: str) -> str:
-    statements = "".join(f"#extension {alternatives[0]} : require\n" for alternatives, stages in extensions if stages & STAGE_BIT[stage])
+    statements = "".join(
+        f"#extension {alternatives[0]} : require\n" for alternatives, stages in extensions if stages & STAGE_BIT[stage]
+    )
     if not statements:
         return base
 
@@ -189,18 +209,54 @@ COMPARE_FUNCTIONS = [
     ("UintVec3", "bool isOk (uvec3 a, uvec3 b) { return (a == b); }\n"),
     ("UintVec4", "bool isOk (uvec4 a, uvec4 b) { return (a == b); }\n"),
     ("Float", "bool isOk (float a, float b, float eps) { return (abs(a-b) <= (eps*abs(b) + eps)); }\n"),
-    ("FloatVec2", "bool isOk (vec2 a, vec2 b, float eps) { return all(lessThanEqual(abs(a-b), (eps*abs(b) + eps))); }\n"),
-    ("FloatVec3", "bool isOk (vec3 a, vec3 b, float eps) { return all(lessThanEqual(abs(a-b), (eps*abs(b) + eps))); }\n"),
-    ("FloatVec4", "bool isOk (vec4 a, vec4 b, float eps) { return all(lessThanEqual(abs(a-b), (eps*abs(b) + eps))); }\n"),
-    ("FloatMat2", "bool isOk (mat2 a, mat2 b, float eps) { vec2 diff = max(abs(a[0]-b[0]), abs(a[1]-b[1])); return all(lessThanEqual(diff, vec2(eps))); }\n"),
-    ("FloatMat2x3", "bool isOk (mat2x3 a, mat2x3 b, float eps) { vec3 diff = max(abs(a[0]-b[0]), abs(a[1]-b[1])); return all(lessThanEqual(diff, vec3(eps))); }\n"),
-    ("FloatMat2x4", "bool isOk (mat2x4 a, mat2x4 b, float eps) { vec4 diff = max(abs(a[0]-b[0]), abs(a[1]-b[1])); return all(lessThanEqual(diff, vec4(eps))); }\n"),
-    ("FloatMat3x2", "bool isOk (mat3x2 a, mat3x2 b, float eps) { vec2 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), abs(a[2]-b[2])); return all(lessThanEqual(diff, vec2(eps))); }\n"),
-    ("FloatMat3", "bool isOk (mat3 a, mat3 b, float eps) { vec3 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), abs(a[2]-b[2])); return all(lessThanEqual(diff, vec3(eps))); }\n"),
-    ("FloatMat3x4", "bool isOk (mat3x4 a, mat3x4 b, float eps) { vec4 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), abs(a[2]-b[2])); return all(lessThanEqual(diff, vec4(eps))); }\n"),
-    ("FloatMat4x2", "bool isOk (mat4x2 a, mat4x2 b, float eps) { vec2 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), max(abs(a[2]-b[2]), abs(a[3]-b[3]))); return all(lessThanEqual(diff, vec2(eps))); }\n"),
-    ("FloatMat4x3", "bool isOk (mat4x3 a, mat4x3 b, float eps) { vec3 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), max(abs(a[2]-b[2]), abs(a[3]-b[3]))); return all(lessThanEqual(diff, vec3(eps))); }\n"),
-    ("FloatMat4", "bool isOk (mat4 a, mat4 b, float eps) { vec4 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), max(abs(a[2]-b[2]), abs(a[3]-b[3]))); return all(lessThanEqual(diff, vec4(eps))); }\n"),
+    (
+        "FloatVec2",
+        "bool isOk (vec2 a, vec2 b, float eps) { return all(lessThanEqual(abs(a-b), (eps*abs(b) + eps))); }\n",
+    ),
+    (
+        "FloatVec3",
+        "bool isOk (vec3 a, vec3 b, float eps) { return all(lessThanEqual(abs(a-b), (eps*abs(b) + eps))); }\n",
+    ),
+    (
+        "FloatVec4",
+        "bool isOk (vec4 a, vec4 b, float eps) { return all(lessThanEqual(abs(a-b), (eps*abs(b) + eps))); }\n",
+    ),
+    (
+        "FloatMat2",
+        "bool isOk (mat2 a, mat2 b, float eps) { vec2 diff = max(abs(a[0]-b[0]), abs(a[1]-b[1])); return all(lessThanEqual(diff, vec2(eps))); }\n",
+    ),
+    (
+        "FloatMat2x3",
+        "bool isOk (mat2x3 a, mat2x3 b, float eps) { vec3 diff = max(abs(a[0]-b[0]), abs(a[1]-b[1])); return all(lessThanEqual(diff, vec3(eps))); }\n",
+    ),
+    (
+        "FloatMat2x4",
+        "bool isOk (mat2x4 a, mat2x4 b, float eps) { vec4 diff = max(abs(a[0]-b[0]), abs(a[1]-b[1])); return all(lessThanEqual(diff, vec4(eps))); }\n",
+    ),
+    (
+        "FloatMat3x2",
+        "bool isOk (mat3x2 a, mat3x2 b, float eps) { vec2 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), abs(a[2]-b[2])); return all(lessThanEqual(diff, vec2(eps))); }\n",
+    ),
+    (
+        "FloatMat3",
+        "bool isOk (mat3 a, mat3 b, float eps) { vec3 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), abs(a[2]-b[2])); return all(lessThanEqual(diff, vec3(eps))); }\n",
+    ),
+    (
+        "FloatMat3x4",
+        "bool isOk (mat3x4 a, mat3x4 b, float eps) { vec4 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), abs(a[2]-b[2])); return all(lessThanEqual(diff, vec4(eps))); }\n",
+    ),
+    (
+        "FloatMat4x2",
+        "bool isOk (mat4x2 a, mat4x2 b, float eps) { vec2 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), max(abs(a[2]-b[2]), abs(a[3]-b[3]))); return all(lessThanEqual(diff, vec2(eps))); }\n",
+    ),
+    (
+        "FloatMat4x3",
+        "bool isOk (mat4x3 a, mat4x3 b, float eps) { vec3 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), max(abs(a[2]-b[2]), abs(a[3]-b[3]))); return all(lessThanEqual(diff, vec3(eps))); }\n",
+    ),
+    (
+        "FloatMat4",
+        "bool isOk (mat4 a, mat4 b, float eps) { vec4 diff = max(max(abs(a[0]-b[0]), abs(a[1]-b[1])), max(abs(a[2]-b[2]), abs(a[3]-b[3]))); return all(lessThanEqual(diff, vec4(eps))); }\n",
+    ),
 ]
 
 
@@ -449,14 +505,22 @@ def tess_control_specialization(spec) -> dict:
         "gl_TessLevelOuter[2] = 2.0;\n"
         "gl_TessLevelOuter[3] = 2.0;"
     )
-    return {"TESSELLATION_CONTROL_DECLARATIONS": decl, "TESSELLATION_CONTROL_OUTPUT": output, "GL_MAX_PATCH_VERTICES": str(MAX_PATCH_VERTICES)}
+    return {
+        "TESSELLATION_CONTROL_DECLARATIONS": decl,
+        "TESSELLATION_CONTROL_OUTPUT": output,
+        "GL_MAX_PATCH_VERTICES": str(MAX_PATCH_VERTICES),
+    }
 
 
 def tess_eval_specialization(spec) -> dict:
     decl = "layout (triangles) in;\n\n"
     decl += declare_uniforms(spec.values)
     output = "gl_Position = gl_TessCoord[0] * gl_in[0].gl_Position + gl_TessCoord[1] * gl_in[1].gl_Position + gl_TessCoord[2] * gl_in[2].gl_Position;\n"
-    return {"TESSELLATION_EVALUATION_DECLARATIONS": decl, "TESSELLATION_EVALUATION_OUTPUT": output, "GL_MAX_PATCH_VERTICES": str(MAX_PATCH_VERTICES)}
+    return {
+        "TESSELLATION_EVALUATION_DECLARATIONS": decl,
+        "TESSELLATION_EVALUATION_OUTPUT": output,
+        "GL_MAX_PATCH_VERTICES": str(MAX_PATCH_VERTICES),
+    }
 
 
 SPECIALIZERS = {
@@ -478,12 +542,20 @@ def case_programs(spec) -> list:
         return [("compute_0", "comp", specialize_compute_shader(spec, spec.programs[0].sources[0][1]))]
     if spec.case_type == "VertexOnly":
         source = spec.programs[0].sources[0][1]
-        return [("vertex", "vert", specialize_vertex_shader(spec, source)), ("fragment", "frag", gen_fragment_shader(spec))]
+        return [
+            ("vertex", "vert", specialize_vertex_shader(spec, source)),
+            ("fragment", "frag", gen_fragment_shader(spec)),
+        ]
     if spec.case_type == "FragmentOnly":
         source = spec.programs[0].sources[0][1]
-        return [("vertex", "vert", gen_vertex_shader(spec)), ("fragment", "frag", specialize_fragment_shader(spec, source))]
+        return [
+            ("vertex", "vert", gen_vertex_shader(spec)),
+            ("fragment", "frag", specialize_fragment_shader(spec, source)),
+        ]
 
-    assert spec.case_type == "Complete" and len(spec.programs) == 1, "framework lacks SPIR-V linking: a single program only"
+    assert spec.case_type == "Complete" and len(spec.programs) == 1, (
+        "framework lacks SPIR-V linking: a single program only"
+    )
     program = spec.programs[0]
     result = []
     seen = set()
@@ -494,7 +566,13 @@ def case_programs(spec) -> list:
             assert stage not in seen, "several sources of one stage"
             seen.add(stage)
             base = specialize(source, SPECIALIZERS[stage](spec))
-            result.append((STAGE_NAME[stage], STAGE_GLSLANG[stage], inject_extension_requirements(base, program.required_extensions, stage)))
+            result.append(
+                (
+                    STAGE_NAME[stage],
+                    STAGE_GLSLANG[stage],
+                    inject_extension_requirements(base, program.required_extensions, stage),
+                )
+            )
     return result
 
 
@@ -560,7 +638,9 @@ def const_name(prefix: str, path: tuple, name: str, used: set) -> str:
 
 
 def manifest_case(const: str, name: str, programs: list) -> str:
-    entries = ", ".join(f'{{ name = "{pname}", template = "glsl/source.{stage}", stage = "{stage}" }}' for pname, stage, _ in programs)
+    entries = ", ".join(
+        f'{{ name = "{pname}", template = "glsl/source.{stage}", stage = "{stage}" }}' for pname, stage, _ in programs
+    )
     derived = ", ".join(f"source_{stage} = {json.dumps(repr(source))}" for _, stage, source in programs)
     return f'\n[[case]]\nname = {json.dumps(name)}\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [ {entries} ]\nderived = {{ {derived} }}\n'
 
@@ -596,7 +676,9 @@ def generate(cts_dir: Path):
             inputs = ", ".join(value_literal(v) for v in spec.values["inputs"])
             outs = ", ".join(value_literal(v) for v in spec.values["outputs"])
             uniforms = ", ".join(value_literal(v) for v in spec.values["uniforms"])
-            output_color = f"Some({ty_literal(gsl.DATA_TYPES[spec.output_format][0])})" if spec.output_type == "Color" else "None"
+            output_color = (
+                f"Some({ty_literal(gsl.DATA_TYPES[spec.output_format][0])})" if spec.output_type == "Color" else "None"
+            )
             path_literal = ", ".join(rust_str(part) for part in case_path)
             rust_cases.append(
                 f"    CaseData {{ path: &[{path_literal}], name: {rust_str(case.name)}, kind: CaseKind::{spec.case_type}, output_color: {output_color}, "
@@ -623,7 +705,12 @@ def generate(cts_dir: Path):
         "",
     ]
     for module, _, _, count, relative in index:
-        lines += [f"/// `{relative}` - {count} cases.", f'#[path = "vk_shader_library/{module}.rs"]', f"pub mod {module};", ""]
+        lines += [
+            f"/// `{relative}` - {count} cases.",
+            f'#[path = "vk_shader_library/{module}.rs"]',
+            f"pub mod {module};",
+            "",
+        ]
     lines.append(f"pub static FILES: [FileData; {len(index)}] = [")
     for module, group, stem, _, _ in index:
         group_literal = ", ".join(rust_str(part) for part in group)

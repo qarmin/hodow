@@ -207,7 +207,7 @@ fn image_barriers(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -225,7 +225,7 @@ fn input_attachment_to_color_read_barrier(device: &Device, cmd: vk::CommandBuffe
             &[barrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 }
 
@@ -455,12 +455,11 @@ fn run_blend_state(context: &Context<'_>, secondary: bool) -> TestOutcome {
         // remapping should affect to which attachments the shader writes but not the blend state
         device.cmd_set_rendering_attachment_locations_khr(cmd, &rendering_attachment_locations);
 
-        match &secondary_buffer {
-            Some(buffer) => device.cmd_execute_commands(cmd, &[**buffer]),
-            None => {
-                device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, graphics_pipeline.get());
-                device.cmd_draw(cmd, 4, 1, 0, 0);
-            }
+        if let Some(buffer) = &secondary_buffer {
+            device.cmd_execute_commands(cmd, &[**buffer])
+        } else {
+            device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, graphics_pipeline.get());
+            device.cmd_draw(cmd, 4, 1, 0, 0);
         }
         device.cmd_end_rendering(cmd);
     }
@@ -489,7 +488,7 @@ fn run_blend_state(context: &Context<'_>, secondary: bool) -> TestOutcome {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 buffer.get(),
                 &[copy_region],
-            )
+            );
         };
     }
 
@@ -569,10 +568,10 @@ fn run_frag_shader_only_color(context: &Context<'_>, secondary: bool) -> TestOut
     let value_per_attachment: Vec<u32> = write_locations
         .iter()
         .map(|&location| {
-            if location != unused {
-                written_values[location as usize]
-            } else {
+            if location == unused {
                 0
+            } else {
+                written_values[location as usize]
             }
         })
         .collect();
@@ -837,7 +836,7 @@ fn run_frag_shader_only_color(context: &Context<'_>, secondary: bool) -> TestOut
             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
             output_buffer.get(),
             &[copy_region],
-        )
+        );
     };
 
     end_command_buffer(device, cmd)?;
@@ -952,7 +951,7 @@ fn run_feedback_loop(
             procedural_data.as_ptr(),
             allocation.get_host_ptr(),
             procedural_data.len(),
-        )
+        );
     };
     flush_alloc(device, allocation)?;
 
@@ -1022,7 +1021,7 @@ fn run_feedback_loop(
     };
     let pipeline_handle = pipeline
         .as_ref()
-        .map_or(vk::Pipeline::null(), |pipeline| pipeline.get());
+        .map_or(vk::Pipeline::null(), hodow_cts_base::vk::Unique::get);
 
     // The shader objects of the shader object flavour: made from SPIR-V, then recreated from their binaries.
     let make_shader_object = |stage: vk::ShaderStageFlags, name: &str| {
@@ -1315,7 +1314,7 @@ fn run_feedback_loop(
             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
             buffer_with_memory.get(),
             &[copy_region],
-        )
+        );
     };
     let host_barrier = make_memory_barrier(vk::AccessFlags::TRANSFER_WRITE, vk::AccessFlags::HOST_READ);
     unsafe {
@@ -1327,7 +1326,7 @@ fn run_feedback_loop(
             &[host_barrier],
             &[] as &[vk::BufferMemoryBarrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 
     end_command_buffer(device, cmd)?;
@@ -1372,7 +1371,7 @@ fn write_input_attachment_general(device: &Device, set: vk::DescriptorSet, view:
         dst_array_element: 0,
         descriptor_count: 1,
         descriptor_type: vk::DescriptorType::INPUT_ATTACHMENT,
-        image_info: &info,
+        image_info: &raw const info,
         buffer_info: std::ptr::null(),
         texel_buffer_view: std::ptr::null(),
     };

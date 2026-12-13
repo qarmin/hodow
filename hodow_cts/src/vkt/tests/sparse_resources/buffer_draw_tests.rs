@@ -326,7 +326,7 @@ fn create_fixture<'a>(
             color_buffer.get_allocation().get_host_ptr(),
             0,
             color_buffer_size as usize,
-        )
+        );
     };
     flush_alloc(device, color_buffer.get_allocation())?;
 
@@ -556,7 +556,7 @@ impl SparseBufferFixture<'_> {
                 &[host_barrier],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
 
         end_command_buffer(device, cmd)?;
@@ -835,7 +835,7 @@ fn run_buffer_object(
             descriptor_count: 1,
             descriptor_type,
             image_info: std::ptr::null(),
-            buffer_info: &sparse_buffer_info,
+            buffer_info: &raw const sparse_buffer_info,
             texel_buffer_view: std::ptr::null(),
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -862,7 +862,7 @@ fn run_buffer_object(
             vertex_data.as_ptr().cast::<u8>(),
             vertex_buffer.get_allocation().get_host_ptr(),
             std::mem::size_of_val(&vertex_data),
-        )
+        );
     };
     flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -945,7 +945,7 @@ fn copy_with_memory_copy_indirect(
             staging_buffer.get_allocation().get_host_ptr().cast_const(),
             staging_buffer_with_address.get_allocation().get_host_ptr(),
             staging_buffer_size as usize,
-        )
+        );
     };
     flush_alloc(device, staging_buffer_with_address.get_allocation())?;
 
@@ -1035,7 +1035,7 @@ fn copy_with_memory_copy_indirect(
             &[] as &[vk::MemoryBarrier],
             &[buffer_barrier],
             &[] as &[vk::ImageMemoryBarrier],
-        )
+        );
     };
 
     end_command_buffer(device, cmd)?;
@@ -1505,7 +1505,7 @@ impl TestInstance for IndirectDispatchInstance<'_> {
                 indirect_command.as_ptr().cast::<u8>(),
                 inout_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&indirect_command),
-            )
+            );
         };
         flush_alloc(device, inout_buffer.get_allocation())?;
 
@@ -1532,7 +1532,7 @@ impl TestInstance for IndirectDispatchInstance<'_> {
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
             image_info: std::ptr::null(),
-            buffer_info: &inout_buffer_info,
+            buffer_info: &raw const inout_buffer_info,
             texel_buffer_view: std::ptr::null(),
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -1581,7 +1581,7 @@ impl TestInstance for IndirectDispatchInstance<'_> {
                 &[] as &[vk::MemoryBarrier],
                 &[in_buffer_barrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
 
         // copy the indirect dispatch data to a location in the sparse buffer that has bound memory (offset by additional 4 bytes just for the test)
@@ -1596,7 +1596,7 @@ impl TestInstance for IndirectDispatchInstance<'_> {
                     dst_offset: dispatch_data_offset,
                     size: 3 * 4,
                 }],
-            )
+            );
         };
 
         // wait for the sparse buffer to be ready with the dispatch values
@@ -1616,7 +1616,7 @@ impl TestInstance for IndirectDispatchInstance<'_> {
                 &[] as &[vk::MemoryBarrier],
                 &[sparse_buffer_barrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
 
         // dispatch the compute shader but read the dispatch parameters from the sparse buffer
@@ -1650,7 +1650,7 @@ impl TestInstance for IndirectDispatchInstance<'_> {
                 &[] as &[vk::MemoryBarrier],
                 &[out_buffer_barrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
 
         end_command_buffer(device, cmd)?;

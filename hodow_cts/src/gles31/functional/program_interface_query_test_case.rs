@@ -231,7 +231,7 @@ impl<'a> Validation<'a> {
         // SAFETY: one GLint out, and the program is the one this validation was built for.
         unsafe {
             self.gl()
-                .get_program_interfaceiv(self.program_id, interface, pname, &mut value)
+                .get_program_interfaceiv(self.program_id, interface, pname, &raw mut value);
         };
         value
     }
@@ -247,7 +247,7 @@ impl<'a> Validation<'a> {
                 interface,
                 index,
                 buf.len() as crate::glw::GLsizei,
-                &mut written,
+                &raw mut written,
                 buf.as_mut_ptr().cast(),
             );
         }
@@ -490,7 +490,7 @@ impl PropValidator for TypeValidator {
                         .and_then(VariablePathComponent::variable_type)
                         .expect("a basic type")
                         .basic_type(),
-                )
+                );
             },
             || check(builtin_value(BUILTINS, resource)),
         );
@@ -1109,14 +1109,14 @@ impl PropValidator for LocationValidator {
                         let element_resource_name = format!("{array_resource_name}[{array_element_ndx}]");
                         let location = v.program_resource_location(interface, &element_resource_name);
 
-                        if location != prop_value + array_element_ndx {
+                        if location == prop_value + array_element_ndx {
+                            log::debug!("\tLocation of \"{element_resource_name}\":\t{location}");
+                        } else {
                             log::debug!(
                                 "\tError, getProgramResourceLocation (resource=\"{element_resource_name}\") returned location {location}, expected {}",
                                 prop_value + array_element_ndx
                             );
                             v.set_error("resource location invalid");
-                        } else {
-                            log::debug!("\tLocation of \"{element_resource_name}\":\t{location}");
                         }
                     }
                 } else {
@@ -1855,7 +1855,7 @@ struct RecoveryStrategy {
     remove_io_block: bool,
     /// "target" -> "InterfaceName.target"
     add_io_block: bool,
-    /// "target" -> "InterfaceName[0].target"
+    /// "target" -> "`InterfaceName`[0].target"
     add_io_block_array: bool,
 }
 
@@ -1969,7 +1969,7 @@ fn recovered_resource_name(
             // user-defined interface block, remove name. \note upstream keeps the
             // separator, which is what makes this differ from the builtin case above.
             let accessor_end = resource_name.find('.')?;
-            simplified = resource_name[..accessor_end + 1].to_string();
+            simplified = resource_name[..=accessor_end].to_string();
         } else {
             // recovery not applicable
             return None;
@@ -2085,7 +2085,7 @@ fn query_and_validate_props(
             props.len() as glw::GLsizei,
             props.as_ptr(),
             prop_values.len() as glw::GLsizei,
-            &mut written,
+            &raw mut written,
             prop_values.as_mut_ptr(),
         );
     }
@@ -2240,7 +2240,7 @@ impl ProgramInterfaceQueryTestCase {
 fn max_patch_vertices(context: &Context) -> i32 {
     let mut value: GLint = 0;
     // SAFETY: one GLint out.
-    unsafe { context.gl().get_integerv(glw::GL_MAX_PATCH_VERTICES, &mut value) };
+    unsafe { context.gl().get_integerv(glw::GL_MAX_PATCH_VERTICES, &raw mut value) };
     value
 }
 
@@ -2683,7 +2683,7 @@ fn check_limit(context: &Context, pname: GLenum, usage: i32) -> bool {
 
     let mut limit: GLint = 0;
     // SAFETY: one GLint out.
-    unsafe { context.gl().get_integerv(pname, &mut limit) };
+    unsafe { context.gl().get_integerv(pname, &raw mut limit) };
 
     log::debug!("\t{pname:#x} = {limit}, test requires {usage}");
 
@@ -2976,7 +2976,7 @@ fn check_program_combined_resource_usage(program: &Program, context: &Context) -
 }
 
 /// `checkProgramResourceUsage` - a program that does not build is only a failure if it fit
-/// within every limit; otherwise the case is NotSupported on this driver.
+/// within every limit; otherwise the case is `NotSupported` on this driver.
 pub fn check_program_resource_usage(program: &Program, context: &Context) -> Result<(), crate::tcu::TestError> {
     let mut limit_exceeded = false;
 

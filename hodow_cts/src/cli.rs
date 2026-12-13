@@ -75,7 +75,7 @@ struct Args {
     /// GL error left pending for OpenGL ES.
     ///
     /// Off by default: the layer changes driver behaviour, so a run with it on is not
-    /// a conformance run. Use it to find API misuse in hodow_cts itself.
+    /// a conformance run. Use it to find API misuse in `hodow_cts` itself.
     #[arg(long)]
     validation: bool,
 

@@ -140,7 +140,7 @@ impl TestCase for DepthStencilWriteConditionsTest {
                 vk::ImageCreateFlags::empty(),
             )
         };
-        if let Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) = result {
+        if result == Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) {
             return Err(TestError::NotSupported(format!(
                 "{:?} not supported.",
                 self.buffer_format
@@ -201,7 +201,7 @@ impl TestInstance for DepthStencilWriteConditionsInstance<'_> {
         let vertex_buffer_offset: vk::DeviceSize = 0;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&vertices),
             );
@@ -432,11 +432,7 @@ impl TestInstance for DepthStencilWriteConditionsInstance<'_> {
         for y in 0..HEIGHT as usize {
             for x in 0..WIDTH as usize {
                 let texel = y * WIDTH as usize + x;
-                if !is_depth {
-                    if u32::from(data[texel]) != (x % 2) as u32 {
-                        result = false;
-                    }
-                } else {
+                if is_depth {
                     let word =
                         u32::from_le_bytes(data[texel * 4..texel * 4 + 4].try_into().expect("four bytes per texel"));
                     // The depth aspect of a 24-bit format is copied as X8_D24 (depth in the low 24 bits).
@@ -450,6 +446,10 @@ impl TestInstance for DepthStencilWriteConditionsInstance<'_> {
                         result = false;
                     }
                     if (depth_pixel < 0.19 || depth_pixel > 0.21) && x % 2 == 1 {
+                        result = false;
+                    }
+                } else {
+                    if u32::from(data[texel]) != (x % 2) as u32 {
                         result = false;
                     }
                 }

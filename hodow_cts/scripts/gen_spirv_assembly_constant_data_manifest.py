@@ -135,16 +135,20 @@ def main():
             programs = "[]"
             params = f'params = {{ spec = {{ type = "str", value = "{spec}" }} }}\n'
         else:
-            head, block, full, tail, rest = shader_parts(stage, size, item_count, specialize_count, specialize_data_decl, encode, specialize_data)
+            head, block, full, tail, rest = shader_parts(
+                stage, size, item_count, specialize_count, specialize_data_decl, encode, specialize_data
+            )
             programs = f'[ {{ name = "{stage}", template = "spirv_assembly/constant_data.asm", stage = "asm", spirv_version = "spirv1.5" }}'
             if stage == "frag":
                 programs += ', { name = "vert", template = "spirv_assembly/constant_data.vert", stage = "vert" }'
             programs += " ]"
             params = (
                 f'params = {{ spec = {{ type = "str", value = "{spec}" }} }}\n'
-                f"derived = {{ head = {json.dumps(repr(head))}, block = {json.dumps(repr(block))}, full = \"{full}\", tail = {json.dumps(repr(tail))}, rest = {json.dumps(repr(rest))} }}\n"
+                f'derived = {{ head = {json.dumps(repr(head))}, block = {json.dumps(repr(block))}, full = "{full}", tail = {json.dumps(repr(tail))}, rest = {json.dumps(repr(rest))} }}\n'
             )
-        out.append(f'\n[[case]]\nname = "{name}"\nrust_const = "{const}"\nrust_type = "ConstantDataCase"\nprograms = {programs}\n{params}')
+        out.append(
+            f'\n[[case]]\nname = "{name}"\nrust_const = "{const}"\nrust_type = "ConstantDataCase"\nprograms = {programs}\n{params}'
+        )
         count += 1
 
     def sized(size, maybe_count):
@@ -161,10 +165,23 @@ def main():
                     for force_data in (False, True):
                         for stage in ("comp", "frag"):
                             name = (
-                                f"width_{size}_count_{item_count}" + ("_encode_decoration" if encode else "") + ("_force_spec_count" if force_count else "")
-                                + ("_force_spec_data" if force_data else "") + f"_{stage}"
+                                f"width_{size}_count_{item_count}"
+                                + ("_encode_decoration" if encode else "")
+                                + ("_force_spec_count" if force_count else "")
+                                + ("_force_spec_data" if force_data else "")
+                                + f"_{stage}"
                             )
-                            emit(["constant_data", "basic", name], stage, size, item_count, None, False, encode, force_count, force_data)
+                            emit(
+                                ["constant_data", "basic", name],
+                                stage,
+                                size,
+                                item_count,
+                                None,
+                                False,
+                                encode,
+                                force_count,
+                                force_data,
+                            )
 
     for size in (4, 2, 8, 1):
         for decl in (1, 2, 31, 32, 33, 63, 64, 65, 66):
@@ -176,14 +193,34 @@ def main():
                     break
                 for stage in ("comp", "frag"):
                     name = f"width_{size}_decl_{decl}_actual_{item_count}_{stage}"
-                    emit(["constant_data", "specialization", "count_only", name], stage, size, decl, item_count, False, False, False, False)
+                    emit(
+                        ["constant_data", "specialization", "count_only", name],
+                        stage,
+                        size,
+                        decl,
+                        item_count,
+                        False,
+                        False,
+                        False,
+                        False,
+                    )
                 item_count -= 1
 
     for size in (4, 2, 8, 1):
         for maybe in counts:
             item_count = sized(size, maybe)
             for stage in ("comp", "frag"):
-                emit(["constant_data", "specialization", "data_only", f"width_{size}_count_{item_count}_{stage}"], stage, size, item_count, None, True, False, False, False)
+                emit(
+                    ["constant_data", "specialization", "data_only", f"width_{size}_count_{item_count}_{stage}"],
+                    stage,
+                    size,
+                    item_count,
+                    None,
+                    True,
+                    False,
+                    False,
+                    False,
+                )
 
     for size in (4, 2, 8, 1):
         for maybe_decl in counts:
@@ -191,7 +228,22 @@ def main():
                 decl = sized(size, maybe_decl)
                 actual = sized(size, maybe_actual)
                 for stage in ("comp", "frag"):
-                    emit(["constant_data", "specialization", "count_and_data", f"width_{size}_decl_{decl}_actual_{actual}_{stage}"], stage, size, decl, actual, True, False, False, False)
+                    emit(
+                        [
+                            "constant_data",
+                            "specialization",
+                            "count_and_data",
+                            f"width_{size}_decl_{decl}_actual_{actual}_{stage}",
+                        ],
+                        stage,
+                        size,
+                        decl,
+                        actual,
+                        True,
+                        False,
+                        False,
+                        False,
+                    )
 
     OUT.write_text("".join(out), encoding="utf-8")
     print(f"wrote {count} cases")

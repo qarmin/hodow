@@ -3,6 +3,7 @@
 
 Usage: gen_khr_get_texture_sub_image_tables.py <glcts-src> <out.rs>
 """
+
 import re
 import sys
 
@@ -11,8 +12,8 @@ text = open(f"{src_root}/external/openglcts/modules/gl/gl4cGetTextureSubImageTes
 
 
 def table(class_name, member):
-    m = re.search(rf"GetTextureSubImage::{class_name}::{member}\[\] = \{{(.*?)\}};", text, re.S)
-    body = re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.S)
+    m = re.search(rf"GetTextureSubImage::{class_name}::{member}\[\] = \{{(.*?)\}};", text, re.DOTALL)
+    body = re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.DOTALL)
     return [int(x, 0) for x in re.findall(r"0x[0-9a-fA-F]+|\d+", body)]
 
 

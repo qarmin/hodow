@@ -3,6 +3,7 @@
 
 A transliteration of `ReinterpretTestCase::initPrograms` for the three format pairs and two image types of `createReinterpretationTests`.
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,7 +76,12 @@ for dim_name, is_1d, base_size in DIMS:
         comps = {1: "r", 2: "rg", 3: "rgb", 4: "rgba"}[components]
         sign = ("u" if is_uint else "i") if (is_uint or is_sint) else ""
         sampler = "sampler1D" if is_1d else "sampler2D"
-        fetch = ("int" if is_1d else "ivec2") + f"(texCoord.x * {width}" + ("" if is_1d else f", texCoord.y * {height}") + ")"
+        fetch = (
+            ("int" if is_1d else "ivec2")
+            + f"(texCoord.x * {width}"
+            + ("" if is_1d else f", texCoord.y * {height}")
+            + ")"
+        )
         frag = [
             "#version 450",
             f"layout(set=0, binding=0) uniform {sign}{sampler} tex;",
@@ -132,10 +138,24 @@ for dim_name, is_1d, base_size in DIMS:
                 "}",
             ]
             write(SHADERS / case / "reinterpret_verify.comp", "\n".join(comp_verify) + "\n")
-            programs.append(f'    {{ name = "compFill", template = "api/copy_reinterpret/{case}/reinterpret_fill.comp", stage = "comp" }},')
-            programs.append(f'    {{ name = "compVerify", template = "api/copy_reinterpret/{case}/reinterpret_verify.comp", stage = "comp" }},')
+            programs.append(
+                f'    {{ name = "compFill", template = "api/copy_reinterpret/{case}/reinterpret_fill.comp", stage = "comp" }},'
+            )
+            programs.append(
+                f'    {{ name = "compVerify", template = "api/copy_reinterpret/{case}/reinterpret_verify.comp", stage = "comp" }},'
+            )
 
-        manifest += ["[[case]]", f'name = "{case}"', f'rust_const = "REINTERPRET_{case.upper()}"', 'rust_type = "SharedProgram"', "programs = ["] + programs + ["]", ""]
+        manifest += (
+            [
+                "[[case]]",
+                f'name = "{case}"',
+                f'rust_const = "REINTERPRET_{case.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+            ]
+            + programs
+            + ["]", ""]
+        )
 
 MANIFEST.write_text("\n".join(manifest))
 print("wrote", MANIFEST)

@@ -179,7 +179,7 @@ enum Reference {
     Solid(Color),
     Image(Vec<[u8; 4]>),
     /// Any of these is a valid result (`MemoryBarrierInstance::verifyResult`).
-    AnyOf(Vec<Reference>),
+    AnyOf(Vec<Self>),
 }
 
 impl Reference {
@@ -197,15 +197,15 @@ impl Reference {
         };
 
         let ok = match self {
-            Reference::Solid(color) => {
+            Self::Solid(color) => {
                 let expected = to_bytes(*color);
                 result.chunks_exact(4).all(|pixel| matches(pixel, expected))
             }
-            Reference::Image(expected) => result
+            Self::Image(expected) => result
                 .chunks_exact(4)
                 .zip(expected)
                 .all(|(pixel, &expected)| matches(pixel, expected)),
-            Reference::AnyOf(references) => references.iter().any(|reference| reference.verify(result).is_ok()),
+            Self::AnyOf(references) => references.iter().any(|reference| reference.verify(result).is_ok()),
         };
 
         if ok {
@@ -299,7 +299,7 @@ fn draw_misc(context: &Context<'_>, params: &MiscParams) -> Result<Vec<Vec<u8>>,
     for (buffer, bytes) in [(&pvd_buffer, &pvd_bytes), (&ppd_buffer, &ppd_bytes)] {
         if let Some(buffer) = buffer {
             unsafe {
-                std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.get_allocation().get_host_ptr(), bytes.len())
+                std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.get_allocation().get_host_ptr(), bytes.len());
             };
             flush_alloc(device, buffer.get_allocation())?;
         }
@@ -384,7 +384,7 @@ fn draw_misc(context: &Context<'_>, params: &MiscParams) -> Result<Vec<Vec<u8>>,
     };
 
     // Pipeline layout.
-    let set_layouts: Vec<vk::DescriptorSetLayout> = set_layout.iter().map(|layout| layout.get()).collect();
+    let set_layouts: Vec<vk::DescriptorSetLayout> = set_layout.iter().map(hodow_cts_base::vk::Unique::get).collect();
     let pc_data: &[f32] = if params.single_push_constant {
         &[1.0]
     } else {
@@ -788,7 +788,7 @@ fn run_rebind_sets(context: &Context<'_>, params: &MiscParams) -> Result<Vec<u8>
                 red_component.as_ptr(),
                 ssbo.get_allocation().get_host_ptr(),
                 red_component.len(),
-            )
+            );
         };
         ssbos.push(ssbo);
     }
@@ -1418,7 +1418,7 @@ struct MeshShaderMiscCase {
 }
 
 impl MeshShaderMiscCase {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     fn new(name: impl Into<String>, family: Family, params: MiscParams) -> Box<dyn TestCase> {
         Box::new(Self {
             name: name.into(),
@@ -1487,7 +1487,7 @@ impl TestCase for MeshShaderMiscCase {
                     unsafe {
                         context
                             .get_instance()
-                            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                            .get_physical_device_features2(context.get_physical_device(), &mut features2);
                     };
 
                     if multiview_features.multiview == vk::FALSE {
@@ -1502,7 +1502,7 @@ impl TestCase for MeshShaderMiscCase {
                 }
             }
             Family::MixedPipelines { dynamic_topology: true } => {
-                context.require_device_functionality("VK_EXT_extended_dynamic_state")?
+                context.require_device_functionality("VK_EXT_extended_dynamic_state")?;
             }
             Family::LocalSizeId => context.require_device_functionality("VK_KHR_maintenance4")?,
             Family::FirstInvocation => {
@@ -1517,7 +1517,7 @@ impl TestCase for MeshShaderMiscCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties);
                 };
 
                 if !subgroup_properties
@@ -1922,7 +1922,7 @@ impl TestInstance for MeshShaderMiscInstance<'_> {
             return Ok(TestStatus::pass("Pass"));
         }
 
-        if let Family::RebindSets = self.family {
+        if matches!(self.family, Family::RebindSets) {
             let result = run_rebind_sets(self.context, &self.params)?;
             self.reference().verify(&result)?;
             return Ok(TestStatus::pass("Pass"));

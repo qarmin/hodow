@@ -393,10 +393,10 @@ impl FboRender for InvalidateFboRenderCase {
 
     fn render(&self, ctx: &mut dyn SglrContext, dst: &mut Surface) -> Result<(), TestError> {
         let color_fmt = map_format(self.color_fmt)?;
-        let depth_stencil_fmt = if self.depth_stencil_fmt != glw::GL_NONE {
-            Some(map_format(self.depth_stencil_fmt)?)
-        } else {
+        let depth_stencil_fmt = if self.depth_stencil_fmt == glw::GL_NONE {
             None
+        } else {
+            Some(map_format(self.depth_stencil_fmt)?)
         };
         let color_fmt_info = get_texture_format_info(color_fmt);
         let depth = depth_stencil_fmt.is_some_and(|f| f.order.has_depth());
@@ -651,10 +651,10 @@ impl FboRender for InvalidateFboUnbindReadCase {
 
     fn render(&self, ctx: &mut dyn SglrContext, dst: &mut Surface) -> Result<(), TestError> {
         let color_fmt = map_format(self.color_fmt)?;
-        let depth_stencil_fmt = if self.depth_stencil_fmt != glw::GL_NONE {
-            Some(map_format(self.depth_stencil_fmt)?)
-        } else {
+        let depth_stencil_fmt = if self.depth_stencil_fmt == glw::GL_NONE {
             None
+        } else {
+            Some(map_format(self.depth_stencil_fmt)?)
         };
         let color_fmt_info = get_texture_format_info(color_fmt);
         let (w, h) = (ctx.get_width(), ctx.get_height());

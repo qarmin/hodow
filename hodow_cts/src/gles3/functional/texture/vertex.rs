@@ -95,7 +95,7 @@ const VERTEX_SHADER_3D: &str = "#version 300 es\n\
     }\n";
 
 fn log2_floor(value: i32) -> usize {
-    (31 - (value as u32).leading_zeros()) as usize
+    (value as u32).ilog2() as usize
 }
 
 /// The gradient and grid fills `init` applies to both volume-like textures. `levels` yields
@@ -113,7 +113,7 @@ fn fill_textures(
         let g_min = mul_add([-0.5, -0.5, -0.5, 2.0], c_scale, c_bias);
         let g_max = mul_add([1.0, 1.0, 1.0, 0.0], c_scale, c_bias);
         with_level(0, level_ndx, &mut |level| {
-            fill_with_component_gradients_old(level, g_min, g_max)
+            fill_with_component_gradients_old(level, g_min, g_max);
         });
     }
 

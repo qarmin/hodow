@@ -198,7 +198,7 @@ fn run_decompression(context: &Context<'_>, config: TestConfig) -> TestOutcome {
                 compressed_data.as_ptr(),
                 buffer_allocation.get_host_ptr(),
                 compressed_data.len(),
-            )
+            );
         };
     }
 
@@ -218,7 +218,7 @@ fn run_decompression(context: &Context<'_>, config: TestConfig) -> TestOutcome {
                     std::ptr::from_ref(region).cast::<u8>(),
                     host_ptr.add(t * stride as usize),
                     REGION_SIZE as usize,
-                )
+                );
             };
         }
     }
@@ -230,7 +230,7 @@ fn run_decompression(context: &Context<'_>, config: TestConfig) -> TestOutcome {
             buffer_allocation
                 .get_host_ptr()
                 .cast::<u32>()
-                .write_unaligned(params.executed_decompression_count)
+                .write_unaligned(params.executed_decompression_count);
         };
     }
 

@@ -147,7 +147,6 @@ pub fn make_buffer_image_copy(
 /// `vk::ImageWithMemory` - an image plus the allocation backing it, bound together.
 pub struct ImageWithMemory<'a> {
     image: Unique<'a, vk::Image>,
-    #[allow(dead_code)]
     allocation: Allocation<'a>,
 }
 
@@ -262,7 +261,13 @@ pub fn get_stencil_copy_format(combined_format: vk::Format) -> Option<crate::tcu
 /// A packed channel type stores several components in one machine word, so its shader
 /// format qualifier cannot be built from the order and the per-channel size.
 pub fn is_packed_type(format: crate::tcu::TextureFormat) -> bool {
-    use crate::tcu::texture::ChannelType::*;
+    use crate::tcu::texture::ChannelType::{
+        FLOAT_UNSIGNED_INT_24_8_REV, SIGNED_INT_1010102_REV, SNORM_INT_1010102_REV, SSCALED_INT_1010102_REV,
+        UNORM_BYTE_44, UNORM_INT_101010, UNORM_INT_1010102_REV, UNORM_SHORT_555, UNORM_SHORT_565, UNORM_SHORT_1555,
+        UNORM_SHORT_4444, UNORM_SHORT_5551, UNSIGNED_BYTE_44, UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_16_8_8,
+        UNSIGNED_INT_24_8, UNSIGNED_INT_24_8_REV, UNSIGNED_INT_999_E5_REV, UNSIGNED_INT_1010102_REV,
+        UNSIGNED_SHORT_565, UNSIGNED_SHORT_4444, UNSIGNED_SHORT_5551, USCALED_INT_1010102_REV,
+    };
     matches!(
         format.type_,
         UNORM_BYTE_44
@@ -294,11 +299,17 @@ pub fn is_packed_type(format: crate::tcu::TextureFormat) -> bool {
 /// `vkt::image::getShaderImageFormatQualifier`
 ///
 /// The GLSL layout qualifier a storage image of this format must be declared with.
-/// `None` where upstream would DE_FATAL - a format that has no qualifier is one no
+/// `None` where upstream would `DE_FATAL` - a format that has no qualifier is one no
 /// ported test may declare.
 pub fn get_shader_image_format_qualifier(format: crate::tcu::TextureFormat, vk_format: vk::Format) -> Option<String> {
-    use crate::tcu::texture::ChannelOrder::*;
-    use crate::tcu::texture::ChannelType::*;
+    use crate::tcu::texture::ChannelOrder::{
+        A, ABGR, ARGB, BGR, BGRA, I, R, RA, RG, RGB, RGBA, sBGR, sBGRA, sR, sRG, sRGB, sRGBA,
+    };
+    use crate::tcu::texture::ChannelType::{
+        FLOAT, HALF_FLOAT, SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, SIGNED_INT64, SNORM_INT8, SNORM_INT16,
+        SSCALED_INT8, SSCALED_INT16, UNORM_INT8, UNORM_INT16, UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT32,
+        UNSIGNED_INT64, USCALED_INT8, USCALED_INT16,
+    };
 
     if is_packed_type(format) {
         return match vk_format {
@@ -341,7 +352,10 @@ pub fn get_shader_image_format_qualifier(format: crate::tcu::TextureFormat, vk_f
 /// `vkt::api::isSupportedImageLoadStore`
 pub fn is_supported_image_load_store(format: crate::tcu::TextureFormat, vk_format: vk::Format) -> bool {
     use crate::tcu::texture::ChannelOrder;
-    use crate::tcu::texture::ChannelType::*;
+    use crate::tcu::texture::ChannelType::{
+        FLOAT, HALF_FLOAT, SIGNED_INT8, SIGNED_INT16, SIGNED_INT32, SNORM_INT8, SNORM_INT16, UNORM_INT8, UNORM_INT16,
+        UNSIGNED_INT8, UNSIGNED_INT16, UNSIGNED_INT32,
+    };
 
     if is_packed_type(format) {
         return matches!(

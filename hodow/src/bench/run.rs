@@ -277,7 +277,10 @@ pub fn run(args: &BenchArgs) -> i32 {
             loop {
                 std::thread::sleep(Duration::from_millis(500));
                 let sample = sensors.sample(start.elapsed().as_secs_f64());
-                samples.lock().unwrap_or_else(|e| e.into_inner()).push(sample);
+                samples
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .push(sample);
             }
         });
     }
@@ -374,36 +377,39 @@ pub fn run(args: &BenchArgs) -> i32 {
         }
         overall.progress(index as u64, Some(&spec.backend.to_string()));
         let from = start.elapsed().as_secs_f64();
-        let result = match (&wedged, spec.backend.is_gpu()) {
-            (Some(by), true) => RowResult::status(RowStatus::Failed, format!("not run: the GPU was wedged by {by}")),
-            _ => {
-                let bar = ui.bar(
-                    &format!("{:<NAME_WIDTH$}", spec.backend.to_string()),
-                    Duration::from_millis(spec.budget_ms),
-                );
-                bar.set_prefix(format!("{}/{}", index + 1, rows.len()));
-                let row_start = Instant::now();
-                let ended = pool.run(spec, hang_timeout, |reps| {
-                    bar.set_position(row_start.elapsed().as_millis() as u64);
-                    bar.set_prefix(format!("{}/{}  {reps} frames", index + 1, rows.len()));
-                });
-                bar.finish_and_clear();
-                match ended {
-                    Ended::Result(r) => r,
-                    Ended::Wedged(r) => {
-                        wedged = Some(spec.id());
-                        r
-                    }
+        let result = if let (Some(by), true) = (&wedged, spec.backend.is_gpu()) {
+            RowResult::status(RowStatus::Failed, format!("not run: the GPU was wedged by {by}"))
+        } else {
+            let bar = ui.bar(
+                &format!("{:<NAME_WIDTH$}", spec.backend.to_string()),
+                Duration::from_millis(spec.budget_ms),
+            );
+            bar.set_prefix(format!("{}/{}", index + 1, rows.len()));
+            let row_start = Instant::now();
+            let ended = pool.run(spec, hang_timeout, |reps| {
+                bar.set_position(row_start.elapsed().as_millis() as u64);
+                bar.set_prefix(format!("{}/{}  {reps} frames", index + 1, rows.len()));
+            });
+            bar.finish_and_clear();
+            match ended {
+                Ended::Result(r) => r,
+                Ended::Wedged(r) => {
+                    wedged = Some(spec.id());
+                    r
                 }
             }
         };
         let env = env_between(
-            &samples.lock().unwrap_or_else(|e| e.into_inner()),
+            &samples.lock().unwrap_or_else(std::sync::PoisonError::into_inner),
             from,
             start.elapsed().as_secs_f64(),
         );
         println!("{}", row_line(ui, spec, &result, &env));
-        reporter.finding(row_finding(spec, &result, group_step.as_ref().map(|g| g.id())));
+        reporter.finding(row_finding(
+            spec,
+            &result,
+            group_step.as_ref().map(hodow_common::Step::id),
+        ));
         overall.progress(index as u64 + 1, Some(&spec.backend.to_string()));
         results.rows.push(Row {
             spec: spec.clone(),

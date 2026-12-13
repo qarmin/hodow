@@ -114,7 +114,7 @@ impl TestInstance for RelaxedPrecisionTestInstance<'_> {
 
         let sampler_create_info = vk::SamplerCreateInfo {
             s_type: vk::StructureType::SAMPLER_CREATE_INFO,
-            next: (&sampler_conversion_info as *const vk::SamplerYcbcrConversionInfo).cast(),
+            next: (&raw const sampler_conversion_info).cast(),
             flags: vk::SamplerCreateFlags::empty(),
             mag_filter: vk::Filter::NEAREST,
             min_filter: vk::Filter::NEAREST,
@@ -164,7 +164,7 @@ impl TestInstance for RelaxedPrecisionTestInstance<'_> {
 
         let view_info = vk::ImageViewCreateInfo {
             s_type: vk::StructureType::IMAGE_VIEW_CREATE_INFO,
-            next: (&sampler_conversion_info as *const vk::SamplerYcbcrConversionInfo).cast(),
+            next: (&raw const sampler_conversion_info).cast(),
             flags: vk::ImageViewCreateFlags::empty(),
             image: image.get(),
             view_type: vk::ImageViewType::_2D,
@@ -205,7 +205,7 @@ impl TestInstance for RelaxedPrecisionTestInstance<'_> {
             dst_array_element: 0,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-            image_info: &image_info,
+            image_info: &raw const image_info,
             buffer_info: std::ptr::null(),
             texel_buffer_view: std::ptr::null(),
         };

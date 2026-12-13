@@ -54,11 +54,11 @@ use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
 const VERTICES_COUNT: u32 = 6;
 
-fn make_compute_pipeline<'d>(
-    device: &'d Device,
+fn make_compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'d, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -107,7 +107,7 @@ impl TestCase for DeviceScopeCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
 
         if memory_model_features.vulkan_memory_model == vk::FALSE {
@@ -224,7 +224,7 @@ impl TestInstance for DeviceScopeInstance<'_> {
                 reference_data.as_ptr(),
                 image_buffer.get_allocation().get_host_ptr(),
                 image_size_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, image_buffer.get_allocation())?;
 

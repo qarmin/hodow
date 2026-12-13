@@ -135,7 +135,7 @@ impl TestCase for DrawIndexedCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
 
                 if robustness2_features.null_descriptor == vk::FALSE {
@@ -441,18 +441,18 @@ impl DrawIndexedInstance<'_> {
                 vk::IndexType::UINT32,
             );
             unsafe {
-                if !instanced {
-                    device.cmd_draw_indexed(cmd_buffer, 6, 1, 2, spec.vertex_offset, 0);
-                } else {
+                if instanced {
                     match spec.topology {
                         vk::PrimitiveTopology::TRIANGLE_LIST => {
-                            device.cmd_draw_indexed(cmd_buffer, 6, 4, 2, spec.vertex_offset, 2)
+                            device.cmd_draw_indexed(cmd_buffer, 6, 4, 2, spec.vertex_offset, 2);
                         }
                         vk::PrimitiveTopology::TRIANGLE_STRIP => {
-                            device.cmd_draw_indexed(cmd_buffer, 4, 4, 2, spec.vertex_offset, 2)
+                            device.cmd_draw_indexed(cmd_buffer, 4, 4, 2, spec.vertex_offset, 2);
                         }
                         _ => return Err(TestError::InternalError("Topology not implemented".to_string())),
                     }
+                } else {
+                    device.cmd_draw_indexed(cmd_buffer, 6, 1, 2, spec.vertex_offset, 0);
                 }
             }
             Ok(())
@@ -556,7 +556,7 @@ impl DrawIndexedInstance<'_> {
                 ssbo_buffer.get_allocation().get_host_ptr(),
                 0,
                 ssbo_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, ssbo_buffer.get_allocation())?;
 
@@ -795,7 +795,7 @@ fn check_index_type_uint8(context: &Context<'_>) -> Result<(), TestError> {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if index8_features.index_type_uint8 == vk::FALSE {
         return Err(TestError::NotSupported("indexTypeUint8 not supported".to_string()));
@@ -912,7 +912,7 @@ impl TestInstance for Multibind8BitInstance<'_> {
             | vk::ImageUsageFlags::COLOR_ATTACHMENT;
         let point_count = EXTENT * EXTENT;
 
-        debug_assert!(point_count - 1 <= u32::from(u8::MAX));
+        debug_assert!(u8::try_from(point_count - 1).is_ok());
 
         let color_buffer = ImageWithBuffer::new(context, EXTENT, EXTENT, format, usage, 4)?;
 
@@ -1134,8 +1134,8 @@ impl TestInstance for Multibind8BitInstance<'_> {
 
             // Each command buffer waits for the previous one to finish at the color attachment output stage.
             let mut submit_info = vk::SubmitInfo::builder()
-                .command_buffers(&cmd_handles[cmd_idx..cmd_idx + 1])
-                .signal_semaphores(&semaphore_handles[cmd_idx..cmd_idx + 1]);
+                .command_buffers(&cmd_handles[cmd_idx..=cmd_idx])
+                .signal_semaphores(&semaphore_handles[cmd_idx..=cmd_idx]);
             if has_previous {
                 submit_info = submit_info
                     .wait_semaphores(&semaphore_handles[cmd_idx - 1..cmd_idx])
@@ -1229,7 +1229,7 @@ impl TestInstance for UpdateBeforeDrawInstance<'_> {
             | vk::ImageUsageFlags::COLOR_ATTACHMENT;
         let point_count = EXTENT * EXTENT;
 
-        debug_assert!(point_count - 1 <= u32::from(u8::MAX));
+        debug_assert!(u8::try_from(point_count - 1).is_ok());
 
         let color_buffer = ImageWithBuffer::new(context, EXTENT, EXTENT, format, usage, 4)?;
 

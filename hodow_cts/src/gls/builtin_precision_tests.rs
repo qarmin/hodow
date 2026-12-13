@@ -573,13 +573,7 @@ fn compare(fmt: FloatFormat, x: f64, y: f64) -> i32 {
             return 0;
         }
     }
-    if x < y {
-        -1
-    } else if y < x {
-        1
-    } else {
-        0
-    }
+    if x < y { -1 } else { i32::from(y < x) }
 }
 
 /// `MinMaxFunc::applyPoint` - a direct comparison-based selection between the two
@@ -1161,7 +1155,7 @@ fn fma_reference(fmt: FloatFormat, precision: Precision, x: Interval, y: Interva
 /// `Div`/`Clamp` - the only `BinaryOp`s either formula nests - actually reads it; only
 /// `ATan2` does, and neither formula nests it), `Clamp` keeps its original `FloatFunc3`
 /// path (which never needed `precision` either - its own `applyPoint` is exact).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn check_one_ternary(
     op: TernaryOp,
     fmt: FloatFormat,
@@ -4223,7 +4217,17 @@ fn frexp_reference(x: Interval) -> (Interval, Interval) {
     let (lo_frac, lo_exp) = de_frexp(x.lo());
     let (hi_frac, hi_exp) = de_frexp(x.hi());
 
-    if de_sign(lo_frac) != de_sign(hi_frac) {
+    if de_sign(lo_frac) == de_sign(hi_frac) {
+        let exponent = Interval::new(lo_exp as f64, hi_exp as f64);
+        let ret = if lo_exp == hi_exp {
+            Interval::new(lo_frac, hi_frac)
+        } else if de_sign(lo_frac) < 0.0 {
+            Interval::new(-(1.0 - f64::EPSILON * 0.5), -0.5)
+        } else {
+            Interval::new(0.5, 1.0 - f64::EPSILON * 0.5)
+        };
+        (ret, exponent)
+    } else {
         // The range straddles a sign change (through zero) or a power-of-two boundary
         // that flips which side of `+-0.5` the fraction falls on; either way, the
         // exponent could be anything up to the larger of the two, extending to
@@ -4237,16 +4241,6 @@ fn frexp_reference(x: Interval) -> (Interval, Interval) {
         if de_sign(hi_frac) > 0.0 {
             ret = ret | Interval::new(0.0, 1.0 - f64::EPSILON * 0.5);
         }
-        (ret, exponent)
-    } else {
-        let exponent = Interval::new(lo_exp as f64, hi_exp as f64);
-        let ret = if lo_exp == hi_exp {
-            Interval::new(lo_frac, hi_frac)
-        } else if de_sign(lo_frac) < 0.0 {
-            Interval::new(-(1.0 - f64::EPSILON * 0.5), -0.5)
-        } else {
-            Interval::new(0.5, 1.0 - f64::EPSILON * 0.5)
-        };
         (ret, exponent)
     }
 }

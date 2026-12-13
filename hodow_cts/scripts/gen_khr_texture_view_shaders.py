@@ -89,7 +89,9 @@ def generate(src: str) -> str:
     switch = iteration[switch_start:switch_end]
 
     out.append("/// The `switch (m_iteration_view_texture_target)` of `initIterationSpecificProgramObject`.\n")
-    out.append("pub(super) fn sampler_strings(texture_target: GLenum) -> Result<SamplerStrings, TestError> {\n    Ok(match texture_target {\n")
+    out.append(
+        "pub(super) fn sampler_strings(texture_target: GLenum) -> Result<SamplerStrings, TestError> {\n    Ok(match texture_target {\n"
+    )
     chunks = re.split(r"\n\s*case (GL_\w+):", switch)
     for i in range(1, len(chunks), 2):
         target, body = chunks[i], chunks[i + 1]
@@ -101,7 +103,13 @@ def generate(src: str) -> str:
         )
     out.append('        _ => return Err(TestError::Fail("Unrecognized texture target".to_string())),\n    })\n}\n\n')
 
-    for name, const in (("vs_body", "VS_BODY"), ("tc_body", "TC_BODY"), ("te_body", "TE_BODY"), ("gs_body", "GS_BODY"), ("fs_body", "FS_BODY")):
+    for name, const in (
+        ("vs_body", "VS_BODY"),
+        ("tc_body", "TC_BODY"),
+        ("te_body", "TE_BODY"),
+        ("gs_body", "GS_BODY"),
+        ("fs_body", "FS_BODY"),
+    ):
         value, _ = assigned_literal(iteration, name)
         out.append(f"pub(super) const {const}: &str = {rust_str(value)};\n\n")
 
@@ -117,7 +125,11 @@ def generate(src: str) -> str:
         pos = skip_space_and_comments(iteration, pos)
         if iteration[pos] == ",":
             pos += 1
-    out.append(f"pub(super) const VARYING_NAMES: [&str; {len(names)}] = [\n" + "".join(f"    {rust_str(n)},\n" for n in names) + "];\n\n")
+    out.append(
+        f"pub(super) const VARYING_NAMES: [&str; {len(names)}] = [\n"
+        + "".join(f"    {rust_str(n)},\n" for n in names)
+        + "];\n\n"
+    )
 
     filler = function_region(src, "initPerSampleFillerProgramObject")
     for name, const in (("fs_body", "FILLER_FS_BODY"), ("gs_body", "FILLER_GS_BODY"), ("vs_body", "FILLER_VS_BODY")):

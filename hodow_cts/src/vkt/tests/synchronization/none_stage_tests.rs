@@ -382,9 +382,17 @@ fn build_basic_render_pass(
         input_attachment_count: 0,
         input_attachments: std::ptr::null(),
         color_attachment_count: u32::from(is_color),
-        color_attachments: if is_color { &attachment_ref } else { std::ptr::null() },
+        color_attachments: if is_color {
+            &raw const attachment_ref
+        } else {
+            std::ptr::null()
+        },
         resolve_attachments: std::ptr::null(),
-        depth_stencil_attachment: if is_color { std::ptr::null() } else { &attachment_ref },
+        depth_stencil_attachment: if is_color {
+            std::ptr::null()
+        } else {
+            &raw const attachment_ref
+        },
         preserve_attachment_count: 0,
         preserve_attachments: std::ptr::null(),
     };
@@ -394,9 +402,9 @@ fn build_basic_render_pass(
         next: std::ptr::null(),
         flags: vk::RenderPassCreateFlags::empty(),
         attachment_count: 1,
-        attachments: &attachment_description,
+        attachments: &raw const attachment_description,
         subpass_count: 1,
-        subpasses: &subpass_description,
+        subpasses: &raw const subpass_description,
         dependency_count: 0,
         dependencies: std::ptr::null(),
         correlated_view_mask_count: 0,
@@ -471,9 +479,9 @@ fn build_complex_render_pass(
         pipeline_bind_point: vk::PipelineBindPoint::GRAPHICS,
         view_mask: 0,
         input_attachment_count: 1,
-        input_attachments: &attachment_refs[0],
+        input_attachments: &raw const attachment_refs[0],
         color_attachment_count: 1,
-        color_attachments: &attachment_refs[1],
+        color_attachments: &raw const attachment_refs[1],
         resolve_attachments: std::ptr::null(),
         depth_stencil_attachment: std::ptr::null(),
         preserve_attachment_count: 0,
@@ -487,7 +495,7 @@ fn build_complex_render_pass(
         attachment_count: attachment_descriptions.len() as u32,
         attachments: attachment_descriptions.as_ptr(),
         subpass_count: 1,
-        subpasses: &subpass_description,
+        subpasses: &raw const subpass_description,
         dependency_count: 0,
         dependencies: std::ptr::null(),
         correlated_view_mask_count: 0,
@@ -520,15 +528,15 @@ fn build_sampler(device: &Device) -> Result<Unique<'_, vk::Sampler>, TestError> 
 }
 
 /// `buildDescriptorSet` - the set is allocated from `pool` and written with one image descriptor at binding 0.
-fn build_descriptor_set<'a>(
-    device: &'a Device,
+fn build_descriptor_set(
+    device: &Device,
     descriptor_pool: vk::DescriptorPool,
     descriptor_set_layout: vk::DescriptorSetLayout,
     descriptor_type: vk::DescriptorType,
     input_view: vk::ImageView,
     input_layout: vk::ImageLayout,
     sampler: vk::Sampler,
-) -> Result<UniqueDescriptorSet<'a>, TestError> {
+) -> Result<UniqueDescriptorSet<'_>, TestError> {
     let descriptor_set = make_descriptor_set(device, descriptor_pool, descriptor_set_layout)?;
     let input_image_info = [vk::DescriptorImageInfo {
         sampler,
@@ -546,15 +554,15 @@ fn build_descriptor_set<'a>(
 }
 
 /// `buildPipeline`
-fn build_pipeline<'a>(
-    device: &'a Device,
+fn build_pipeline(
+    device: &Device,
     result_aspect: vk::ImageAspectFlags,
     pipeline_layout: vk::PipelineLayout,
     vert_shader_module: vk::ShaderModule,
     frag_shader_module: vk::ShaderModule,
     render_pass: vk::RenderPass,
     has_color_attachment: bool,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let use_depth = result_aspect.contains(vk::ImageAspectFlags::DEPTH);
     let use_stencil = result_aspect.contains(vk::ImageAspectFlags::STENCIL);
 
@@ -619,7 +627,7 @@ fn build_pipeline<'a>(
 }
 
 /// What one of the two graphics passes owns. Field order is drop order: the dependants go first.
-#[allow(dead_code)]
+#[expect(dead_code)]
 struct GraphicsPass<'a> {
     framebuffer: Unique<'a, vk::Framebuffer>,
     pipeline: Unique<'a, vk::Pipeline>,
@@ -652,10 +660,11 @@ fn make_descriptor_objects(
 /// `NoneStageTestInstance::verifyResult`
 fn verify_result(config: &Config, reference: &ConstPixelBufferAccess<'_>, result: &ConstPixelBufferAccess<'_>) -> bool {
     let force_stencil = config.params.read_layout == vk::ImageLayout::DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL;
-    let reference_class = map_vk_format(config.reference_image_format).map(|f| f.channel_class());
+    let reference_class =
+        map_vk_format(config.reference_image_format).map(hodow_cts_base::tcu::TextureFormat::channel_class);
     let is_integer = matches!(
         reference_class,
-        Some(TextureChannelClass::SignedInteger) | Some(TextureChannelClass::UnsignedInteger)
+        Some(TextureChannelClass::SignedInteger | TextureChannelClass::UnsignedInteger)
     );
 
     if is_integer || force_stencil {
@@ -762,7 +771,7 @@ fn none_stage_iterate(context: &Context<'_>, params: TestParams) -> TestOutcome 
             reference_data.as_ptr(),
             src_buffer.get_allocation().get_host_ptr(),
             IMAGE_SIZE_IN_BYTES,
-        )
+        );
     };
     flush_alloc(vk, src_buffer.get_allocation())?;
 
@@ -799,7 +808,7 @@ fn none_stage_iterate(context: &Context<'_>, params: TestParams) -> TestOutcome 
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&vertices),
-            )
+            );
         };
         flush_alloc(vk, vertex_buffer.get_allocation())?;
         Some(vertex_buffer)
@@ -1073,8 +1082,10 @@ fn none_stage_iterate(context: &Context<'_>, params: TestParams) -> TestOutcome 
     // The image the transition barriers name, and the one that gets read back
     let transition_image = image_to_write
         .as_ref()
-        .map_or(reference_image.get(), |image| image.get());
-    let image_to_verify = image_to_read.as_ref().map_or(transition_image, |image| image.get());
+        .map_or(reference_image.get(), hodow_cts_base::vk::ImageWithMemory::get);
+    let image_to_verify = image_to_read
+        .as_ref()
+        .map_or(transition_image, hodow_cts_base::vk::ImageWithMemory::get);
 
     begin_command_buffer(vk, cmd)?;
 
@@ -1128,7 +1139,7 @@ fn none_stage_iterate(context: &Context<'_>, params: TestParams) -> TestOutcome 
                 reference_image.get(),
                 copy_buffer_to_image_layout,
                 &[copy_region],
-            )
+            );
         };
     }
 
@@ -1165,7 +1176,7 @@ fn none_stage_iterate(context: &Context<'_>, params: TestParams) -> TestOutcome 
 
         let vertex_buffer_handle = vertex_buffer
             .as_ref()
-            .map(|buffer| buffer.get())
+            .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get)
             .ok_or_else(|| TestError::InternalError("missing vertex buffer".to_string()))?;
         unsafe {
             vk.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, *write_pass.pipeline);
@@ -1241,7 +1252,7 @@ fn none_stage_iterate(context: &Context<'_>, params: TestParams) -> TestOutcome 
 
         let vertex_buffer_handle = vertex_buffer
             .as_ref()
-            .map(|buffer| buffer.get())
+            .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get)
             .ok_or_else(|| TestError::InternalError("missing vertex buffer".to_string()))?;
         let read_descriptor_set = read_pass
             .descriptor_set
@@ -1291,7 +1302,7 @@ fn none_stage_iterate(context: &Context<'_>, params: TestParams) -> TestOutcome 
                 copy_image_to_buffer_layout,
                 dst_buffer.get(),
                 &[copy_region],
-            )
+            );
         };
 
         let post_buffer_memory_barrier2 = make_buffer_memory_barrier2(
@@ -1390,7 +1401,7 @@ impl TestCase for NoneStageTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if separate_layouts.separate_depth_stencil_layouts == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -1477,7 +1488,7 @@ impl TestCase for NoneStageTestCase {
                     vk::ImageCreateFlags::empty(),
                 )
             };
-            if let Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) = result {
+            if result == Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) {
                 return Err(TestError::NotSupported(format!(
                     "Format ({format:?}) doesn't support required capabilities."
                 )));

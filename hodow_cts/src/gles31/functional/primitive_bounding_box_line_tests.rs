@@ -80,7 +80,7 @@ impl LinePattern {
     }
 
     /// `getNumberOfLinesRange`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn get_number_of_lines_range(
         &self,
         c: &Common,
@@ -103,7 +103,10 @@ impl LinePattern {
         let mut num_lines_max = 0;
 
         for line_ndx in pattern_start_ndx..pattern_end_ndx {
-            let line_pos = (pattern_start + (line_ndx as f32 / self.pattern_side as f32) * pattern_size) * 0.5 + 0.5;
+            let line_pos = f32::midpoint(
+                pattern_start,
+                (line_ndx as f32 / self.pattern_side as f32) * pattern_size,
+            ) + 0.5;
             let line_width = if self.is_wide_line_case {
                 self.wide_line_line_width as f32
             } else {
@@ -461,7 +464,7 @@ impl LinePattern {
     }
 
     /// `scanRow`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn scan_row(
         &self,
         surface: &Surface,
@@ -499,7 +502,7 @@ impl LinePattern {
     }
 
     /// `scanColumn`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn scan_column(
         &self,
         surface: &Surface,
@@ -567,7 +570,7 @@ impl Pattern for LinePattern {
             // SAFETY: two floats out.
             unsafe {
                 case.gl()
-                    .get_floatv(glw::GL_ALIASED_LINE_WIDTH_RANGE, line_width_range.as_mut_ptr())
+                    .get_floatv(glw::GL_ALIASED_LINE_WIDTH_RANGE, line_width_range.as_mut_ptr());
             };
 
             if line_width_range[1] < self.wide_line_line_width as f32 {
@@ -962,7 +965,7 @@ impl Pattern for LinePattern {
         true
     }
 
-    #[allow(clippy::if_same_then_else)]
+    #[expect(clippy::if_same_then_else)]
     fn verify_render_result(
         &self,
         case: &mut ApiCase<'_>,

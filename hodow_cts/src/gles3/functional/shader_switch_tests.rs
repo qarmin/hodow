@@ -82,7 +82,7 @@ impl ShaderRenderCaseSpec for ShaderSwitchCaseSpec {
     }
 
     fn evaluate(&self, ctx: &mut ShaderEvalContext) {
-        (self.eval_func)(ctx)
+        (self.eval_func)(ctx);
     }
 }
 

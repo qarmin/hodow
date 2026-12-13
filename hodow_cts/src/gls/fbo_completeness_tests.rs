@@ -526,20 +526,7 @@ impl TestCase for FboCompletenessCase {
 
         // \todo [2013-12-04 lauri] Check if drawing operations succeed.
 
-        if error_code != glw::GL_NO_ERROR {
-            log::info!("Received {} (during FBO initialization).", glw::error_name(error_code));
-
-            if reference.is_error_code_valid(error_code) {
-                Ok(TestStatus::pass("Pass"))
-            } else if reference.is_error_code_required(glw::GL_NO_ERROR) {
-                Ok(TestStatus::fail(format!(
-                    "Expected no error but got {}",
-                    glw::error_name(error_code)
-                )))
-            } else {
-                Ok(TestStatus::fail("Got wrong error code"))
-            }
-        } else {
+        if error_code == glw::GL_NO_ERROR {
             // SAFETY: the framebuffer built above is still bound.
             let fbo_status = unsafe { gl.check_framebuffer_status(glw::GL_FRAMEBUFFER) };
             let valid_status = reference.is_fbo_status_valid(fbo_status);
@@ -573,6 +560,19 @@ impl TestCase for FboCompletenessCase {
             } else {
                 Ok(TestStatus::pass("Pass"))
             }
+        } else {
+            log::info!("Received {} (during FBO initialization).", glw::error_name(error_code));
+
+            if reference.is_error_code_valid(error_code) {
+                Ok(TestStatus::pass("Pass"))
+            } else if reference.is_error_code_required(glw::GL_NO_ERROR) {
+                Ok(TestStatus::fail(format!(
+                    "Expected no error but got {}",
+                    glw::error_name(error_code)
+                )))
+            } else {
+                Ok(TestStatus::fail("Got wrong error code"))
+            }
         }
     }
 }
@@ -584,11 +584,11 @@ pub fn format_name(format: ImageFormat) -> String {
     let fmt_str =
         glu::texture_format_name(format.format).expect("format in the database has a name")[3..].to_lowercase();
 
-    if format.unsized_type != glw::GL_NONE {
+    if format.unsized_type == glw::GL_NONE {
+        fmt_str
+    } else {
         let type_str = glu::type_name(format.unsized_type).expect("unsized type has a name")[3..].to_lowercase();
         format!("{fmt_str}_{type_str}")
-    } else {
-        fmt_str
     }
 }
 
@@ -680,7 +680,7 @@ impl FboSetup for AttachmentTest {
             // SAFETY: one GLint out.
             unsafe {
                 bc.gl()
-                    .get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &mut max_attachments)
+                    .get_integerv(glw::GL_MAX_COLOR_ATTACHMENTS, &raw mut max_attachments);
             };
             glu::expect_no_error(bc.gl(), "Couldn't read GL_MAX_COLOR_ATTACHMENTS")?;
 

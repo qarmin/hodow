@@ -171,7 +171,7 @@ fn cmd_render_frame(
     }
 }
 
-/// `selectRepresentativeFormats`: one SRGB_NONLINEAR and one extended color space format
+/// `selectRepresentativeFormats`: one `SRGB_NONLINEAR` and one extended color space format
 fn select_representative_formats(formats: &[vk::SurfaceFormatKHR]) -> Vec<vk::SurfaceFormatKHR> {
     let mut result = Vec::new();
 
@@ -204,21 +204,21 @@ fn generate_swapchain_configs(
     present_modes: &[vk::PresentModeKHR],
     config: &TestConfig,
 ) -> Result<Vec<vk::SwapchainCreateInfoKHR>, TestError> {
-    let current_width = if properties.current_extent.width != 0xFFFF_FFFF {
-        properties.current_extent.width
-    } else {
+    let current_width = if properties.current_extent.width == 0xFFFF_FFFF {
         1024.min(
             properties.min_image_extent.width
                 + (properties.max_image_extent.width - properties.min_image_extent.width) / 2,
         )
-    };
-    let current_height = if properties.current_extent.height != 0xFFFF_FFFF {
-        properties.current_extent.height
     } else {
+        properties.current_extent.width
+    };
+    let current_height = if properties.current_extent.height == 0xFFFF_FFFF {
         1024.min(
             properties.min_image_extent.height
                 + (properties.max_image_extent.height - properties.min_image_extent.height) / 2,
         )
+    } else {
+        properties.current_extent.height
     };
 
     let image_size = vk::Extent2D {
@@ -333,7 +333,7 @@ fn wait_forever(device: &Device, fence: vk::Fence) -> Result<(), TestError> {
 
 impl IncrementalPresentInstance<'_> {
     /// One swapchain configuration: `initSwapchainResources`, `FRAME_COUNT` x `render`, `deinitSwapchainResources`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn run_config(
         &self,
         device: &Device,
@@ -596,7 +596,7 @@ impl IncrementalPresentInstance<'_> {
             };
             let region_info = vk::PresentRegionsKHR {
                 swapchain_count: 1,
-                regions: &region,
+                regions: &raw const region,
                 ..Default::default()
             };
             let present_info = vk::PresentInfoKHR {
@@ -606,11 +606,11 @@ impl IncrementalPresentInstance<'_> {
                     ptr::null()
                 },
                 wait_semaphore_count: 1,
-                wait_semaphores: &current_render_semaphore,
+                wait_semaphores: &raw const current_render_semaphore,
                 swapchain_count: 1,
-                swapchains: &swapchain,
-                image_indices: &image_index,
-                results: &mut result,
+                swapchains: &raw const swapchain,
+                image_indices: &raw const image_index,
+                results: &raw mut result,
                 ..Default::default()
             };
             let code = unsafe { device.queue_present_khr(queue, &present_info) }.vk_check("vkQueuePresentKHR")?;
@@ -761,8 +761,7 @@ pub fn create_headless_incremental_present_cases() -> HashMap<String, Box<dyn Te
         PRESENT_MODES
             .iter()
             .position(|&(candidate, _)| candidate == mode)
-            .map(|index| mode_names[index])
-            .unwrap_or("unknown")
+            .map_or("unknown", |index| mode_names[index])
     };
 
     let mut cases: HashMap<String, Box<dyn TestCase>> = HashMap::new();

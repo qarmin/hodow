@@ -4,8 +4,8 @@
 Every table item names a core structure, an extension structure, the VkBool32 member they share and the extension that enables the latter; the structures are
 resolved by name against feature_struct_list.rs at run time, so the table holds names only.
 """
+
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -41,6 +41,7 @@ for i, (version, pos) in enumerate(order):
 item_re = re.compile(r'FEATURE_TABLE_ITEM\(\s*(\w+),\s*(\w+),\s*(\w+),\s*(nullptr|"[^"]*")\s*\)')
 dep_re = re.compile(r"DEPENDENCY_DUAL_ITEM\(\s*(\w+),\s*(\w+),\s*(\w+),\s*(\w+)\s*\)")
 
+
 def struct_of(var):
     if var == "unusedExtensionFeatures":
         return "unused"
@@ -48,6 +49,7 @@ def struct_of(var):
     if name not in known:
         sys.exit(f"{var}: {name} is not in feature_struct_list.rs")
     return name
+
 
 lines = [
     "// SPDX-License-Identifier: Apache-2.0",
@@ -82,14 +84,18 @@ for version, seg in segments.items():
     lines.append(f"pub static FEATURE_BIT_ITEMS_{version}: &[FeatureBitItem] = &[")
     for core, ext, field, ext_string in items:
         es = "None" if ext_string == "nullptr" else f"Some({ext_string})"
-        lines.append(f'    FeatureBitItem {{ core_struct: "{struct_of(core)}", ext_struct: "{struct_of(ext)}", field: "{field}", ext_string: {es} }},')
+        lines.append(
+            f'    FeatureBitItem {{ core_struct: "{struct_of(core)}", ext_struct: "{struct_of(ext)}", field: "{field}", ext_string: {es} }},'
+        )
     lines.append("];")
     lines.append("")
     deps = dep_re.findall(seg)
     lines.append(f"pub static FEATURE_BIT_DEPENDENCIES_{version}: &[FeatureBitDependency] = &[")
     for core, ext, field, parent in deps:
         for var in (core, ext):
-            lines.append(f'    FeatureBitDependency {{ structure: "{struct_of(var)}", field: "{field}", depends_on: "{parent}" }},')
+            lines.append(
+                f'    FeatureBitDependency {{ structure: "{struct_of(var)}", field: "{field}", depends_on: "{parent}" }},'
+            )
     lines.append("];")
     lines.append("")
 

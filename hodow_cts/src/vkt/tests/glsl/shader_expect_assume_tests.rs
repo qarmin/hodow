@@ -38,7 +38,7 @@ pub(super) fn field<'a>(spec: &'a str, key: &str) -> &'a str {
 /// `generateStorageBuffers`: the value of element `i` channel `c` is `i + c`, one more where the expectation is wrong, in the width of the type.
 pub(super) fn input_data(data_type: &str, channels: u32, wrong: bool) -> Vec<u8> {
     let mut data = vec![0u8; NUM_ELEMENTS as usize * 8 * 4];
-    let element_stride = if channels != 3 { channels } else { 4 };
+    let element_stride = if channels == 3 { 4 } else { channels };
     for i in 0..NUM_ELEMENTS {
         for channel in 0..channels {
             let index = (i * element_stride + channel) as usize;
@@ -110,7 +110,7 @@ fn make_spec(text: &str) -> ComputeShaderSpec {
 pub fn create_shader_expect_assume_tests() -> TestCaseGroup {
     let mut expect = TestCaseGroup::new("expect");
     let mut assume = TestCaseGroup::new("assume");
-    for case in ALL_EXPECT_ASSUME_CASE.iter() {
+    for case in &ALL_EXPECT_ASSUME_CASE {
         let mut segments = case.name.split('/');
         let (_stage, op, leaf) = (
             segments.next(),

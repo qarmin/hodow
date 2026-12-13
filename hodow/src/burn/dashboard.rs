@@ -74,7 +74,7 @@ pub struct Dash(Option<Arc<Mutex<DashState>>>);
 impl Dash {
     pub fn update(&self, f: impl FnOnce(&mut DashState)) {
         if let Some(state) = &self.0 {
-            f(&mut state.lock().unwrap_or_else(|e| e.into_inner()));
+            f(&mut state.lock().unwrap_or_else(std::sync::PoisonError::into_inner));
         }
     }
 
@@ -100,7 +100,8 @@ pub fn start(port: u16, initial: DashState) -> Result<Dash, String> {
     static PAGE: &str = include_str!("dashboard.html");
 
     async fn state(State(shared): State<Shared>) -> impl IntoResponse {
-        let body = serde_json::to_string(&*shared.lock().unwrap_or_else(|e| e.into_inner())).unwrap_or_default();
+        let body = serde_json::to_string(&*shared.lock().unwrap_or_else(std::sync::PoisonError::into_inner))
+            .unwrap_or_default();
         ([("content-type", "application/json")], body)
     }
 
@@ -112,7 +113,11 @@ pub fn start(port: u16, initial: DashState) -> Result<Dash, String> {
         let mut every = tokio::time::interval(std::time::Duration::from_secs(1));
         loop {
             every.tick().await;
-            let text = shared.lock().unwrap_or_else(|e| e.into_inner()).tick().to_string();
+            let text = shared
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .tick()
+                .to_string();
             if socket.send(Message::Text(text.into())).await.is_err() {
                 break;
             }

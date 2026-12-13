@@ -133,11 +133,11 @@ impl Drop for SubmitFence<'_> {
 }
 
 /// `submitCommands`: submits without waiting.
-fn submit_commands<'a>(
-    device: &'a Device,
+fn submit_commands(
+    device: &Device,
     queue: vk::Queue,
     cmd_buffer: vk::CommandBuffer,
-) -> Result<SubmitFence<'a>, TestError> {
+) -> Result<SubmitFence<'_>, TestError> {
     let fence_info = vk::FenceCreateInfo::builder();
     let fence = unsafe { device.create_fence(&fence_info, None) }.vk_check("vkCreateFence")?;
     let fence = SubmitFence { device, fence };
@@ -228,7 +228,7 @@ impl TestInstance for PreprocessInstance<'_> {
                     real_count
                 };
                 unsafe {
-                    std::ptr::copy_nonoverlapping((&count as *const u32).cast::<u8>(), allocation.get_host_ptr(), 4)
+                    std::ptr::copy_nonoverlapping((&raw const count).cast::<u8>(), allocation.get_host_ptr(), 4);
                 };
                 flush_alloc(device, allocation)?;
                 sequences_count_buffers.push(buffer);
@@ -336,7 +336,7 @@ impl TestInstance for PreprocessInstance<'_> {
                     cmd_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     gen_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
             gen_cmd_buffers.push(cmds_buffer);
@@ -479,10 +479,10 @@ impl TestInstance for PreprocessInstance<'_> {
                 }
                 let state_cmd_buffer = separate_cmd_buffer_owner
                     .as_ref()
-                    .map_or(cmd_buffer, |separate| separate.get());
+                    .map_or(cmd_buffer, hodow_cts_base::vk::UniqueCommandBuffer::get);
 
                 unsafe {
-                    device.cmd_preprocess_generated_commands_ext(cmd_buffer, cmd_infos[0].get(), state_cmd_buffer)
+                    device.cmd_preprocess_generated_commands_ext(cmd_buffer, cmd_infos[0].get(), state_cmd_buffer);
                 };
 
                 if queue_switch {
@@ -618,7 +618,7 @@ impl TestInstance for PreprocessInstance<'_> {
             }
             let state_cmd_buffer = separate_cmd_buffer_owner
                 .as_ref()
-                .map_or(cmd_buffer, |separate| separate.get());
+                .map_or(cmd_buffer, hodow_cts_base::vk::UniqueCommandBuffer::get);
 
             unsafe { device.cmd_preprocess_generated_commands_ext(cmd_buffer, cmd_infos[1].get(), state_cmd_buffer) };
             preprocess_to_execute_barrier_ext(device, cmd_buffer);

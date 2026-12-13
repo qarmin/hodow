@@ -184,7 +184,7 @@ def main() -> int:
             for pgq_stream in (0, 1):
                 # With transform feedback off the registration only ever asks for the
                 # default XFB stream, which indexes as 0.
-                for xfb_stream in ((0, 1) if xfb else (0,)):
+                for xfb_stream in (0, 1) if xfb else (0,):
                     name = f"geom_{topology}_pgq{pgq_stream}_xfb{xfb_stream}" + ("_xfb" if xfb else "")
                     emit(name, "geom", geometry_shader(topology, pgq_stream, xfb_stream, xfb))
 

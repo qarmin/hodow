@@ -62,26 +62,26 @@ enum PipelineType {
 impl PipelineType {
     fn construction_type(self) -> PipelineConstructionType {
         match self {
-            PipelineType::Monolithic => PipelineConstructionType::Monolithic,
-            PipelineType::ShaderObjects => PipelineConstructionType::ShaderObjectUnlinkedSpirv,
-            PipelineType::GplFast => PipelineConstructionType::FastLinkedLibrary,
+            Self::Monolithic => PipelineConstructionType::Monolithic,
+            Self::ShaderObjects => PipelineConstructionType::ShaderObjectUnlinkedSpirv,
+            Self::GplFast => PipelineConstructionType::FastLinkedLibrary,
         }
     }
 
     /// The numeric value of the C++ `PipelineConstructionType`.
     fn construction_value(self) -> u32 {
         match self {
-            PipelineType::Monolithic => 0,
-            PipelineType::GplFast => 2,
-            PipelineType::ShaderObjects => 3,
+            Self::Monolithic => 0,
+            Self::GplFast => 2,
+            Self::ShaderObjects => 3,
         }
     }
 
     fn name(self) -> &'static str {
         match self {
-            PipelineType::Monolithic => "monolithic",
-            PipelineType::ShaderObjects => "shader_objects",
-            PipelineType::GplFast => "gpl_fast",
+            Self::Monolithic => "monolithic",
+            Self::ShaderObjects => "shader_objects",
+            Self::GplFast => "gpl_fast",
         }
     }
 }
@@ -377,7 +377,7 @@ impl MeshMiscInstance<'_> {
                     gen_cmds_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     gen_cmds_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -705,7 +705,7 @@ impl MeshMiscInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_data_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -899,7 +899,7 @@ impl MeshMiscInstance<'_> {
             cmd_buffer,
             preprocess_cmd_buffer_owner
                 .as_ref()
-                .map_or(vk::CommandBuffer::null(), |owner| owner.get()),
+                .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get),
         )?;
 
         let main_values = if params.has_task {

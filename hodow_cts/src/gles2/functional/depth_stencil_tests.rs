@@ -360,7 +360,7 @@ fn translate_command(src: &RenderCommand, render_target: &TestRenderTarget) -> R
         depth: [0.0; 4],
     };
     quad.color = [src.color; 4];
-    quad.depth = [((FAR - NEAR) / 2.0) * src.params.depth + (NEAR + FAR) / 2.0; 4];
+    quad.depth = [((FAR - NEAR) / 2.0) * src.params.depth + f32::midpoint(NEAR, FAR); 4];
 
     let mut state = FragmentOperationState {
         color_mask: src.color_mask,
@@ -758,7 +758,7 @@ fn add_depth_stencil_case(
     let name = name.into();
     let name_hash = de_string_hash(&name);
     add_api_case(group, name, move |case: &mut ApiCase<'_>| {
-        depth_stencil_case(case, name_hash, &cases, glsl_version)
+        depth_stencil_case(case, name_hash, &cases, glsl_version);
     });
 }
 
@@ -984,7 +984,7 @@ pub fn create_tests(glsl_version: QuadRendererGlslVersion) -> TestCaseGroup {
 
         // One extra index of each, past the end of the table: the test disabled. That
         // is what `needless_range_loop`'s suggestion would silently drop.
-        #[allow(clippy::needless_range_loop)]
+        #[expect(clippy::needless_range_loop)]
         for stencil_func in 0..=COMPARE_FUNCS.len() {
             for depth_func in 0..=COMPARE_FUNCS.len() {
                 let has_stencil_func = stencil_func < COMPARE_FUNCS.len();

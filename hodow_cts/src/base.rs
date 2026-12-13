@@ -1,4 +1,4 @@
-//! Everything in hodow_cts except the Vulkan test groups and the command line: the frameworks (`tcu`, `vk`, `vkt`, `rr`, `glu`),
+//! Everything in `hodow_cts` except the Vulkan test groups and the command line: the frameworks (`tcu`, `vk`, `vkt`, `rr`, `glu`),
 //! the OpenGL ES and desktop OpenGL halves, the runner, the fuzzer and the board driver.
 //!
 //! It is its own crate so the Vulkan groups, which are most of the code, can be compiled in crates of their own (see

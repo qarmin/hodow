@@ -42,7 +42,7 @@ struct Run {
 #[cfg(target_os = "linux")]
 pub fn allowed_cpus() -> Vec<usize> {
     let mut set: libc::cpu_set_t = unsafe { std::mem::zeroed() };
-    let ok = unsafe { libc::sched_getaffinity(0, std::mem::size_of::<libc::cpu_set_t>(), &mut set) } == 0;
+    let ok = unsafe { libc::sched_getaffinity(0, std::mem::size_of::<libc::cpu_set_t>(), &raw mut set) } == 0;
     let cpus: Vec<usize> = if ok {
         (0..libc::CPU_SETSIZE as usize)
             .filter(|&c| unsafe { libc::CPU_ISSET(c, &set) })
@@ -51,7 +51,7 @@ pub fn allowed_cpus() -> Vec<usize> {
         Vec::new()
     };
     if cpus.is_empty() {
-        (0..std::thread::available_parallelism().map_or(1, |n| n.get())).collect()
+        (0..std::thread::available_parallelism().map_or(1, std::num::NonZero::get)).collect()
     } else {
         cpus
     }
@@ -160,7 +160,10 @@ pub fn run(args: &BurnArgs) -> i32 {
                     d.elapsed = sample.t;
                     d.samples.push(sample.clone());
                 });
-                samples.lock().unwrap_or_else(|e| e.into_inner()).push(sample);
+                samples
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .push(sample);
             }
         });
     }
@@ -263,7 +266,7 @@ pub fn run(args: &BurnArgs) -> i32 {
                 hodow_common::StepOutcome::Done
             });
         }
-        reporter.finding(row_finding(&result, phase_step.as_ref().map(|s| s.id())));
+        reporter.finding(row_finding(&result, phase_step.as_ref().map(hodow_common::Step::id)));
         for warning in &result.warnings {
             reporter.log(hodow_common::Level::Warn, format!("{}: {warning}", result.name));
         }
@@ -331,13 +334,14 @@ pub fn run(args: &BurnArgs) -> i32 {
 
 fn phase_title(phase: Phase, run: &Run) -> String {
     match phase {
-        Phase::Memory => match run.ram_mb {
-            Some(mb) => format!("MEMORY ({mb} MB, as asked)"),
-            None => {
+        Phase::Memory => {
+            if let Some(mb) = run.ram_mb {
+                format!("MEMORY ({mb} MB, as asked)")
+            } else {
                 let plan = super::ram::plan_here();
                 format!("MEMORY ({} MB: {}; --ram-mb changes it)", plan.budget_mb, plan.reason)
             }
-        },
+        }
         other => other.title().to_string(),
     }
 }
@@ -359,7 +363,7 @@ impl Run {
     fn current_temp(&self) -> Option<f32> {
         self.samples
             .lock()
-            .unwrap_or_else(|e| e.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .last()
             .and_then(Sample::max_temp)
     }
@@ -433,7 +437,7 @@ impl Run {
             if beats.is_multiple_of(5) {
                 let temp = samples
                     .lock()
-                    .unwrap_or_else(|e| e.into_inner())
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
                     .last()
                     .and_then(Sample::max_temp);
                 bar.set_prefix(format!(
@@ -471,7 +475,7 @@ impl Run {
         let window: Vec<Sample> = self
             .samples
             .lock()
-            .unwrap_or_else(|e| e.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .iter()
             .filter(|s| s.t >= t0)
             .cloned()

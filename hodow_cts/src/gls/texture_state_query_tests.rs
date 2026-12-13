@@ -406,7 +406,7 @@ fn with_bound_texture(case: &mut ApiCase<'_>, target: GLenum, body: impl FnOnce(
     let mut texture: GLuint = 0;
     // SAFETY: one name in, one name out, deleted below.
     unsafe {
-        case.gl().gen_textures(1, &mut texture);
+        case.gl().gen_textures(1, &raw mut texture);
         case.gl().bind_texture(target, texture);
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -414,7 +414,7 @@ fn with_bound_texture(case: &mut ApiCase<'_>, target: GLenum, body: impl FnOnce(
     body(case);
 
     // SAFETY: a name this function created.
-    unsafe { case.gl().delete_textures(1, &texture) };
+    unsafe { case.gl().delete_textures(1, &raw const texture) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
@@ -432,13 +432,13 @@ fn tex_parameterf(case: &mut ApiCase<'_>, target: GLenum, pname: GLenum, value: 
 
 fn tex_parameteriv(case: &mut ApiCase<'_>, target: GLenum, pname: GLenum, value: GLint) {
     // SAFETY: one value for a single-valued parameter.
-    unsafe { case.gl().tex_parameteriv(target, pname, &value) };
+    unsafe { case.gl().tex_parameteriv(target, pname, &raw const value) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
 fn tex_parameterfv(case: &mut ApiCase<'_>, target: GLenum, pname: GLenum, value: f32) {
     // SAFETY: as above.
-    unsafe { case.gl().tex_parameterfv(target, pname, &value) };
+    unsafe { case.gl().tex_parameterfv(target, pname, &raw const value) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
@@ -448,7 +448,7 @@ fn tex_parameter_pure(case: &mut ApiCase<'_>, setter: Setter, target: GLenum, pn
     // SAFETY: one value for a single-valued parameter.
     unsafe {
         match setter {
-            Setter::PureInt => case.gl().tex_parameter_iiv(target, pname, &value),
+            Setter::PureInt => case.gl().tex_parameter_iiv(target, pname, &raw const value),
             #[expect(clippy::cast_sign_loss, reason = "upstream assigns the same GLenum to a GLuint")]
             Setter::PureUint => case.gl().tex_parameter_iuiv(target, pname, &(value as GLuint)),
             Setter::Default => panic!("not a pure setter"),
@@ -471,13 +471,13 @@ fn sampler_parameterf(case: &mut ApiCase<'_>, sampler: GLuint, pname: GLenum, va
 
 fn sampler_parameteriv(case: &mut ApiCase<'_>, sampler: GLuint, pname: GLenum, value: GLint) {
     // SAFETY: one value for a single-valued parameter.
-    unsafe { case.gl().sampler_parameteriv(sampler, pname, &value) };
+    unsafe { case.gl().sampler_parameteriv(sampler, pname, &raw const value) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
 fn sampler_parameterfv(case: &mut ApiCase<'_>, sampler: GLuint, pname: GLenum, value: f32) {
     // SAFETY: as above.
-    unsafe { case.gl().sampler_parameterfv(sampler, pname, &value) };
+    unsafe { case.gl().sampler_parameterfv(sampler, pname, &raw const value) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
@@ -485,7 +485,7 @@ fn sampler_parameter_pure(case: &mut ApiCase<'_>, setter: Setter, sampler: GLuin
     // SAFETY: one value for a single-valued parameter.
     unsafe {
         match setter {
-            Setter::PureInt => case.gl().sampler_parameter_iiv(sampler, pname, &value),
+            Setter::PureInt => case.gl().sampler_parameter_iiv(sampler, pname, &raw const value),
             #[expect(clippy::cast_sign_loss, reason = "upstream assigns the same GLenum to a GLuint")]
             Setter::PureUint => case.gl().sampler_parameter_iuiv(sampler, pname, &(value as GLuint)),
             Setter::Default => panic!("not a pure setter"),
@@ -759,10 +759,10 @@ fn texture_immutable_levels_case(case: &mut ApiCase<'_>, target: GLenum, pname: 
             unsafe {
                 match target {
                     glw::GL_TEXTURE_2D | glw::GL_TEXTURE_CUBE_MAP => {
-                        case.gl().tex_storage_2d(target, level, glw::GL_RGB8, 64, 64)
+                        case.gl().tex_storage_2d(target, level, glw::GL_RGB8, 64, 64);
                     }
                     glw::GL_TEXTURE_CUBE_MAP_ARRAY => {
-                        case.gl().tex_storage_3d(target, level, glw::GL_RGB8, 64, 64, 6 * 2)
+                        case.gl().tex_storage_3d(target, level, glw::GL_RGB8, 64, 64, 6 * 2);
                     }
                     _ => case.gl().tex_storage_3d(target, level, glw::GL_RGB8, 64, 64, 64),
                 }
@@ -786,18 +786,18 @@ fn texture_immutable_format_case(case: &mut ApiCase<'_>, target: GLenum, pname: 
         unsafe {
             match target {
                 glw::GL_TEXTURE_2D | glw::GL_TEXTURE_CUBE_MAP => {
-                    case.gl().tex_storage_2d(target, 1, glw::GL_RGBA8, 32, 32)
+                    case.gl().tex_storage_2d(target, 1, glw::GL_RGBA8, 32, 32);
                 }
                 glw::GL_TEXTURE_2D_ARRAY | glw::GL_TEXTURE_3D => {
-                    case.gl().tex_storage_3d(target, 1, glw::GL_RGBA8, 32, 32, 8)
+                    case.gl().tex_storage_3d(target, 1, glw::GL_RGBA8, 32, 32, 8);
                 }
                 glw::GL_TEXTURE_2D_MULTISAMPLE => {
                     case.gl()
-                        .tex_storage_2d_multisample(target, 2, glw::GL_RGB8, 64, 64, glw::FALSE)
+                        .tex_storage_2d_multisample(target, 2, glw::GL_RGB8, 64, 64, glw::FALSE);
                 }
                 glw::GL_TEXTURE_2D_MULTISAMPLE_ARRAY => {
                     case.gl()
-                        .tex_storage_3d_multisample(target, 2, glw::GL_RGB8, 64, 64, 2, glw::FALSE)
+                        .tex_storage_3d_multisample(target, 2, glw::GL_RGB8, 64, 64, 2, glw::FALSE);
                 }
                 _ => case.gl().tex_storage_3d(target, 1, glw::GL_RGBA8, 32, 32, 6 * 2),
             }
@@ -883,7 +883,13 @@ fn texture_toggle_state_case(
     other: GLint,
 ) {
     with_bound_texture(case, target, |case| {
-        if !setter.is_pure() {
+        if setter.is_pure() {
+            tex_parameter_pure(case, setter, target, pname, other);
+            verify_state_texture_param_integer(case, target, pname, other, query_type);
+
+            tex_parameter_pure(case, setter, target, pname, initial);
+            verify_state_texture_param_integer(case, target, pname, initial, query_type);
+        } else {
             // Initial
             verify_state_texture_param_integer(case, target, pname, initial, query_type);
 
@@ -902,12 +908,6 @@ fn texture_toggle_state_case(
             #[expect(clippy::cast_precision_loss, reason = "as above")]
             let initial_float = initial as f32;
             tex_parameterfv(case, target, pname, initial_float);
-            verify_state_texture_param_integer(case, target, pname, initial, query_type);
-        } else {
-            tex_parameter_pure(case, setter, target, pname, other);
-            verify_state_texture_param_integer(case, target, pname, other, query_type);
-
-            tex_parameter_pure(case, setter, target, pname, initial);
             verify_state_texture_param_integer(case, target, pname, initial, query_type);
         }
     });
@@ -953,7 +953,7 @@ fn texture_border_color_case(case: &mut ApiCase<'_>, target: GLenum, pname: GLen
                 // SAFETY: four values for a four-valued parameter.
                 unsafe {
                     case.gl()
-                        .tex_parameter_iiv(target, pname, BORDER_COLOR_PURE_INT.as_ptr())
+                        .tex_parameter_iiv(target, pname, BORDER_COLOR_PURE_INT.as_ptr());
                 };
                 case.expect_error(glw::GL_NO_ERROR);
 
@@ -963,7 +963,7 @@ fn texture_border_color_case(case: &mut ApiCase<'_>, target: GLenum, pname: GLen
                 // SAFETY: as above.
                 unsafe {
                     case.gl()
-                        .tex_parameter_iuiv(target, pname, BORDER_COLOR_PURE_UINT.as_ptr())
+                        .tex_parameter_iuiv(target, pname, BORDER_COLOR_PURE_UINT.as_ptr());
                 };
                 case.expect_error(glw::GL_NO_ERROR);
 
@@ -1006,7 +1006,7 @@ pub fn add_is_texture_test(group: &mut TestCaseGroup, name: String, target: GLen
         let mut texture: GLuint = 0;
         // SAFETY: one name in, one name out.
         unsafe {
-            case.gl().gen_textures(1, &mut texture);
+            case.gl().gen_textures(1, &raw mut texture);
             case.gl().bind_texture(target, texture);
         }
         case.expect_error(glw::GL_NO_ERROR);
@@ -1014,7 +1014,7 @@ pub fn add_is_texture_test(group: &mut TestCaseGroup, name: String, target: GLen
         verify_state_texture_object_boolean(case, texture, true);
 
         // SAFETY: a name this case created.
-        unsafe { case.gl().delete_textures(1, &texture) };
+        unsafe { case.gl().delete_textures(1, &raw const texture) };
         case.expect_error(glw::GL_NO_ERROR);
 
         verify_state_texture_object_boolean(case, texture, false);
@@ -1038,10 +1038,10 @@ pub fn add_tex_param_test(
 
         match tester {
             TesterType::TextureMinLod | TesterType::TextureMaxLod => {
-                texture_lod_case(case, target, pname, setter, query_type)
+                texture_lod_case(case, target, pname, setter, query_type);
             }
             TesterType::TextureBaseLevel | TesterType::TextureMaxLevel => {
-                texture_level_case(case, target, pname, setter, query_type)
+                texture_level_case(case, target, pname, setter, query_type);
             }
             TesterType::TextureImmutableLevels => texture_immutable_levels_case(case, target, pname, query_type),
             TesterType::TextureImmutableFormat => texture_immutable_format_case(case, target, pname, query_type),
@@ -1085,13 +1085,13 @@ pub fn add_tex_param_test(
 fn with_sampler(case: &mut ApiCase<'_>, body: impl FnOnce(&mut ApiCase<'_>, GLuint)) {
     let mut sampler: GLuint = 0;
     // SAFETY: one name in, one name out, deleted below.
-    unsafe { case.gl().gen_samplers(1, &mut sampler) };
+    unsafe { case.gl().gen_samplers(1, &raw mut sampler) };
     case.expect_error(glw::GL_NO_ERROR);
 
     body(case, sampler);
 
     // SAFETY: a name this function created.
-    unsafe { case.gl().delete_samplers(1, &sampler) };
+    unsafe { case.gl().delete_samplers(1, &raw const sampler) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
@@ -1252,7 +1252,7 @@ fn sampler_border_color_case(case: &mut ApiCase<'_>, pname: GLenum, query_type: 
                 // SAFETY: four values for a four-valued parameter.
                 unsafe {
                     case.gl()
-                        .sampler_parameter_iiv(sampler, pname, BORDER_COLOR_PURE_INT.as_ptr())
+                        .sampler_parameter_iiv(sampler, pname, BORDER_COLOR_PURE_INT.as_ptr());
                 };
                 case.expect_error(glw::GL_NO_ERROR);
 
@@ -1262,7 +1262,7 @@ fn sampler_border_color_case(case: &mut ApiCase<'_>, pname: GLenum, query_type: 
                 // SAFETY: as above.
                 unsafe {
                     case.gl()
-                        .sampler_parameter_iuiv(sampler, pname, BORDER_COLOR_PURE_UINT.as_ptr())
+                        .sampler_parameter_iuiv(sampler, pname, BORDER_COLOR_PURE_UINT.as_ptr());
                 };
                 case.expect_error(glw::GL_NO_ERROR);
 
@@ -1278,7 +1278,7 @@ fn sampler_border_color_case(case: &mut ApiCase<'_>, pname: GLenum, query_type: 
                 // SAFETY: as above.
                 unsafe {
                     case.gl()
-                        .sampler_parameterfv(sampler, pname, BORDER_COLOR_FLOAT.as_ptr())
+                        .sampler_parameterfv(sampler, pname, BORDER_COLOR_FLOAT.as_ptr());
                 };
                 case.expect_error(glw::GL_NO_ERROR);
 

@@ -4,6 +4,7 @@
 `TextureGatherMinLodTest::initPrograms` (vktTextureMipmapTests.cpp): a full screen triangle and a fragment shader that gathers one component at
 (0.5, 0.5); one program set per component.
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent

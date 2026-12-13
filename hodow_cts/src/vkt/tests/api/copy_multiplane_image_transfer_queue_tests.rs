@@ -427,10 +427,10 @@ impl TestInstance for MultiplanarXferInstance<'_> {
             let mut buffers = Vec::with_capacity(copies.len());
 
             for copy in &copies {
-                let src_plane_ndx = if copy.src_subresource.aspect_mask != vk::ImageAspectFlags::COLOR {
-                    aspect_plane_ndx(copy.src_subresource.aspect_mask)
-                } else {
+                let src_plane_ndx = if copy.src_subresource.aspect_mask == vk::ImageAspectFlags::COLOR {
                     0
+                } else {
+                    aspect_plane_ndx(copy.src_subresource.aspect_mask)
                 };
                 let src_plane_format = format_description(config.src.format).planes[src_plane_ndx].compatible_format;
 
@@ -507,7 +507,7 @@ impl TestInstance for MultiplanarXferInstance<'_> {
                             *dst_image,
                             vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                             &[*copy],
-                        )
+                        );
                     };
                 }
                 buffers.push(buffer);

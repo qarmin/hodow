@@ -358,10 +358,7 @@ fn uniform_float_16_to_64(spec: &str) -> (Vec<Vec<u8>>, Vec<Vec<u8>>) {
                 matrices[index * 8] = data[index * 2];
                 matrices[index * 8 + 1] = data[index * 2 + 1];
             }
-            (
-                matrices.iter().flat_map(|value| value.to_ne_bytes()).collect(),
-                doubles.clone(),
-            )
+            (matrices.iter().flat_map(|value| value.to_ne_bytes()).collect(), doubles)
         }
     };
     (
@@ -562,7 +559,7 @@ fn small_integer_half(value: u32) -> u16 {
     if value == 0 {
         return 0;
     }
-    let exponent = 31 - value.leading_zeros();
+    let exponent = value.ilog2();
     (((15 + exponent) << 10) | ((value - (1 << exponent)) << (10 - exponent))) as u16
 }
 
@@ -660,7 +657,7 @@ fn half_is_denorm(bits: u16) -> bool {
     bits & 0x7c00 == 0 && bits & 0x03ff != 0
 }
 
-/// `compareFP16Logical<function, onlyTestFunc, unationModeAnd, nanSupported>` with `OP` the index into the `testOps` table of the C++ (OpIsNan, OpIsInf, then the ordered and unordered
+/// `compareFP16Logical<function, onlyTestFunc, unationModeAnd, nanSupported>` with `OP` the index into the `testOps` table of the C++ (`OpIsNan`, `OpIsInf`, then the ordered and unordered
 /// pairs of equal, not equal, less, greater, less or equal, greater or equal): the output must match for the inputs as they are or with the denormals flushed to zero.
 pub fn verify_float16_logical<const OP: u32, const NAN: bool>(
     inputs: &[Vec<u8>],
@@ -672,7 +669,7 @@ pub fn verify_float16_logical<const OP: u32, const NAN: bool>(
     }
     let (first, second, output) = (halves(&inputs[0]), halves(&inputs[1]), halves(&outputs[0]));
     let only_test_function = OP < 2;
-    let ordered_mode = OP % 2 == 0;
+    let ordered_mode = OP.is_multiple_of(2);
     [false, true].into_iter().any(|flush_to_zero| {
         let flush = |bits: u16| {
             if flush_to_zero && half_is_denorm(bits) {

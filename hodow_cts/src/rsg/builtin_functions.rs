@@ -83,18 +83,8 @@ enum Family {
 impl BuiltinFunctionKind {
     fn family(self) -> Family {
         match self {
-            BuiltinFunctionKind::Sin
-            | BuiltinFunctionKind::Cos
-            | BuiltinFunctionKind::Tan
-            | BuiltinFunctionKind::Asin
-            | BuiltinFunctionKind::Acos
-            | BuiltinFunctionKind::Atan => Family::Trigonometric,
-            BuiltinFunctionKind::Exp
-            | BuiltinFunctionKind::Log
-            | BuiltinFunctionKind::Exp2
-            | BuiltinFunctionKind::Log2
-            | BuiltinFunctionKind::Sqrt
-            | BuiltinFunctionKind::InvSqrt => Family::Exponential,
+            Self::Sin | Self::Cos | Self::Tan | Self::Asin | Self::Acos | Self::Atan => Family::Trigonometric,
+            Self::Exp | Self::Log | Self::Exp2 | Self::Log2 | Self::Sqrt | Self::InvSqrt => Family::Exponential,
         }
     }
 
@@ -111,18 +101,18 @@ impl BuiltinFunctionKind {
 
     pub fn function_name(self) -> &'static str {
         match self {
-            BuiltinFunctionKind::Sin => "sin",
-            BuiltinFunctionKind::Cos => "cos",
-            BuiltinFunctionKind::Tan => "tan",
-            BuiltinFunctionKind::Asin => "asin",
-            BuiltinFunctionKind::Acos => "acos",
-            BuiltinFunctionKind::Atan => "atan",
-            BuiltinFunctionKind::Exp => "exp",
-            BuiltinFunctionKind::Log => "log",
-            BuiltinFunctionKind::Exp2 => "exp2",
-            BuiltinFunctionKind::Log2 => "log2",
-            BuiltinFunctionKind::Sqrt => "sqrt",
-            BuiltinFunctionKind::InvSqrt => "inversesqrt",
+            Self::Sin => "sin",
+            Self::Cos => "cos",
+            Self::Tan => "tan",
+            Self::Asin => "asin",
+            Self::Acos => "acos",
+            Self::Atan => "atan",
+            Self::Exp => "exp",
+            Self::Log => "log",
+            Self::Exp2 => "exp2",
+            Self::Log2 => "log2",
+            Self::Sqrt => "sqrt",
+            Self::InvSqrt => "inversesqrt",
         }
     }
 
@@ -130,7 +120,7 @@ impl BuiltinFunctionKind {
     /// `return false` ("not possible to transform this output range - out of range").
     fn transform_value_range(self, out_min: f32, out_max: f32) -> Option<(f32, f32)> {
         match self {
-            BuiltinFunctionKind::Sin => {
+            Self::Sin => {
                 if out_max < -1.0 || out_min > 1.0 {
                     return None;
                 }
@@ -146,7 +136,7 @@ impl BuiltinFunctionKind {
                 };
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Cos => {
+            Self::Cos => {
                 if out_max < -1.0 || out_min > 1.0 {
                     return None;
                 }
@@ -162,7 +152,7 @@ impl BuiltinFunctionKind {
                 };
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Tan => {
+            Self::Tan => {
                 const RANGE_MIN: f32 = -4.0;
                 const RANGE_MAX: f32 = 4.0;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -172,7 +162,7 @@ impl BuiltinFunctionKind {
                 let in_max = out_max.min(RANGE_MAX).atan();
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Asin => {
+            Self::Asin => {
                 const RANGE_MIN: f32 = -std::f32::consts::FRAC_PI_2;
                 const RANGE_MAX: f32 = std::f32::consts::FRAC_PI_2;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -182,7 +172,7 @@ impl BuiltinFunctionKind {
                 let in_max = out_max.min(RANGE_MAX).sin();
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Acos => {
+            Self::Acos => {
                 const RANGE_MIN: f32 = 0.0;
                 const RANGE_MAX: f32 = std::f32::consts::PI;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -192,7 +182,7 @@ impl BuiltinFunctionKind {
                 let in_min = out_max.min(RANGE_MAX).cos();
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Atan => {
+            Self::Atan => {
                 const RANGE_MIN: f32 = -1.0;
                 const RANGE_MAX: f32 = 1.0;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -202,7 +192,7 @@ impl BuiltinFunctionKind {
                 let in_max = out_max.min(RANGE_MAX).tan();
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Exp => {
+            Self::Exp => {
                 const RANGE_MIN: f32 = 0.1;
                 const RANGE_MAX: f32 = 10.0;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -212,7 +202,7 @@ impl BuiltinFunctionKind {
                 let in_max = out_max.min(RANGE_MAX).ln();
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Log => {
+            Self::Log => {
                 const RANGE_MIN: f32 = 0.1;
                 const RANGE_MAX: f32 = 6.0;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -222,7 +212,7 @@ impl BuiltinFunctionKind {
                 let in_max = out_max.min(RANGE_MAX).exp();
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Exp2 => {
+            Self::Exp2 => {
                 const RANGE_MIN: f32 = 0.1;
                 const RANGE_MAX: f32 = 10.0;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -232,7 +222,7 @@ impl BuiltinFunctionKind {
                 let in_max = out_max.min(RANGE_MAX).log2();
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Log2 => {
+            Self::Log2 => {
                 const RANGE_MIN: f32 = 0.1;
                 const RANGE_MAX: f32 = 6.0;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -242,7 +232,7 @@ impl BuiltinFunctionKind {
                 let in_max = out_max.min(RANGE_MAX).exp2();
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::Sqrt => {
+            Self::Sqrt => {
                 const RANGE_MIN: f32 = 0.0;
                 const RANGE_MAX: f32 = 4.0;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -254,7 +244,7 @@ impl BuiltinFunctionKind {
                 in_max *= in_max;
                 Some((in_min, in_max))
             }
-            BuiltinFunctionKind::InvSqrt => {
+            Self::InvSqrt => {
                 const RANGE_MIN: f32 = 0.4;
                 const RANGE_MAX: f32 = 3.0;
                 if out_max < RANGE_MIN || out_min > RANGE_MAX {
@@ -272,18 +262,18 @@ impl BuiltinFunctionKind {
     /// `SinOp`/`CosOp`/.../`InvSqrtOp::evaluateComp`.
     fn evaluate_comp(self, in_val: f32) -> f32 {
         match self {
-            BuiltinFunctionKind::Sin => in_val.sin(),
-            BuiltinFunctionKind::Cos => in_val.cos(),
-            BuiltinFunctionKind::Tan => in_val.tan(),
-            BuiltinFunctionKind::Asin => in_val.asin(),
-            BuiltinFunctionKind::Acos => in_val.acos(),
-            BuiltinFunctionKind::Atan => in_val.atan(),
-            BuiltinFunctionKind::Exp => in_val.exp(),
-            BuiltinFunctionKind::Log => in_val.ln(),
-            BuiltinFunctionKind::Exp2 => in_val.exp2(),
-            BuiltinFunctionKind::Log2 => in_val.log2(),
-            BuiltinFunctionKind::Sqrt => in_val.sqrt(),
-            BuiltinFunctionKind::InvSqrt => 1.0 / in_val.sqrt(),
+            Self::Sin => in_val.sin(),
+            Self::Cos => in_val.cos(),
+            Self::Tan => in_val.tan(),
+            Self::Asin => in_val.asin(),
+            Self::Acos => in_val.acos(),
+            Self::Atan => in_val.atan(),
+            Self::Exp => in_val.exp(),
+            Self::Log => in_val.ln(),
+            Self::Exp2 => in_val.exp2(),
+            Self::Log2 => in_val.log2(),
+            Self::Sqrt => in_val.sqrt(),
+            Self::InvSqrt => 1.0 / in_val.sqrt(),
         }
     }
 

@@ -121,11 +121,11 @@ impl Drop for SubmitFence<'_> {
 }
 
 /// `vk::submitCommands`: a submission that is waited for later.
-fn submit_commands<'a>(
-    device: &'a Device,
+fn submit_commands(
+    device: &Device,
     queue: vk::Queue,
     cmd_buffer: vk::CommandBuffer,
-) -> Result<SubmitFence<'a>, TestError> {
+) -> Result<SubmitFence<'_>, TestError> {
     let fence = unsafe { device.create_fence(&vk::FenceCreateInfo::builder(), None) }.vk_check("vkCreateFence")?;
     let fence = SubmitFence { device, fence };
     let cmd_buffers = [cmd_buffer];
@@ -282,7 +282,7 @@ impl TestInstance for PreprocessInstance<'_> {
                         cmd_data.as_ptr().cast::<u8>(),
                         alloc.get_host_ptr(),
                         gen_cmds_buffer_size as usize,
-                    )
+                    );
                 };
                 flush_alloc(device, alloc)?;
             }

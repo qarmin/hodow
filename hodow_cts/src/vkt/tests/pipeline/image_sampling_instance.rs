@@ -232,7 +232,7 @@ pub struct ImageSamplingInstanceParams {
 }
 
 impl ImageSamplingInstanceParams {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new(
         render_size: [u32; 2],
         image_view_type: vk::ImageViewType,
@@ -282,7 +282,7 @@ fn view_type_key(view_type: vk::ImageViewType) -> &'static str {
     }
 }
 
-/// The key of the manifest entry of a program set, see gen_pipeline_sampler_manifest.py.
+/// The key of the manifest entry of a program set, see `gen_pipeline_sampler_manifest.py`.
 pub fn sampler_program_key(
     format: vk::Format,
     view_type: vk::ImageViewType,
@@ -529,7 +529,7 @@ pub fn check_support_astc_format(context: &Context<'_>, format: vk::Format) -> R
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if astc_3d_features.textureCompressionASTC_3D != vk::TRUE {
         return Err(TestError::NotSupported(format!(
@@ -679,13 +679,13 @@ fn resolve_subresource_range(
 }
 
 /// A box of an access that keeps the access's own lifetime (`tcu::getSubregion`).
-fn sub_access<'a>(
-    access: ConstPixelBufferAccess<'a>,
+fn sub_access(
+    access: ConstPixelBufferAccess<'_>,
     x: u32,
     y: u32,
     z: u32,
     size: [u32; 3],
-) -> ConstPixelBufferAccess<'a> {
+) -> ConstPixelBufferAccess<'_> {
     let pitch = access.pitch();
     let format = access.format();
     let offset = x as usize * pitch[0] + y as usize * pitch[1] + z as usize * pitch[2];
@@ -743,7 +743,7 @@ struct SamplerVerification {
 
 /// `validateResultImage` over one texture view: every pixel's lookup result has to be one the verifier accepts for the coordinates
 /// the reference renderer captured.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn validate_result_image(
     levels: &[ConstPixelBufferAccess<'_>],
     view_type: vk::ImageViewType,
@@ -886,7 +886,7 @@ fn validate_result_image(
 }
 
 /// The `validateResultImage` that takes the texture: pre-swizzles it when the view's component mapping is not the identity.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn validate_with_swizzle(
     texture: &TestTexture,
     view_type: vk::ImageViewType,
@@ -1128,7 +1128,7 @@ impl<'a> ImageSamplingInstance<'a> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if minmax_properties.filter_minmax_image_component_mapping != vk::TRUE {
                 component_mask = [true, false, false, false];
@@ -1282,7 +1282,7 @@ impl<'a> ImageSamplingInstance<'a> {
                 params.vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -1314,7 +1314,7 @@ impl<'a> ImageSamplingInstance<'a> {
             vk::ShaderStageFlags::FRAGMENT
         };
         let mut layout_builder = DescriptorSetLayoutBuilder::new();
-        let image_binding = if separate_sampler { 1 } else { 0 };
+        let image_binding = u32::from(separate_sampler);
         if separate_sampler {
             layout_builder = layout_builder.add_indexed_binding(vk::DescriptorType::SAMPLER, stage_flags, 0, 1);
         }
@@ -1920,7 +1920,7 @@ impl<'a> ImageSamplingInstance<'a> {
 
         // Account for sRGB conversion precision.
         if texture.get_texture_format().order.is_srgb() {
-            for threshold in lookup_precision.color_threshold.iter_mut() {
+            for threshold in &mut lookup_precision.color_threshold {
                 *threshold += 4.0 / 255.0;
             }
         }

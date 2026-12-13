@@ -170,7 +170,7 @@ const HELP = {
         <li><strong>A bar that slides back and forth</strong> means the total is not known (yet). Only the count so far is shown. It is never shown as 100% before the step is really finished.</li>
         <li><strong>Steps in seconds</strong> (burn-in, stress) show the time left exactly, since their length is fixed.</li>
         <li>The line under a running step is the thing that is being tested right now.</li>
-        <li>Finished steps are ticked (✓) or crossed (✗). A long run has hundreds of steps, so only the ones running and the last few finished are shown.</li>
+        <li>Finished steps are marked with a check mark when done or a cross when failed. A long run has hundreds of steps, so only the ones running and the last few finished are shown.</li>
       </ul>
       <p>The coloured labels above the steps are the results so far; the list below them shows the latest ones that were not plain passes.</p>`,
     related: ['verdicts'],

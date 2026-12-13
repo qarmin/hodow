@@ -41,10 +41,10 @@ const VK_MAX_MEMORY_TYPES: usize = 32;
 /// `MemoryCommitmentCaseParams`
 #[derive(Clone, Copy)]
 struct MemoryCommitmentCaseParams {
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     buffer_size: u32,
     buffer_view_size: u32,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     element_offset: u32,
 }
 

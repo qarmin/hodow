@@ -305,7 +305,7 @@ impl MultisampleRenderCaseBody for MaxSamplesCase {
 
         // query samples
         // SAFETY: a single-valued limit query.
-        unsafe { gl.get_integerv(glw::GL_MAX_SAMPLES, &mut max_samples) };
+        unsafe { gl.get_integerv(glw::GL_MAX_SAMPLES, &raw mut max_samples) };
         glu::expect_no_error(gl, "query GL_MAX_SAMPLES")?;
         log::info!("GL_MAX_SAMPLES = {max_samples}");
 
@@ -1576,7 +1576,7 @@ impl MultisampleRenderCaseBody for SampleMaskUniqueSetCase {
     /// `SampleMaskUniqueSetCase::verifySampleBuffers`
     fn verify_sample_buffers(&self, state: &CaseState, result_buffers: &[Surface]) -> Result<bool, QualityWarning> {
         // we need results from all passes to do verification. Store results and verify later (at postTest).
-        debug_assert!(state.num_target_samples as usize == result_buffers.len());
+        debug_assert_eq!(state.num_target_samples as usize, result_buffers.len());
 
         let mut buffers = self.iteration_sample_buffers.lock().expect("iteration buffers");
         for (ndx, buffer) in result_buffers.iter().enumerate() {

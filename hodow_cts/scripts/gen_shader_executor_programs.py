@@ -10,6 +10,7 @@ spec of SPECS and lists each (spec, shader type) pair as one manifest case named
 
 Run from hodow_cts/:  python3 scripts/gen_shader_executor_programs.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,13 +19,31 @@ MANIFEST = ROOT / "shaders" / "manifest" / "shader_executor.toml"
 
 # glu::DataType -> GLSL name, by (kind, size)
 GLSL_TYPES = {
-    ("float", 1): "float", ("float", 2): "vec2", ("float", 3): "vec3", ("float", 4): "vec4",
-    ("int", 1): "int", ("int", 2): "ivec2", ("int", 3): "ivec3", ("int", 4): "ivec4",
-    ("uint", 1): "uint", ("uint", 2): "uvec2", ("uint", 3): "uvec3", ("uint", 4): "uvec4",
-    ("bool", 1): "bool", ("bool", 2): "bvec2", ("bool", 3): "bvec3", ("bool", 4): "bvec4",
-    ("double", 1): "double", ("double", 2): "dvec2", ("double", 3): "dvec3", ("double", 4): "dvec4",
-    ("float", 5): "vector<float, 5>", ("int", 5): "vector<int, 5>", ("uint", 5): "vector<uint, 5>",
-    ("bool", 5): "vector<bool, 5>", ("double", 5): "vector<double, 5>",
+    ("float", 1): "float",
+    ("float", 2): "vec2",
+    ("float", 3): "vec3",
+    ("float", 4): "vec4",
+    ("int", 1): "int",
+    ("int", 2): "ivec2",
+    ("int", 3): "ivec3",
+    ("int", 4): "ivec4",
+    ("uint", 1): "uint",
+    ("uint", 2): "uvec2",
+    ("uint", 3): "uvec3",
+    ("uint", 4): "uvec4",
+    ("bool", 1): "bool",
+    ("bool", 2): "bvec2",
+    ("bool", 3): "bvec3",
+    ("bool", 4): "bvec4",
+    ("double", 1): "double",
+    ("double", 2): "dvec2",
+    ("double", 3): "dvec3",
+    ("double", 4): "dvec4",
+    ("float", 5): "vector<float, 5>",
+    ("int", 5): "vector<int, 5>",
+    ("uint", 5): "vector<uint, 5>",
+    ("bool", 5): "vector<bool, 5>",
+    ("double", 5): "vector<double, 5>",
 }
 
 
@@ -44,7 +63,19 @@ class Symbol:
 
 
 class Spec:
-    def __init__(self, key, inputs, outputs, global_declarations, source, version="450", stages=None, spirv_version=None, local_size_x=1, mesh_task=False):
+    def __init__(
+        self,
+        key,
+        inputs,
+        outputs,
+        global_declarations,
+        source,
+        version="450",
+        stages=None,
+        spirv_version=None,
+        local_size_x=1,
+        mesh_task=False,
+    ):
         self.mesh_task = mesh_task
         self.local_size_x = local_size_x
         self.spirv_version = spirv_version
@@ -249,11 +280,15 @@ def task_shader(spec):
 
 
 def vertex_for_tess():
-    return "#version 450\nvoid main (void)\n{\n    gl_Position = vec4(gl_VertexIndex/2, gl_VertexIndex%2, 0.0, 1.0);\n}\n"
+    return (
+        "#version 450\nvoid main (void)\n{\n    gl_Position = vec4(gl_VertexIndex/2, gl_VertexIndex%2, 0.0, 1.0);\n}\n"
+    )
 
 
 def empty_fragment():
-    return "#version 450\nlayout(location=0) out highp vec4 o_color;\nvoid main (void)\n{\n    o_color = vec4(0.0);\n}\n"
+    return (
+        "#version 450\nlayout(location=0) out highp vec4 o_color;\nvoid main (void)\n{\n    o_color = vec4(0.0);\n}\n"
+    )
 
 
 def tess_levels():
@@ -313,7 +348,13 @@ def tess_eval_shader(spec):
 def program_sets(spec):
     """(shader type name, [(program name, glslang stage, source)]) in the order of upstream's generateSources."""
     return [
-        ("vertex", [("vert", "vert", vertex_shader(spec, "a_", "vtx_out_")), ("frag", "frag", passthrough_fragment(spec, "vtx_out_", "o_"))]),
+        (
+            "vertex",
+            [
+                ("vert", "vert", vertex_shader(spec, "a_", "vtx_out_")),
+                ("frag", "frag", passthrough_fragment(spec, "vtx_out_", "o_")),
+            ],
+        ),
         (
             "geometry",
             [
@@ -323,7 +364,13 @@ def program_sets(spec):
                 ("frag", "frag", passthrough_fragment(spec, "geom_out_", "o_")),
             ],
         ),
-        ("fragment", [("vert", "vert", passthrough_vertex(spec, "a_", "vtx_out_")), ("frag", "frag", fragment_shader(spec, "vtx_out_", "o_"))]),
+        (
+            "fragment",
+            [
+                ("vert", "vert", passthrough_vertex(spec, "a_", "vtx_out_")),
+                ("frag", "frag", fragment_shader(spec, "vtx_out_", "o_")),
+            ],
+        ),
         (
             "tessellation_control",
             [
@@ -360,7 +407,9 @@ def sampler_spec(key, sampler_decl):
         [Symbol("texCoord", "float", 2)],
         [Symbol("result", "float", 4)],
         f"layout(binding = 0, set = 1) uniform highp {sampler_decl} u_image;\n",
-        "result = texture(u_image, texCoord);\n" if sampler_decl == "sampler2D" else "result = texture(u_image, vec3(texCoord, 1u));\n",
+        "result = texture(u_image, texCoord);\n"
+        if sampler_decl == "sampler2D"
+        else "result = texture(u_image, vec3(texCoord, 1u));\n",
     )
 
 
@@ -378,19 +427,37 @@ def integer_function_specs():
                         continue
                     inputs, outputs, source = make(base, size, prec)
                     stages = ("compute",) if size == 5 else None
-                    specs.append(Spec(f"integer_{name}_{base}{size}_{prec}", inputs, outputs, "", source, stages=stages))
+                    specs.append(
+                        Spec(f"integer_{name}_{base}{size}_{prec}", inputs, outputs, "", source, stages=stages)
+                    )
 
     def uaddcarry(base, size, prec):
-        return ([Symbol("x", base, size, prec), Symbol("y", base, size, prec)], [Symbol("sum", base, size, prec), Symbol("carry", base, size, "lowp")], "sum = uaddCarry(x, y, carry);")
+        return (
+            [Symbol("x", base, size, prec), Symbol("y", base, size, prec)],
+            [Symbol("sum", base, size, prec), Symbol("carry", base, size, "lowp")],
+            "sum = uaddCarry(x, y, carry);",
+        )
 
     def usubborrow(base, size, prec):
-        return ([Symbol("x", base, size, prec), Symbol("y", base, size, prec)], [Symbol("diff", base, size, prec), Symbol("carry", base, size, "lowp")], "diff = usubBorrow(x, y, carry);")
+        return (
+            [Symbol("x", base, size, prec), Symbol("y", base, size, prec)],
+            [Symbol("diff", base, size, prec), Symbol("carry", base, size, "lowp")],
+            "diff = usubBorrow(x, y, carry);",
+        )
 
     def umulextended(base, size, prec):
-        return ([Symbol("x", base, size, prec), Symbol("y", base, size, prec)], [Symbol("msb", base, size, prec), Symbol("lsb", base, size, prec)], "umulExtended(x, y, msb, lsb);")
+        return (
+            [Symbol("x", base, size, prec), Symbol("y", base, size, prec)],
+            [Symbol("msb", base, size, prec), Symbol("lsb", base, size, prec)],
+            "umulExtended(x, y, msb, lsb);",
+        )
 
     def imulextended(base, size, prec):
-        return ([Symbol("x", base, size, prec), Symbol("y", base, size, prec)], [Symbol("msb", base, size, prec), Symbol("lsb", base, size, prec)], "imulExtended(x, y, msb, lsb);")
+        return (
+            [Symbol("x", base, size, prec), Symbol("y", base, size, prec)],
+            [Symbol("msb", base, size, prec), Symbol("lsb", base, size, prec)],
+            "imulExtended(x, y, msb, lsb);",
+        )
 
     def bitfieldextract(base, size, prec):
         return (
@@ -401,16 +468,29 @@ def integer_function_specs():
 
     def bitfieldinsert(base, size, prec):
         return (
-            [Symbol("base", base, size, prec), Symbol("insert", base, size, prec), Symbol("offset", "int", 1, prec), Symbol("bits", "int", 1, prec)],
+            [
+                Symbol("base", base, size, prec),
+                Symbol("insert", base, size, prec),
+                Symbol("offset", "int", 1, prec),
+                Symbol("bits", "int", 1, prec),
+            ],
             [Symbol("result", base, size, prec)],
             "result = bitfieldInsert(base, insert, offset, bits);",
         )
 
     def bitfieldreverse(base, size, prec):
-        return ([Symbol("value", base, size, prec)], [Symbol("result", base, size, "highp")], "result = bitfieldReverse(value);")
+        return (
+            [Symbol("value", base, size, prec)],
+            [Symbol("result", base, size, "highp")],
+            "result = bitfieldReverse(value);",
+        )
 
     def bitcount(base, size, prec):
-        return ([Symbol("value", base, size, prec)], [Symbol("count", "int", size, "mediump")], "count = bitCount(value);")
+        return (
+            [Symbol("value", base, size, prec)],
+            [Symbol("count", "int", size, "mediump")],
+            "count = bitCount(value);",
+        )
 
     def findlsb(base, size, prec):
         return ([Symbol("value", base, size, prec)], [Symbol("lsb", "int", size, "lowp")], "lsb = findLSB(value);")
@@ -480,7 +560,12 @@ def integer_function_specs():
     specs.append(
         Spec(
             "integer_bitwise_nested_literal_shifts",
-            [Symbol("highBitMaskPattern", "uint"), Symbol("lowBitsPattern", "int"), Symbol("mixedBitsPattern", "int"), Symbol("negativeValue", "int")],
+            [
+                Symbol("highBitMaskPattern", "uint"),
+                Symbol("lowBitsPattern", "int"),
+                Symbol("mixedBitsPattern", "int"),
+                Symbol("negativeValue", "int"),
+            ],
             [Symbol(name, "int") for name, _ in shift_outputs],
             "",
             source,
@@ -527,7 +612,14 @@ def de_int32_hash(a):
 
 INDEX_EXPR_TYPES = ["const_literal", "const_expression", "uniform", "dynamically_uniform"]
 OPAQUE_SHADER_TYPES = ["vertex", "fragment", "geometry", "tess_ctrl", "tess_eval", "compute"]
-OPAQUE_STAGE_NAMES = {"vertex": "vertex", "fragment": "fragment", "geometry": "geometry", "tess_ctrl": "tessellation_control", "tess_eval": "tessellation_evaluation", "compute": "compute"}
+OPAQUE_STAGE_NAMES = {
+    "vertex": "vertex",
+    "fragment": "fragment",
+    "geometry": "geometry",
+    "tess_ctrl": "tessellation_control",
+    "tess_eval": "tessellation_evaluation",
+    "compute": "compute",
+}
 
 
 def opaque_type_indexing_specs():
@@ -536,7 +628,11 @@ def opaque_type_indexing_specs():
     num_instances, num_reads, num_counters, num_ops = 4, 4, 4, 4
 
     def uniform_index_vars(binding, prefix, count):
-        return f"layout(set = 1, binding = {binding}, std140) uniform Indices\n{{\n" + "".join(f"\thighp int {prefix}{ndx};\n" for ndx in range(count)) + "};\n"
+        return (
+            f"layout(set = 1, binding = {binding}, std140) uniform Indices\n{{\n"
+            + "".join(f"\thighp int {prefix}{ndx};\n" for ndx in range(count))
+            + "};\n"
+        )
 
     def index_expr(kind, indices, ndx, prefix):
         if kind == 0:
@@ -545,7 +641,11 @@ def opaque_type_indexing_specs():
             return f"indexBase + {indices[ndx] - 1}"
         return f"{prefix}{ndx}"
 
-    for group, block_type, spirv in (("ubo", 0, None), ("ssbo", 1, "spirv1.0"), ("ssbo_storage_buffer_decoration", 1, "spirv1.3")):
+    for group, block_type, spirv in (
+        ("ubo", 0, None),
+        ("ssbo", 1, "spirv1.0"),
+        ("ssbo_storage_buffer_decoration", 1, "spirv1.3"),
+    ):
         for kind, kind_name in enumerate(INDEX_EXPR_TYPES):
             for shader_ndx, shader_name in enumerate(OPAQUE_SHADER_TYPES):
                 rnd = DeRandom(de_int32_hash(shader_ndx) ^ de_int32_hash(block_type) ^ de_int32_hash(kind))
@@ -563,8 +663,21 @@ def opaque_type_indexing_specs():
                 elif kind == 2:
                     glob += uniform_index_vars(num_instances, "index", num_reads)
                 outputs = [Symbol(f"result{ndx}", "uint") for ndx in range(num_reads)]
-                source = "".join(f"result{ndx} = block[{index_expr(kind, read_indices, ndx, 'index')}].value;\n" for ndx in range(num_reads))
-                specs.append(Spec(f"opaque_{group}_{kind_name}_{shader_name}", inputs, outputs, glob, source, stages=(OPAQUE_STAGE_NAMES[shader_name],), spirv_version=spirv))
+                source = "".join(
+                    f"result{ndx} = block[{index_expr(kind, read_indices, ndx, 'index')}].value;\n"
+                    for ndx in range(num_reads)
+                )
+                specs.append(
+                    Spec(
+                        f"opaque_{group}_{kind_name}_{shader_name}",
+                        inputs,
+                        outputs,
+                        glob,
+                        source,
+                        stages=(OPAQUE_STAGE_NAMES[shader_name],),
+                        spirv_version=spirv,
+                    )
+                )
 
     for kind, kind_name in enumerate(INDEX_EXPR_TYPES):
         for shader_ndx, shader_name in enumerate(OPAQUE_SHADER_TYPES):
@@ -575,15 +688,29 @@ def opaque_type_indexing_specs():
                 glob += "#extension GL_EXT_gpu_shader5 : require\n"
             if kind == 1:
                 glob += "const highp int indexBase = 1;\n"
-            glob += f"layout(set = 1, binding = 0, std430) buffer AtomicBuffer {{ highp uint counter[{num_counters}]; }};\n"
+            glob += (
+                f"layout(set = 1, binding = 0, std430) buffer AtomicBuffer {{ highp uint counter[{num_counters}]; }};\n"
+            )
             inputs = []
             if kind == 3:
                 inputs = [Symbol(f"index{ndx}", "int") for ndx in range(num_ops)]
             elif kind == 2:
                 glob += uniform_index_vars(1, "index", num_ops)
             outputs = [Symbol(f"result{ndx}", "uint") for ndx in range(num_ops)]
-            source = "".join(f"result{ndx} = atomicAdd(counter[{index_expr(kind, op_indices, ndx, 'index')}], uint(1));\n" for ndx in range(num_ops))
-            specs.append(Spec(f"opaque_atomic_counter_{kind_name}_{shader_name}", inputs, outputs, glob, source, stages=(OPAQUE_STAGE_NAMES[shader_name],)))
+            source = "".join(
+                f"result{ndx} = atomicAdd(counter[{index_expr(kind, op_indices, ndx, 'index')}], uint(1));\n"
+                for ndx in range(num_ops)
+            )
+            specs.append(
+                Spec(
+                    f"opaque_atomic_counter_{kind_name}_{shader_name}",
+                    inputs,
+                    outputs,
+                    glob,
+                    source,
+                    stages=(OPAQUE_STAGE_NAMES[shader_name],),
+                )
+            )
     return specs
 
 
@@ -644,8 +771,17 @@ def opaque_sampler_specs():
                 if kind == 3:
                     inputs += [Symbol(f"index{ndx}", "int") for ndx in range(num_lookups)]
                 elif kind == 2:
-                    glob += f"layout(set = 1, binding = {num_samplers}, std140) uniform Indices\n{{\n" + "".join(f"\thighp int index{ndx};\n" for ndx in range(num_lookups)) + "};\n"
-                out_kind, out_size = {"float": ("float", 4), "shadow": ("float", 1), "int": ("int", 4), "uint": ("uint", 4)}[result_kind]
+                    glob += (
+                        f"layout(set = 1, binding = {num_samplers}, std140) uniform Indices\n{{\n"
+                        + "".join(f"\thighp int index{ndx};\n" for ndx in range(num_lookups))
+                        + "};\n"
+                    )
+                out_kind, out_size = {
+                    "float": ("float", 4),
+                    "shadow": ("float", 1),
+                    "int": ("int", 4),
+                    "uint": ("uint", 4),
+                }[result_kind]
                 outputs = [Symbol(f"result{ndx}", out_kind, out_size) for ndx in range(num_lookups)]
                 lines = ""
                 for ndx in range(num_lookups):
@@ -656,7 +792,16 @@ def opaque_sampler_specs():
                     else:
                         idx = f"index{ndx}"
                     lines += f"result{ndx} = texture(texSampler[{idx}], coords);\n"
-                specs.append(Spec(f"opaque_sampler_{kind_name}_{shader_name}_{glsl_name.lower()}", inputs, outputs, glob, lines, stages=(OPAQUE_STAGE_NAMES[shader_name],)))
+                specs.append(
+                    Spec(
+                        f"opaque_sampler_{kind_name}_{shader_name}_{glsl_name.lower()}",
+                        inputs,
+                        outputs,
+                        glob,
+                        lines,
+                        stages=(OPAQUE_STAGE_NAMES[shader_name],),
+                    )
+                )
     return specs
 
 
@@ -668,18 +813,93 @@ def common_function_specs():
         for size in sizes:
             for prec in precisions:
                 inputs, outputs, source = make(base, size, prec)
-                specs.append(Spec(f"common_{name}_{base}{size}" + (f"_{prec}" if prec else ""), inputs, outputs, "", source, stages=("compute",)))
+                specs.append(
+                    Spec(
+                        f"common_{name}_{base}{size}" + (f"_{prec}" if prec else ""),
+                        inputs,
+                        outputs,
+                        "",
+                        source,
+                        stages=("compute",),
+                    )
+                )
 
-    add("abs", "int", range(1, 6), ("mediump", "highp"), lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", b, n, p)], "out0 = abs(in0);"))
-    add("sign", "int", range(1, 6), ("mediump", "highp"), lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", b, n, p)], "out0 = sign(in0);"))
-    add("isnan", "float", range(1, 6), ("mediump", "highp"), lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "bool", n, "")], "out0 = isnan(in0);"))
-    add("isinf", "float", range(1, 6), ("mediump", "highp"), lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "bool", n, "")], "out0 = isinf(in0);"))
-    add("floatbitstoint", "float", range(1, 6), ("mediump", "highp"), lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "int", n, "highp")], "out0 = floatBitsToInt(in0);"))
-    add("floatbitstouint", "float", range(1, 6), ("mediump", "highp"), lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "uint", n, "highp")], "out0 = floatBitsToUint(in0);"))
-    add("intbitstofloat", "int", range(1, 6), ("highp",), lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "float", n, "highp")], "out0 = intBitsToFloat(in0);"))
-    add("uintbitstofloat", "uint", range(1, 6), ("highp",), lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "float", n, "highp")], "out0 = uintBitsToFloat(in0);"))
+    add(
+        "abs",
+        "int",
+        range(1, 6),
+        ("mediump", "highp"),
+        lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", b, n, p)], "out0 = abs(in0);"),
+    )
+    add(
+        "sign",
+        "int",
+        range(1, 6),
+        ("mediump", "highp"),
+        lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", b, n, p)], "out0 = sign(in0);"),
+    )
+    add(
+        "isnan",
+        "float",
+        range(1, 6),
+        ("mediump", "highp"),
+        lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "bool", n, "")], "out0 = isnan(in0);"),
+    )
+    add(
+        "isinf",
+        "float",
+        range(1, 6),
+        ("mediump", "highp"),
+        lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "bool", n, "")], "out0 = isinf(in0);"),
+    )
+    add(
+        "floatbitstoint",
+        "float",
+        range(1, 6),
+        ("mediump", "highp"),
+        lambda b, n, p: ([Symbol("in0", b, n, p)], [Symbol("out0", "int", n, "highp")], "out0 = floatBitsToInt(in0);"),
+    )
+    add(
+        "floatbitstouint",
+        "float",
+        range(1, 6),
+        ("mediump", "highp"),
+        lambda b, n, p: (
+            [Symbol("in0", b, n, p)],
+            [Symbol("out0", "uint", n, "highp")],
+            "out0 = floatBitsToUint(in0);",
+        ),
+    )
+    add(
+        "intbitstofloat",
+        "int",
+        range(1, 6),
+        ("highp",),
+        lambda b, n, p: (
+            [Symbol("in0", b, n, p)],
+            [Symbol("out0", "float", n, "highp")],
+            "out0 = intBitsToFloat(in0);",
+        ),
+    )
+    add(
+        "uintbitstofloat",
+        "uint",
+        range(1, 6),
+        ("highp",),
+        lambda b, n, p: (
+            [Symbol("in0", b, n, p)],
+            [Symbol("out0", "float", n, "highp")],
+            "out0 = uintBitsToFloat(in0);",
+        ),
+    )
     for name, glsl_fn in (("isnan", "isnan"), ("isinf", "isinf")):
-        add(name, "double", range(1, 6), ("",), lambda b, n, p, f=glsl_fn: ([Symbol("in0", b, n, p)], [Symbol("out0", "bool", n, "")], f"out0 = {f}(in0);"))
+        add(
+            name,
+            "double",
+            range(1, 6),
+            ("",),
+            lambda b, n, p, f=glsl_fn: ([Symbol("in0", b, n, p)], [Symbol("out0", "bool", n, "")], f"out0 = {f}(in0);"),
+        )
     specs.append(
         Spec(
             "common_clamp_const_array_dynamic_index",
@@ -705,18 +925,68 @@ def packing_function_specs():
     ):
         for prec in ("mediump", "highp"):
             specs.append(
-                Spec(f"pack_{name}_{prec}", [Symbol("in0", "float", width, prec)], [Symbol("out0", "uint")], "", f"out0 = pack{name[0].upper()}{name[1:]}(in0);", stages=stages)
+                Spec(
+                    f"pack_{name}_{prec}",
+                    [Symbol("in0", "float", width, prec)],
+                    [Symbol("out0", "uint")],
+                    "",
+                    f"out0 = pack{name[0].upper()}{name[1:]}(in0);",
+                    stages=stages,
+                )
             )
-        specs.append(Spec(f"unpack_{name}", [Symbol("in0", "uint")], [Symbol("out0", "float", width)], "", f"out0 = unpack{name[0].upper()}{name[1:]}(in0);", stages=stages))
-    specs.append(Spec("pack_half2x16", [Symbol("in0", "float", 2)], [Symbol("out0", "uint")], "", "out0 = packHalf2x16(in0);", stages=new_stages))
-    specs.append(Spec("unpack_half2x16", [Symbol("in0", "uint")], [Symbol("out0", "float", 2, "mediump")], "", "out0 = unpackHalf2x16(in0);", stages=new_stages))
+        specs.append(
+            Spec(
+                f"unpack_{name}",
+                [Symbol("in0", "uint")],
+                [Symbol("out0", "float", width)],
+                "",
+                f"out0 = unpack{name[0].upper()}{name[1:]}(in0);",
+                stages=stages,
+            )
+        )
+    specs.append(
+        Spec(
+            "pack_half2x16",
+            [Symbol("in0", "float", 2)],
+            [Symbol("out0", "uint")],
+            "",
+            "out0 = packHalf2x16(in0);",
+            stages=new_stages,
+        )
+    )
+    specs.append(
+        Spec(
+            "unpack_half2x16",
+            [Symbol("in0", "uint")],
+            [Symbol("out0", "float", 2, "mediump")],
+            "",
+            "out0 = unpackHalf2x16(in0);",
+            stages=new_stages,
+        )
+    )
     return specs
 
 
-ATOMIC_OPS = [("exchange", "atomicExchange"), ("comp_swap", "atomicCompSwap"), ("add", "atomicAdd"), ("min", "atomicMin"), ("max", "atomicMax"), ("and", "atomicAnd"), ("or", "atomicOr"), ("xor", "atomicXor")]
+ATOMIC_OPS = [
+    ("exchange", "atomicExchange"),
+    ("comp_swap", "atomicCompSwap"),
+    ("add", "atomicAdd"),
+    ("min", "atomicMin"),
+    ("max", "atomicMax"),
+    ("and", "atomicAnd"),
+    ("or", "atomicOr"),
+    ("xor", "atomicXor"),
+]
 ATOMIC_DATA_TYPES = [
-    ("float16", "float16_t", True), ("f16vec2", "f16vec2", True), ("f16vec4", "f16vec4", True), ("signed", "int", False), ("unsigned", "uint", False),
-    ("float32", "float", True), ("signed64bit", "int64_t", False), ("unsigned64bit", "uint64_t", False), ("float64", "double", True),
+    ("float16", "float16_t", True),
+    ("f16vec2", "f16vec2", True),
+    ("f16vec4", "f16vec4", True),
+    ("signed", "int", False),
+    ("unsigned", "uint", False),
+    ("float32", "float", True),
+    ("signed64bit", "int64_t", False),
+    ("unsigned64bit", "uint64_t", False),
+    ("float64", "double", True),
 ]
 ATOMIC_NUM_ELEMENTS = 32
 
@@ -726,7 +996,16 @@ def atomic_operation_specs():
     operation, data type, shader type and memory type (buffer, shared, reference), the strings of upstream's `AtomicOperationCase::createShaderSpec`."""
     specs = []
     n = ATOMIC_NUM_ELEMENTS
-    shader_types = [("vertex", "vertex"), ("fragment", "fragment"), ("geometry", "geometry"), ("tess_ctrl", "tessellation_control"), ("tess_eval", "tessellation_evaluation"), ("compute", "compute"), ("task", "task"), ("mesh", "mesh")]
+    shader_types = [
+        ("vertex", "vertex"),
+        ("fragment", "fragment"),
+        ("geometry", "geometry"),
+        ("tess_ctrl", "tessellation_control"),
+        ("tess_eval", "tessellation_evaluation"),
+        ("compute", "compute"),
+        ("task", "task"),
+        ("mesh", "mesh"),
+    ]
     for op_name, glsl_op in ATOMIC_OPS:
         for dt_name, glsl_type, is_float in ATOMIC_DATA_TYPES:
             if is_float and op_name not in ("add", "min", "max", "exchange"):
@@ -743,13 +1022,20 @@ def atomic_operation_specs():
             else:
                 extensions = ""
             for shader_name, stage_name in shader_types:
-                for memory, suffix in (("buffer", ""), ("shared", "_shared"), ("reference", "_reference"), ("payload", "_payload")):
+                for memory, suffix in (
+                    ("buffer", ""),
+                    ("shared", "_shared"),
+                    ("reference", "_reference"),
+                    ("payload", "_payload"),
+                ):
                     if memory == "shared" and shader_name not in ("compute", "task", "mesh"):
                         continue
                     if memory == "payload" and shader_name != "task":
                         continue
                     shared_like = memory in ("shared", "payload")
-                    ext = extensions + ("#extension GL_EXT_buffer_reference : require\n" if memory == "reference" else "")
+                    ext = extensions + (
+                        "#extension GL_EXT_buffer_reference : require\n" if memory == "reference" else ""
+                    )
                     result_name = "result" if shared_like else "buf"
                     glob = f"{ext}\nstruct AtomicStruct\n{{\n"
                     glob += f"    {glsl_type} inoutValues[{n}/2];\n    {glsl_type} inputValues[{n}];\n    {glsl_type} compareValues[{n}];\n    {glsl_type} outputValues[{n}];\n"
@@ -778,7 +1064,16 @@ def atomic_operation_specs():
                         if shared_like:
                             source += f"barrier();\nif (gl_LocalInvocationIndex == 0u)\n{{\n    {result_name}.data = buf.data;\n}}\n"
                     specs.append(
-                        Spec(f"atomic_{op_name}_{dt_name}_{shader_name}{suffix}", [], [Symbol("outData", "uint")], glob, source, stages=(stage_name,), local_size_x=n if shared_like else 1, mesh_task=shader_name in ("task", "mesh"))
+                        Spec(
+                            f"atomic_{op_name}_{dt_name}_{shader_name}{suffix}",
+                            [],
+                            [Symbol("outData", "uint")],
+                            glob,
+                            source,
+                            stages=(stage_name,),
+                            local_size_x=n if shared_like else 1,
+                            mesh_task=shader_name in ("task", "mesh"),
+                        )
                     )
     return specs
 
@@ -786,9 +1081,18 @@ def atomic_operation_specs():
 def shader_clock_specs():
     """The specs of vktShaderClockTests.cpp `initShaderSpec`, for the vertex and fragment stages (the compute stage goes through gen_shader_clock_manifest.py)."""
     specs = []
-    for name, device, bits64 in (("clockARB", False, True), ("clock2x32ARB", False, False), ("clockRealtimeEXT", True, True), ("clockRealtime2x32EXT", True, False)):
+    for name, device, bits64 in (
+        ("clockARB", False, True),
+        ("clock2x32ARB", False, False),
+        ("clockRealtimeEXT", True, True),
+        ("clockRealtime2x32EXT", True, False),
+    ):
         extensions = "#extension GL_ARB_gpu_shader_int64 : require\n" if bits64 else ""
-        extensions += "#extension GL_EXT_shader_realtime_clock : require\n" if device else "#extension GL_ARB_shader_clock : enable\n"
+        extensions += (
+            "#extension GL_EXT_shader_realtime_clock : require\n"
+            if device
+            else "#extension GL_ARB_shader_clock : enable\n"
+        )
         if bits64:
             source = f"uint64_t time1 = {name}();\nuint64_t time2 = {name}();\nout0 = uvec2(0, 0);\nif (time1 > time2) {{\n    out0.x = 1;\n}}\n"
         else:
@@ -796,7 +1100,16 @@ def shader_clock_specs():
                 f"uvec2 time1 = {name}();\nuvec2 time2 = {name}();\nout0 = uvec2(0, 0);\n"
                 "if (time1.y > time2.y || (time1.y == time2.y && time1.x > time2.x)){\n    out0.x = 1;\n}\n"
             )
-        specs.append(Spec(f"shader_clock_{name}", [], [Symbol("out0", "uint", 2)], extensions, source, stages=("vertex", "fragment")))
+        specs.append(
+            Spec(
+                f"shader_clock_{name}",
+                [],
+                [Symbol("out0", "uint", 2)],
+                extensions,
+                source,
+                stages=("vertex", "fragment"),
+            )
+        )
     return specs
 
 
@@ -827,39 +1140,53 @@ def ycbcr_conversion_specs():
     return specs
 
 
-SPECS = [
-    # vktYCbCrFormatTests.cpp getShaderSpec: one spec per useArrayLayers
-    sampler_spec("ycbcr_format_2d", "sampler2D"),
-    sampler_spec("ycbcr_format_array", "sampler2DArray"),
-    # vktYCbCrViewTests.cpp getShaderSpec: one spec per sampled type of the plane compatible format
-    *[
+SPECS = (
+    [
+        # vktYCbCrFormatTests.cpp getShaderSpec: one spec per useArrayLayers
+        sampler_spec("ycbcr_format_2d", "sampler2D"),
+        sampler_spec("ycbcr_format_array", "sampler2DArray"),
+        # vktYCbCrViewTests.cpp getShaderSpec: one spec per sampled type of the plane compatible format
+        *[
+            Spec(
+                f"ycbcr_view_{kind}",
+                [Symbol("texCoord", "float", 2)],
+                [Symbol("result0", "float", 4), Symbol("result1", kind, 4)],
+                f"layout(binding = 1, set = 1) uniform highp sampler2D u_image;\nlayout(binding = 0, set = 1) uniform highp {sampler} u_planeView;\n",
+                f"result0 = texture(u_image, texCoord);\nresult1 = {vec}(texture(u_planeView, texCoord));\n",
+            )
+            for kind, sampler, vec in (
+                ("float", "sampler2D", "vec4"),
+                ("int", "isampler2D", "ivec4"),
+                ("uint", "usampler2D", "uvec4"),
+            )
+        ],
+        # vktYCbCrImageQueryTests.cpp getShaderSpec
         Spec(
-            f"ycbcr_view_{kind}",
-            [Symbol("texCoord", "float", 2)],
-            [Symbol("result0", "float", 4), Symbol("result1", kind, 4)],
-            f"layout(binding = 1, set = 1) uniform highp sampler2D u_image;\nlayout(binding = 0, set = 1) uniform highp {sampler} u_planeView;\n",
-            f"result0 = texture(u_image, texCoord);\nresult1 = {vec}(texture(u_planeView, texCoord));\n",
-        )
-        for kind, sampler, vec in (("float", "sampler2D", "vec4"), ("int", "isampler2D", "ivec4"), ("uint", "usampler2D", "uvec4"))
-    ],
-    # vktYCbCrImageQueryTests.cpp getShaderSpec
-    Spec(
-        "ycbcr_query_size_lod",
-        [Symbol("lod", "int")],
-        [Symbol("result", "int", 2)],
-        "layout(binding = 0, set = 1) uniform highp sampler2D u_image;\n",
-        "result = textureSize(u_image, lod);\n",
-        mesh_task=True,
-    ),
-    Spec(
-        "ycbcr_query_levels",
-        [Symbol("lod", "int")],
-        [Symbol("result", "int")],
-        "layout(binding = 0, set = 1) uniform highp sampler2D u_image;\n",
-        "result = textureQueryLevels(u_image);\n",
-        mesh_task=True,
-    ),
-] + ycbcr_conversion_specs() + integer_function_specs() + packing_function_specs() + common_function_specs() + opaque_type_indexing_specs() + opaque_sampler_specs() + atomic_operation_specs() + shader_clock_specs()
+            "ycbcr_query_size_lod",
+            [Symbol("lod", "int")],
+            [Symbol("result", "int", 2)],
+            "layout(binding = 0, set = 1) uniform highp sampler2D u_image;\n",
+            "result = textureSize(u_image, lod);\n",
+            mesh_task=True,
+        ),
+        Spec(
+            "ycbcr_query_levels",
+            [Symbol("lod", "int")],
+            [Symbol("result", "int")],
+            "layout(binding = 0, set = 1) uniform highp sampler2D u_image;\n",
+            "result = textureQueryLevels(u_image);\n",
+            mesh_task=True,
+        ),
+    ]
+    + ycbcr_conversion_specs()
+    + integer_function_specs()
+    + packing_function_specs()
+    + common_function_specs()
+    + opaque_type_indexing_specs()
+    + opaque_sampler_specs()
+    + atomic_operation_specs()
+    + shader_clock_specs()
+)
 
 
 def main():
@@ -878,7 +1205,13 @@ def main():
             if spec.stages is not None and shader_type not in spec.stages:
                 continue
             name = f"se_{spec.key}__{shader_type}"
-            out += ["[[case]]", f'name = "{name}"', f'rust_const = "{name.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+            out += [
+                "[[case]]",
+                f'name = "{name}"',
+                f'rust_const = "{name.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+            ]
             for program_name, stage, source in programs:
                 template = f"shader_executor/{name}_{program_name}.{stage}"
                 (SRC / f"{name}_{program_name}.{stage}").write_text(source)

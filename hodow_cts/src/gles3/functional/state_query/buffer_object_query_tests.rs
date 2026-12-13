@@ -36,7 +36,7 @@ impl Verifier {
         self.verify_integer64(case, target, name, i64::from(reference));
     }
 
-    /// `verifyInteger64` - the 32-bit verifier skips a reference outside GLint's
+    /// `verifyInteger64` - the 32-bit verifier skips a reference outside `GLint`'s
     /// range, since the converted value would say nothing.
     fn verify_integer64(self, case: &mut ApiCase<'_>, target: GLenum, name: GLenum, reference: i64) {
         let gl = case.gl();
@@ -100,7 +100,7 @@ fn for_each_buffer_target(
         let mut buffer = 0;
         // SAFETY: the name is this case's own and is deleted below.
         unsafe {
-            gl.gen_buffers(1, &mut buffer);
+            gl.gen_buffers(1, &raw mut buffer);
             gl.bind_buffer(target, buffer);
         }
         case.expect_error(glw::GL_NO_ERROR);
@@ -108,7 +108,7 @@ fn for_each_buffer_target(
         body(case, target);
 
         // SAFETY: as above.
-        unsafe { gl.delete_buffers(1, &buffer) };
+        unsafe { gl.delete_buffers(1, &raw const buffer) };
         case.expect_error(glw::GL_NO_ERROR);
     }
 }
@@ -273,7 +273,7 @@ fn buffer_pointer(case: &mut ApiCase<'_>) {
     let mut buffer = 0;
     // SAFETY: the name is this case's own and is deleted below.
     unsafe {
-        gl.gen_buffers(1, &mut buffer);
+        gl.gen_buffers(1, &raw mut buffer);
         gl.bind_buffer(glw::GL_ARRAY_BUFFER, buffer);
     }
     case.expect_error(glw::GL_NO_ERROR);
@@ -285,7 +285,7 @@ fn buffer_pointer(case: &mut ApiCase<'_>) {
             glw::GL_ARRAY_BUFFER,
             glw::GL_BUFFER_MAP_POINTER,
             initial_state.as_mut_ptr(),
-        )
+        );
     };
     initial_state.verify_validity(case);
     if !initial_state.value().is_null() {
@@ -309,7 +309,7 @@ fn buffer_pointer(case: &mut ApiCase<'_>) {
             glw::GL_ARRAY_BUFFER,
             glw::GL_BUFFER_MAP_POINTER,
             map_pointer_state.as_mut_ptr(),
-        )
+        );
     };
     map_pointer_state.verify_validity(case);
     if map_pointer_state.value() != map_pointer {
@@ -321,7 +321,7 @@ fn buffer_pointer(case: &mut ApiCase<'_>) {
 
     // Upstream deletes the buffer while it is still mapped, which is legal.
     // SAFETY: as above.
-    unsafe { gl.delete_buffers(1, &buffer) };
+    unsafe { gl.delete_buffers(1, &raw const buffer) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
@@ -331,12 +331,12 @@ pub fn create_tests() -> TestCaseGroup {
 
     for verifier in VERIFIERS {
         add_api_case(&mut group, format!("buffer_size{}", verifier.postfix()), move |case| {
-            buffer_size(case, verifier)
+            buffer_size(case, verifier);
         });
     }
     for verifier in VERIFIERS {
         add_api_case(&mut group, format!("buffer_usage{}", verifier.postfix()), move |case| {
-            buffer_usage(case, verifier)
+            buffer_usage(case, verifier);
         });
     }
     for verifier in VERIFIERS {

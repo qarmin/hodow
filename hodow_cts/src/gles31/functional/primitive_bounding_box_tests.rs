@@ -68,7 +68,7 @@ fn reset_bounding_box(case: &mut ApiCase<'_>) {
     // SAFETY: eight scalars, on a context that has the entry point.
     unsafe {
         case.gl()
-            .primitive_bounding_box(-1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0)
+            .primitive_bounding_box(-1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0);
     };
 }
 
@@ -97,7 +97,7 @@ fn initial_value_case(case: &mut ApiCase<'_>) {
 
     // SAFETY: eight GLfloats out, guarded on each side.
     let Some(state) = query_bbox::<f32>(case, |gl, ptr| unsafe {
-        gl.get_floatv(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr)
+        gl.get_floatv(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr);
     }) else {
         return;
     };
@@ -124,7 +124,7 @@ fn verify_state(case: &mut ApiCase<'_>, method: QueryMethod, bbox: &BoundingBox)
         QueryMethod::Float => {
             // SAFETY: eight GLfloats out, guarded on each side.
             let Some(state) = query_bbox::<f32>(case, |gl, ptr| unsafe {
-                gl.get_floatv(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr)
+                gl.get_floatv(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr);
             }) else {
                 return false;
             };
@@ -142,7 +142,7 @@ fn verify_state(case: &mut ApiCase<'_>, method: QueryMethod, bbox: &BoundingBox)
         QueryMethod::Int => {
             // SAFETY: eight GLints out, guarded on each side.
             let Some(state) = query_bbox::<i32>(case, |gl, ptr| unsafe {
-                gl.get_integerv(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr)
+                gl.get_integerv(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr);
             }) else {
                 return false;
             };
@@ -165,7 +165,7 @@ fn verify_state(case: &mut ApiCase<'_>, method: QueryMethod, bbox: &BoundingBox)
         QueryMethod::Int64 => {
             // SAFETY: eight GLint64s out, guarded on each side.
             let Some(state) = query_bbox::<i64>(case, |gl, ptr| unsafe {
-                gl.get_integer_64v(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr)
+                gl.get_integer_64v(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr);
             }) else {
                 return false;
             };
@@ -191,17 +191,17 @@ fn verify_state(case: &mut ApiCase<'_>, method: QueryMethod, bbox: &BoundingBox)
         QueryMethod::Boolean => {
             // SAFETY: eight GLbooleans out, guarded on each side.
             let Some(state) = query_bbox::<u8>(case, |gl, ptr| unsafe {
-                gl.get_booleanv(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr)
+                gl.get_booleanv(glw::GL_PRIMITIVE_BOUNDING_BOX_EXT, ptr);
             }) else {
                 return false;
             };
             log::debug!("glGetBooleanv returned {state:?}");
 
             let expected = |ndx: usize| {
-                if bbox.component(ndx) != 0.0 {
-                    glw::TRUE
-                } else {
+                if bbox.component(ndx) == 0.0 {
                     glw::FALSE
+                } else {
+                    glw::TRUE
                 }
             };
             if (0..8).any(|ndx| state[ndx] != expected(ndx)) {

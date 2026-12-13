@@ -708,12 +708,12 @@ pub fn create_tests() -> TestCaseGroup {
 
     for verifier in VERIFIERS {
         add_api_case(&mut group, format!("depth_range{}", verifier.postfix()), move |case| {
-            depth_range(case, verifier)
+            depth_range(case, verifier);
         });
     }
     for verifier in VERIFIERS {
         add_api_case(&mut group, format!("line_width{}", verifier.postfix()), move |case| {
-            line_width(case, verifier)
+            line_width(case, verifier);
         });
     }
     for verifier in VERIFIERS {
@@ -745,7 +745,7 @@ pub fn create_tests() -> TestCaseGroup {
     }
     for verifier in VERIFIERS {
         add_api_case(&mut group, format!("blend_color{}", verifier.postfix()), move |case| {
-            blend_color(case, verifier)
+            blend_color(case, verifier);
         });
     }
     for verifier in VERIFIERS {

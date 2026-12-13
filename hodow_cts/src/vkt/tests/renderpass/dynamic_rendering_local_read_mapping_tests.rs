@@ -65,20 +65,17 @@ impl MappingType {
     fn is_remap_single(self) -> bool {
         matches!(
             self,
-            MappingType::RemapSingleMonolithic | MappingType::RemapSingleFastLib | MappingType::RemapSingleShaderObject
+            Self::RemapSingleMonolithic | Self::RemapSingleFastLib | Self::RemapSingleShaderObject
         )
     }
 
     fn is_shader_object(self) -> bool {
-        matches!(
-            self,
-            MappingType::InteractionWithShaderObject | MappingType::RemapSingleShaderObject
-        )
+        matches!(self, Self::InteractionWithShaderObject | Self::RemapSingleShaderObject)
     }
 
     /// `getRemapSingleConstructionType`: the binary construction type is what is left for `interaction_with_shader_object`.
     fn uses_binary_shaders(self) -> bool {
-        self == MappingType::InteractionWithShaderObject
+        self == Self::InteractionWithShaderObject
     }
 }
 

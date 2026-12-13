@@ -22,7 +22,9 @@ PREFIX = 'OpCapability Shader\n%1 = OpExtInstImport "GLSL.std.450"\nOpMemoryMode
 
 
 def literals(text):
-    return "".join(bytes(literal, "utf-8").decode("unicode_escape") for literal in re.findall(r'"((?:[^"\\]|\\.)*)"', text))
+    return "".join(
+        bytes(literal, "utf-8").decode("unicode_escape") for literal in re.findall(r'"((?:[^"\\]|\\.)*)"', text)
+    )
 
 
 def main():
@@ -30,7 +32,10 @@ def main():
     parser.add_argument("--cts-dir", default=str(CRATE.parent / "tmp" / "VK-GL-CTS"))
     source = (Path(parser.parse_args().cts_dir) / SOURCE).read_text()
     cases = []
-    for marker, name, version in (("TWO_ENTRY_POINTS_EXECUTION_MODE_ID)\n", "two_entry_points_execution_mode_id", "spirv1.5"), ("TWO_ENTRY_POINTS_DIFFERENT_INTERFACES)\n", "two_entry_points_different_interfaces", None)):
+    for marker, name, version in (
+        ("TWO_ENTRY_POINTS_EXECUTION_MODE_ID)\n", "two_entry_points_execution_mode_id", "spirv1.5"),
+        ("TWO_ENTRY_POINTS_DIFFERENT_INTERFACES)\n", "two_entry_points_different_interfaces", None),
+    ):
         start = source.index("compSrc += ", source.index(marker, source.index("void init(")))
         end = source.index(";\n", start)
         cases.append((name, version, PREFIX + literals(source[start + len("compSrc += ") : end])))

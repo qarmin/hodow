@@ -76,8 +76,8 @@ pub struct Member {
 }
 
 impl Member {
-    pub fn new(type_: VariableType, name: impl Into<String>) -> Member {
-        Member {
+    pub fn new(type_: VariableType, name: impl Into<String>) -> Self {
+        Self {
             type_: Box::new(type_),
             name: name.into(),
         }
@@ -93,7 +93,7 @@ impl Member {
 }
 
 impl PartialEq for Member {
-    fn eq(&self, other: &Member) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         self.name == other.name && *self.type_ == *other.type_
     }
 }
@@ -104,14 +104,14 @@ pub struct VariableType {
     precision: Precision,
     type_name: String,
     num_elements: i32,
-    element_type: Option<Box<VariableType>>,
+    element_type: Option<Box<Self>>,
     members: Vec<Member>,
 }
 
 impl Default for VariableType {
     /// Port of the no-argument `VariableType()` constructor - `TYPE_VOID`.
-    fn default() -> VariableType {
-        VariableType {
+    fn default() -> Self {
+        Self {
             base_type: Type::Void,
             precision: Precision::None,
             type_name: String::new(),
@@ -125,32 +125,32 @@ impl Default for VariableType {
 impl VariableType {
     /// Port of `VariableType(Type baseType, int numElements = 0)` - a scalar or
     /// vector of `baseType` (`float`/`int`/`bool`/the two sampler types), or `void`.
-    pub fn new_basic(base_type: Type, num_elements: i32) -> VariableType {
+    pub fn new_basic(base_type: Type, num_elements: i32) -> Self {
         debug_assert!(base_type != Type::Array && base_type != Type::Struct);
-        VariableType {
+        Self {
             base_type,
             num_elements,
-            ..VariableType::default()
+            ..Self::default()
         }
     }
 
     /// Port of `VariableType(Type baseType, const VariableType &elementType, int numElements)`.
-    pub fn new_array(element_type: VariableType, num_elements: i32) -> VariableType {
-        VariableType {
+    pub fn new_array(element_type: Self, num_elements: i32) -> Self {
+        Self {
             base_type: Type::Array,
             num_elements,
             element_type: Some(Box::new(element_type)),
-            ..VariableType::default()
+            ..Self::default()
         }
     }
 
     /// Port of `VariableType(Type baseType, const char *typeName)` - a named struct
     /// with no members yet; a caller fills `members_mut()` afterwards.
-    pub fn new_struct(type_name: impl Into<String>) -> VariableType {
-        VariableType {
+    pub fn new_struct(type_name: impl Into<String>) -> Self {
+        Self {
             base_type: Type::Struct,
             type_name: type_name.into(),
-            ..VariableType::default()
+            ..Self::default()
         }
     }
 
@@ -208,24 +208,24 @@ impl VariableType {
 
     /// Port of `VariableType::getScalarType` - the canonical single-component
     /// `VariableType` for a scalar/sampler base type.
-    pub fn scalar_type(base_type: Type) -> VariableType {
+    pub fn scalar_type(base_type: Type) -> Self {
         match base_type {
-            Type::Float => VariableType::new_basic(Type::Float, 1),
-            Type::Int => VariableType::new_basic(Type::Int, 1),
-            Type::Bool => VariableType::new_basic(Type::Bool, 1),
-            Type::Sampler2D => VariableType::new_basic(Type::Sampler2D, 1),
-            Type::SamplerCube => VariableType::new_basic(Type::SamplerCube, 1),
+            Type::Float => Self::new_basic(Type::Float, 1),
+            Type::Int => Self::new_basic(Type::Int, 1),
+            Type::Bool => Self::new_basic(Type::Bool, 1),
+            Type::Sampler2D => Self::new_basic(Type::Sampler2D, 1),
+            Type::SamplerCube => Self::new_basic(Type::SamplerCube, 1),
             _ => panic!("VariableType::scalar_type(): unsupported type"),
         }
     }
 
     /// Port of `VariableType::getElementType` - for a vector/sampler, its scalar
     /// component type; for an array, the type of one element.
-    pub fn element_type(&self) -> VariableType {
-        debug_assert!(self.precision == Precision::None); // \todo [pyry] Precision
+    pub fn element_type(&self) -> Self {
+        debug_assert_eq!(self.precision, Precision::None); // \todo [pyry] Precision
         match self.base_type {
             Type::Float | Type::Int | Type::Bool | Type::Sampler2D | Type::SamplerCube => {
-                VariableType::scalar_type(self.base_type)
+                Self::scalar_type(self.base_type)
             }
             Type::Array => (**self
                 .element_type
@@ -343,7 +343,7 @@ impl PartialEq for VariableType {
     /// Port of `VariableType::operator!=`/`operator==`. Note `m_typeName` is
     /// deliberately **not** compared, matching upstream's own omission - two structs
     /// with identical member lists compare equal regardless of their declared names.
-    fn eq(&self, other: &VariableType) -> bool {
+    fn eq(&self, other: &Self) -> bool {
         self.base_type == other.base_type
             && self.precision == other.precision
             && self.num_elements == other.num_elements

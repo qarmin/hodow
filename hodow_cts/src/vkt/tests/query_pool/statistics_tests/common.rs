@@ -25,7 +25,7 @@ use crate::vkt::Context;
 pub(super) const WIDTH: u32 = 64;
 pub(super) const HEIGHT: u32 = 64;
 
-/// `ValueAndAvailability`: the two 64 bit words the BEFORE_COPY reset type reads back.
+/// `ValueAndAvailability`: the two 64 bit words the `BEFORE_COPY` reset type reads back.
 pub(super) const VALUE_AND_AVAILABILITY_SIZE: vk::DeviceSize = 16;
 
 /// `ResetType`
@@ -97,7 +97,7 @@ pub(super) fn common_check_support(context: &Context<'_>, host_query_reset: bool
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if features12.host_query_reset == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -506,8 +506,8 @@ pub(super) fn record_query_copy(
 }
 
 /// The reads a finished case makes of a result set whose expectation is the minimum `expected_min` and whose queries drew
-/// `draw_repeats` times each (empty when there is a single query): the results of a NORMAL or AFTER_COPY reset are checked as
-/// plain values, a HOST reset ones with their availability, and a BEFORE_COPY reset only for the unavailability.
+/// `draw_repeats` times each (empty when there is a single query): the results of a NORMAL or `AFTER_COPY` reset are checked as
+/// plain values, a HOST reset ones with their availability, and a `BEFORE_COPY` reset only for the unavailability.
 pub(super) struct ResultReader<'a> {
     pub context: &'a Context<'a>,
     pub query_pool: vk::QueryPool,

@@ -55,7 +55,7 @@ pub fn create_loop_tests() -> TestCaseGroup {
     // The groups of the two levels in the order the table gives them.
     let mut tree: Vec<(&str, Vec<(&str, TestCaseGroup)>)> = Vec::new();
 
-    for data in LOOP_CASES.iter() {
+    for data in &LOOP_CASES {
         let [kind, group_name] = data.path;
         if !tree.iter().any(|(name, _)| *name == kind) {
             tree.push((kind, Vec::new()));

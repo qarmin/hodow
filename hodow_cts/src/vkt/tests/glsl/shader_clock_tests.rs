@@ -71,7 +71,7 @@ const OPERATIONS: [(&str, bool, bool); 4] = [
     ("clockRealtime2x32EXT", false, true),
 ];
 
-/// `ShaderClockCase` of the vertex and fragment stages, which go through the ShaderExecutor.
+/// `ShaderClockCase` of the vertex and fragment stages, which go through the `ShaderExecutor`.
 struct ShaderClockExecutorCase {
     name: &'static str,
     bits64: bool,
@@ -94,7 +94,7 @@ impl TestCase for ShaderClockExecutorCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if self.device && features.shader_device_clock == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -151,7 +151,7 @@ impl TestInstance for ShaderClockExecutorInstance<'_> {
 /// `createShaderClockTests`
 pub fn create_shader_clock_tests() -> TestCaseGroup {
     let mut compute = TestCaseGroup::new("compute");
-    for case in ALL_SHADER_CLOCK_CASE.iter() {
+    for case in &ALL_SHADER_CLOCK_CASE {
         let leaf = case.name.rsplit('/').next().expect("a case name has a leaf");
         compute.add_child(make_case(case, leaf));
     }

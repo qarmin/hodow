@@ -42,7 +42,7 @@ const MAX_PLANES: u32 = 3;
 const BUFFER_IMAGE_COPY_OFFSET_GRANULARITY: u32 = 4;
 const SIZES: [(u32, u32); 3] = [(512, 512), (1024, 128), (66, 32)];
 
-/// `VK_YCBCR_FORMAT_FIRST..VK_YCBCR_FORMAT_LAST` and then the four 2PLANE_444 formats, in upstream's order
+/// `VK_YCBCR_FORMAT_FIRST..VK_YCBCR_FORMAT_LAST` and then the four `2PLANE_444` formats, in upstream's order
 const FORMATS: &[vk::Format] = &[
     vk::Format::G8B8G8R8_422_UNORM,
     vk::Format::B8G8R8G8_422_UNORM,
@@ -115,10 +115,10 @@ fn plane_compatible_format_for_writing(format: vk::Format, plane_ndx: usize) -> 
 /// The format whose description the shader grid of a plane is derived from: the writing format when it differs from what the plane copies as
 fn compatible_description_format(format: vk::Format, plane_ndx: usize) -> vk::Format {
     let plane_compatible_format = plane_compatible_format_for_writing(format, plane_ndx);
-    if plane_compatible_format != format_description(format).planes[plane_ndx].compatible_format {
-        plane_compatible_format
-    } else {
+    if plane_compatible_format == format_description(format).planes[plane_ndx].compatible_format {
         format
+    } else {
+        plane_compatible_format
     }
 }
 
@@ -440,7 +440,7 @@ impl TestInstance for StorageImageWriteInstance<'_> {
                         &[] as &[vk::MemoryBarrier],
                         &[] as &[vk::BufferMemoryBarrier],
                         &[layout_change_barrier],
-                    )
+                    );
                 };
             }
 
@@ -475,7 +475,7 @@ impl TestInstance for StorageImageWriteInstance<'_> {
                         &[] as &[vk::MemoryBarrier],
                         &[] as &[vk::BufferMemoryBarrier],
                         &[transfer_barrier],
-                    )
+                    );
                 };
             }
 
@@ -528,7 +528,7 @@ impl TestInstance for StorageImageWriteInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 output_buffer.get(),
                 &buffer_image_copy,
-            )
+            );
         };
 
         {
@@ -548,7 +548,7 @@ impl TestInstance for StorageImageWriteInstance<'_> {
                     &[] as &[vk::MemoryBarrier],
                     &[host_read_barrier],
                     &[] as &[vk::ImageMemoryBarrier],
-                )
+                );
             };
         }
 

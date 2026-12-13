@@ -97,7 +97,7 @@ pub fn generate_layout(c: &CaseDef) -> Layout {
                 LongVectorScalar::F32 => pack_f32(&mut layout.ref_data, i, 2.0 * i as f32 + 3.0),
                 LongVectorScalar::I32 | LongVectorScalar::U32 => pack_u32(&mut layout.ref_data, i, 2 * i as u32 + 3),
                 LongVectorScalar::F16 => {
-                    layout.ref_data[i * 2..i * 2 + 2].copy_from_slice(&f16_bits(2.0 * i as f32 + 3.0).to_le_bytes())
+                    layout.ref_data[i * 2..i * 2 + 2].copy_from_slice(&f16_bits(2.0 * i as f32 + 3.0).to_le_bytes());
                 }
             }
         }
@@ -182,18 +182,18 @@ fn pipeline_robustness_info(robustness2: bool, desc: Desc) -> vk::PipelineRobust
     };
     match desc {
         Desc::StorageBufferDynamic | Desc::StorageBuffer | Desc::StorageTexelBuffer => {
-            info.storage_buffers = buffer_behavior
+            info.storage_buffers = buffer_behavior;
         }
         Desc::StorageImage | Desc::CombinedImageSampler => info.images = image_behavior,
         Desc::UniformBufferDynamic | Desc::UniformTexelBuffer | Desc::UniformBuffer => {
-            info.uniform_buffers = buffer_behavior
+            info.uniform_buffers = buffer_behavior;
         }
         Desc::VertexAttributeFetch => info.vertex_inputs = buffer_behavior,
     }
     info
 }
 
-/// `vk::copyBufferToImage` for the layers of one image: UNDEFINED -> TRANSFER_DST, copy, then TRANSFER_DST -> GENERAL for `dst_stage`.
+/// `vk::copyBufferToImage` for the layers of one image: UNDEFINED -> `TRANSFER_DST`, copy, then `TRANSFER_DST` -> GENERAL for `dst_stage`.
 fn copy_buffer_to_image(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -681,7 +681,7 @@ impl TestInstance for ExtsInstance<'_> {
                 for ndx in 0..(size_one_layer / 8) as usize {
                     unsafe {
                         base.add(ndx)
-                            .write_unaligned(0x1234567887654321 + if is_cube { 0 } else { u64::from(layer) })
+                            .write_unaligned(0x1234567887654321 + if is_cube { 0 } else { u64::from(layer) });
                     };
                 }
             }
@@ -708,12 +708,12 @@ impl TestInstance for ExtsInstance<'_> {
                 | vk::DescriptorType::STORAGE_BUFFER
                 | vk::DescriptorType::STORAGE_BUFFER_DYNAMIC => {
                     unsafe {
-                        std::ptr::copy_nonoverlapping(layout.ref_data.as_ptr(), buffer_ptr, layout.ref_data.len())
+                        std::ptr::copy_nonoverlapping(layout.ref_data.as_ptr(), buffer_ptr, layout.ref_data.len());
                     };
                 }
                 vk::DescriptorType::UNIFORM_TEXEL_BUFFER | vk::DescriptorType::STORAGE_TEXEL_BUFFER => {
                     unsafe {
-                        std::ptr::copy_nonoverlapping(layout.ref_data.as_ptr(), buffer_ptr, layout.ref_data.len())
+                        std::ptr::copy_nonoverlapping(layout.ref_data.as_ptr(), buffer_ptr, layout.ref_data.len());
                     };
 
                     let view_info = vk::BufferViewCreateInfo::builder()
@@ -833,7 +833,7 @@ impl TestInstance for ExtsInstance<'_> {
                                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                                     &clear_color,
                                     &[clear_range],
-                                )
+                                );
                             };
 
                             // Use same data for all faces for cube(array), otherwise make value a function of the layer
@@ -1192,13 +1192,13 @@ impl TestInstance for ExtsInstance<'_> {
                             0,
                             &[descriptor_set.as_ref().expect("set").get()],
                             dynamic_offsets,
-                        )
+                        );
                     };
                 }
             } else if c.push_descriptor {
                 if !writes_before_bind.is_empty() {
                     unsafe {
-                        device.cmd_push_descriptor_set_khr(cmd, bind_point, *pipeline_layout, 0, &writes_before_bind)
+                        device.cmd_push_descriptor_set_khr(cmd, bind_point, *pipeline_layout, 0, &writes_before_bind);
                     };
                 }
             } else {
@@ -1214,7 +1214,7 @@ impl TestInstance for ExtsInstance<'_> {
                         0,
                         &[descriptor_set.as_ref().expect("set").get()],
                         dynamic_offsets,
-                    )
+                    );
                 };
             }
         }
@@ -1601,7 +1601,8 @@ impl TestInstance for ExtsInstance<'_> {
                 }
 
                 // Linked pipeline.
-                let library_handles: Vec<vk::Pipeline> = libraries.iter().map(|library| library.get()).collect();
+                let library_handles: Vec<vk::Pipeline> =
+                    libraries.iter().map(hodow_cts_base::vk::Unique::get).collect();
                 let linked_library_info = vk::PipelineLibraryCreateInfoKHR {
                     library_count: library_handles.len() as u32,
                     libraries: library_handles.as_ptr(),
@@ -1617,15 +1618,14 @@ impl TestInstance for ExtsInstance<'_> {
                 pipelines.extend(libraries);
             }
 
-            match linked {
-                Some(pipeline) => pipelines.push(pipeline),
-                None => {
-                    let created = unsafe {
-                        device.create_graphics_pipelines(vk::PipelineCache::null(), &[graphics_pipeline_info], None)
-                    }
-                    .vk_check("vkCreateGraphicsPipelines")?;
-                    pipelines.push(Unique::new(device, created.0[0]));
+            if let Some(pipeline) = linked {
+                pipelines.push(pipeline)
+            } else {
+                let created = unsafe {
+                    device.create_graphics_pipelines(vk::PipelineCache::null(), &[graphics_pipeline_info], None)
                 }
+                .vk_check("vkCreateGraphicsPipelines")?;
+                pipelines.push(Unique::new(device, created.0[0]));
             }
             shader_modules.push(vs);
             shader_modules.push(fs);
@@ -1655,13 +1655,7 @@ impl TestInstance for ExtsInstance<'_> {
 
         unsafe { device.cmd_bind_pipeline(cmd, bind_point, main_pipeline) };
 
-        if !format_is_r64(c.format) {
-            let range = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1);
-            let clear_color = vk::ClearColorValue { uint32: [0, 0, 0, 0] };
-            unsafe {
-                device.cmd_clear_color_image(cmd, output_image, vk::ImageLayout::GENERAL, &clear_color, &[range])
-            };
-        } else {
+        if format_is_r64(c.format) {
             let output_buffer = buffer_output_image_r64.as_ref().expect("r64 output buffer").get();
             copy_buffer_to_image(
                 device,
@@ -1676,6 +1670,12 @@ impl TestInstance for ExtsInstance<'_> {
                 output_image,
                 all_pipeline_stages,
             );
+        } else {
+            let range = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, 1);
+            let clear_color = vk::ClearColorValue { uint32: [0, 0, 0, 0] };
+            unsafe {
+                device.cmd_clear_color_image(cmd, output_image, vk::ImageLayout::GENERAL, &clear_color, &[range]);
+            };
         }
 
         let mut dst_access = vk::AccessFlags::SHADER_READ | vk::AccessFlags::SHADER_WRITE;
@@ -1770,7 +1770,7 @@ impl TestInstance for ExtsInstance<'_> {
                 vk::ImageLayout::GENERAL,
                 copy_buffer.get(),
                 &[copy_region],
-            )
+            );
         };
 
         memory_barrier(

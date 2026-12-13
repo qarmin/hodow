@@ -57,8 +57,8 @@ enum DataType {
 impl DataType {
     fn type_size(self) -> u32 {
         match self {
-            DataType::Vec2 => 8,
-            DataType::Vec4 => 16,
+            Self::Vec2 => 8,
+            Self::Vec4 => 16,
         }
     }
 }
@@ -119,7 +119,7 @@ impl TestParams {
         (attrib_size - self.binding_offset) % attrib_size
     }
 
-    /// Calculates proper padding size between elements according to stride_case.
+    /// Calculates proper padding size between elements according to `stride_case`.
     fn vertex_data_padding(&self) -> u32 {
         if self.stride_case == StrideCase::Padded {
             self.attribute_size()
@@ -128,7 +128,7 @@ impl TestParams {
         }
     }
 
-    /// Calculates proper binding stride according to stride_case.
+    /// Calculates proper binding stride according to `stride_case`.
     fn binding_stride(&self) -> u32 {
         self.attribute_size() + self.vertex_data_padding()
     }
@@ -236,7 +236,7 @@ impl TestCase for InputAttributeOffsetCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
 
             let min_stride_align = properties.min_vertex_input_binding_stride_alignment;
@@ -388,7 +388,7 @@ impl TestInstance for InputAttributeOffsetInstance<'_> {
                     vertex_buffer_data.as_ptr(),
                     allocation.get_host_ptr().add(memory_offset as usize),
                     vertex_buffer_data.len(),
-                )
+                );
             };
             flush_alloc(device, &allocation)?;
 

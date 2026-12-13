@@ -51,7 +51,7 @@ impl TestCase for ImplementationLimitCase {
 
         log::debug!("Querying {:#x}, expecting at least {}", self.target, self.limit);
         // SAFETY: a single-integer query writing into one GLint.
-        unsafe { gl.get_integerv(self.target, &mut result) };
+        unsafe { gl.get_integerv(self.target, &raw mut result) };
         glu::expect_no_error(gl, "implementation limit query failed")?;
 
         if result < self.limit {

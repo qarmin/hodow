@@ -452,7 +452,7 @@ impl TestInstance for NonGraphicsSmokeInstance<'_> {
 struct CreateShaderCase;
 
 impl TestCase for CreateShaderCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "create_shader"
     }
 

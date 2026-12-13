@@ -163,7 +163,7 @@ pub struct Findings {
     dir: PathBuf,
     pub list: Vec<Finding>,
     pub baseline: Baseline,
-    /// Which hodow_cts the board ran, written into every finding.
+    /// Which `hodow_cts` the board ran, written into every finding.
     pub binary: String,
 }
 

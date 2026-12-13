@@ -641,7 +641,7 @@ pub fn create_tests(glsl: QuadRendererGlslVersion) -> TestCaseGroup {
         ("cmp_greater_or_equal", gen_cmp_greater_or_equal),
         ("cmp_mask_equal", gen_cmp_mask_equal),
     ];
-    for (name, gen_ops) in cases.iter() {
+    for (name, gen_ops) in &cases {
         group.add_child(Box::new(StencilCase {
             name: name.to_string(),
             glsl,

@@ -54,7 +54,7 @@ const LAYER_COLORS: [[f32; 4]; 3] = [[0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 1.0, 1.0],
 #[derive(Clone, Copy)]
 pub struct SharedFragLibraryParams {
     pub construction: PipelineConstructionType,
-    /// false: test gl_Layer; true: test gl_PrimitiveID.
+    /// false: test `gl_Layer`; true: test `gl_PrimitiveID`.
     pub primitive_id: bool,
     /// false: classic + mesh, true: mesh + classic.
     pub mesh_first: bool,
@@ -80,7 +80,7 @@ pub fn check_support(context: &Context<'_>, params: &SharedFragLibraryParams) ->
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if vulkan12.shader_output_layer == vk::FALSE {
             return Err(TestError::NotSupported("shaderOutputLayer not supported".to_string()));
@@ -561,7 +561,22 @@ impl SharedFragLibraryInstance<'_> {
             for draw_type in rp_setup {
                 match draw_type {
                     DrawType::Classic => {
-                        if !eso_state_bound {
+                        if eso_state_bound {
+                            unsafe {
+                                device.cmd_bind_shaders_ext(
+                                    cmd,
+                                    &[vk::ShaderStageFlags::MESH_EXT, vk::ShaderStageFlags::VERTEX],
+                                    &[vk::ShaderEXT::null(), vert_shader.get()],
+                                );
+                                device.cmd_set_primitive_topology_ext(cmd, vk::PrimitiveTopology::TRIANGLE_STRIP);
+                                device.cmd_set_primitive_restart_enable_ext(cmd, false);
+                                device.cmd_set_vertex_input_ext(
+                                    cmd,
+                                    &[] as &[vk::VertexInputBindingDescription2EXT],
+                                    &[] as &[vk::VertexInputAttributeDescription2EXT],
+                                );
+                            }
+                        } else {
                             bind_graphics_shaders(
                                 device,
                                 cmd,
@@ -585,26 +600,19 @@ impl SharedFragLibraryInstance<'_> {
                             );
                             bind_null_task_mesh_shaders(device, cmd, &mesh_features);
                             eso_state_bound = true;
-                        } else {
-                            unsafe {
-                                device.cmd_bind_shaders_ext(
-                                    cmd,
-                                    &[vk::ShaderStageFlags::MESH_EXT, vk::ShaderStageFlags::VERTEX],
-                                    &[vk::ShaderEXT::null(), vert_shader.get()],
-                                );
-                                device.cmd_set_primitive_topology_ext(cmd, vk::PrimitiveTopology::TRIANGLE_STRIP);
-                                device.cmd_set_primitive_restart_enable_ext(cmd, false);
-                                device.cmd_set_vertex_input_ext(
-                                    cmd,
-                                    &[] as &[vk::VertexInputBindingDescription2EXT],
-                                    &[] as &[vk::VertexInputAttributeDescription2EXT],
-                                );
-                            }
                         }
                         unsafe { device.cmd_draw(cmd, 4, 1, 0, 0) };
                     }
                     DrawType::Mesh => {
-                        if !eso_state_bound {
+                        if eso_state_bound {
+                            unsafe {
+                                device.cmd_bind_shaders_ext(
+                                    cmd,
+                                    &[vk::ShaderStageFlags::VERTEX, vk::ShaderStageFlags::MESH_EXT],
+                                    &[vk::ShaderEXT::null(), mesh_shader.get()],
+                                );
+                            }
+                        } else {
                             unsafe {
                                 device.cmd_bind_shaders_ext(
                                     cmd,
@@ -639,14 +647,6 @@ impl SharedFragLibraryInstance<'_> {
                                 fb_height,
                             );
                             eso_state_bound = true;
-                        } else {
-                            unsafe {
-                                device.cmd_bind_shaders_ext(
-                                    cmd,
-                                    &[vk::ShaderStageFlags::VERTEX, vk::ShaderStageFlags::MESH_EXT],
-                                    &[vk::ShaderEXT::null(), mesh_shader.get()],
-                                );
-                            }
                         }
                         unsafe { device.cmd_draw_mesh_tasks_ext(cmd, 1, 1, 1) };
                     }

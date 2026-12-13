@@ -81,7 +81,7 @@ impl StructBuffer {
             std::ptr::write(
                 self.as_mut_ptr().add(HEADER_SIZE + index * 4).cast::<u32>(),
                 u32::from(value),
-            )
+            );
         };
         Ok(())
     }
@@ -171,7 +171,7 @@ fn feature_bit_influence_on_device_create(
                 core.clean();
                 core.set(item.field, true)?;
                 set_dependencies(core, dependencies, item.field)?;
-                create_test_device(context, (&features2 as *const vk::PhysicalDeviceFeatures2).cast(), &[])?;
+                create_test_device(context, (&raw const features2).cast(), &[])?;
             }
         }
 
@@ -189,11 +189,7 @@ fn feature_bit_influence_on_device_create(
                 ext.set(item.field, true)?;
                 set_dependencies(ext, dependencies, item.field)?;
                 let extensions: Vec<&str> = item.ext_string.into_iter().collect();
-                create_test_device(
-                    context,
-                    (&features2 as *const vk::PhysicalDeviceFeatures2).cast(),
-                    &extensions,
-                )?;
+                create_test_device(context, (&raw const features2).cast(), &extensions)?;
             }
         }
     }

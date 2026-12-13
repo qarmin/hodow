@@ -68,7 +68,9 @@ fn release_captured_pipeline_data(device: &Device, pipeline: vk::Pipeline) {
         pipeline,
         ..Default::default()
     };
-    unsafe { (device.commands().release_captured_pipeline_data_khr)(device.handle(), &info, std::ptr::null()) };
+    unsafe {
+        (device.commands().release_captured_pipeline_data_khr)(device.handle(), &raw const info, std::ptr::null())
+    };
 }
 
 /// The shader stage sets `createPipelineBlobTestsInternal` builds its pipelines from.
@@ -440,9 +442,7 @@ struct GraphicsFixture<'a> {
     framebuffers: Vec<Unique<'a, vk::Framebuffer>>,
     pipeline_layout: Unique<'a, vk::PipelineLayout>,
     render_passes: Vec<Unique<'a, vk::RenderPass>>,
-    #[allow(dead_code)]
     depth_view: Unique<'a, vk::ImageView>,
-    #[allow(dead_code)]
     color_views: Vec<Unique<'a, vk::ImageView>>,
     depth_image: ImageWithMemory<'a>,
     color_images: Vec<ImageWithMemory<'a>>,
@@ -1164,7 +1164,7 @@ fn iterate_compute<'a>(context: &'a Context<'a>, param: &TestParam) -> TestOutco
                 unsafe {
                     elements
                         .add(ndx * 4 + component)
-                        .write_unaligned((ndx * (component + 1)) as f32)
+                        .write_unaligned((ndx * (component + 1)) as f32);
                 };
             }
         }
@@ -1257,8 +1257,7 @@ fn iterate_compute<'a>(context: &'a Context<'a>, param: &TestParam) -> TestOutco
                 .base_pipeline_index(0)
                 .push_next(&mut flags2_info);
 
-            let pipeline_key =
-                compute_binaries.get_pipeline_key((&*pipeline_info as *const vk::ComputePipelineCreateInfo).cast())?;
+            let pipeline_key = compute_binaries.get_pipeline_key((&raw const *pipeline_info).cast())?;
             if pipeline_key.key_size == 0 {
                 return Err(TestError::Fail("vkGetPipelineKeyKHR returned keySize == 0".to_string()));
             }

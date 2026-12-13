@@ -87,12 +87,7 @@ def programs_of(use_execution_set, check):
             + ("layout (location=2) in flat int baseVertex;\n" if check else "")
             + ("layout (location=3) in flat int baseInstance;\n" if check else "")
             + "layout (location=0) out vec4 outColor;\n"
-            "\n"
-            + frag_bindings_decl
-            + push_constant_decl
-            + "\n"
-            + in_vars_decl
-            + "\n"
+            "\n" + frag_bindings_decl + push_constant_decl + "\n" + in_vars_decl + "\n"
             "void main (void) {\n"
             + (
                 "    const uint pixelIdx = uint(gl_FragCoord.y) * pc.dim.x + uint(gl_FragCoord.x);\n"
@@ -137,7 +132,8 @@ def main():
             for name, stage, text in files:
                 (SRC_DIR / f"{key}_{name}.{stage}").write_text(text)
             entries = ", ".join(
-                f'{{ name = "{name}", template = "dgc/{key}_{name}.{stage}", stage = "{stage}" }}' for name, stage, _ in files
+                f'{{ name = "{name}", template = "dgc/{key}_{name}.{stage}", stage = "{stage}" }}'
+                for name, stage, _ in files
             )
             out.append(
                 f"""

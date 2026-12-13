@@ -43,7 +43,7 @@ def rust_struct(structs: str, c_type: str) -> tuple[str, dict[str, str]]:
     base = c_type.removeprefix("Vk")
     candidates = [base] + [base[: -len(s)] for s in ("KHR", "EXT") if base.endswith(s)]
     for candidate in candidates:
-        match = re.search(rf"pub struct {candidate} \{{(.*?)\n\}}", structs, re.S)
+        match = re.search(rf"pub struct {candidate} \{{(.*?)\n\}}", structs, re.DOTALL)
         if match:
             fields = re.findall(r"pub (\w+):", match.group(1))
             return candidate, {normalise(f): f for f in fields}
@@ -100,7 +100,7 @@ def main() -> int:
         "fn require_api_version(context: &Context<'_>, version: (u32, u32)) -> Result<(), TestError> {",
         "    let (major, minor, _) = context.api_version();",
         "    if (major, minor) < version {",
-        "        return Err(TestError::NotSupported(format!(\"At least Vulkan {}.{} required to run test\", version.0, version.1)));",
+        '        return Err(TestError::NotSupported(format!("At least Vulkan {}.{} required to run test", version.0, version.1)));',
         "    }",
         "    Ok(())",
         "}",
@@ -117,7 +117,11 @@ def main() -> int:
             variables[var] = rust_struct(structs, c_type)
             (order_core if re.fullmatch(r"VkPhysicalDeviceVulkan1\dFeatures", c_type) else order_ext).append(var)
 
-        out += [f"pub fn device_feature_extensions_consistency_vulkan{suffix}(context: &Context<'_>) -> TestOutcome {{", f"    require_api_version(context, {version})?;", ""]
+        out += [
+            f"pub fn device_feature_extensions_consistency_vulkan{suffix}(context: &Context<'_>) -> TestOutcome {{",
+            f"    require_api_version(context, {version})?;",
+            "",
+        ]
 
         def query(vars_: list[str], what: str) -> list[str]:
             lines = []
@@ -125,7 +129,7 @@ def main() -> int:
                 lines.append(f"    let mut {snake(var)} = vk::{variables[var][0]}::default();")
             pushes = "".join(f".push_next(&mut {snake(v)})" for v in vars_)
             lines += [
-                f"    {{",
+                "    {",
                 f"        let mut features2 = vk::PhysicalDeviceFeatures2::builder(){pushes};",
                 "        unsafe { context.get_instance().get_physical_device_features2(context.get_physical_device(), &mut features2) };",
                 "    }",
@@ -174,9 +178,17 @@ def main() -> int:
                 if a_field is None or b_field is None:
                     sys.exit(f"{a_var}.{a_member} or {b_var}.{b_member} is not in vulkanalia")
                 terms.append(f"{snake(a_var)}.{a_field} != {snake(b_var)}.{b_field}")
-            out += [f"    if {' || '.join(terms)} {{", f'        return Ok(TestStatus::fail("{message}".to_string()));', "    }"]
+            out += [
+                f"    if {' || '.join(terms)} {{",
+                f'        return Ok(TestStatus::fail("{message}".to_string()));',
+                "    }",
+            ]
 
-        out += [f'    Ok(TestStatus::pass("Vulkan {version[0]}.{version[1]} device features are consistent with extensions"))', "}", ""]
+        out += [
+            f'    Ok(TestStatus::pass("Vulkan {version[0]}.{version[1]} device features are consistent with extensions"))',
+            "}",
+            "",
+        ]
 
     OUT.write_text("\n".join(out))
     print(f"wrote {OUT.relative_to(CRATE_DIR.parent)}")

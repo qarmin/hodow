@@ -126,7 +126,7 @@ impl TestCase for NonLineDrawCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
 
         let required_feature = match params.line_rasterization_mode {

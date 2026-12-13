@@ -32,7 +32,24 @@ CRATE_DIR = Path(__file__).resolve().parent.parent
 GENERATED_DIR = CRATE_DIR / "src" / "generated"
 
 # Rust keywords that turn up as parameter names in the registry.
-RUST_KEYWORDS = {"type", "ref", "box", "fn", "in", "match", "struct", "as", "if", "loop", "mut", "const", "move", "impl", "where", "self"}
+RUST_KEYWORDS = {
+    "type",
+    "ref",
+    "box",
+    "fn",
+    "in",
+    "match",
+    "struct",
+    "as",
+    "if",
+    "loop",
+    "mut",
+    "const",
+    "move",
+    "impl",
+    "where",
+    "self",
+}
 
 # The base typedefs, transcribed from glwTypes.inl / eglwTypes.inl. Kept as a table
 # rather than parsed: those two files are the only hand-written .inl upstream has, and
@@ -117,7 +134,15 @@ EXT_GUARD_RE = re.compile(r'^\s*if \(de::contains\(extSet, "(?P<extension>[\w]+)
 class Api:
     """Everything that differs between the GL and the EGL wrapper."""
 
-    def __init__(self, name: str, prefix: str, wrapper_dir: Path, types: dict[str, str], fn_types: dict[str, str], loaders: dict[str, str]):
+    def __init__(
+        self,
+        name: str,
+        prefix: str,
+        wrapper_dir: Path,
+        types: dict[str, str],
+        fn_types: dict[str, str],
+        loaders: dict[str, str],
+    ):
         self.name = name
         self.prefix = prefix
         self.wrapper_dir = wrapper_dir
@@ -135,9 +160,11 @@ def camel_to_snake(name: str) -> str:
     out: list[str] = []
     for i, ch in enumerate(name):
         prev = name[i - 1] if i else ""
-        if ch.isupper() and prev and (prev.islower() or (prev.isupper() and i + 1 < len(name) and name[i + 1].islower())):
-            out.append("_")
-        elif ch.isdigit() and prev and prev.isalpha():
+        if (
+            ch.isupper()
+            and prev
+            and (prev.islower() or (prev.isupper() and i + 1 < len(name) and name[i + 1].islower()))
+        ) or (ch.isdigit() and prev and prev.isalpha()):
             out.append("_")
         out.append(ch.lower())
     return "".join(out).strip("_")
@@ -289,7 +316,9 @@ def verify_typedefs(api: Api) -> None:
     for m in TYPEDEF_RE.finditer(text):
         name = m.group("name")
         if name not in known:
-            raise SystemExit(f"{api.prefix}Types.inl declares {name!r}, which gen_api_wrappers.py does not map - add it to the table")
+            raise SystemExit(
+                f"{api.prefix}Types.inl declares {name!r}, which gen_api_wrappers.py does not map - add it to the table"
+            )
 
 
 def emit(api: Api, upstream_revision: str) -> str:
@@ -310,7 +339,9 @@ def emit(api: Api, upstream_revision: str) -> str:
     w("// SPDX-License-Identifier: Apache-2.0")
     w("// Derived from VK-GL-CTS, Copyright (c) The Khronos Group Inc. and others.")
     w("")
-    w("#![allow(clippy::too_many_arguments, clippy::missing_safety_doc, non_snake_case, non_camel_case_types, non_upper_case_globals)]")
+    w(
+        "#![allow(clippy::too_many_arguments, clippy::missing_safety_doc, non_snake_case, non_camel_case_types, non_upper_case_globals)]"
+    )
     w("")
     if any(extension for loader in api.loaders.values() for _, _, extension in parse_loader(api, loader)):
         w("use std::collections::BTreeSet;")
@@ -349,7 +380,7 @@ def emit(api: Api, upstream_revision: str) -> str:
     w("#[derive(Default)]")
     w("pub struct Functions {")
     for name in sorted(functions):
-        w(f"    pub {rust_ident(name[len(api.name):])}: Option<Pfn{name[0].upper()}{name[1:]}>,")
+        w(f"    pub {rust_ident(name[len(api.name) :])}: Option<Pfn{name[0].upper()}{name[1:]}>,")
     w("}")
     w("")
 
@@ -365,7 +396,9 @@ def emit(api: Api, upstream_revision: str) -> str:
             w("    ///")
             w("    /// Each block is gated on the extension string upstream gates it on, so an")
             w("    /// entry point only becomes callable once the driver has advertised it.")
-            w(f"    pub fn {loader_name}(&mut self, extensions: &BTreeSet<String>, get: &mut dyn FnMut(&str) -> *const c_void) {{")
+            w(
+                f"    pub fn {loader_name}(&mut self, extensions: &BTreeSet<String>, get: &mut dyn FnMut(&str) -> *const c_void) {{"
+            )
         else:
             w(f"    pub fn {loader_name}(&mut self, get: &mut dyn FnMut(&str) -> *const c_void) {{")
         current: str | None = None
@@ -377,7 +410,7 @@ def emit(api: Api, upstream_revision: str) -> str:
                     w(f'        if extensions.contains("{extension}") {{')
                 current = extension
             indent = "        " if current is None else "            "
-            field = rust_ident(name[len(api.name):])
+            field = rust_ident(name[len(api.name) :])
             w(f'{indent}self.{field} = unsafe {{ cast(get("{symbol}")) }};')
         if current is not None:
             w("        }")
@@ -386,7 +419,7 @@ def emit(api: Api, upstream_revision: str) -> str:
 
     for name in sorted(functions):
         ret, params = functions[name]
-        field = rust_ident(name[len(api.name):])
+        field = rust_ident(name[len(api.name) :])
         args = ", ".join(f"{pname}: {ptype}" for pname, ptype in params)
         call = ", ".join(pname for pname, _ in params)
         suffix = "" if ret == "()" else f" -> {ret}"
@@ -416,7 +449,9 @@ def emit(api: Api, upstream_revision: str) -> str:
     w("")
     w("#[inline]")
     w("fn need<F>(f: Option<F>, name: &'static str) -> F {")
-    w(f'    f.unwrap_or_else(|| panic!("{api.name}: entry point {{name}} is not loaded - the test did not check for what it needs"))')
+    w(
+        f'    f.unwrap_or_else(|| panic!("{api.name}: entry point {{name}} is not loaded - the test did not check for what it needs"))'
+    )
     w("}")
 
     return "\n".join(lines) + "\n"
@@ -438,7 +473,12 @@ def rustfmt(text: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cts-dir", type=Path, default=CRATE_DIR.parent / "tmp" / "VK-GL-CTS", help="VK-GL-CTS checkout to read the .inl files from")
+    ap.add_argument(
+        "--cts-dir",
+        type=Path,
+        default=CRATE_DIR.parent / "tmp" / "VK-GL-CTS",
+        help="VK-GL-CTS checkout to read the .inl files from",
+    )
     ap.add_argument("--check", action="store_true", help="fail if the generated output would change")
     args = ap.parse_args()
 

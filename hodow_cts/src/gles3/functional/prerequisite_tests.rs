@@ -26,7 +26,7 @@ use crate::tcu::{Random, Surface, TestOutcome, TestStatus};
 struct StateResetCase;
 
 impl TestCase for StateResetCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "state_reset"
     }
 
@@ -44,7 +44,7 @@ struct ClearColorCase {
 }
 
 impl TestCase for ClearColorCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "clear_color"
     }
 
@@ -98,7 +98,7 @@ struct ReadPixelsCase {
 }
 
 impl TestCase for ReadPixelsCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "read_pixels"
     }
 

@@ -114,7 +114,7 @@ impl Loader {
                         (Self::FloatDirect(_), 2) => gl.vertex_attrib_2f(index as u32, value[0], value[1]),
                         (Self::FloatDirect(_), 3) => gl.vertex_attrib_3f(index as u32, value[0], value[1], value[2]),
                         (Self::FloatDirect(_), _) => {
-                            gl.vertex_attrib_4f(index as u32, value[0], value[1], value[2], value[3])
+                            gl.vertex_attrib_4f(index as u32, value[0], value[1], value[2], value[3]);
                         }
                         (_, 1) => gl.vertex_attrib_1fv(index as u32, value.as_ptr()),
                         (_, 2) => gl.vertex_attrib_2fv(index as u32, value.as_ptr()),
@@ -274,7 +274,7 @@ impl AttributeCase {
     fn compute_color(&self, value: Vec4) -> Vec4 {
         let normalized = [value.x(), value.y(), value.z(), value.w()].map(|c| c / VALUE_RANGE as f32);
         let p = if self.loader.use_negative() {
-            normalized.map(|c| (c + 1.0) / 2.0)
+            normalized.map(|c| f32::midpoint(c, 1.0))
         } else {
             normalized
         };
@@ -288,7 +288,7 @@ impl AttributeCase {
             1 => Vec4::new(p[0], 0.0, 0.0, 1.0),
             2 => Vec4::new(p[0], p[1], 0.0, 1.0),
             3 => Vec4::new(p[0], p[1], p[2], 1.0),
-            _ => Vec4::new((p[0] + p[2]) / 2.0, (p[1] + p[2]) / 2.0, p[3], 1.0),
+            _ => Vec4::new(f32::midpoint(p[0], p[2]), f32::midpoint(p[1], p[2]), p[3], 1.0),
         }
     }
 

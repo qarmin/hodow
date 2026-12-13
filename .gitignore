@@ -19,3 +19,5 @@ findings/
 TestResults.qpa
 .worktrees/
 /binaries/
+.venv/
+.ruff_cache/

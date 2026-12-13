@@ -4,6 +4,7 @@
 `initPrograms` of vktYCbCrStorageImageWriteTests.cpp: one compute shader per plane of a format, its size and workgroup depend on the image size, so
 there is one manifest case per (format, size) with the programs comp0..compN.
 """
+
 import re
 import sys
 from pathlib import Path
@@ -32,10 +33,18 @@ WRITE_REDIRECT = {
 }
 
 QUALIFIER = {
-    "R8_UNORM": "r8", "R16_UNORM": "r16", "R8G8_UNORM": "rg8", "R16G16_UNORM": "rg16",
-    "R10X6_UNORM_PACK16": "r16", "R10X6G10X6_UNORM_2PACK16": "rg16", "R10X6G10X6B10X6A10X6_UNORM_4PACK16": "rgba16",
-    "R12X4_UNORM_PACK16": "r16", "R12X4G12X4_UNORM_2PACK16": "rg16", "R12X4G12X4B12X4A12X4_UNORM_4PACK16": "rgba16",
-    "R8G8B8A8_UNORM": "rgba8", "R16G16B16A16_UNORM": "rgba16",
+    "R8_UNORM": "r8",
+    "R16_UNORM": "r16",
+    "R8G8_UNORM": "rg8",
+    "R16G16_UNORM": "rg16",
+    "R10X6_UNORM_PACK16": "r16",
+    "R10X6G10X6_UNORM_2PACK16": "rg16",
+    "R10X6G10X6B10X6A10X6_UNORM_4PACK16": "rgba16",
+    "R12X4_UNORM_PACK16": "r16",
+    "R12X4G12X4_UNORM_2PACK16": "rg16",
+    "R12X4G12X4B12X4A12X4_UNORM_4PACK16": "rgba16",
+    "R8G8B8A8_UNORM": "rgba8",
+    "R16G16B16A16_UNORM": "rgba16",
 }
 
 VALUE_STRINGS = [
@@ -54,7 +63,7 @@ def qualifier(vk_format: str) -> str:
 
 
 def read_channels(text: str) -> dict:
-    body = text[text.index("const PlanarFormatDescription &getYCbCrPlanarFormatDescription"):]
+    body = text[text.index("const PlanarFormatDescription &getYCbCrPlanarFormatDescription") :]
     end = body.find("\nbool isYCbCrExtensionFormat")
     body = body[: end if end >= 0 else len(body)]
     entries = {}
@@ -121,7 +130,7 @@ def main() -> None:
         ch = channels[fmt]
         ax = max([bw] + [p[1] for p in planes])
         ay = max([bh] + [p[2] for p in planes])
-        for (sx, sy) in SIZES:
+        for sx, sy in SIZES:
             if sx % ax or sy % ay:
                 continue
             grid = (sx // bw, sy // bh, 1)

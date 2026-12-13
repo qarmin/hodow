@@ -76,9 +76,9 @@ enum AspectAccess {
 impl AspectAccess {
     fn name(self) -> &'static str {
         match self {
-            AspectAccess::None => "none",
-            AspectAccess::Ro => "ro",
-            AspectAccess::Rw => "rw",
+            Self::None => "none",
+            Self::Ro => "ro",
+            Self::Rw => "rw",
         }
     }
 }
@@ -97,9 +97,9 @@ enum ReadOnlyAccess {
 impl ReadOnlyAccess {
     fn name(self) -> &'static str {
         match self {
-            ReadOnlyAccess::DsAttachment => "att",
-            ReadOnlyAccess::InputAttachment => "ia",
-            ReadOnlyAccess::Sampled => "sampled",
+            Self::DsAttachment => "att",
+            Self::InputAttachment => "ia",
+            Self::Sampled => "sampled",
         }
     }
 }
@@ -132,17 +132,17 @@ fn get_legal_access(layout: vk::ImageLayout, aspect: vk::ImageAspectFlags) -> As
             }
         }
         vk::ImageLayout::DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL => {
-            if !stencil {
-                AspectAccess::Rw
-            } else {
+            if stencil {
                 AspectAccess::Ro
+            } else {
+                AspectAccess::Rw
             }
         }
         vk::ImageLayout::DEPTH_READ_ONLY_OPTIMAL => {
-            if !stencil {
-                AspectAccess::Ro
-            } else {
+            if stencil {
                 AspectAccess::None
+            } else {
+                AspectAccess::Ro
             }
         }
         vk::ImageLayout::STENCIL_READ_ONLY_OPTIMAL => {
@@ -183,7 +183,7 @@ fn get_read_only_usage_flags(accesses: RoAccesses) -> vk::ImageUsageFlags {
         match access {
             ReadOnlyAccess::DsAttachment => usage |= vk::ImageUsageFlags::DEPTH_STENCIL_ATTACHMENT,
             ReadOnlyAccess::InputAttachment => {
-                usage |= vk::ImageUsageFlags::INPUT_ATTACHMENT | vk::ImageUsageFlags::DEPTH_STENCIL_ATTACHMENT
+                usage |= vk::ImageUsageFlags::INPUT_ATTACHMENT | vk::ImageUsageFlags::DEPTH_STENCIL_ATTACHMENT;
             }
             ReadOnlyAccess::Sampled => usage |= vk::ImageUsageFlags::SAMPLED,
         }
@@ -439,13 +439,13 @@ impl TestCase for DepthStencilDescriptorCase {
     fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
         let params = &self.params;
 
-        if !params.use_compute {
-            context.require_device_functionality("VK_KHR_create_renderpass2")?;
-        } else {
+        if params.use_compute {
             // Compute tests use vkCmdCopyBufferToImage on the compute queue to clear the DS image, which requires
             // VK_KHR_maintenance10 and specific format features to be legal on a compute queue.
             context.require_device_functionality("VK_KHR_maintenance10")?;
             context.require_device_functionality("VK_KHR_format_feature_flags2")?;
+        } else {
+            context.require_device_functionality("VK_KHR_create_renderpass2")?;
         }
 
         context.require_device_functionality(layout_extension(params.layout))?;
@@ -486,7 +486,7 @@ impl TestCase for DepthStencilDescriptorCase {
                         physical_device,
                         params.format,
                         &mut format_properties2,
-                    )
+                    );
                 };
             }
 
@@ -600,7 +600,7 @@ fn image_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -708,15 +708,15 @@ impl DepthStencilDescriptorInstance<'_> {
             view_mask: 0,
             input_attachment_count: u32::from(needs_ia),
             input_attachments: if needs_ia {
-                &attachment_references[1]
+                &raw const attachment_references[1]
             } else {
                 std::ptr::null()
             },
             color_attachment_count: 1,
-            color_attachments: &attachment_references[0],
+            color_attachments: &raw const attachment_references[0],
             resolve_attachments: std::ptr::null(),
             depth_stencil_attachment: if needs_depth_buffer {
-                &attachment_references[1]
+                &raw const attachment_references[1]
             } else {
                 std::ptr::null()
             },
@@ -731,7 +731,7 @@ impl DepthStencilDescriptorInstance<'_> {
             attachment_count: attachment_descriptions.len() as u32,
             attachments: attachment_descriptions.as_ptr(),
             subpass_count: 1,
-            subpasses: &subpass,
+            subpasses: &raw const subpass,
             dependency_count: 0,
             dependencies: std::ptr::null(),
             correlated_view_mask_count: 0,
@@ -1315,7 +1315,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &color_clear_value,
                     &[color_srr],
-                )
+                );
             };
         }
 
@@ -1329,7 +1329,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
                         ds_image.get(),
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &[make_buffer_image_copy(vk::ImageAspectFlags::DEPTH)],
-                    )
+                    );
                 };
             }
             if let Some(buffer) = &stencil_clear_buf {
@@ -1340,7 +1340,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
                         ds_image.get(),
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &[make_buffer_image_copy(vk::ImageAspectFlags::STENCIL)],
-                    )
+                    );
                 };
             }
         } else {
@@ -1355,7 +1355,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &ds_clear_value,
                     &[depth_stencil_srr],
-                )
+                );
             };
         }
 
@@ -1411,7 +1411,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
             vk::PipelineBindPoint::GRAPHICS
         };
         unsafe {
-            device.cmd_bind_descriptor_sets(cmd, bind_point, *pipeline_layout, 0, &descriptor_sets, &[] as &[u32])
+            device.cmd_bind_descriptor_sets(cmd, bind_point, *pipeline_layout, 0, &descriptor_sets, &[] as &[u32]);
         };
 
         if let Some(pipeline) = &compute_pipeline {
@@ -1496,7 +1496,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     color_verif_buffer.get(),
                     &[copy_region],
-                )
+                );
             };
         }
 
@@ -1535,7 +1535,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
                         vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                         buffer.get(),
                         &[make_buffer_image_copy(vk::ImageAspectFlags::DEPTH)],
-                    )
+                    );
                 };
             }
 
@@ -1547,7 +1547,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
                         vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                         buffer.get(),
                         &[make_buffer_image_copy(vk::ImageAspectFlags::STENCIL)],
-                    )
+                    );
                 };
             }
         }
@@ -1585,7 +1585,7 @@ impl TestInstance for DepthStencilDescriptorInstance<'_> {
                         vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                         buffer.get(),
                         &[copy_region],
-                    )
+                    );
                 };
             }
         }

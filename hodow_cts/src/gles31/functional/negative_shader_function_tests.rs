@@ -13,7 +13,15 @@
 // all 69 of them. The `genShaderSource*` overloads that only default an argument are one
 // function with that argument here.
 
-use DataType::*;
+use DataType::{
+    Float, FloatVec2, FloatVec3, FloatVec4, Int, IntSampler2D, IntSampler2DArray, IntSampler2DMultisample,
+    IntSampler2DMultisampleArray, IntSampler3D, IntSamplerBuffer, IntSamplerCube, IntSamplerCubeArray, IntVec2,
+    IntVec3, IntVec4, Sampler2D, Sampler2DArray, Sampler2DArrayShadow, Sampler2DMultisample, Sampler2DMultisampleArray,
+    Sampler2DShadow, Sampler3D, SamplerBuffer, SamplerCube, SamplerCubeArray, SamplerCubeArrayShadow,
+    SamplerCubeShadow, Uint, UintSampler2D, UintSampler2DArray, UintSampler2DMultisample,
+    UintSampler2DMultisampleArray, UintSampler3D, UintSamplerBuffer, UintSamplerCube, UintSamplerCubeArray, UintVec2,
+    UintVec3, UintVec4,
+};
 
 use crate::gles31::functional::negative_test_shared::{FunctionContainer, NegativeTestContext};
 use crate::glu::{DataType, ShaderType};

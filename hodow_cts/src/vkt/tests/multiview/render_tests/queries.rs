@@ -5,7 +5,13 @@
 //
 // Modifications: rewritten in Rust for hodow_cts.
 
-use super::*;
+use super::{
+    BufferWithMemory, DeviceV1_0, Frame, Handle, HasBuilder, ImageAttachment, InstanceV1_0, MemoryRequirement,
+    PipelineOptions, QueryType, RenderPassOptions, Run, SQUARE_COUNT, TestError, TestOutcome, TestStatus, TestType,
+    Unique, VertexData, VkResultExt, allocate_command_buffer, begin_command_buffer, create_host_buffer,
+    end_command_buffer, invalidate_alloc, make_buffer_create_info, make_command_pool, make_framebuffer,
+    make_pipeline_layout, stage_infos, submit_commands_and_wait, vk,
+};
 
 const VERTICES_PER_PRIMITIVE: u32 = 4;
 
@@ -52,7 +58,7 @@ fn as_bytes_mut(values: &mut [u64]) -> &mut [u8] {
     unsafe { std::slice::from_raw_parts_mut(values.as_mut_ptr().cast::<u8>(), std::mem::size_of_val(values)) }
 }
 
-impl<'a> Run<'a> {
+impl Run<'_> {
     /// `getUsedViewsCount`
     fn used_views_count(&self, view_mask_index: usize) -> u32 {
         self.p.view_masks[view_mask_index].count_ones()
@@ -188,7 +194,7 @@ impl<'a> Run<'a> {
             resolve_view: vk::ImageView::null(),
             ds_image: vk::Image::null(),
             ds_view: vk::ImageView::null(),
-            pipelines: pipelines.iter().map(|pipeline| pipeline.get()).collect(),
+            pipelines: pipelines.iter().map(hodow_cts_base::vk::Unique::get).collect(),
             pipeline_layout: *pipeline_layout,
             vertex_buffers: [vertex_coord_buffer.get(), vertex_color_buffer.get()],
             index_buffer: None,
@@ -395,7 +401,7 @@ impl<'a> Run<'a> {
                         vk::PipelineStageFlags::ALL_COMMANDS,
                         *timestamp_end_query_pool,
                         query_start_index,
-                    )
+                    );
                 };
 
                 query_start_index += query_counters_to_use;
@@ -424,7 +430,7 @@ impl<'a> Run<'a> {
                     0,
                     query_stride,
                     query_flags,
-                )
+                );
             };
         }
 

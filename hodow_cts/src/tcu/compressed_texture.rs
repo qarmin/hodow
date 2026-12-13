@@ -31,8 +31,8 @@ const BC_BLOCK_HEIGHT: usize = 4;
 
 /// `tcu::getUncompressedFormat`, for the BC formats.
 pub fn get_uncompressed_format(format: vk::Format) -> Option<TextureFormat> {
-    use ChannelOrder::*;
-    use ChannelType::*;
+    use ChannelOrder::{R, RG, RGB, RGBA, sRGB, sRGBA};
+    use ChannelType::{FLOAT, HALF_FLOAT, SNORM_INT16, UNORM_INT8, UNORM_INT16};
     Some(match format {
         vk::Format::EAC_R11_UNORM_BLOCK => TextureFormat::new(R, UNORM_INT16),
         vk::Format::EAC_R11_SNORM_BLOCK => TextureFormat::new(R, SNORM_INT16),
@@ -125,7 +125,7 @@ fn average_color(c0: u32, c1: u32) -> u32 {
     for shift in [0, 8, 16, 24] {
         let a = (c0 >> shift) & 0xff;
         let b = (c1 >> shift) & 0xff;
-        out |= ((a + b) >> 1) << shift;
+        out |= u32::midpoint(a, b) << shift;
     }
     out
 }
@@ -1437,7 +1437,7 @@ fn decompress_bc6h(dst: &mut BlockOut<'_>, src: &[u8], has_sign: bool) {
 /// `decompressBc7`
 // The endpoint loops index by (endpoint, component) exactly as upstream does; the
 // iterator forms clippy suggests lose that correspondence for no gain.
-#[allow(clippy::needless_range_loop)]
+#[expect(clippy::needless_range_loop)]
 fn decompress_bc7(dst: &mut BlockOut<'_>, src: &[u8]) {
     const SUBSETS: [u32; 8] = [3, 2, 3, 2, 1, 1, 1, 2];
     const PARTITION_BITS: [u32; 8] = [4, 6, 6, 6, 0, 0, 0, 6];
@@ -1731,20 +1731,17 @@ pub fn decompress(dst: &mut PixelBufferAccess<'_>, format: vk::Format, src: &[u8
                 let copy_height = block_height.min(height as usize - block_y * block_height);
                 let copy_depth = block_depth.min(depth as usize - block_z * block_depth);
                 let owned_access;
-                let block_access = match astc_level.as_ref() {
-                    Some(level) => {
-                        owned_access = level.get_const_access();
-                        &owned_access
-                    }
-                    None => {
-                        owned_access = ConstPixelBufferAccess::new_with_pitch(
-                            uncompressed,
-                            [block_width as u32, block_height as u32, block_depth as u32],
-                            [pixel_size, row_pitch, row_pitch * block_height],
-                            &scratch,
-                        );
-                        &owned_access
-                    }
+                let block_access = if let Some(level) = astc_level.as_ref() {
+                    owned_access = level.get_const_access();
+                    &owned_access
+                } else {
+                    owned_access = ConstPixelBufferAccess::new_with_pitch(
+                        uncompressed,
+                        [block_width as u32, block_height as u32, block_depth as u32],
+                        [pixel_size, row_pitch, row_pitch * block_height],
+                        &scratch,
+                    );
+                    &owned_access
                 };
                 dst.copy_region_from(
                     block_access,

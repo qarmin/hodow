@@ -418,7 +418,7 @@ impl VertexShader for RandomShaderProgram {
                             packet.instance_ndx,
                             packet.vertex_ndx,
                             0,
-                        )
+                        );
                     };
 
                     for c in 0..num_components {
@@ -540,7 +540,7 @@ impl FragmentShader for RandomShaderProgram {
                             frag_ndx as i32,
                             0,
                             GenericVec4::from_float(color),
-                        )
+                        );
                     };
                 }
             }

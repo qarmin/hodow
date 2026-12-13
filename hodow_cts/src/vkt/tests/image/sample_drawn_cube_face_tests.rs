@@ -200,7 +200,7 @@ struct SampleDrawnCubeFaceTest {
 }
 
 impl TestCase for SampleDrawnCubeFaceTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "write_face_0"
     }
 
@@ -229,7 +229,7 @@ struct SampleDrawnCubeFaceTestInstance<'a> {
 
 impl TestInstance for SampleDrawnCubeFaceTestInstance<'_> {
     fn iterate(&mut self) -> TestOutcome {
-        debug_assert!(self.format == vk::Format::R8G8B8A8_UNORM);
+        debug_assert_eq!(self.format, vk::Format::R8G8B8A8_UNORM);
 
         let vk = self.context.get_device();
         let allocator = self.context.get_default_allocator();
@@ -254,7 +254,7 @@ impl TestInstance for SampleDrawnCubeFaceTestInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(vertices.as_slice()),
-            )
+            );
         };
         flush_alloc(vk, vertex_buffer.get_allocation())?;
 
@@ -323,7 +323,7 @@ impl TestInstance for SampleDrawnCubeFaceTestInstance<'_> {
                 uv_coordinates.as_ptr().cast::<u8>(),
                 uv_buffer.get_allocation().get_host_ptr(),
                 uv_coordinates.len() * std::mem::size_of::<Vertex>(),
-            )
+            );
         };
         flush_alloc(vk, uv_buffer.get_allocation())?;
 
@@ -500,7 +500,7 @@ impl TestInstance for SampleDrawnCubeFaceTestInstance<'_> {
                 0,
                 &[*descriptor_set],
                 &[],
-            )
+            );
         };
 
         let no_clear = vk::ClearValue {

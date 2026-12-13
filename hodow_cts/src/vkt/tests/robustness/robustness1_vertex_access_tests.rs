@@ -145,7 +145,7 @@ fn generate_triangles(
 
     let mut count = 0u32;
     let mut indices = vec![0u32; total as usize];
-    #[allow(clippy::explicit_counter_loop)]
+    #[expect(clippy::explicit_counter_loop)]
     for index in 0..total {
         let mapped = index_mappings[index as usize];
         let x = mapped % tiles_stride;
@@ -609,7 +609,10 @@ impl TestInstance for Robustness1AccessInstance<'_> {
             clear_value_color([0.0; 4]),
         );
         {
-            let raw_vertex_buffers: Vec<vk::Buffer> = vertex_buffers.iter().map(|buffer| buffer.get()).collect();
+            let raw_vertex_buffers: Vec<vk::Buffer> = vertex_buffers
+                .iter()
+                .map(super::robustness_util::HostBuffer::get)
+                .collect();
             let offsets = vec![0u64; raw_vertex_buffers.len()];
             unsafe {
                 device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::GRAPHICS, *pipeline);

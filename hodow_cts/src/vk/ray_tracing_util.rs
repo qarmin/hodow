@@ -167,7 +167,7 @@ pub fn create_shader_binding_table<'a>(
             handles.as_ptr(),
             buffer.get_allocation().get_host_ptr().add(offset),
             handles.len(),
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     let region = vk::StridedDeviceAddressRegionKHR {

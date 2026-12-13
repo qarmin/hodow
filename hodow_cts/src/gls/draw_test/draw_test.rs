@@ -201,7 +201,7 @@ impl DrawTest {
     /// this returns `false` for the same two cases instead, so a caller - and a test -
     /// can tell the no-op happened rather than it being observable only via
     /// `spec_count()` staying unchanged.
-    #[allow(clippy::collapsible_if)]
+    #[expect(clippy::collapsible_if)]
     pub fn add_iteration(&mut self, spec: DrawTestSpec, description: Option<String>) -> bool {
         if !spec.valid() {
             debug_assert!(false, "DrawTest::add_iteration: invalid spec");
@@ -256,7 +256,6 @@ impl DrawTest {
     /// **`Storage::User` indices**: the real-driver side draws from client memory
     /// exactly as upstream does; the `ReferenceContext` side (no client-pointer element
     /// path) holds the same bytes in a buffer and draws at the same byte offset.
-    #[allow(clippy::too_many_arguments)]
     pub fn draw_iteration(
         &self,
         spec_ndx: usize,

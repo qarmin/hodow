@@ -302,7 +302,16 @@ def cases():
             out.append(("signedness", spirv, index, assembly(fmt, 4, 12, 8 * (index + 1), WRITE_TO_IMAGE)))
         for source_width in range(LARGEST_WIDTH, 0, -1):
             if source_width >= channels:
-                out.append(("vector_sizes", spirv, source_width, assembly(fmt, source_width, 12 * source_width, 8 * (6 - source_width + 1), WRITE_FROM[source_width])))
+                out.append(
+                    (
+                        "vector_sizes",
+                        spirv,
+                        source_width,
+                        assembly(
+                            fmt, source_width, 12 * source_width, 8 * (6 - source_width + 1), WRITE_FROM[source_width]
+                        ),
+                    )
+                )
     return out
 
 

@@ -713,7 +713,7 @@ impl ReferenceRenderer {
         primitive: PrimitiveType,
         attributes: &[Vec<[f32; 4]>],
     ) {
-        let vertex_count = attributes.first().map_or(0, |attribute| attribute.len());
+        let vertex_count = attributes.first().map_or(0, std::vec::Vec::len);
         let primitives = PrimitiveList::from_arrays(primitive, vertex_count, 0);
 
         let vertex_attribs: Vec<VertexAttrib> = attributes
@@ -787,7 +787,7 @@ impl ReferenceRenderer {
 
 /// `vk::copyImageToBuffer` (first overload) in a command buffer of its own, followed by the host read of `buffer_size`
 /// bytes: the image goes from `old_layout` to a transfer source layout, one aspect is copied, and the bytes come back.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn read_image_aspect(
     context: &Context<'_>,
     image: vk::Image,
@@ -1054,7 +1054,7 @@ pub fn copy_float_pixels(dst: &mut PixelBufferAccess<'_>, src: &ConstPixelBuffer
 
 /// `vk::makeRenderPass` with a colour and a depth/stencil attachment (either may be `VK_FORMAT_UNDEFINED`, meaning absent),
 /// one subpass, a load operation for both, and chosen final and subpass layouts.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn make_color_depth_render_pass(
     device: &Device,
     color_format: vk::Format,

@@ -126,7 +126,7 @@ fn get_image_memory_requirements2(
     };
     let mut req2 = vk::MemoryRequirements2::default();
     if let Some(next) = next {
-        req2.next = (next as *mut vk::MemoryDedicatedRequirements).cast();
+        req2.next = std::ptr::from_mut::<vk::MemoryDedicatedRequirements>(next).cast();
     }
 
     unsafe { vk.get_image_memory_requirements2(&info, &mut req2) };
@@ -134,7 +134,7 @@ fn get_image_memory_requirements2(
     Ok(req2.memory_requirements)
 }
 
-/// `getDeviceImageMemoryRequirements`, from core 1.3 or from VK_KHR_maintenance4 as the device has it.
+/// `getDeviceImageMemoryRequirements`, from core 1.3 or from `VK_KHR_maintenance4` as the device has it.
 fn get_device_image_memory_requirements(
     context: &Context<'_>,
     create_info: &vk::ImageCreateInfo,
@@ -1117,7 +1117,7 @@ fn is_protected_memory_enabled(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     protected_memory.protected_memory != vk::FALSE
 }
@@ -1134,7 +1134,7 @@ fn is_multisampled_render_to_single_sampled_enabled(context: &Context<'_>) -> bo
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     feature.multisampled_render_to_single_sampled != vk::FALSE
 }
@@ -1302,7 +1302,7 @@ fn test_multiplane_images(context: &Context<'_>, params: ImageTestParams) -> Tes
                         let info = vk::DeviceImageMemoryRequirements {
                             s_type: vk::StructureType::DEVICE_IMAGE_MEMORY_REQUIREMENTS,
                             next: std::ptr::null(),
-                            create_info: &image_info,
+                            create_info: &raw const image_info,
                             plane_aspect: aspect,
                         };
                         if context.api_version() >= (1, 3, 0) {

@@ -33,7 +33,7 @@ const ADDRESSABLE_SIZE: vk::DeviceSize = 256;
 struct OrderBindPipelineCase;
 
 impl TestCase for OrderBindPipelineCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "order_bind_pipeline"
     }
 
@@ -70,7 +70,7 @@ impl TestInstance for OrderBindPipelineInstance<'_> {
             MemoryRequirement::HOST_VISIBLE,
         )?;
         unsafe {
-            let words = result_buffer.get_allocation().get_host_ptr() as *mut f32;
+            let words = result_buffer.get_allocation().get_host_ptr().cast::<f32>();
             for i in 0..16 {
                 words.add(i).write(-1.0);
             }
@@ -88,7 +88,7 @@ impl TestInstance for OrderBindPipelineInstance<'_> {
             MemoryRequirement::HOST_VISIBLE,
         )?;
         unsafe {
-            let words = buffer_a.get_allocation().get_host_ptr() as *mut f32;
+            let words = buffer_a.get_allocation().get_host_ptr().cast::<f32>();
             for i in 0..(ADDRESSABLE_SIZE as usize / 4) {
                 words.add(i).write(0.0);
             }
@@ -114,7 +114,7 @@ impl TestInstance for OrderBindPipelineInstance<'_> {
                 dst_binding: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
-                buffer_info: &result_info,
+                buffer_info: &raw const result_info,
                 ..Default::default()
             },
             vk::WriteDescriptorSet {
@@ -122,7 +122,7 @@ impl TestInstance for OrderBindPipelineInstance<'_> {
                 dst_binding: 1,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::UNIFORM_BUFFER,
-                buffer_info: &uniform_info,
+                buffer_info: &raw const uniform_info,
                 ..Default::default()
             },
         ];
@@ -230,11 +230,11 @@ impl TestInstance for OrderBindPipelineInstance<'_> {
 struct SecondariesXferQueueCase;
 
 impl TestCase for SecondariesXferQueueCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "secondary_on_transfer_queue"
     }
 
-    /// `SecondariesXferQueueCheckSupport`: getTransferQueue() throws if there is none.
+    /// `SecondariesXferQueueCheckSupport`: `getTransferQueue()` throws if there is none.
     fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
         context
             .get_transfer_queue()
@@ -282,7 +282,7 @@ impl TestInstance for SecondariesXferQueueInstance<'_> {
                 src.as_ptr().cast::<u8>(),
                 src_buffer.get_allocation().get_host_ptr(),
                 buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, src_buffer.get_allocation())?;
 

@@ -189,7 +189,7 @@ fn is_drm_format_modifier_compatible(context: &Context<'_>, format: vk::Format, 
         && IMAGE_EXTENT.depth <= max_extent.depth
 }
 
-/// `DmaBufImageWithMemory::DmaBufImageWithMemory`: a DRM format modifier image with memory of the best matching type (no dma_buf import).
+/// `DmaBufImageWithMemory::DmaBufImageWithMemory`: a DRM format modifier image with memory of the best matching type (no `dma_buf` import).
 fn create_dma_buf_image<'d>(
     context: &'d Context<'d>,
     format: vk::Format,
@@ -258,10 +258,10 @@ fn create_dma_buf_image<'d>(
         ..Default::default()
     };
     let allocate_info = vk::MemoryAllocateInfo {
-        next: if dedicated_requirements.requires_dedicated_allocation != vk::FALSE {
-            (&raw const dedicated_info).cast()
-        } else {
+        next: if dedicated_requirements.requires_dedicated_allocation == vk::FALSE {
             std::ptr::null()
+        } else {
+            (&raw const dedicated_info).cast()
         },
         allocation_size: requirements.size,
         memory_type_index,

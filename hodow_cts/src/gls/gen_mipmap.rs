@@ -318,7 +318,7 @@ pub fn compare_gen_mipmap_result_cube(
 }
 
 fn log2_floor(value: i32) -> usize {
-    (31 - (value as u32).leading_zeros()) as usize
+    (value as u32).ilog2() as usize
 }
 
 /// The precision both cases build once the result is read back.

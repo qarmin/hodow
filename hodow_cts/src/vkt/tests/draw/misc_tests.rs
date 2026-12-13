@@ -37,7 +37,7 @@ const EXPECTED_RED: [u8; 5] = [0, 0, 128, 128, 128];
 struct FlatBSatErrorCase;
 
 impl TestCase for FlatBSatErrorCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "flat_b_sat_error"
     }
 
@@ -127,7 +127,7 @@ impl TestInstance for FlatBSatErrorInstance<'_> {
                 POSITIONS.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&POSITIONS),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

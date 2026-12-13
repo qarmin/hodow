@@ -28,7 +28,7 @@ use crate::vk::image_util::{
 use crate::vk::obj_util::make_memory_barrier;
 use crate::vkt::TestCaseGroup;
 
-/// `vk::copyImageToBuffer` for a colour image left in COLOR_ATTACHMENT_OPTIMAL by a render pass.
+/// `vk::copyImageToBuffer` for a colour image left in `COLOR_ATTACHMENT_OPTIMAL` by a render pass.
 pub fn copy_image_to_buffer(
     device: &Device,
     cmd: vk::CommandBuffer,

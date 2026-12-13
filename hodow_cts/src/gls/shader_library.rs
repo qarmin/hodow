@@ -104,7 +104,7 @@ pub enum RequiredCapability {
         pname: GLenum,
         /// The queried limit must be strictly greater than this.
         reference_value: i32,
-        /// The enum's spelling, for the NotSupported message.
+        /// The enum's spelling, for the `NotSupported` message.
         pname_str: &'static str,
     },
     /// `CAPABILITY_FULL_GLSL_ES_100_SUPPORT` - a build failure here is the implementation
@@ -227,7 +227,11 @@ fn float_type_name(data_type: DataType) -> &'static str {
 
 /// `glu::sl::genCompareFunctions`
 fn gen_compare_functions(out: &mut String, values: &ValueBlock, use_float_types: bool) {
-    use DataType::*;
+    use DataType::{
+        Bool, BoolVec2, BoolVec3, BoolVec4, Float, FloatMat2, FloatMat2x3, FloatMat2x4, FloatMat3, FloatMat3x2,
+        FloatMat3x4, FloatMat4, FloatMat4x2, FloatMat4x3, FloatVec2, FloatVec3, FloatVec4, Int, IntVec2, IntVec3,
+        IntVec4, Uint, UintVec2, UintVec3, UintVec4,
+    };
 
     let found = |ty: DataType| values.outputs.iter().any(|v| v.data_type == ty);
 
@@ -447,7 +451,7 @@ fn inject_extension_requirements(base_code: &str, extensions: &[RequiredExtensio
 }
 
 /// `checkAndSpecializeExtensions` - each requirement collapses to the first alternative the
-/// context actually has, or the case is NotSupported.
+/// context actually has, or the case is `NotSupported`.
 fn check_and_specialize_extensions(
     src: &[RequiredExtension],
     context: &Context,
@@ -460,19 +464,18 @@ fn check_and_specialize_extensions(
             .iter()
             .position(|&alt| context.context_info.is_extension_supported(alt));
 
-        match supported {
-            Some(ndx) => specialized.push(RequiredExtension {
+        if let Some(ndx) = supported {
+            specialized.push(RequiredExtension {
                 alternatives: &extension.alternatives[ndx..=ndx],
                 effective_stages: extension.effective_stages,
-            }),
-            None => {
-                let list = extension.alternatives.join(", ");
-                return Err(TestError::NotSupported(if extension.alternatives.len() == 1 {
-                    format!("Test requires extension {list}")
-                } else {
-                    format!("Test requires any extension of {list}")
-                }));
-            }
+            });
+        } else {
+            let list = extension.alternatives.join(", ");
+            return Err(TestError::NotSupported(if extension.alternatives.len() == 1 {
+                format!("Test requires extension {list}")
+            } else {
+                format!("Test requires any extension of {list}")
+            }));
         }
     }
 
@@ -493,7 +496,7 @@ fn check_implementation_limits(required_caps: &[RequiredCapability], context: &C
 
         let mut supported_value: GLint = 0;
         // SAFETY: one GLint out.
-        unsafe { context.gl().get_integerv(pname, &mut supported_value) };
+        unsafe { context.gl().get_integerv(pname, &raw mut supported_value) };
 
         if supported_value <= reference_value {
             return Err(TestError::NotSupported(format!(
@@ -920,7 +923,11 @@ fn check_pixels(surface: &Surface, x0: i32, y0: i32, width: i32, height: i32) ->
 
 /// `setUniformValue`
 fn set_uniform_value(context: &Context, pipeline_programs: &[GLuint], name: &str, val: &Value, array_ndx: usize) {
-    use DataType::*;
+    use DataType::{
+        Bool, BoolVec2, BoolVec3, BoolVec4, Float, FloatMat2, FloatMat2x3, FloatMat2x4, FloatMat3, FloatMat3x2,
+        FloatMat3x4, FloatMat4, FloatMat4x2, FloatMat4x3, FloatVec2, FloatVec3, FloatVec4, Int, IntVec2, IntVec3,
+        IntVec4, Uint, UintVec2, UintVec3, UintVec4,
+    };
 
     let gl = context.gl();
     let scalar_size = val.data_type.scalar_size() as usize;
@@ -1024,7 +1031,7 @@ impl ShaderLibraryCase {
             ExpectResult::CompileFail => log::debug!("Expecting shader compilation to fail."),
             ExpectResult::LinkFail => log::debug!("Expecting program linking to fail."),
             ExpectResult::CompileLinkFail => {
-                log::debug!("Expecting either shader compilation or program linking to fail.")
+                log::debug!("Expecting either shader compilation or program linking to fail.");
             }
             ExpectResult::ValidationFail => log::debug!("Expecting program validation to fail."),
             ExpectResult::BuildSuccessful => {
@@ -1077,7 +1084,7 @@ fn execute(case_name: &str, spec: &CaseSpec, context: &Context) -> TestOutcome {
         let mut max_draw_buffers: GLint = 0;
         // SAFETY: one GLint out.
         let ok = unsafe {
-            gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers);
+            gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers);
             gl.get_error() == glw::GL_NO_ERROR
         };
         if ok && max_draw_buffers > 1 {
@@ -1101,7 +1108,7 @@ fn execute(case_name: &str, spec: &CaseSpec, context: &Context) -> TestOutcome {
     let max_patch_vertices = if tessellation_present && is_tessellation_supported(context) {
         let mut value: GLint = 0;
         // SAFETY: one GLint out.
-        unsafe { gl.get_integerv(glw::GL_MAX_PATCH_VERTICES, &mut value) };
+        unsafe { gl.get_integerv(glw::GL_MAX_PATCH_VERTICES, &raw mut value) };
         value
     } else {
         0
@@ -1455,15 +1462,12 @@ fn execute(case_name: &str, spec: &CaseSpec, context: &Context) -> TestOutcome {
             let mut validate_status: GLint = 0;
             // SAFETY: one GLint out, on an object this case owns.
             unsafe {
-                match &pipeline {
-                    Some(p) => {
-                        gl.validate_program_pipeline(p.get());
-                        gl.get_program_pipelineiv(p.get(), glw::GL_VALIDATE_STATUS, &mut validate_status);
-                    }
-                    None => {
-                        gl.validate_program(vertex_program_id);
-                        gl.get_programiv(vertex_program_id, glw::GL_VALIDATE_STATUS, &mut validate_status);
-                    }
+                if let Some(p) = &pipeline {
+                    gl.validate_program_pipeline(p.get());
+                    gl.get_program_pipelineiv(p.get(), glw::GL_VALIDATE_STATUS, &raw mut validate_status);
+                } else {
+                    gl.validate_program(vertex_program_id);
+                    gl.get_programiv(vertex_program_id, glw::GL_VALIDATE_STATUS, &raw mut validate_status);
                 }
             }
 

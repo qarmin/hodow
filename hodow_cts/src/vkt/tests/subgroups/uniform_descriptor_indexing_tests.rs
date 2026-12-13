@@ -122,7 +122,7 @@ impl TestCase for UniformDescriptorIndexingProgram {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if indexing.runtime_descriptor_array == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -500,7 +500,7 @@ impl TestInstance for UniformDescriptorIndexingInstance<'_> {
                     unsafe {
                         context
                             .get_instance()
-                            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                            .get_physical_device_features2(context.get_physical_device(), &mut features2);
                     };
                     if alignment_features.texel_buffer_alignment != vk::FALSE {
                         let mut alignment_properties = vk::PhysicalDeviceTexelBufferAlignmentPropertiesEXT::default();
@@ -511,7 +511,7 @@ impl TestInstance for UniformDescriptorIndexingInstance<'_> {
                         unsafe {
                             context
                                 .get_instance()
-                                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                         };
                         let is_uniform = usage.contains(vk::BufferUsageFlags::UNIFORM_TEXEL_BUFFER);
                         let single_texel_alignment = if is_uniform {
@@ -668,7 +668,7 @@ impl TestInstance for UniformDescriptorIndexingInstance<'_> {
                 dst_array_element: 0,
                 descriptor_count: 1,
                 descriptor_type: extra_type,
-                image_info: &image_infos[descriptor_count as usize],
+                image_info: &raw const image_infos[descriptor_count as usize],
                 buffer_info: std::ptr::null(),
                 texel_buffer_view: std::ptr::null(),
             });
@@ -895,7 +895,7 @@ impl TestInstance for UniformDescriptorIndexingInstance<'_> {
 /// `createSubgroupsUniformDescriptorIndexingTests`
 pub fn create_uniform_descriptor_indexing_tests() -> TestCaseGroup {
     let mut group = TestCaseGroup::new("uniform_descriptor_indexing");
-    for program in ALL_UNIFORM_DESCRIPTOR_INDEXING_PROGRAM.iter() {
+    for program in &ALL_UNIFORM_DESCRIPTOR_INDEXING_PROGRAM {
         group.add_child(Box::new(**program) as Box<dyn TestCase>);
     }
     group

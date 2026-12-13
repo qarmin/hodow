@@ -63,7 +63,7 @@ impl TestCase for NullStateTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
         }
         if eds3_properties.dynamic_primitive_topology_unrestricted == vk::FALSE {
@@ -136,7 +136,7 @@ impl TestInstance for NullStateTestInstance<'_> {
                     random_data.as_ptr().cast::<u8>(),
                     output_data_buffer.get_allocation().get_host_ptr(),
                     output_data_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, output_data_buffer.get_allocation())?;
         }

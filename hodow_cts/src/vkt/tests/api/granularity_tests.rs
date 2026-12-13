@@ -283,7 +283,7 @@ impl TestInstance for GranularityInstance<'_> {
                         &[] as &[vk::MemoryBarrier],
                         &[] as &[vk::BufferMemoryBarrier],
                         &[layout_barrier],
-                    )
+                    );
                 };
             }
 

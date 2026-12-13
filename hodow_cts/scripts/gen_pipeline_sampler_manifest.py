@@ -34,7 +34,10 @@ VIEWS = [
     ("cube_array", "samplerCubeArray", "xyzw"),
 ]
 PREFIXES = [("f", ""), ("i", "i"), ("u", "u")]
-LOOKUPS = [("tex", "texture(texSampler, vtxTexCoords.{swz})"), ("lod", "textureLod(texSampler, vtxTexCoords.{swz}, pc.lod)")]
+LOOKUPS = [
+    ("tex", "texture(texSampler, vtxTexCoords.{swz})"),
+    ("lod", "textureLod(texSampler, vtxTexCoords.{swz}, pc.lod)"),
+]
 
 
 def py(value: str) -> str:
@@ -47,9 +50,12 @@ def main() -> None:
     for prefix_key, prefix in PREFIXES:
         for view_key, sampler, swizzle in VIEWS:
             for lookup_key, lookup in LOOKUPS:
-                derived = f'sampler_type = {py(prefix + sampler)}, lookup = {py(lookup.format(swz=swizzle))}'
+                derived = f"sampler_type = {py(prefix + sampler)}, lookup = {py(lookup.format(swz=swizzle))}"
                 for kind, programs in (
-                    ("gfx", '{ name = "tex_vert", template = "pipeline/sampler/tex.vert", stage = "vert" }, { name = "tex_frag", template = "pipeline/sampler/tex.frag", stage = "frag" }'),
+                    (
+                        "gfx",
+                        '{ name = "tex_vert", template = "pipeline/sampler/tex.vert", stage = "vert" }, { name = "tex_frag", template = "pipeline/sampler/tex.frag", stage = "frag" }',
+                    ),
                     ("cmp", '{ name = "tex_comp", template = "pipeline/sampler/tex.comp", stage = "comp" }'),
                 ):
                     key = f"{kind}_{prefix_key}_{view_key}_{lookup_key}"
@@ -83,8 +89,27 @@ rust_module = "pipeline/sampler_exact_tests"
 
 # The qualifiers `getShaderImageFormatQualifier` gives the storage compatible, non swizzled formats of the exact sampling list.
 EXACT_QUALIFIERS = [
-    "r8", "rg8", "rgba8", "r8_snorm", "rg8_snorm", "rgba8_snorm", "r8ui", "rg8ui", "rgba8ui", "r8i", "rg8i",
-    "r16f", "rg32f", "rgba16f", "rg16ui", "rg16i", "r16_snorm", "r32f", "r32i", "r32ui", "rgba32i",
+    "r8",
+    "rg8",
+    "rgba8",
+    "r8_snorm",
+    "rg8_snorm",
+    "rgba8_snorm",
+    "r8ui",
+    "rg8ui",
+    "rgba8ui",
+    "r8i",
+    "rg8i",
+    "r16f",
+    "rg32f",
+    "rgba16f",
+    "rg16ui",
+    "rg16i",
+    "r16_snorm",
+    "r32f",
+    "r32i",
+    "r32ui",
+    "rgba32i",
 ]
 
 
@@ -116,7 +141,13 @@ derived = {{ {derived} }}
             tex_y = "inTexCoord.y" + (" * pushc.texHeight" if unnorm else "")
             lookup = "textureLod(texSampler, fragTexCoord, 0.0f)" if unnorm else "texture(texSampler, fragTexCoord)"
             derived = f"sampler_type = {py(prefix + 'sampler2D')}, color_type = {py(prefix + 'vec4')}, lookup = {py(lookup)}, tex_x = {py(tex_x)}, tex_y = {py(tex_y)}"
-            out.append(case(f"exact_gfx_{prefix_key}_{unnorm}", '{ name = "vert", template = "pipeline/sampler/exact.vert", stage = "vert" }, { name = "frag", template = "pipeline/sampler/exact.frag", stage = "frag" }', derived))
+            out.append(
+                case(
+                    f"exact_gfx_{prefix_key}_{unnorm}",
+                    '{ name = "vert", template = "pipeline/sampler/exact.vert", stage = "vert" }, { name = "frag", template = "pipeline/sampler/exact.frag", stage = "frag" }',
+                    derived,
+                )
+            )
             count += 1
 
     for qualifier in EXACT_QUALIFIERS:
@@ -127,7 +158,13 @@ derived = {{ {derived} }}
                 f"sampler_type = {py(prefix + 'sampler2D')}, color_type = {py(prefix + 'vec4')}, image_type = {py(prefix + 'image2D')}, "
                 f"format_qualifier = {py(', ' + qualifier)}, unnormalized = {py('true' if unnorm else 'false')}"
             )
-            out.append(case(f"exact_cmp_{qualifier}_{unnorm}", '{ name = "comp", template = "pipeline/sampler/exact.comp", stage = "comp" }', derived))
+            out.append(
+                case(
+                    f"exact_cmp_{qualifier}_{unnorm}",
+                    '{ name = "comp", template = "pipeline/sampler/exact.comp", stage = "comp" }',
+                    derived,
+                )
+            )
             count += 1
 
     gfx_coords = "vec2(gl_FragCoord.x / pc.fbWidth, gl_FragCoord.y / pc.fbHeight)"
@@ -149,7 +186,13 @@ derived = {{ {derived} }}
         ("cmp_lod", f"textureLod(texSampler, {cmp_coords}, pc.lodLevel)"),
         ("cmp_zero", f"textureLod(texSampler, {cmp_coords}, 0.0)"),
     ):
-        out.append(case(f"lodbias_{key}", '{ name = "comp", template = "pipeline/sampler/lodbias.comp", stage = "comp" }', f"sample_statement = {py(statement)}"))
+        out.append(
+            case(
+                f"lodbias_{key}",
+                '{ name = "comp", template = "pipeline/sampler/lodbias.comp", stage = "comp" }',
+                f"sample_statement = {py(statement)}",
+            )
+        )
         count += 1
 
     EXACT_MANIFEST.write_text("".join(out))
@@ -175,7 +218,15 @@ rust_module = "pipeline/image_tests"
 """
 
 IMAGE_COUNTS = [1, 4, 8]
-TEXTURE_SUFFIX = {"sampler1D": "texture1D", "sampler1DArray": "texture1DArray", "sampler2D": "texture2D", "sampler2DArray": "texture2DArray", "sampler3D": "texture3D", "samplerCube": "textureCube", "samplerCubeArray": "textureCubeArray"}
+TEXTURE_SUFFIX = {
+    "sampler1D": "texture1D",
+    "sampler1DArray": "texture1DArray",
+    "sampler2D": "texture2D",
+    "sampler2DArray": "texture2DArray",
+    "sampler3D": "texture3D",
+    "samplerCube": "textureCube",
+    "samplerCubeArray": "textureCubeArray",
+}
 
 
 def image_main() -> None:
@@ -207,7 +258,9 @@ def image_main() -> None:
                         comp_body = f"    vec4 color = {sample};\n    imageStore(outImages[0], ivec2(gl_GlobalInvocationID.xy), color);\n"
                         frag_color_decl = "fragColor"
                     key = f"{prefix_key}_{view_key}_{sampling}_{image_count}"
-                    frag_derived = f"sampler_decl = {py(decl)}, frag_color_decl = {py(frag_color_decl)}, body = {py(frag_body)}"
+                    frag_derived = (
+                        f"sampler_decl = {py(decl)}, frag_color_decl = {py(frag_color_decl)}, body = {py(frag_body)}"
+                    )
                     comp_derived = f"sampler_decl = {py(decl)}, storage_binding = {py(str(storage_binding))}, buffer_binding = {py(str(buffer_binding))}, image_count = {py(str(image_count))}, body = {py(comp_body)}"
                     out.append(
                         f"""

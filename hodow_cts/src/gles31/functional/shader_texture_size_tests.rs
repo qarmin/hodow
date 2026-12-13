@@ -182,14 +182,14 @@ impl TestCase for TextureSizeCase {
 
         // SAFETY: one integer of output each.
         unsafe {
-            gl.get_integerv(glw::GL_MAX_TEXTURE_SIZE, &mut max_texture_size);
-            gl.get_integerv(glw::GL_MAX_ARRAY_TEXTURE_LAYERS, &mut max_texture_layers);
+            gl.get_integerv(glw::GL_MAX_TEXTURE_SIZE, &raw mut max_texture_size);
+            gl.get_integerv(glw::GL_MAX_ARRAY_TEXTURE_LAYERS, &raw mut max_texture_layers);
             gl.get_internalformativ(
                 self.texture_target(),
                 self.texture_internal_format(),
                 glw::GL_SAMPLES,
                 1,
-                &mut max_samples,
+                &raw mut max_samples,
             );
         }
 
@@ -228,16 +228,7 @@ impl TestCase for TextureSizeCase {
 
         // gen iterations
         let mut iterations: Vec<[i32; 3]> = Vec::new();
-        if !self.is_array_type() {
-            for size in TEST_SIZES_2D {
-                if size[0] <= max_texture_size && size[1] <= max_texture_size {
-                    let w = if size[0] < 0 { max_texture_size } else { size[0] };
-                    let h = if size[1] < 0 { max_texture_size } else { size[1] };
-
-                    iterations.push([w, h, 0]);
-                }
-            }
-        } else {
+        if self.is_array_type() {
             for size in TEST_SIZES_3D {
                 if size[0] <= max_texture_size && size[1] <= max_texture_size && size[2] <= max_texture_layers {
                     let w = if size[0] < 0 { max_texture_size } else { size[0] };
@@ -245,6 +236,15 @@ impl TestCase for TextureSizeCase {
                     let d = if size[2] < 0 { max_texture_layers } else { size[2] };
 
                     iterations.push([w, h, d]);
+                }
+            }
+        } else {
+            for size in TEST_SIZES_2D {
+                if size[0] <= max_texture_size && size[1] <= max_texture_size {
+                    let w = if size[0] < 0 { max_texture_size } else { size[0] };
+                    let h = if size[1] < 0 { max_texture_size } else { size[1] };
+
+                    iterations.push([w, h, 0]);
                 }
             }
         }
@@ -274,16 +274,7 @@ impl TestCase for TextureSizeCase {
 
             // SAFETY: storage for the texture bound above.
             unsafe {
-                if !self.is_array_type() {
-                    gl.tex_storage_2d_multisample(
-                        texture_target,
-                        self.num_samples,
-                        self.texture_internal_format(),
-                        size[0],
-                        size[1],
-                        glw::FALSE,
-                    );
-                } else {
+                if self.is_array_type() {
                     gl.tex_storage_3d_multisample(
                         texture_target,
                         self.num_samples,
@@ -291,6 +282,15 @@ impl TestCase for TextureSizeCase {
                         size[0],
                         size[1],
                         size[2],
+                        glw::FALSE,
+                    );
+                } else {
+                    gl.tex_storage_2d_multisample(
+                        texture_target,
+                        self.num_samples,
+                        self.texture_internal_format(),
+                        size[0],
+                        size[1],
                         glw::FALSE,
                     );
                 }

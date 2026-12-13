@@ -27,7 +27,7 @@ use crate::tcu::{TestError, TestOutcome, TestStatus};
 fn get_integer(gl: &glw::Functions, pname: u32) -> Result<i32, TestError> {
     let mut value = -1;
     // SAFETY: every pname passed here is a single-integer query.
-    unsafe { gl.get_integerv(pname, &mut value) };
+    unsafe { gl.get_integerv(pname, &raw mut value) };
     glu::expect_no_error(gl, "glGetIntegerv()")?;
     Ok(value)
 }

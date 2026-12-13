@@ -136,7 +136,7 @@ struct CrossCheck {
 
 impl CrossCheck {
     fn check(&self, key: (u64, usize), got: &[u64], sink: &Sink, describe: impl Fn(usize, u64, u64) -> String) {
-        let mut seen = self.seen.lock().unwrap_or_else(|e| e.into_inner());
+        let mut seen = self.seen.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let want = seen.entry(key).or_insert_with(|| got.to_vec());
         for (lane, (&w, &g)) in want.iter().zip(got).enumerate() {
             if w != g {
@@ -299,7 +299,7 @@ fn max_power(
     check
         .seen
         .lock()
-        .unwrap_or_else(|e| e.into_inner())
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
         .insert((0, 0), reference.map(f64::to_bits).to_vec());
     work.fetch_add(1, Ordering::Relaxed);
 
@@ -410,7 +410,7 @@ fn integer_cache(
         check
             .seen
             .lock()
-            .unwrap_or_else(|e| e.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .insert((0, part), vec![hash]);
     }
     work.fetch_add(1, Ordering::Relaxed);

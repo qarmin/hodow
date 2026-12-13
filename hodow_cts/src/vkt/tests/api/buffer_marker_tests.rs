@@ -155,7 +155,7 @@ enum MarkerMemory<'a> {
 
 impl BufferMarkerInstance<'_> {
     /// `createMarkerBufferMemory`
-    fn create_marker_memory<'b>(&'b self, buffer: vk::Buffer) -> Result<(MarkerMemory<'b>, vk::DeviceSize), TestError> {
+    fn create_marker_memory(&self, buffer: vk::Buffer) -> Result<(MarkerMemory<'_>, vk::DeviceSize), TestError> {
         let context = self.context;
         let device = context.get_device();
         let requirements = unsafe { device.get_buffer_memory_requirements(buffer) };
@@ -184,7 +184,7 @@ impl BufferMarkerInstance<'_> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
         }
         let alignment = host_properties.min_imported_host_pointer_alignment as usize;
@@ -220,7 +220,7 @@ impl BufferMarkerInstance<'_> {
         };
         let allocate_info = vk::MemoryAllocateInfo {
             s_type: vk::StructureType::MEMORY_ALLOCATE_INFO,
-            next: (&import_info as *const vk::ImportMemoryHostPointerInfoEXT).cast::<c_void>(),
+            next: (&raw const import_info).cast::<c_void>(),
             allocation_size: host.size() as vk::DeviceSize,
             memory_type_index,
         };
@@ -258,7 +258,11 @@ impl BufferMarkerInstance<'_> {
                 }
                 .vk_check("vkMapMemory")?;
                 unsafe {
-                    std::ptr::copy_nonoverlapping(bytes.as_ptr(), mapped.cast::<u8>().add(offset as usize), bytes.len())
+                    std::ptr::copy_nonoverlapping(
+                        bytes.as_ptr(),
+                        mapped.cast::<u8>().add(offset as usize),
+                        bytes.len(),
+                    );
                 };
                 let range = vk::MappedMemoryRange::builder()
                     .memory(**memory)
@@ -328,7 +332,7 @@ impl TestInstance for BufferMarkerInstance<'_> {
             .sharing_mode(vk::SharingMode::EXCLUSIVE)
             .build();
         if params.use_host_ptr {
-            buffer_info.next = (&external_info as *const vk::ExternalMemoryBufferCreateInfo).cast::<c_void>();
+            buffer_info.next = (&raw const external_info).cast::<c_void>();
         }
         let buffer = Unique::new(
             device,
@@ -358,11 +362,11 @@ impl TestInstance for BufferMarkerInstance<'_> {
                         *buffer,
                         (std::mem::size_of::<u32>() * slot as usize) as vk::DeviceSize,
                         i,
-                    )
+                    );
                 };
             }
         } else {
-            for value in expected.iter_mut() {
+            for value in &mut expected {
                 *value = rng.get_uint32();
             }
             for (i, &value) in expected.iter().enumerate() {
@@ -373,7 +377,7 @@ impl TestInstance for BufferMarkerInstance<'_> {
                         *buffer,
                         (std::mem::size_of::<u32>() * i) as vk::DeviceSize,
                         value,
-                    )
+                    );
                 };
             }
         }
@@ -522,7 +526,7 @@ impl TestInstance for MemoryDepInstance<'_> {
             .sharing_mode(vk::SharingMode::EXCLUSIVE)
             .build();
         if base.use_host_ptr {
-            buffer_info.next = (&external_info as *const vk::ExternalMemoryBufferCreateInfo).cast::<c_void>();
+            buffer_info.next = (&raw const external_info).cast::<c_void>();
         }
         let buffer = Unique::new(
             device,
@@ -764,7 +768,7 @@ impl TestInstance for MemoryDepInstance<'_> {
                         &[] as &[vk::MemoryBarrier],
                         &[memory_dep],
                         &[] as &[vk::ImageMemoryBarrier],
-                    )
+                    );
                 };
             }
 
@@ -832,7 +836,7 @@ impl TestInstance for MemoryDepInstance<'_> {
                 &[memory_dep],
                 &[] as &[vk::BufferMemoryBarrier],
                 &[] as &[vk::ImageMemoryBarrier],
-            )
+            );
         };
         end_command_buffer(device, *cmd)?;
         submit_commands_and_wait(device, queue, *cmd)?;

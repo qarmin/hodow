@@ -165,14 +165,14 @@ fn cmd_base_run<'a>(context: &'a Context<'a>, command: Command) -> TestOutcome {
             vk::PipelineStageFlags::TOP_OF_PIPE,
             vk::PipelineStageFlags::TRANSFER,
             1,
-        )
+        );
     };
-    if samples != vk::SampleCountFlags::_1 {
-        to_general(image.get(), vk::AccessFlags::TRANSFER_WRITE);
-        to_general(base.color_target_image.get(), vk::AccessFlags::TRANSFER_READ);
-    } else {
+    if samples == vk::SampleCountFlags::_1 {
         to_general(base.color_target_image.get(), vk::AccessFlags::TRANSFER_WRITE);
         to_general(image.get(), vk::AccessFlags::TRANSFER_READ);
+    } else {
+        to_general(image.get(), vk::AccessFlags::TRANSFER_WRITE);
+        to_general(base.color_target_image.get(), vk::AccessFlags::TRANSFER_READ);
     }
 
     let extent = vk::Extent3D {
@@ -273,7 +273,7 @@ fn record_command(
                         vk::ImageLayout::GENERAL,
                         &[blit_region],
                         vk::Filter::NEAREST,
-                    )
+                    );
                 };
             }
         }
@@ -294,7 +294,7 @@ fn record_command(
                         image,
                         vk::ImageLayout::GENERAL,
                         &[copy_region],
-                    )
+                    );
                 };
             }
         }
@@ -315,7 +315,7 @@ fn record_command(
                         color_target,
                         vk::ImageLayout::GENERAL,
                         &[resolve_region],
-                    )
+                    );
                 };
 
                 let image_barrier = make_image_memory_barrier(

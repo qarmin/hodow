@@ -242,8 +242,8 @@ fn triangle_screen_space(triangle: &SceneTriangle, viewport_size: IVec2) -> [Vec
         let p = triangle.positions[i];
         let ndc = Vec2::new(p.x() / p.w(), p.y() / p.w());
         Vec2::new(
-            (ndc.x() + 1.0) * 0.5 * viewport_size.x() as f32,
-            (ndc.y() + 1.0) * 0.5 * viewport_size.y() as f32,
+            f32::midpoint(ndc.x(), 1.0) * viewport_size.x() as f32,
+            f32::midpoint(ndc.y(), 1.0) * viewport_size.y() as f32,
         )
     })
 }
@@ -310,8 +310,8 @@ fn calculate_triangle_coverage(
         std::array::from_fn(|i| Vec2::new(ordered[i].x() / ordered[i].w(), ordered[i].y() / ordered[i].w()));
     let screen_space: [Vec2; 3] = std::array::from_fn(|i| {
         Vec2::new(
-            (ndc[i].x() + 1.0) * 0.5 * viewport_size.x() as f32,
-            (ndc[i].y() + 1.0) * 0.5 * viewport_size.y() as f32,
+            f32::midpoint(ndc[i].x(), 1.0) * viewport_size.x() as f32,
+            f32::midpoint(ndc[i].y(), 1.0) * viewport_size.y() as f32,
         )
     });
 
@@ -484,16 +484,16 @@ pub fn calculate_underestimate_line_coverage(
     let n = Vec2::new(lw.y(), -lw.x());
     let vp = Vec2::new(viewport_size.x() as f32, viewport_size.y() as f32);
     let a = Vec2::new(
-        0.5 * (p.x() + 1.0) * vp.x() + n.x(),
-        0.5 * (p.y() + 1.0) * vp.y() + n.y(),
+        f32::midpoint(p.x(), 1.0) * vp.x() + n.x(),
+        f32::midpoint(p.y(), 1.0) * vp.y() + n.y(),
     );
     let b = Vec2::new(
-        0.5 * (p.x() + 1.0) * vp.x() - n.x(),
-        0.5 * (p.y() + 1.0) * vp.y() - n.y(),
+        f32::midpoint(p.x(), 1.0) * vp.x() - n.x(),
+        f32::midpoint(p.y(), 1.0) * vp.y() - n.y(),
     );
     let c = Vec2::new(
-        0.5 * (q.x() + 1.0) * vp.x() - n.x(),
-        0.5 * (q.y() + 1.0) * vp.y() - n.y(),
+        f32::midpoint(q.x(), 1.0) * vp.x() - n.x(),
+        f32::midpoint(q.y(), 1.0) * vp.y() - n.y(),
     );
     let ba = Vec2::new(b.x() - a.x(), b.y() - a.y());
     let bc = Vec2::new(b.x() - c.x(), b.y() - c.y());
@@ -502,8 +502,8 @@ pub fn calculate_underestimate_line_coverage(
 
     if det != 0.0 {
         for corner_ndx in 0..4 {
-            let pixel_corner_offset_x = if corner_ndx & 1 != 0 { 1 } else { 0 };
-            let pixel_corner_offset_y = if corner_ndx & 2 != 0 { 1 } else { 0 };
+            let pixel_corner_offset_x = i32::from(corner_ndx & 1 != 0);
+            let pixel_corner_offset_y = i32::from(corner_ndx & 2 != 0);
             let f = Vec2::new(
                 (pixel.x() + pixel_corner_offset_x) as f32,
                 (pixel.y() + pixel_corner_offset_y) as f32,
@@ -543,8 +543,8 @@ pub fn calculate_underestimate_triangle_coverage(
         std::array::from_fn(|i| Vec2::new(ordered[i].x() / ordered[i].w(), ordered[i].y() / ordered[i].w()));
     let screen_space: [Vec2; 3] = std::array::from_fn(|i| {
         Vec2::new(
-            (ndc[i].x() + 1.0) * 0.5 * viewport_size.x() as f32,
-            (ndc[i].y() + 1.0) * 0.5 * viewport_size.y() as f32,
+            f32::midpoint(ndc[i].x(), 1.0) * viewport_size.x() as f32,
+            f32::midpoint(ndc[i].y(), 1.0) * viewport_size.y() as f32,
         )
     });
 
@@ -986,18 +986,18 @@ pub(crate) fn to_subpixel_coord_i32(v: i32, bits: i32) -> i64 {
 /// `ceilSubpixelToPixelCoord`
 pub(crate) fn ceil_subpixel_to_pixel_coord(coord: i64, bits: i32, fill_edge: bool) -> i32 {
     if coord >= 0 {
-        ((coord + ((1i64 << bits) - if fill_edge { 0 } else { 1 })) >> bits) as i32
+        ((coord + ((1i64 << bits) - i64::from(!fill_edge))) >> bits) as i32
     } else {
-        ((coord + if fill_edge { 1 } else { 0 }) >> bits) as i32
+        ((coord + i64::from(fill_edge)) >> bits) as i32
     }
 }
 
 /// `floorSubpixelToPixelCoord`
 pub(crate) fn floor_subpixel_to_pixel_coord(coord: i64, bits: i32, fill_edge: bool) -> i32 {
     if coord >= 0 {
-        ((coord - if fill_edge { 1 } else { 0 }) >> bits) as i32
+        ((coord - i64::from(fill_edge)) >> bits) as i32
     } else {
-        ((coord - ((1i64 << bits) - if fill_edge { 0 } else { 1 })) >> bits) as i32
+        ((coord - ((1i64 << bits) - i64::from(!fill_edge))) >> bits) as i32
     }
 }
 
@@ -1465,8 +1465,8 @@ fn rasterize_single_sample_line(
 fn line_vertex_to_screen_space(p: Vec4, viewport_size: (f32, f32)) -> Vec2 {
     let ndc = Vec2::new(p.x() / p.w(), p.y() / p.w());
     Vec2::new(
-        (ndc.x() + 1.0) * 0.5 * viewport_size.0,
-        (ndc.y() + 1.0) * 0.5 * viewport_size.1,
+        f32::midpoint(ndc.x(), 1.0) * viewport_size.0,
+        f32::midpoint(ndc.y(), 1.0) * viewport_size.1,
     )
 }
 
@@ -2564,7 +2564,7 @@ fn calc_line_interpolation_weights_axis_projected(
 ) -> LineInterpolationRange {
     const DIV_ERROR: u32 = 3;
     const ROUND_ERROR: u32 = 1;
-    let major = if is_line_x_major(pa, pb) { 0 } else { 1 };
+    let major = i32::from(!is_line_x_major(pa, pb));
     let pr_major = if major == 0 { pr.x() } else { pr.y() };
     let pa_major = if major == 0 { pa.x() } else { pa.y() };
     let pb_major = if major == 0 { pb.x() } else { pb.y() };
@@ -2723,7 +2723,7 @@ fn calc_single_sample_line_interpolation_range_axis_projected(
 /// `rasterize_single_sample_line`, this does **not** clamp its walk to a viewport or
 /// replicate for line width - it is upstream's own generic, viewport-unbounded
 /// diamond walk (upstream's own doc comment: "provided to prevent test cases requiring
-/// accurate diamonds from abusing SingleSampleLineRasterizer"), used below only to find
+/// accurate diamonds from abusing `SingleSampleLineRasterizer`"), used below only to find
 /// a wide line's "root" fragment position at each major-axis coordinate.
 fn line_exit_diamonds(v0: Vec2, v1: Vec2, bits: i32) -> Vec<(i32, i32)> {
     let x0 = to_subpixel_coord_f32(v0.x(), bits);
@@ -3178,12 +3178,12 @@ fn multisample_line_interpolate(
     let wa = line.positions[0].w();
     let wb = line.positions[1].w();
     let pa = Vec2::new(
-        (line.positions[0].x() / wa + 1.0) * 0.5 * viewport_size.x() as f32,
-        (line.positions[0].y() / wa + 1.0) * 0.5 * viewport_size.y() as f32,
+        f32::midpoint(line.positions[0].x() / wa, 1.0) * viewport_size.x() as f32,
+        f32::midpoint(line.positions[0].y() / wa, 1.0) * viewport_size.y() as f32,
     );
     let pb = Vec2::new(
-        (line.positions[1].x() / wb + 1.0) * 0.5 * viewport_size.x() as f32,
-        (line.positions[1].y() / wb + 1.0) * 0.5 * viewport_size.y() as f32,
+        f32::midpoint(line.positions[1].x() / wb, 1.0) * viewport_size.x() as f32,
+        f32::midpoint(line.positions[1].y() / wb, 1.0) * viewport_size.y() as f32,
     );
 
     // Calculate interpolation as a line.
@@ -3491,7 +3491,12 @@ mod tests {
             }
         }
         let ndc = |p: Vec4| Vec2::new(p.x() / p.w(), p.y() / p.w());
-        let to_screen = |p: Vec2| Vec2::new((p.x() + 1.0) * 0.5 * size as f32, (p.y() + 1.0) * 0.5 * size as f32);
+        let to_screen = |p: Vec2| {
+            Vec2::new(
+                f32::midpoint(p.x(), 1.0) * size as f32,
+                f32::midpoint(p.y(), 1.0) * size as f32,
+            )
+        };
         let s0 = to_screen(ndc(p0));
         let s1 = to_screen(ndc(p1));
         let s2 = to_screen(ndc(p2));
@@ -3662,7 +3667,12 @@ mod tests {
             }
         }
         let ndc = |p: Vec4| Vec2::new(p.x() / p.w(), p.y() / p.w());
-        let to_screen = |p: Vec2| Vec2::new((p.x() + 1.0) * 0.5 * size as f32, (p.y() + 1.0) * 0.5 * size as f32);
+        let to_screen = |p: Vec2| {
+            Vec2::new(
+                f32::midpoint(p.x(), 1.0) * size as f32,
+                f32::midpoint(p.y(), 1.0) * size as f32,
+            )
+        };
         let s = tri.positions.map(|p| to_screen(ndc(p)));
         let sign = |a: Vec2, b: Vec2, c: Vec2| (c.x() - a.x()) * (b.y() - a.y()) - (b.x() - a.x()) * (c.y() - a.y());
         let area = sign(s[0], s[1], s[2]);
@@ -3824,8 +3834,8 @@ mod tests {
         let v1 = Vec4::new(48.9, 33.1, 0.0, 1.0);
         let mut forward = rasterize_single_sample_line(v0, v1, 1.0, (0, 0, 64, 64), 8);
         let mut backward = rasterize_single_sample_line(v1, v0, 1.0, (0, 0, 64, 64), 8);
-        forward.sort();
-        backward.sort();
+        forward.sort_unstable();
+        backward.sort_unstable();
 
         let forward_set: std::collections::HashSet<_> = forward.iter().copied().collect();
         let backward_set: std::collections::HashSet<_> = backward.iter().copied().collect();
@@ -4073,8 +4083,8 @@ mod tests {
         );
         for (x, y) in fragments {
             let range = calc_single_sample_line_interpolation_range(p0, v0.w(), p1, v1.w(), (x, y), 8);
-            let mid_w0 = ((range.min.x() + range.max.x()) / 2.0).clamp(0.0, 1.0);
-            let mid_w1 = ((range.min.y() + range.max.y()) / 2.0).clamp(0.0, 1.0);
+            let mid_w0 = f32::midpoint(range.min.x(), range.max.x()).clamp(0.0, 1.0);
+            let mid_w1 = f32::midpoint(range.min.y(), range.max.y()).clamp(0.0, 1.0);
             let color = c0 * mid_w0 + c1 * mid_w1;
             surface.set_pixel(
                 x,
@@ -4237,8 +4247,8 @@ mod tests {
                 (minor_position, major_position)
             };
             let range = calc_single_sample_line_interpolation_range(eff_p0, v0.w(), eff_p1, v1.w(), root, 8);
-            let mid_w0 = ((range.min.x() + range.max.x()) / 2.0).clamp(0.0, 1.0);
-            let mid_w1 = ((range.min.y() + range.max.y()) / 2.0).clamp(0.0, 1.0);
+            let mid_w0 = f32::midpoint(range.min.x(), range.max.x()).clamp(0.0, 1.0);
+            let mid_w1 = f32::midpoint(range.min.y(), range.max.y()).clamp(0.0, 1.0);
             let color = c0 * mid_w0 + c1 * mid_w1;
             surface.set_pixel(
                 x,

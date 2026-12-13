@@ -192,7 +192,7 @@ struct FragCoordXyzCase {
 }
 
 impl TestCase for FragCoordXyzCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "fragcoord_xyz"
     }
 
@@ -247,7 +247,7 @@ impl TestCase for FragCoordXyzCase {
             for x in 0..ref_img.get_width() {
                 let xf = (x as f32 + 0.5) / ref_img.get_width() as f32;
                 let yf = ((ref_img.get_height() - y - 1) as f32 + 0.5) / ref_img.get_height() as f32;
-                let z = (xf + yf) / 2.0;
+                let z = f32::midpoint(xf, yf);
                 let frag_coord = Vec3::new(x as f32 + 0.5, y as f32 + 0.5, z);
                 let scaled = Vec3::new(
                     frag_coord.x() * scale.x(),
@@ -274,7 +274,7 @@ struct FragCoordWCase {
 }
 
 impl TestCase for FragCoordWCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "fragcoord_w"
     }
 
@@ -351,7 +351,7 @@ struct PointCoordCase {
 }
 
 impl TestCase for PointCoordCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "pointcoord"
     }
 
@@ -466,7 +466,7 @@ struct FrontFacingCase {
 }
 
 impl TestCase for FrontFacingCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "frontfacing"
     }
 
@@ -540,7 +540,7 @@ impl TestCase for FrontFacingCase {
                     viewport_y + height / 2,
                     width - width / 2,
                     height - height / 2,
-                )
+                );
             };
             draw(&INDICES_CW)?;
 

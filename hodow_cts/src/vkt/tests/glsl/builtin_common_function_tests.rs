@@ -335,13 +335,13 @@ impl CommonFunctionInstance<'_> {
         match params.func {
             Func::Abs => {
                 let ranges = [(-(1 << 15) + 1, (1 << 15) - 1), (i32::MIN + 1, i32::MAX)];
-                let (min, max) = ranges[if precision == Precision::HighP { 1 } else { 0 }];
+                let (min, max) = ranges[usize::from(precision == Precision::HighP)];
                 let mut rnd = Random::new(de_string_hash(name) ^ 0x235fac);
                 (0..count).map(|_| rnd.get_int(min, max) as u32).collect()
             }
             Func::Sign => {
                 let ranges = [(-(1 << 15), (1 << 15) - 1), (i32::MIN, i32::MAX)];
-                let (min, max) = ranges[if precision == Precision::HighP { 1 } else { 0 }];
+                let (min, max) = ranges[usize::from(precision == Precision::HighP)];
                 let mut rnd = Random::new(de_string_hash(name) ^ 0x324);
                 let mut values = vec![0u32; count];
                 values[..scalar_size].fill(1);
@@ -393,13 +393,7 @@ impl CommonFunctionInstance<'_> {
                 for comp_ndx in 0..scalar_size {
                     let in0 = inputs[comp_ndx] as i32;
                     let out0 = outputs[comp_ndx] as i32;
-                    let ref0 = if in0 < 0 {
-                        -1
-                    } else if in0 > 0 {
-                        1
-                    } else {
-                        0
-                    };
+                    let ref0 = if in0 < 0 { -1 } else { i32::from(in0 > 0) };
                     if out0 != ref0 {
                         return Err(format!("Expected [{comp_ndx}] = {ref0}"));
                     }

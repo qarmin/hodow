@@ -676,7 +676,7 @@ impl TestInstance for RegularSessionInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     vert_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
             vert_buffer = Some(buffer);

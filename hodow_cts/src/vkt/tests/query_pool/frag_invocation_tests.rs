@@ -239,10 +239,10 @@ impl TestInstance for FragInvocationTestInstance<'_> {
         let vb_offset: vk::DeviceSize = 0;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vb_alloc.get_host_ptr(),
                 vb_size as usize,
-            )
+            );
         };
         flush_alloc(vk, vb_alloc)?;
 
@@ -549,7 +549,7 @@ impl TestInstance for FragInvocationTestInstance<'_> {
                     unsafe {
                         context
                             .get_instance()
-                            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                     };
                     max_fragment_size = fsr_properties.max_fragment_size;
                 }

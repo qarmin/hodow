@@ -75,7 +75,7 @@ pub enum Task {
         width: u32,
         height: u32,
     },
-    /// n independent chains of ALU_ROUNDS multiply-adds: an LCG in u32, a contraction in f32.
+    /// n independent chains of `ALU_ROUNDS` multiply-adds: an LCG in u32, a contraction in f32.
     Alu {
         n: u32,
         float: bool,
@@ -84,7 +84,7 @@ pub enum Task {
     Sort {
         n: u32,
     },
-    /// A small uint8 convolutional network on a size x size RGB image - TFLite only.
+    /// A small uint8 convolutional network on a size x size RGB image - `TFLite` only.
     Cnn {
         size: u32,
     },
@@ -254,7 +254,7 @@ pub enum CpuLevel {
     Scalar,
     /// Row-wise loops shaped so the compiler vectorizes them.
     Autovec,
-    /// NEON on aarch64, AVX2 on x86_64 - the run's `simd` field says which.
+    /// NEON on aarch64, AVX2 on `x86_64` - the run's `simd` field says which.
     Simd,
 }
 
@@ -334,7 +334,7 @@ pub enum TfliteDelegate {
     Cpu {
         threads: u32,
     },
-    /// `libvx_delegate.so`: TIM-VX over OpenVX, i.e. the i.MX8MP's NPU.
+    /// `libvx_delegate.so`: TIM-VX over `OpenVX`, i.e. the i.MX8MP's NPU.
     Vx,
 }
 
@@ -449,7 +449,7 @@ impl fmt::Display for Backend {
     }
 }
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct RowSpec {
     pub task: Task,
     pub backend: Backend,
@@ -582,8 +582,8 @@ impl RowResult {
     }
 }
 
-/// What a probe found behind one OpenCL library.
-#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
+/// What a probe found behind one `OpenCL` library.
+#[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq, Eq)]
 pub struct ClDevice {
     pub lib: String,
     pub platform: String,

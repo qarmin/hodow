@@ -89,7 +89,9 @@ fn block_info(format: vk::Format) -> (u32, u32, u32, u32) {
             get_block_size_in_bytes(format),
         )
     } else {
-        let texel_bytes = map_vk_format(format).and_then(|f| f.pixel_size()).unwrap_or(4) as u32;
+        let texel_bytes = map_vk_format(format)
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
+            .unwrap_or(4) as u32;
         (1, 1, 1, texel_bytes)
     }
 }
@@ -146,7 +148,7 @@ impl CompressedTestTexture {
                 let [w, h, d] = level_extent(extent, level_ndx);
                 let size = (w.div_ceil(bw) * h.div_ceil(bh) * d.div_ceil(bd) * block_bytes) as usize;
                 let mut data = vec![0u8; size];
-                for byte in data.iter_mut() {
+                for byte in &mut data {
                     *byte = (random.get_uint32() & 0xFF) as u8;
                 }
                 // BC7 mode 8 (LSB == 0x00) is underspecified and upstream avoids it.
@@ -307,10 +309,10 @@ impl TestCase for CompressedImageToBufferCase {
         }
         // `getArraySize(m_params.src.image)`, which reads extent.depth rather than
         // TestParams::arrayLayers - so this is 1 for every 2D case, layer count or not.
-        let array_layers = if self.image_type != vk::ImageType::_3D {
-            depth
-        } else {
+        let array_layers = if self.image_type == vk::ImageType::_3D {
             1
+        } else {
+            depth
         };
         if properties.max_array_layers < array_layers {
             return Err(TestError::NotSupported(
@@ -585,7 +587,7 @@ impl TestInstance for CompressedImageToBufferInstance<'_> {
                             src_image_layout: copy_layout,
                             dst_buffer: destination.get(),
                             region_count: 1,
-                            regions: &region2,
+                            regions: &raw const region2,
                         };
                         device.cmd_copy_image_to_buffer2(*cmd_buffer, &info);
                     } else {
@@ -676,7 +678,7 @@ fn make_case(
 /// It builds 2D images, not 1D ones, and sets `INDIRECT_COPY` on every case - upstream
 /// assigns `params.extensionFlags = INDIRECT_COPY` unconditionally here rather than
 /// adding a second case as the 2D group does. Reproduced as-is: the whole sub-group
-/// skips without VK_KHR_copy_memory_indirect, and that is the verdict to match.
+/// skips without `VK_KHR_copy_memory_indirect`, and that is the verdict to match.
 pub fn add_1d_compressed_mip_copies(group: &mut TestCaseGroup, gp: &GroupParams) {
     for extent in EXTENTS_2D {
         for num_layers in ARRAY_LAYERS {

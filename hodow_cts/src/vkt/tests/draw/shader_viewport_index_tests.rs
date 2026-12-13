@@ -53,7 +53,7 @@ enum Shader {
 
 impl Shader {
     fn is_fragment(self) -> bool {
-        matches!(self, Shader::FragmentWrite | Shader::FragmentImplicit)
+        matches!(self, Self::FragmentWrite | Self::FragmentImplicit)
     }
 }
 
@@ -150,7 +150,7 @@ fn generate_reference_image(
     cells: &[[u32; 4]],
     cell_colors: &[[f32; 4]],
 ) -> Result<TextureLevel, TestError> {
-    debug_assert!(cells.len() == cell_colors.len());
+    debug_assert_eq!(cells.len(), cell_colors.len());
 
     let mut image = TextureLevel::new(format, render_size.0, render_size.1, 1)?;
     {
@@ -435,7 +435,7 @@ impl ShaderViewportIndexInstance<'_> {
                     color_buffer,
                     render_size.0,
                     render_size.1,
-                )
+                );
             },
         )?;
 
@@ -470,7 +470,7 @@ impl TestInstance for ShaderViewportIndexInstance<'_> {
                 color_buffer.get_allocation().get_host_ptr(),
                 0,
                 color_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, color_buffer.get_allocation())?;
 

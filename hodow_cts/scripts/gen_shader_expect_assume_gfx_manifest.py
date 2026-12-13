@@ -10,11 +10,12 @@ R32G32_UINT attachment; the fragment cases write both values themselves. Written
 
 Run from hodow_cts/:  python3 scripts/gen_shader_expect_assume_gfx_manifest.py   (then `just cts-shaders`)
 """
+
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import gen_shader_expect_assume_manifest as base  # noqa: E402
+import gen_shader_expect_assume_manifest as base
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "shaders" / "src" / "shader_expect_assume_gfx"
@@ -43,7 +44,11 @@ def operands(op, data_class, data_type, channels, stage):
             expected, wrong = f"{datatype}(true)", f"{datatype}(false)"
         else:
             expected = f"{datatype}({index}" + "".join(f", {index} + {channel}" for channel in range(1, channels)) + ")"
-            wrong = f"{datatype}({index}*2 + 3" + "".join(f", {index}*2 + 3 + {channel}" for channel in range(1, channels)) + ")"
+            wrong = (
+                f"{datatype}({index}*2 + 3"
+                + "".join(f", {index}*2 + 3 + {channel}" for channel in range(1, channels))
+                + ")"
+            )
     return datatype, varname, expected, wrong
 
 
@@ -97,16 +102,22 @@ def result_expression(op, varname, expected, wrong_value, wrong):
 
 def vertex_case(op, data_class, data_type, channels, wrong):
     datatype, varname, expected, wrong_value = operands(op, data_class, data_type, channels, "vertex")
-    lines = ["#version 460"] + declarations(data_class, datatype, data_type, 0) + [
-        "layout(location = 0) in vec4 in_position;",
-        "layout(location = 0) out flat uint value;",
-        input_declaration(data_class, datatype),
-        "void main() {",
-    ] + body(op, datatype, varname, expected, wrong_value) + [
-        "    gl_Position  = in_position;",
-        f"    value = {result_expression(op, varname, expected, wrong_value, wrong)};",
-        "}",
-    ]
+    lines = (
+        ["#version 460"]
+        + declarations(data_class, datatype, data_type, 0)
+        + [
+            "layout(location = 0) in vec4 in_position;",
+            "layout(location = 0) out flat uint value;",
+            input_declaration(data_class, datatype),
+            "void main() {",
+        ]
+        + body(op, datatype, varname, expected, wrong_value)
+        + [
+            "    gl_Position  = in_position;",
+            f"    value = {result_expression(op, varname, expected, wrong_value, wrong)};",
+            "}",
+        ]
+    )
     vert = "\n".join(lines) + "\n"
     frag = (
         "#version 460\nprecision highp float;\nprecision highp int;\nlayout(location = 0) in flat uint value;\nlayout(location = 0) out uvec2 out_color;\n"
@@ -118,16 +129,22 @@ def vertex_case(op, data_class, data_type, channels, wrong):
 def fragment_case(op, data_class, data_type, channels, wrong):
     datatype, varname, expected, wrong_value = operands(op, data_class, data_type, channels, "fragment")
     vert = "#version 460\nprecision highp float;\nprecision highp int;\nlayout(location = 0) in vec4 in_position;\nvoid main() {\n    gl_Position  = in_position;\n}\n"
-    lines = ["#version 460"] + declarations(data_class, datatype, data_type, 0) + [
-        "layout(location = 0) out uvec2 out_color;",
-        input_declaration(data_class, datatype),
-        "void main()",
-        "{",
-    ] + body(op, datatype, varname, expected, wrong_value) + [
-        "    out_color.r = int(gl_FragCoord.x);",
-        f"    out_color.g = {result_expression(op, varname, expected, wrong_value, wrong)};",
-        "}",
-    ]
+    lines = (
+        ["#version 460"]
+        + declarations(data_class, datatype, data_type, 0)
+        + [
+            "layout(location = 0) out uvec2 out_color;",
+            input_declaration(data_class, datatype),
+            "void main()",
+            "{",
+        ]
+        + body(op, datatype, varname, expected, wrong_value)
+        + [
+            "    out_color.r = int(gl_FragCoord.x);",
+            f"    out_color.g = {result_expression(op, varname, expected, wrong_value, wrong)};",
+            "}",
+        ]
+    )
     return vert, "\n".join(lines) + "\n"
 
 
@@ -147,10 +164,18 @@ def main():
         for op, data_class, data_type, channels, wrong, name in base.cases():
             key = f"sea_{stage}_{op}_{name}"
             vert, frag = make(op, data_class, data_type, channels, wrong)
-            out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+            out += [
+                "[[case]]",
+                f'name = "{key}"',
+                f'rust_const = "{key.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+            ]
             for program_name, ext, text in (("vert", "vert", vert), ("frag", "frag", frag)):
                 (SRC / f"{key}_{program_name}.{ext}").write_text(text)
-                out.append(f'    {{ name = "{program_name}", template = "shader_expect_assume_gfx/{key}_{program_name}.{ext}", stage = "{ext}" }},')
+                out.append(
+                    f'    {{ name = "{program_name}", template = "shader_expect_assume_gfx/{key}_{program_name}.{ext}", stage = "{ext}" }},'
+                )
             out += ["]", ""]
             spec = f"class={data_class};type={data_type};chan={channels};wrong={int(wrong)}"
             table.append((stage, op, name, spec, key))

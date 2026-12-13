@@ -62,7 +62,11 @@ def shader(op, data_class, data_type, channels, wrong):
             expected, wrong_value = f"{datatype}(true)", f"{datatype}(false)"
         else:
             expected = f"{datatype}({index}" + "".join(f", {index} + {channel}" for channel in range(1, channels)) + ")"
-            wrong_value = f"{datatype}({index}*2 + 3" + "".join(f", {index}*2 + 3 + {channel}" for channel in range(1, channels)) + ")"
+            wrong_value = (
+                f"{datatype}({index}*2 + 3"
+                + "".join(f", {index}*2 + 3 + {channel}" for channel in range(1, channels))
+                + ")"
+            )
     operator = "expectKHR" if op == "expect" else "assumeTrueKHR"
     operands = f"({varname})" if not expected else f"({varname}, {expected})"
 

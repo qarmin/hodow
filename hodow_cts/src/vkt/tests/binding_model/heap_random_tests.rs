@@ -834,7 +834,7 @@ impl TestInstance for DescriptorHeapRandomInstance<'_> {
                 vk::FALSE
             };
             pipeline_state.create_flags2 = Some(vk::PipelineCreateFlags2::DESCRIPTOR_HEAP_EXT);
-            pipeline_state.descriptor_heap_mappings = Some(mappings.clone());
+            pipeline_state.descriptor_heap_mappings = Some(mappings);
 
             let created_pipeline = if data.stage == Stage::Vertex {
                 create_draw_pipeline(

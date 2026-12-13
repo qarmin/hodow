@@ -53,7 +53,7 @@ fn scale_bias(v: [f32; 4], scale: [f32; 4], bias: [f32; 4]) -> [f32; 4] {
 }
 
 fn log2_floor(value: i32) -> usize {
-    (31 - (value as u32).leading_zeros()) as usize
+    (value as u32).ilog2() as usize
 }
 
 /// The lookup precision both case kinds build from the render target's colour depth.

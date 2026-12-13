@@ -92,14 +92,18 @@ def main() -> None:
         for count in COUNTS:
             programs = []
             for i in range(count):
-                programs.append(f'    {{ name = "quad-vert-{i}", template = "renderpass/subpass_dependencies/external_quad.vert", stage = "vert" }},')
+                programs.append(
+                    f'    {{ name = "quad-vert-{i}", template = "renderpass/subpass_dependencies/external_quad.vert", stage = "vert" }},'
+                )
                 if i == 0:
                     frag = "external_first.frag"
                 elif i % 2 == 0:
                     frag = "external_blur_h.frag"
                 else:
                     frag = "external_blur_v.frag"
-                programs.append(f'    {{ name = "quad-frag-{i}", template = "renderpass/subpass_dependencies/{frag}", stage = "frag" }},')
+                programs.append(
+                    f'    {{ name = "quad-frag-{i}", template = "renderpass/subpass_dependencies/{frag}", stage = "frag" }},'
+                )
             out += [
                 "",
                 "[[case]]",

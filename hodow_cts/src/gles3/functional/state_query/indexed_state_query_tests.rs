@@ -237,7 +237,7 @@ fn transform_feedback_switching_buffer(case: &mut ApiCase<'_>) {
 
             let mut value = 0;
             // SAFETY: one GLint out.
-            unsafe { gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &mut value) };
+            unsafe { gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &raw mut value) };
             case.expect_error(glw::GL_NO_ERROR);
             case.check_int_equals(value, 0);
 
@@ -247,7 +247,7 @@ fn transform_feedback_switching_buffer(case: &mut ApiCase<'_>) {
 
             // glBindBufferBase should also set the generic binding point.
             // SAFETY: one GLint out.
-            unsafe { gl.get_integerv(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, &mut value) };
+            unsafe { gl.get_integerv(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, &raw mut value) };
             case.expect_error(glw::GL_NO_ERROR);
             case.check_int_equals(value, feedback_buffers[i] as i32);
         }
@@ -261,12 +261,12 @@ fn transform_feedback_switching_buffer(case: &mut ApiCase<'_>) {
 
             let mut value = 0;
             // SAFETY: one GLint out.
-            unsafe { gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &mut value) };
+            unsafe { gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &raw mut value) };
             case.expect_error(glw::GL_NO_ERROR);
             case.check_int_equals(value, feedback_buffers[i] as i32);
 
             // SAFETY: one GLint out.
-            unsafe { gl.get_integerv(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, &mut value) };
+            unsafe { gl.get_integerv(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, &raw mut value) };
             case.expect_error(glw::GL_NO_ERROR);
             case.check_int_equals(value, feedback_buffers[2] as i32);
         }
@@ -282,11 +282,11 @@ fn transform_feedback_switching_buffer(case: &mut ApiCase<'_>) {
         // should be unchanged.
         let mut value = 0;
         // SAFETY: one GLint out.
-        unsafe { gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &mut value) };
+        unsafe { gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &raw mut value) };
         case.expect_error(glw::GL_NO_ERROR);
         case.check_int_equals(value, 0);
         // SAFETY: one GLint out.
-        unsafe { gl.get_integerv(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, &mut value) };
+        unsafe { gl.get_integerv(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, &raw mut value) };
         case.expect_error(glw::GL_NO_ERROR);
         case.check_int_equals(value, 0);
 
@@ -295,11 +295,11 @@ fn transform_feedback_switching_buffer(case: &mut ApiCase<'_>) {
             unsafe { gl.bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, transform_feedbacks[i]) };
             case.expect_error(glw::GL_NO_ERROR);
             // SAFETY: one GLint out.
-            unsafe { gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &mut value) };
+            unsafe { gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &raw mut value) };
             case.expect_error(glw::GL_NO_ERROR);
             case.check_int_equals(value, feedback_buffers[i] as i32);
             // SAFETY: one GLint out.
-            unsafe { gl.get_integerv(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, &mut value) };
+            unsafe { gl.get_integerv(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, &raw mut value) };
             case.expect_error(glw::GL_NO_ERROR);
             case.check_int_equals(value, 0);
         }
@@ -358,7 +358,7 @@ fn uniform_indices(case: &ApiCase<'_>, program: GLuint) -> [GLuint; 2] {
     // SAFETY: two live null-terminated names in, two GLuints out.
     unsafe {
         case.gl()
-            .get_uniform_indices(program, 2, name_ptrs.as_ptr(), indices.as_mut_ptr())
+            .get_uniform_indices(program, 2, name_ptrs.as_ptr(), indices.as_mut_ptr());
     };
     indices
 }
@@ -592,7 +592,7 @@ fn verify_indexed_boolean_vec4(
             // SAFETY: four GLints out, guarded on both sides.
             unsafe {
                 case.gl()
-                    .get_integeri_v(target, index, state.as_mut_ptr().cast::<GLint>())
+                    .get_integeri_v(target, index, state.as_mut_ptr().cast::<GLint>());
             };
             if !state.verify_validity(case) {
                 return;
@@ -608,7 +608,7 @@ fn verify_indexed_boolean_vec4(
             // SAFETY: four GLint64s out, guarded on both sides.
             unsafe {
                 case.gl()
-                    .get_integer_64i_v(target, index, state.as_mut_ptr().cast::<glw::GLint64>())
+                    .get_integer_64i_v(target, index, state.as_mut_ptr().cast::<glw::GLint64>());
             };
             if !state.verify_validity(case) {
                 return;
@@ -915,7 +915,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: Verifier) {
                 glw::GL_ONE_MINUS_SRC_ALPHA,
                 glw::GL_DST_COLOR,
                 glw::GL_ONE_MINUS_DST_ALPHA,
-            )
+            );
         };
         verify_blend_funcs(
             case,
@@ -957,7 +957,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: Verifier) {
                     func_at(ndx, 2),
                     func_at(ndx, 1),
                     func_at(ndx, 0),
-                )
+                );
             };
         }
         for ndx in 0..max_draw_buffers {
@@ -1001,7 +1001,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: Verifier) {
                 glw::GL_ONE_MINUS_SRC_ALPHA,
                 glw::GL_DST_COLOR,
                 glw::GL_ONE_MINUS_DST_ALPHA,
-            )
+            );
         };
         for ndx in 0..max_draw_buffers {
             // SAFETY: a plain index/state setter.
@@ -1012,7 +1012,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: Verifier) {
                     func_at(ndx, 2),
                     func_at(ndx, 1),
                     func_at(ndx, 0),
-                )
+                );
             };
         }
         // SAFETY: a plain state setter.
@@ -1022,7 +1022,7 @@ fn blend_func_case(case: &mut ApiCase<'_>, verifier: Verifier) {
                 glw::GL_ONE_MINUS_SRC_ALPHA,
                 glw::GL_DST_COLOR,
                 glw::GL_ONE_MINUS_DST_ALPHA,
-            )
+            );
         };
         verify_blend_funcs(
             case,
@@ -1089,7 +1089,7 @@ fn blend_equation_case(case: &mut ApiCase<'_>, verifier: Verifier) {
         // SAFETY: a plain state setter.
         unsafe {
             case.gl()
-                .blend_equation_separate(glw::GL_FUNC_REVERSE_SUBTRACT, glw::GL_FUNC_SUBTRACT)
+                .blend_equation_separate(glw::GL_FUNC_REVERSE_SUBTRACT, glw::GL_FUNC_SUBTRACT);
         };
         verify_blend_equations(
             case,
@@ -1130,7 +1130,7 @@ fn blend_equation_case(case: &mut ApiCase<'_>, verifier: Verifier) {
             // SAFETY: a plain index/state setter.
             unsafe {
                 case.gl()
-                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1))
+                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1));
             };
         }
         for ndx in 0..max_draw_buffers {
@@ -1174,13 +1174,13 @@ fn blend_equation_case(case: &mut ApiCase<'_>, verifier: Verifier) {
             // SAFETY: a plain index/state setter.
             unsafe {
                 case.gl()
-                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1))
+                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1));
             };
         }
         // SAFETY: a plain state setter.
         unsafe {
             case.gl()
-                .blend_equation_separate(glw::GL_FUNC_REVERSE_SUBTRACT, glw::GL_FUNC_SUBTRACT)
+                .blend_equation_separate(glw::GL_FUNC_REVERSE_SUBTRACT, glw::GL_FUNC_SUBTRACT);
         };
         verify_blend_equations(
             case,
@@ -1250,7 +1250,7 @@ fn blend_equation_advanced_case(case: &mut ApiCase<'_>, verifier: Verifier) {
             // SAFETY: a plain index/state setter.
             unsafe {
                 case.gl()
-                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1))
+                    .blend_equation_separatei(ndx as GLuint, equation_at(ndx, 0), equation_at(ndx, 1));
             };
         }
         // SAFETY: a plain state setter.

@@ -92,7 +92,7 @@ mod tests {
             "clear_color",
         ]
         .iter()
-        .map(|s| s.to_string())
+        .map(std::string::ToString::to_string)
         .collect();
         expected.sort();
 

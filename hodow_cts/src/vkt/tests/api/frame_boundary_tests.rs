@@ -132,7 +132,7 @@ fn record_commands(context: &Context<'_>, cmd_buffer: vk::CommandBuffer, image: 
             vk::ImageLayout::TRANSFER_DST_OPTIMAL,
             &clear_color,
             &[range],
-        )
+        );
     };
     end_command_buffer(device, cmd_buffer)
 }

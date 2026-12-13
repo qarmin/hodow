@@ -3,6 +3,7 @@
 
 The text is taken verbatim from esextcGeometryShaderRendering.cpp of the pinned upstream checkout (--src, default tmp/glcts-src): every `static const char *NAME = "..." "...";` and `static std::string NAME = ...;` inside a `getFragmentShaderCode`, `getGeometryShaderCode` or `getVertexShaderCode` body becomes a constant `<CLASS>_<GETTER>_<NAME>`. `--check` fails when the committed file differs.
 """
+
 import argparse
 import pathlib
 import re
@@ -12,7 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 UPSTREAM = "external/openglcts/modules/glesext/geometry_shader/esextcGeometryShaderRendering.cpp"
 OUT = ROOT / "hodow_cts/src/khr_gl/geometry_shader/rendering_shaders.rs"
 
-FUNC_RE = re.compile(r"^\S.*GeometryShaderRendering(Points|Lines|Triangles)Case::(get(?:Fragment|Geometry|Vertex)ShaderCode)\(")
+FUNC_RE = re.compile(
+    r"^\S.*GeometryShaderRendering(Points|Lines|Triangles)Case::(get(?:Fragment|Geometry|Vertex)ShaderCode)\("
+)
 DECL_RE = re.compile(r"^\s*static (?:const char \*|std::string )(\w+)\s*=(.*)$")
 STR_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
 ESC = {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}

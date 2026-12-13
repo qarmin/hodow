@@ -257,7 +257,11 @@ pub struct CaseDef {
 }
 
 pub(super) fn is_matrix_mul_add_op(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{
+        MatrixMulAdd, MatrixMulAddArray, MatrixMulAddCross, MatrixMulAddDequant, MatrixMulAddPushConstants,
+        MatrixMulAddSaturated, MatrixMulAddSplitBarrier, MatrixMulAddSplitBarrierLoop, MatrixMulAddSplitBarrierSkew,
+        MatrixMulAddStride0, MatrixMulAddWrapping,
+    };
     matches!(
         t,
         MatrixMulAdd
@@ -275,17 +279,17 @@ pub(super) fn is_matrix_mul_add_op(t: TestType) -> bool {
 }
 
 pub(super) fn is_reduce_row(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{ReduceMinRow, ReduceSumRow, ReduceSumRowChangeDim};
     matches!(t, ReduceSumRow | ReduceMinRow | ReduceSumRowChangeDim)
 }
 
 pub(super) fn is_reduce_col(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{ReduceMinCol, ReduceSumCol, ReduceSumColChangeDim};
     matches!(t, ReduceSumCol | ReduceMinCol | ReduceSumColChangeDim)
 }
 
 pub(super) fn is_reduce_row_col(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{ReduceMinRowCol, ReduceSumRowCol, ReduceSumRowColChangeDim};
     matches!(t, ReduceSumRowCol | ReduceMinRowCol | ReduceSumRowColChangeDim)
 }
 
@@ -294,7 +298,10 @@ pub(super) fn is_reduce_2x2(t: TestType) -> bool {
 }
 
 pub(super) fn is_reduce_sum(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{
+        ReduceSum2x2, ReduceSumCol, ReduceSumColChangeDim, ReduceSumRow, ReduceSumRowChangeDim, ReduceSumRowCol,
+        ReduceSumRowColChangeDim,
+    };
     matches!(
         t,
         ReduceSumRow
@@ -309,12 +316,12 @@ pub(super) fn is_reduce_sum(t: TestType) -> bool {
 
 #[expect(dead_code, reason = "ported with upstream's helpers, no caller yet")]
 pub(super) fn is_reduce_min(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{ReduceMin2x2, ReduceMinCol, ReduceMinRow, ReduceMinRowCol};
     matches!(t, ReduceMinRow | ReduceMinCol | ReduceMinRowCol | ReduceMin2x2)
 }
 
 pub(super) fn is_reduce_change_dim(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{ReduceSumColChangeDim, ReduceSumRowChangeDim, ReduceSumRowColChangeDim};
     matches!(
         t,
         ReduceSumRowChangeDim | ReduceSumColChangeDim | ReduceSumRowColChangeDim
@@ -342,12 +349,14 @@ pub(super) fn is_reduce_op(t: TestType) -> bool {
 }
 
 pub(super) fn is_clamp_test(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{ClampConstant, ClampMirrorRepeat, ClampRepeat, ClampToEdge};
     matches!(t, ClampConstant | ClampToEdge | ClampRepeat | ClampMirrorRepeat)
 }
 
 pub(super) fn is_tensor_layout_clip_test(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{
+        TensorLayout1dClip, TensorLayout2dClip, TensorLayout3dClip, TensorLayout4dClip, TensorLayout5dClip,
+    };
     matches!(
         t,
         TensorLayout1dClip | TensorLayout2dClip | TensorLayout3dClip | TensorLayout4dClip | TensorLayout5dClip
@@ -355,7 +364,7 @@ pub(super) fn is_tensor_layout_clip_test(t: TestType) -> bool {
 }
 
 pub(super) fn is_tensor_layout_test(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{SpaceToDepth, TensorLayout1d, TensorLayout2d, TensorLayout3d, TensorLayout4d, TensorLayout5d};
     matches!(
         t,
         TensorLayout1d | TensorLayout2d | TensorLayout3d | TensorLayout4d | TensorLayout5d | SpaceToDepth
@@ -363,7 +372,7 @@ pub(super) fn is_tensor_layout_test(t: TestType) -> bool {
 }
 
 pub(super) fn is_per_elem_op(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{PerElementOp, PerElementOpMat, PerElementOpRowCol, PerElementOpStruct};
     matches!(
         t,
         PerElementOp | PerElementOpRowCol | PerElementOpStruct | PerElementOpMat
@@ -371,7 +380,7 @@ pub(super) fn is_per_elem_op(t: TestType) -> bool {
 }
 
 pub(super) fn is_arithmetic_test(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{Add, Composite, Div, Func, FuncConstIn, MatrixTimesScalar, Mul, Negate, Sub};
     matches!(
         t,
         Composite | Func | FuncConstIn | Add | Sub | Mul | Div | Negate | MatrixTimesScalar
@@ -379,7 +388,7 @@ pub(super) fn is_arithmetic_test(t: TestType) -> bool {
 }
 
 pub(super) fn is_split_barrier_test(t: TestType) -> bool {
-    use TestType::*;
+    use TestType::{MatrixMulAddSplitBarrier, MatrixMulAddSplitBarrierLoop, MatrixMulAddSplitBarrierSkew};
     matches!(
         t,
         MatrixMulAddSplitBarrier | MatrixMulAddSplitBarrierLoop | MatrixMulAddSplitBarrierSkew
@@ -451,7 +460,17 @@ const IO_TYPES: [(&str, TestType); 2] = [
 
 fn tt_cases() -> Vec<(TestType, &'static str, CoopMatFeature)> {
     use CoopMatFeature::{Base, Maint1, Nv2};
-    use TestType::*;
+    use TestType::{
+        Add, ClampConstant, ClampMirrorRepeat, ClampRepeat, ClampToEdge, Composite, CompositeArray, CompositeRvalue,
+        Constant, Div, Func, FuncConstIn, GetCoordinate, Length, MatrixMulAdd, MatrixMulAddArray, MatrixMulAddCross,
+        MatrixMulAddDequant, MatrixMulAddPushConstants, MatrixMulAddSaturated, MatrixMulAddSplitBarrier,
+        MatrixMulAddSplitBarrierLoop, MatrixMulAddSplitBarrierSkew, MatrixMulAddStride0, MatrixMulAddWrapping,
+        MatrixTimesScalar, Mul, Negate, PerElementOp, PerElementOpMat, PerElementOpRowCol, PerElementOpStruct,
+        ReduceMin2x2, ReduceMinCol, ReduceMinRow, ReduceMinRowCol, ReduceSum2x2, ReduceSumCol, ReduceSumColChangeDim,
+        ReduceSumRow, ReduceSumRowChangeDim, ReduceSumRowCol, ReduceSumRowColChangeDim, SpaceToDepth, Sub,
+        TensorLayout1d, TensorLayout1dClip, TensorLayout2d, TensorLayout2dClip, TensorLayout3d, TensorLayout3dClip,
+        TensorLayout4d, TensorLayout4dClip, TensorLayout5d, TensorLayout5dClip, TransposeAccToA, TransposeAccToB,
+    };
     let mut cases = vec![
         (Length, "length", Base),
         (Constant, "constant", Base),
@@ -545,7 +564,7 @@ fn tt_cases() -> Vec<(TestType, &'static str, CoopMatFeature)> {
 
 /// The `dtCases` of upstream: A/B type, C/D type and the name.
 fn dt_cases() -> Vec<(Ct, Ct, &'static str)> {
-    use Ct::*;
+    use Ct::{Bf16, E4m3, E5m2, F16, F32, S8, S32, U8, U32};
     vec![
         (F32, F32, "float32_float32"),
         (F32, F16, "float32_float16"),
@@ -883,7 +902,7 @@ pub fn create_cooperative_matrix_tests_internal(use_type: UseType) -> TestCaseGr
                         test_type,
                         coopmat_feature,
                         name,
-                    })
+                    });
                 };
                 if use_type == use_type_dst {
                     // Same-use conversion works in the base cooperative matrix extension, and is also covered
@@ -1200,7 +1219,7 @@ pub fn raw_feature(context: &Context<'_>, extension: &str, s_type: i32, size: us
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     unsafe { base.cast::<u32>().add(4 + field).read() != 0 }
 }
@@ -1241,7 +1260,7 @@ pub(super) fn subgroup_size_control_properties(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties
@@ -1255,7 +1274,7 @@ pub fn default_subgroup_size(context: &Context<'_>) -> u32 {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties.subgroup_size

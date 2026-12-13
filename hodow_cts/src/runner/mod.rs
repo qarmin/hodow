@@ -61,22 +61,22 @@ static KHR_CONTEXTS: [crate::glu::ApiType; 11] = [
 impl Api {
     /// Lowest version first, which is the order a run executes them in - a driver that
     /// fails to bring up ES 3.1 has usually already told you something on ES 2.0.
-    pub const ALL: [Api; 15] = [
-        Api::Vulkan,
-        Api::Gles2,
-        Api::Gles3,
-        Api::Gles31,
-        Api::GlKhr(30),
-        Api::GlKhr(31),
-        Api::GlKhr(32),
-        Api::GlKhr(33),
-        Api::GlKhr(40),
-        Api::GlKhr(41),
-        Api::GlKhr(42),
-        Api::GlKhr(43),
-        Api::GlKhr(44),
-        Api::GlKhr(45),
-        Api::GlKhr(46),
+    pub const ALL: [Self; 15] = [
+        Self::Vulkan,
+        Self::Gles2,
+        Self::Gles3,
+        Self::Gles31,
+        Self::GlKhr(30),
+        Self::GlKhr(31),
+        Self::GlKhr(32),
+        Self::GlKhr(33),
+        Self::GlKhr(40),
+        Self::GlKhr(41),
+        Self::GlKhr(42),
+        Self::GlKhr(43),
+        Self::GlKhr(44),
+        Self::GlKhr(45),
+        Self::GlKhr(46),
     ];
 
     /// The root group name, i.e. the first component of every case name.
@@ -130,7 +130,7 @@ impl Api {
     /// `tes31TestPackage.cpp` asks for ES 3.2 before ES 3.1 ("some of the tests will
     /// test ES3.2 functionality if supported"), and several `state_query` cases only
     /// run at all on a 3.2 context, so the ES 3.1 root has to make the same two
-    /// attempts or it reports 232 cases NotSupported that upstream passes.
+    /// attempts or it reports 232 cases `NotSupported` that upstream passes.
     pub fn gl_api_types(self) -> Option<&'static [crate::glu::ApiType]> {
         const GLES2: &[crate::glu::ApiType] = &[crate::glu::ApiType::es(2, 0)];
         const GLES3: &[crate::glu::ApiType] = &[crate::glu::ApiType::es(3, 0)];

@@ -249,8 +249,8 @@ fn create_points(wc: f32) -> Vec<Vertex4Rgba> {
 
 /// The pixel a point lands on.
 fn vertex_pixel(vertex: &Vertex4Rgba) -> (i32, i32) {
-    let x = (((vertex.position[0] / vertex.position[3]) + 1.0) / 2.0 * (RENDER_SIZE - 1) as f32) as i32;
-    let y = (((vertex.position[1] / vertex.position[3]) + 1.0) / 2.0 * (RENDER_SIZE - 1) as f32) as i32;
+    let x = (f32::midpoint(vertex.position[0] / vertex.position[3], 1.0) * (RENDER_SIZE - 1) as f32) as i32;
+    let y = (f32::midpoint(vertex.position[1] / vertex.position[3], 1.0) * (RENDER_SIZE - 1) as f32) as i32;
     (x, y)
 }
 
@@ -392,7 +392,7 @@ fn verify_test_result(
 
             if vertex.position[2] <= vertex.position[3] && vertex.position[2] >= 0.0 {
                 // Assert we have a symmetric range around zero.
-                debug_assert!(param.viewport_min_depth == -param.viewport_max_depth);
+                debug_assert_eq!(param.viewport_min_depth, -param.viewport_max_depth);
 
                 // Calculate the expected depth value: first translate the value to from [0.0f, 1.0f] to [-1.0f, 1.0f].
                 expected_depth = 2.0 * (vertex.position[2] / vertex.position[3]) - 1.0;
@@ -704,7 +704,7 @@ fn create_image<'a>(
     )
 }
 
-/// The depth aspect of an image left in DEPTH_STENCIL_ATTACHMENT_OPTIMAL, copied to `buffer`.
+/// The depth aspect of an image left in `DEPTH_STENCIL_ATTACHMENT_OPTIMAL`, copied to `buffer`.
 fn copy_depth_to_buffer(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,

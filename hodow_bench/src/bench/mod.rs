@@ -57,7 +57,7 @@ pub trait Bench {
 }
 
 /// Everything a worker keeps between rows: references computed once per task, and open
-/// OpenCL sessions.
+/// `OpenCL` sessions.
 #[derive(Default)]
 pub struct Cache {
     references: HashMap<Task, Arc<Vec<u8>>>,
@@ -282,7 +282,7 @@ fn stream_row(
 #[cfg(unix)]
 fn process_cpu_ms() -> f64 {
     let mut ts = libc::timespec { tv_sec: 0, tv_nsec: 0 };
-    unsafe { libc::clock_gettime(libc::CLOCK_PROCESS_CPUTIME_ID, &mut ts) };
+    unsafe { libc::clock_gettime(libc::CLOCK_PROCESS_CPUTIME_ID, &raw mut ts) };
     ts.tv_sec as f64 * 1e3 + ts.tv_nsec as f64 / 1e6
 }
 

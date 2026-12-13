@@ -43,7 +43,7 @@ impl crate::tcu::TestNodeInfo for dyn TestCase {
 ///
 /// The two-phase split is kept from upstream: `check_support` and the shader set are
 /// known without a device having run anything, which is what lets the runner report
-/// NotSupported without executing, and lets a shader-compilation problem be told
+/// `NotSupported` without executing, and lets a shader-compilation problem be told
 /// apart from an execution problem.
 pub trait TestCase: Send + Sync {
     /// `TestNode::getName`

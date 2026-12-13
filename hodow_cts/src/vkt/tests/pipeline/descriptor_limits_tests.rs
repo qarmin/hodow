@@ -565,9 +565,9 @@ impl TestInstance for DescriptorLimitTestInstance<'_> {
                     texel_buffer_view: std::ptr::null(),
                 };
                 match test_type {
-                    TestType::UniformBuffers => write.buffer_info = &ubo_infos[which],
-                    TestType::StorageBuffers => write.buffer_info = &ssbo_infos[which],
-                    _ => write.image_info = &image_infos[which],
+                    TestType::UniformBuffers => write.buffer_info = &raw const ubo_infos[which],
+                    TestType::StorageBuffers => write.buffer_info = &raw const ssbo_infos[which],
+                    _ => write.image_info = &raw const image_infos[which],
                 }
                 write
             })
@@ -665,7 +665,7 @@ impl TestInstance for DescriptorLimitTestInstance<'_> {
                 cmd,
                 shader_objects.as_ref(),
                 state,
-                graphics_pipeline.as_ref().map(|pipeline| pipeline.get()),
+                graphics_pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
                 *render_pass,
                 *framebuffer,
                 rect_2d(size, size),
@@ -691,19 +691,7 @@ impl TestInstance for DescriptorLimitTestInstance<'_> {
         submit_commands_and_wait(device, queue, cmd)?;
 
         // Check results
-        if !p.use_comp_shader {
-            invalidate_alloc(device, result_image_buffer.get_allocation())?;
-            let result = unsafe {
-                std::slice::from_raw_parts(
-                    result_image_buffer.get_allocation().get_host_ptr(),
-                    result_image_buffer_size,
-                )
-            };
-            let expected = test_colors[1].map(|c| (c * 255.0).round() as u8);
-            if result.chunks_exact(4).any(|pixel| pixel != expected) {
-                return Ok(TestStatus::fail("Rendered color image is not correct"));
-            }
-        } else {
+        if p.use_comp_shader {
             invalidate_alloc(device, comp_buffer_result.get_allocation())?;
             let result_value: [f32; 4] = unsafe {
                 comp_buffer_result
@@ -714,6 +702,18 @@ impl TestInstance for DescriptorLimitTestInstance<'_> {
             };
             if result_value != [0.0, 1.0, 0.0, 1.0] {
                 return Ok(TestStatus::fail("Result buffer value is not correct"));
+            }
+        } else {
+            invalidate_alloc(device, result_image_buffer.get_allocation())?;
+            let result = unsafe {
+                std::slice::from_raw_parts(
+                    result_image_buffer.get_allocation().get_host_ptr(),
+                    result_image_buffer_size,
+                )
+            };
+            let expected = test_colors[1].map(|c| (c * 255.0).round() as u8);
+            if result.chunks_exact(4).any(|pixel| pixel != expected) {
+                return Ok(TestStatus::fail("Rendered color image is not correct"));
             }
         }
 

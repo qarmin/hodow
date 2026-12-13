@@ -136,7 +136,7 @@ fn attribute_relative_offset_case(case: &mut ApiCase<'_>, verifier: QueryType) {
         // SAFETY: the offset is within GL_MAX_VERTEX_ATTRIB_RELATIVE_OFFSET's minimum.
         unsafe {
             case.gl()
-                .vertex_attrib_format(va_index, 4, glw::GL_FLOAT, glw::FALSE, offset_u)
+                .vertex_attrib_format(va_index, 4, glw::GL_FLOAT, glw::FALSE, offset_u);
         };
         case.expect_no_error("glVertexAttribFormat");
 
@@ -404,7 +404,7 @@ fn mixed_vertex_binding_stride_case(case: &mut ApiCase<'_>) {
     // SAFETY: as above.
     unsafe {
         case.gl()
-            .vertex_attrib_pointer(1, 4, glw::GL_FLOAT, glw::FALSE, 0, std::ptr::null())
+            .vertex_attrib_pointer(1, 4, glw::GL_FLOAT, glw::FALSE, 0, std::ptr::null());
     };
     case.expect_no_error("glVertexAttribPointer");
     verify_state_indexed_integer(case, glw::GL_VERTEX_BINDING_STRIDE, 1, 16, QueryType::IndexedInteger);

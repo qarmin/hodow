@@ -225,7 +225,7 @@ fn channel_class_of(format: GLenum) -> Option<TextureChannelClass> {
     if is_compressed_format(format) {
         return None;
     }
-    map_gl_internal_format(format).map(|f| f.channel_class())
+    map_gl_internal_format(format).map(crate::tcu::texture::TextureFormat::channel_class)
 }
 
 fn is_float_format(format: GLenum) -> bool {
@@ -366,17 +366,17 @@ fn get_level_count(info: &ImageInfo) -> i32 {
 }
 
 fn get_level_size(target: GLenum, base_size: V3, level: i32) -> V3 {
-    if target != glw::GL_TEXTURE_2D_ARRAY {
+    if target == glw::GL_TEXTURE_2D_ARRAY {
         [
             (base_size[0] >> level).max(1),
             (base_size[1] >> level).max(1),
-            (base_size[2] >> level).max(1),
+            base_size[2],
         ]
     } else {
         [
             (base_size[0] >> level).max(1),
             (base_size[1] >> level).max(1),
-            base_size[2],
+            (base_size[2] >> level).max(1),
         ]
     }
 }
@@ -514,7 +514,7 @@ struct CellContents {
 }
 
 /// `getMoreRestrictiveFormat`
-#[allow(clippy::if_same_then_else)]
+#[expect(clippy::if_same_then_else)]
 fn get_more_restrictive_format(format_a: GLenum, format_b: GLenum) -> GLenum {
     let is_astc = |format: GLenum| {
         is_compressed_format(format) && map_gl_compressed_tex_format(format).is_some_and(is_astc_format)
@@ -678,14 +678,14 @@ fn generic_tex_image(
     } else {
         target
     };
-    let ptr = data.as_ptr() as *const c_void;
+    let ptr = data.as_ptr().cast::<c_void>();
 
     if is_compressed_format(format) {
         match get_target_tex_dims(target) {
             2 => {
                 // SAFETY: `data` is exactly the compressed size of this level, which is `image_size`.
                 unsafe {
-                    gl.compressed_tex_image_2d(gl_target, level, format, size[0], size[1], 0, data.len() as i32, ptr)
+                    gl.compressed_tex_image_2d(gl_target, level, format, size[0], size[1], 0, data.len() as i32, ptr);
                 };
                 glu::expect_no_error(gl, "glCompressedTexImage2D failed.")?;
             }
@@ -702,7 +702,7 @@ fn generic_tex_image(
                         0,
                         data.len() as i32,
                         ptr,
-                    )
+                    );
                 };
                 glu::expect_no_error(gl, "glCompressedTexImage3D failed.")?;
             }
@@ -726,7 +726,7 @@ fn generic_tex_image(
                         gl_format,
                         gl_type,
                         ptr,
-                    )
+                    );
                 };
                 glu::expect_no_error(gl, "glTexImage2D failed.")?;
             }
@@ -744,7 +744,7 @@ fn generic_tex_image(
                         gl_format,
                         gl_type,
                         ptr,
-                    )
+                    );
                 };
                 glu::expect_no_error(gl, "glTexImage3D failed.")?;
             }
@@ -899,7 +899,7 @@ fn gen_renderbuffer_image(
                 if is_int_format(info.format) {
                     gl.clear_bufferiv(glw::GL_COLOR, 0, color.as_ptr());
                 } else {
-                    gl.clear_bufferuiv(glw::GL_COLOR, 0, color.as_ptr() as *const GLuint);
+                    gl.clear_bufferuiv(glw::GL_COLOR, 0, color.as_ptr().cast::<GLuint>());
                 }
             }
             glu::expect_no_error(gl, "Failed to clear renderbuffer.")?;
@@ -998,7 +998,7 @@ fn sum_components(v: V3) -> i32 {
 }
 
 /// `copyImageData`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn copy_image_data(
     dst_image_data: &mut [Vec<u8>],
     dst_image_info: &ImageInfo,
@@ -1053,7 +1053,7 @@ fn copy_image_data(
 }
 
 /// `copyImage`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn copy_image(
     gl: &glw::Functions,
     dst_name: GLuint,
@@ -1141,7 +1141,7 @@ fn sample_reference(
 }
 
 /// `renderTexture<TextureView>`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn render_texture(
     context: &Context,
     renderer: &mut TextureRenderer<'_>,
@@ -1247,10 +1247,10 @@ fn render_texture(
                 );
 
                 let result = int_threshold_compare(&cell.reference.get_const_access(), &result_access, threshold);
-                if !result.ok {
-                    results.fail(format!("Image comparison of {} failed.", cell.description));
-                } else {
+                if result.ok {
                     log::debug!("Image comparison of {} passed ({}).", cell.description, cell.name);
+                } else {
+                    results.fail(format!("Image comparison of {} failed.", cell.description));
                 }
             }
         }
@@ -1298,7 +1298,7 @@ fn decompress_level(
 
 /// Builds the reference level accesses (decompressing first when the format is compressed) and
 /// hands them to `renderTexture`. Covers `renderTexture{2D,3D,Cubemap,2DArray}[View]`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn render_texture_target(
     context: &Context,
     renderer: &mut TextureRenderer<'_>,
@@ -1521,7 +1521,7 @@ fn render_renderbuffer(
 }
 
 /// `render`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn render(
     context: &Context,
     renderer: &mut TextureRenderer<'_>,

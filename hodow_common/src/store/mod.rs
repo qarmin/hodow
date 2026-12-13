@@ -21,7 +21,7 @@ const PINNED_FILE: &str = "pinned";
 pub const SERVER_JOB_ENV: &str = "HODOW_SERVER_JOB";
 pub const STALE_AFTER_MS: u64 = 60 * 60 * 1000;
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct RunMeta {
     pub id: String,
     pub module: String,

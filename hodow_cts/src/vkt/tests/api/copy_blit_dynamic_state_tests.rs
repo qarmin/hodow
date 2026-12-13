@@ -170,7 +170,7 @@ impl TestCase for DynamicStateCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if features3.extended_dynamic_state3_rasterization_samples == vk::FALSE {
@@ -347,10 +347,10 @@ impl TestInstance for DynamicStateInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_data_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -457,7 +457,7 @@ impl TestInstance for DynamicStateInstance<'_> {
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &clear_value.color,
                         &[color_range],
-                    )
+                    );
                 };
                 barrier(
                     vk::PipelineStageFlags::TRANSFER,
@@ -662,7 +662,7 @@ impl TestInstance for DynamicStateInstance<'_> {
                 dst_binding: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
-                buffer_info: &results_info,
+                buffer_info: &raw const results_info,
                 ..Default::default()
             },
             vk::WriteDescriptorSet {
@@ -670,7 +670,7 @@ impl TestInstance for DynamicStateInstance<'_> {
                 dst_binding: 1,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
-                buffer_info: &expects_info,
+                buffer_info: &raw const expects_info,
                 ..Default::default()
             },
             vk::WriteDescriptorSet {
@@ -678,7 +678,7 @@ impl TestInstance for DynamicStateInstance<'_> {
                 dst_binding: 0,
                 descriptor_count: 1,
                 descriptor_type: vk::DescriptorType::INPUT_ATTACHMENT,
-                image_info: &image_info,
+                image_info: &raw const image_info,
                 ..Default::default()
             },
         ];

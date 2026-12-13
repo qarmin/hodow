@@ -250,7 +250,7 @@ fn set_common_blend_state(gl: &glw::Functions, state: &BlendOverride) -> Result<
             match func {
                 FuncSpec::Single(src, dst) => gl.blend_func(src, dst),
                 FuncSpec::Separate((rgb_src, rgb_dst), (a_src, a_dst)) => {
-                    gl.blend_func_separate(rgb_src, rgb_dst, a_src, a_dst)
+                    gl.blend_func_separate(rgb_src, rgb_dst, a_src, a_dst);
                 }
             }
         }
@@ -292,7 +292,7 @@ fn set_indexed_blend_state(gl: &glw::Functions, state: &BlendOverride, index: u3
             match func {
                 FuncSpec::Single(src, dst) => gl.blend_funci(index, src, dst),
                 FuncSpec::Separate((rgb_src, rgb_dst), (a_src, a_dst)) => {
-                    gl.blend_func_separatei(index, rgb_src, rgb_dst, a_src, a_dst)
+                    gl.blend_func_separatei(index, rgb_src, rgb_dst, a_src, a_dst);
                 }
             }
         }
@@ -365,8 +365,8 @@ fn build_quad_vertices(size: f32) -> [Vertex; 6] {
     std::array::from_fn(|i| {
         let nx = QUAD_COORDS[i * 2];
         let ny = QUAD_COORDS[i * 2 + 1];
-        let vx = 0.5 * (1.0 + nx);
-        let vy = 0.5 * (1.0 + ny);
+        let vx = f32::midpoint(1.0, nx);
+        let vy = f32::midpoint(1.0, ny);
         Vertex::new(to_pixel(nx), to_pixel(ny), Vec4::new(vx, vy, 0.0, 0.0))
     })
 }
@@ -1014,7 +1014,7 @@ fn gen_random_test(rng: &mut Random, max_draw_buffers: usize) -> (BlendOverride,
 
 /// `getUnsignedFixedPointComponent`-generalised `getFixedPointFormatThreshold`, over an
 /// arbitrary (source, read-pixels-format) pair rather than the "diff" group's fixed
-/// UNORM_INT8/UNORM_INT8 pair (`fixed_point_threshold` above stays as it was for that
+/// `UNORM_INT8/UNORM_INT8` pair (`fixed_point_threshold` above stays as it was for that
 /// group, unchanged).
 fn fixed_point_threshold_for(source: TextureFormat, read: TextureFormat) -> [f32; 4] {
     let src_bits = get_texture_format_bit_depth(source);
@@ -1312,7 +1312,7 @@ fn render_random_quad(
             }
             TextureChannelClass::SignedInteger => render_ref_quad_into_integer(true, index, frag_ops.color_mask, level),
             TextureChannelClass::UnsignedInteger => {
-                render_ref_quad_into_integer(false, index, frag_ops.color_mask, level)
+                render_ref_quad_into_integer(false, index, frag_ops.color_mask, level);
             }
             other => unreachable!("random format pool never produces {other:?}"),
         }
@@ -1471,7 +1471,7 @@ impl TestCase for RandomDrawBuffersIndexedCase {
             MaxDrawBuffers::QueryImplementation => {
                 let mut value: i32 = 0;
                 // SAFETY: `value` is a valid destination for one `GLint`.
-                unsafe { context.gl().get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut value) };
+                unsafe { context.gl().get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut value) };
                 if value <= 0 {
                     return Ok(TestStatus::fail("GL_MAX_DRAW_BUFFERS reported a non-positive value"));
                 }

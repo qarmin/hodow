@@ -135,7 +135,9 @@ def main():
         (SRC_DIR / f"stat_query_tese{i}.tese").write_text(TESE % tese_body)
         (SRC_DIR / f"stat_query_geom{i}.geom").write_text(GEOM % geom_body)
         for stage in ("tesc", "tese", "geom"):
-            gfx_programs.append(f'{{ name = "{stage}{i}", template = "dgc/stat_query_{stage}{i}.{stage}", stage = "{stage}" }}')
+            gfx_programs.append(
+                f'{{ name = "{stage}{i}", template = "dgc/stat_query_{stage}{i}.{stage}", stage = "{stage}" }}'
+            )
     for i in range(2):
         (SRC_DIR / f"stat_query_vert{i}.vert").write_text(VERT % i)
         (SRC_DIR / f"stat_query_frag{i}.frag").write_text(FRAG % (".gbra" if i > 0 else ""))

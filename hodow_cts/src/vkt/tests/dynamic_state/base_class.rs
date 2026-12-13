@@ -246,7 +246,7 @@ impl Default for DepthStencilDynamicState {
     }
 }
 
-/// `PipelineCreateInfo::ColorBlendState::Attachment`'s defaults: blending off, SRC_COLOR / DST_COLOR factors.
+/// `PipelineCreateInfo::ColorBlendState::Attachment`'s defaults: blending off, `SRC_COLOR` / `DST_COLOR` factors.
 pub fn default_blend_attachment() -> vk::PipelineColorBlendAttachmentState {
     vk::PipelineColorBlendAttachmentState::builder()
         .blend_enable(false)
@@ -264,12 +264,12 @@ pub fn default_blend_attachment() -> vk::PipelineColorBlendAttachmentState {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum DepthAttachment {
     None,
-    /// The RS and DS bases: a D24_UNORM_S8_UINT (or D32_SFLOAT_S8_UINT) attachment the base clears to zero. The DS base
+    /// The RS and DS bases: a `D24_UNORM_S8_UINT` (or `D32_SFLOAT_S8_UINT`) attachment the base clears to zero. The DS base
     /// loads the stencil aspect, the RS one does not care for it.
     DepthStencil {
         stencil_load: bool,
     },
-    /// `DepthBoundsTestInstance`: a D16_UNORM attachment the test fills itself and that the pass only reads.
+    /// `DepthBoundsTestInstance`: a `D16_UNORM` attachment the test fills itself and that the pass only reads.
     ReadOnlyD16,
 }
 
@@ -408,7 +408,7 @@ impl<'a> DynamicStateBase<'a> {
         let color_attachment_format = COLOR_ATTACHMENT_FORMAT;
 
         let mut depth_stencil_attachment_format = vk::Format::UNDEFINED;
-        if let DepthAttachment::ReadOnlyD16 = config.depth {
+        if config.depth == DepthAttachment::ReadOnlyD16 {
             depth_stencil_attachment_format = vk::Format::D16_UNORM;
         }
         if let DepthAttachment::DepthStencil { .. } = config.depth {
@@ -618,7 +618,7 @@ impl<'a> DynamicStateBase<'a> {
                 config.data.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 data_size,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
         if let Some(mesh_set) = &mesh_set {
@@ -865,7 +865,7 @@ impl<'a> DynamicStateBase<'a> {
                 vk::ImageLayout::GENERAL,
                 &clear_value,
                 &[color_range],
-            )
+            );
         };
 
         let mut dst_access = vk::AccessFlags::COLOR_ATTACHMENT_READ | vk::AccessFlags::COLOR_ATTACHMENT_WRITE;
@@ -883,7 +883,7 @@ impl<'a> DynamicStateBase<'a> {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &depth_stencil_clear_value,
                     &ranges,
-                )
+                );
             };
 
             dst_access |=
@@ -932,7 +932,7 @@ impl<'a> DynamicStateBase<'a> {
     pub fn bind_pipeline(&self, index: usize) {
         unsafe {
             self.device()
-                .cmd_bind_pipeline(self.cmd(), vk::PipelineBindPoint::GRAPHICS, *self.pipelines[index])
+                .cmd_bind_pipeline(self.cmd(), vk::PipelineBindPoint::GRAPHICS, *self.pipelines[index]);
         };
     }
 
@@ -942,7 +942,7 @@ impl<'a> DynamicStateBase<'a> {
         if self.mesh_set.is_none() {
             unsafe {
                 self.device()
-                    .cmd_bind_vertex_buffers(self.cmd(), 0, &[self.vertex_buffer.get()], &[0])
+                    .cmd_bind_vertex_buffers(self.cmd(), 0, &[self.vertex_buffer.get()], &[0]);
             };
         }
     }
@@ -1197,7 +1197,7 @@ pub fn read_rgba8_image(
 /// `Draw::Image::readSurface` for one aspect of an image that is in `layout` (`barrier_aspect` is every aspect the format
 /// has, `copy_aspect` the one to read): copies mip 0 of layer 0 to a host buffer, puts the image back in `layout` and returns
 /// the bytes, `texel_size` of them per texel.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn read_image_aspect_bytes(
     context: &Context<'_>,
     image: vk::Image,
@@ -1285,14 +1285,14 @@ pub fn read_image_aspect_bytes(
 /// `vk::makeRenderPass(vk, device, colorFormat, depthStencilFormat, loadOperation, finalLayoutColor, finalLayoutDepthStencil)`: a
 /// colour and a depth/stencil attachment, both loaded with `load_op` (the stencil aspect too), the subpass leaving them in their
 /// optimal attachment layouts.
-pub fn make_color_depth_stencil_render_pass<'a>(
-    device: &'a Device,
+pub fn make_color_depth_stencil_render_pass(
+    device: &Device,
     color_format: vk::Format,
     depth_stencil_format: vk::Format,
     load_op: vk::AttachmentLoadOp,
     final_layout_color: vk::ImageLayout,
     final_layout_depth_stencil: vk::ImageLayout,
-) -> Result<Unique<'a, vk::RenderPass>, TestError> {
+) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let loading = load_op == vk::AttachmentLoadOp::LOAD;
     let initial_layout_color = if loading {
         vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL

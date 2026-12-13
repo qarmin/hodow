@@ -194,7 +194,7 @@ fn compatible_render_pass_iterate<'a>(context: &'a Context<'a>, dynamic: bool) -
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     let extended_dynamic_state = eds_features.extended_dynamic_state != vk::FALSE;

@@ -467,7 +467,7 @@ fn compressedteximage2d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>)
     // SAFETY: as above; the buffer gets 64 bytes from a 64-byte source and is deleted at
     // the end.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         ctx.gl().buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -509,7 +509,7 @@ fn compressedteximage2d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>)
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, 0);
     }
     Ok(())
@@ -670,7 +670,7 @@ fn copyteximage2d_incomplete_framebuffer(ctx: &mut NegativeTestContext<'_>) -> R
 
     // SAFETY: as above; the framebuffer is this function's own.
     unsafe {
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         let _ = ctx.gl().check_framebuffer_status(glw::GL_FRAMEBUFFER);
     }
@@ -689,7 +689,7 @@ fn copyteximage2d_incomplete_framebuffer(ctx: &mut NegativeTestContext<'_>) -> R
     // SAFETY: as above.
     unsafe {
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
     }
     Ok(())
 }
@@ -719,7 +719,7 @@ fn bound_2d_texture(ctx: &NegativeTestContext<'_>, internal_format: GLenum, form
     let mut texture: GLuint = 0;
     // SAFETY: as above; a null `pixels` uploads nothing.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         ctx.gl().tex_image_2d(
             glw::GL_TEXTURE_2D,
@@ -738,7 +738,7 @@ fn bound_2d_texture(ctx: &NegativeTestContext<'_>, internal_format: GLenum, form
 
 fn delete_texture(ctx: &NegativeTestContext<'_>, texture: GLuint) {
     // SAFETY: the name is the caller's own and is deleted exactly once.
-    unsafe { ctx.gl().delete_textures(1, &texture) };
+    unsafe { ctx.gl().delete_textures(1, &raw const texture) };
 }
 
 fn copytexsubimage2d_invalid_target(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
@@ -902,7 +902,7 @@ fn copytexsubimage2d_incomplete_framebuffer(ctx: &mut NegativeTestContext<'_>) -
         }
         ctx.expect_error(glw::GL_NO_ERROR);
 
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, fbo);
         let _ = ctx.gl().check_framebuffer_status(glw::GL_FRAMEBUFFER);
         ctx.expect_error(glw::GL_NO_ERROR);
@@ -918,7 +918,7 @@ fn copytexsubimage2d_incomplete_framebuffer(ctx: &mut NegativeTestContext<'_>) -
     // SAFETY: as above.
     unsafe {
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
         ctx.gl().delete_textures(2, texture.as_ptr());
     }
 
@@ -933,7 +933,7 @@ fn deletetextures(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
 
     // SAFETY: as above; a rejected count never reads the null array.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
 
         ctx.begin_section("GL_INVALID_VALUE is generated if n is negative.");
         ctx.gl().delete_textures(-1, std::ptr::null());
@@ -944,7 +944,7 @@ fn deletetextures(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
         ctx.expect_error(glw::GL_INVALID_VALUE);
         ctx.end_section();
 
-        ctx.gl().delete_textures(1, &texture);
+        ctx.gl().delete_textures(1, &raw const texture);
     }
     Ok(())
 }
@@ -1368,7 +1368,7 @@ fn unpack_buffer_and_texture(ctx: &NegativeTestContext<'_>) -> (GLuint, GLuint) 
 
     // SAFETY: the buffer gets 64 bytes from a 64-byte source.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         ctx.gl().buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -1376,7 +1376,7 @@ fn unpack_buffer_and_texture(ctx: &NegativeTestContext<'_>) -> (GLuint, GLuint) 
             data.as_ptr().cast(),
             glw::GL_DYNAMIC_COPY,
         );
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
     }
     (buf, texture)
@@ -1448,8 +1448,8 @@ fn teximage2d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Result
         ctx.end_section();
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
-        ctx.gl().delete_textures(1, &texture);
+        ctx.gl().delete_buffers(1, &raw const buf);
+        ctx.gl().delete_textures(1, &raw const texture);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, 0);
     }
     Ok(())
@@ -1462,7 +1462,7 @@ fn texsubimage2d(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         rgba_image(ctx, glw::GL_TEXTURE_2D, 32);
     }
@@ -1600,7 +1600,7 @@ fn texsubimage2d_neg_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
     let mut texture: GLuint = 0;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         rgb_image(ctx, glw::GL_TEXTURE_2D, 32);
     }
@@ -1631,7 +1631,7 @@ fn texsubimage2d_invalid_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(),
     let mut texture: GLuint = 0;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         rgba_image(ctx, glw::GL_TEXTURE_2D, 32);
     }
@@ -1664,7 +1664,7 @@ fn texsubimage2d_neg_width_height(ctx: &mut NegativeTestContext<'_>) -> Result<(
     let mut texture: GLuint = 0;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         rgba_image(ctx, glw::GL_TEXTURE_2D, 32);
     }
@@ -1698,10 +1698,10 @@ fn texsubimage2d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Res
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
         rgba_image(ctx, glw::GL_TEXTURE_2D, 32);
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         ctx.gl().buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -1778,8 +1778,8 @@ fn texsubimage2d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Res
         ctx.end_section();
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
-        ctx.gl().delete_textures(1, &texture);
+        ctx.gl().delete_buffers(1, &raw const buf);
+        ctx.gl().delete_textures(1, &raw const texture);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, 0);
     }
     Ok(())
@@ -1863,7 +1863,7 @@ fn texparameter_body(ctx: &mut NegativeTestContext<'_>, kind: TexParamKind) -> R
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
 
         ctx.begin_section("GL_INVALID_ENUM is generated if target or pname is not one of the accepted defined values.");
@@ -1922,7 +1922,7 @@ fn texparameter_body(ctx: &mut NegativeTestContext<'_>, kind: TexParamKind) -> R
         }
         ctx.end_section();
 
-        ctx.gl().delete_textures(1, &texture);
+        ctx.gl().delete_textures(1, &raw const texture);
     }
     Ok(())
 }
@@ -2074,7 +2074,7 @@ fn bound_etc2_texture(ctx: &NegativeTestContext<'_>, size: GLsizei) -> GLuint {
     let mut texture: GLuint = 0;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
     }
     compressed_tex_image_2d(
@@ -2390,7 +2390,7 @@ fn compressedtexsubimage2d_invalid_buffer_target(ctx: &mut NegativeTestContext<'
 
     // SAFETY: the buffer gets 128 bytes from a 128-byte source.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         ctx.gl().buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -2437,7 +2437,7 @@ fn compressedtexsubimage2d_invalid_buffer_target(ctx: &mut NegativeTestContext<'
         ctx.end_section();
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, 0);
     }
     delete_texture(ctx, texture);
@@ -2844,7 +2844,7 @@ fn teximage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Result
 
     // SAFETY: the buffer gets 512 bytes from a 512-byte source.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         ctx.gl().buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -2852,7 +2852,7 @@ fn teximage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Result
             data.as_ptr().cast(),
             glw::GL_DYNAMIC_COPY,
         );
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_3D, texture);
         ctx.expect_error(glw::GL_NO_ERROR);
 
@@ -2912,8 +2912,8 @@ fn teximage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Result
         ctx.end_section();
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
-        ctx.gl().delete_textures(1, &texture);
+        ctx.gl().delete_buffers(1, &raw const buf);
+        ctx.gl().delete_textures(1, &raw const texture);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, 0);
     }
     Ok(())
@@ -2975,7 +2975,7 @@ fn bound_3d_texture(ctx: &NegativeTestContext<'_>, target: GLenum, name: GLuint,
 fn texsubimage3d(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut texture: GLuint = 0;
     // SAFETY: as above.
-    unsafe { ctx.gl().gen_textures(1, &mut texture) };
+    unsafe { ctx.gl().gen_textures(1, &raw mut texture) };
     bound_3d_texture(ctx, glw::GL_TEXTURE_3D, texture, 4);
     ctx.expect_error(glw::GL_NO_ERROR);
 
@@ -3166,7 +3166,7 @@ fn texsubimage3d_neg_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(), Tes
 fn texsubimage3d_invalid_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut texture: GLuint = 0;
     // SAFETY: as above.
-    unsafe { ctx.gl().gen_textures(1, &mut texture) };
+    unsafe { ctx.gl().gen_textures(1, &raw mut texture) };
     bound_3d_texture(ctx, glw::GL_TEXTURE_3D, texture, 4);
     ctx.expect_error(glw::GL_NO_ERROR);
 
@@ -3256,7 +3256,7 @@ fn texsubimage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Res
 
     // SAFETY: as above; the buffer gets 512 bytes from a 512-byte source.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_3D, texture);
         tex_image_3d(
             ctx,
@@ -3270,7 +3270,7 @@ fn texsubimage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Res
             glw::GL_RGBA,
             glw::GL_UNSIGNED_BYTE,
         );
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         ctx.gl().buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -3354,8 +3354,8 @@ fn texsubimage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>) -> Res
         ctx.end_section();
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
-        ctx.gl().delete_textures(1, &texture);
+        ctx.gl().delete_buffers(1, &raw const buf);
+        ctx.gl().delete_textures(1, &raw const texture);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, 0);
     }
     Ok(())
@@ -3385,7 +3385,7 @@ fn copy_tex_sub_image_3d(
 fn copytexsubimage3d(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut texture: GLuint = 0;
     // SAFETY: as above.
-    unsafe { ctx.gl().gen_textures(1, &mut texture) };
+    unsafe { ctx.gl().gen_textures(1, &raw mut texture) };
     bound_3d_texture(ctx, glw::GL_TEXTURE_3D, texture, 4);
 
     ctx.begin_section("GL_INVALID_ENUM is generated if target is invalid.");
@@ -3467,7 +3467,7 @@ fn copytexsubimage3d_max_level(ctx: &mut NegativeTestContext<'_>) -> Result<(), 
 fn copytexsubimage3d_neg_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut texture: GLuint = 0;
     // SAFETY: as above.
-    unsafe { ctx.gl().gen_textures(1, &mut texture) };
+    unsafe { ctx.gl().gen_textures(1, &raw mut texture) };
     bound_3d_texture(ctx, glw::GL_TEXTURE_3D, texture, 4);
 
     ctx.begin_section("GL_INVALID_VALUE is generated if xoffset, yoffset or zoffset is negative.");
@@ -3484,7 +3484,7 @@ fn copytexsubimage3d_neg_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(),
 fn copytexsubimage3d_invalid_offset(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut texture: GLuint = 0;
     // SAFETY: as above.
-    unsafe { ctx.gl().gen_textures(1, &mut texture) };
+    unsafe { ctx.gl().gen_textures(1, &raw mut texture) };
     bound_3d_texture(ctx, glw::GL_TEXTURE_3D, texture, 4);
 
     for (section, (x, y, z)) in [
@@ -3514,7 +3514,7 @@ fn copytexsubimage3d_invalid_offset(ctx: &mut NegativeTestContext<'_>) -> Result
 fn copytexsubimage3d_neg_width_height(ctx: &mut NegativeTestContext<'_>) -> Result<(), TestError> {
     let mut texture: GLuint = 0;
     // SAFETY: as above.
-    unsafe { ctx.gl().gen_textures(1, &mut texture) };
+    unsafe { ctx.gl().gen_textures(1, &raw mut texture) };
     bound_3d_texture(ctx, glw::GL_TEXTURE_3D, texture, 4);
 
     ctx.begin_section("GL_INVALID_VALUE is generated if width < 0.");
@@ -3541,7 +3541,7 @@ fn copytexsubimage3d_incomplete_framebuffer(ctx: &mut NegativeTestContext<'_>) -
     bound_3d_texture(ctx, glw::GL_TEXTURE_2D_ARRAY, texture[1], 4);
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_framebuffers(1, &mut fbo);
+        ctx.gl().gen_framebuffers(1, &raw mut fbo);
         ctx.gl().bind_framebuffer(glw::GL_READ_FRAMEBUFFER, fbo);
         let _ = ctx.gl().check_framebuffer_status(glw::GL_READ_FRAMEBUFFER);
     }
@@ -3558,7 +3558,7 @@ fn copytexsubimage3d_incomplete_framebuffer(ctx: &mut NegativeTestContext<'_>) -
     // SAFETY: as above.
     unsafe {
         ctx.gl().bind_framebuffer(glw::GL_FRAMEBUFFER, 0);
-        ctx.gl().delete_framebuffers(1, &fbo);
+        ctx.gl().delete_framebuffers(1, &raw const fbo);
         ctx.gl().delete_textures(2, texture.as_ptr());
     }
     Ok(())
@@ -3835,7 +3835,7 @@ fn compressedteximage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>)
 
     // SAFETY: the buffer asks for 64 of the 512 bytes the source holds.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         ctx.gl().buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -3881,7 +3881,7 @@ fn compressedteximage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'_>)
         ctx.expect_error(glw::GL_INVALID_OPERATION);
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, 0);
     }
     Ok(())
@@ -3927,7 +3927,7 @@ fn bound_etc2_array_texture(ctx: &NegativeTestContext<'_>, size: GLsizei, image_
     let mut texture: GLuint = 0;
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D_ARRAY, texture);
     }
     compressed_tex_image_3d(
@@ -4220,7 +4220,7 @@ fn compressedtexsubimage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'
 
     // SAFETY: the buffer gets `buffer_size` bytes from a source of exactly that size.
     unsafe {
-        ctx.gl().gen_buffers(1, &mut buf);
+        ctx.gl().gen_buffers(1, &raw mut buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, buf);
         ctx.gl().buffer_data(
             glw::GL_PIXEL_UNPACK_BUFFER,
@@ -4274,7 +4274,7 @@ fn compressedtexsubimage3d_invalid_buffer_target(ctx: &mut NegativeTestContext<'
         ctx.end_section();
         ctx.end_section();
 
-        ctx.gl().delete_buffers(1, &buf);
+        ctx.gl().delete_buffers(1, &raw const buf);
         ctx.gl().bind_buffer(glw::GL_PIXEL_UNPACK_BUFFER, 0);
     }
     delete_texture(ctx, texture);
@@ -4315,7 +4315,7 @@ fn log_immutable_format(ctx: &NegativeTestContext<'_>, target: GLenum) {
     // SAFETY: one GLint out.
     unsafe {
         ctx.gl()
-            .get_tex_parameteriv(target, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &mut immutable)
+            .get_tex_parameteriv(target, glw::GL_TEXTURE_IMMUTABLE_FORMAT, &raw mut immutable);
     };
     log::debug!(
         "// GL_TEXTURE_IMMUTABLE_FORMAT = {}",
@@ -4626,7 +4626,7 @@ fn srgb_decode_body(
 
     // SAFETY: as above.
     unsafe {
-        ctx.gl().gen_textures(1, &mut texture);
+        ctx.gl().gen_textures(1, &raw mut texture);
         ctx.gl().bind_texture(glw::GL_TEXTURE_2D, texture);
     }
 

@@ -16,7 +16,11 @@
 use std::collections::BTreeSet;
 
 use super::attachment_tests::CORE_DEPTH_STENCIL_FORMATS;
-use super::*;
+use super::{
+    ATTACHMENT_UNUSED, AllocationKind, Attachment, AttachmentReference, CORE_COLOR_FORMATS, CommandBufferTypes,
+    ImageMemory, Random, RenderPassDesc, RenderPassTestCase, RenderPassType, RenderTypes, Subpass, SubpassDependency,
+    TestCase, TestCaseGroup, TestConfig, vk,
+};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum AllocationType {
@@ -388,7 +392,7 @@ pub(super) fn add_attachment_allocation_tests(
                                 flags,
                                 |dependency| {
                                     dependency.dst_access_mask |= vk::AccessFlags::DEPTH_STENCIL_ATTACHMENT_READ
-                                        | vk::AccessFlags::INPUT_ATTACHMENT_READ
+                                        | vk::AccessFlags::INPUT_ATTACHMENT_READ;
                                 },
                             );
                         }

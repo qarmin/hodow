@@ -61,7 +61,7 @@ pub enum VaryingSource {
     ReadTexture,
 }
 
-/// `VariableTest`; `Position` has an HLSL geometry shader (stage `hlsl_geom` of compile_shaders.py)
+/// `VariableTest`; `Position` has an HLSL geometry shader (stage `hlsl_geom` of `compile_shaders.py`)
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum VariableTest {
     PointSize,
@@ -217,7 +217,20 @@ fn varying_output_count_vertex_data(test: VaryingSource, instanced: bool) -> Ver
         }) as f32
     };
 
-    if !instanced {
+    if instanced {
+        let attribute = if test == VaryingSource::ReadAttribute {
+            [emit_count(0), emit_count(1), emit_count(2), emit_count(3)]
+        } else {
+            [0.0; 4]
+        };
+        VertexData {
+            primitive_type: vk::PrimitiveTopology::POINT_LIST,
+            num_draw_vertices: 1,
+            positions: vec![[0.0, 0.0, 0.0, 1.0]],
+            attributes: vec![attribute],
+            indices: None,
+        }
+    } else {
         let positions = vec![
             [0.5, 0.0, 0.0, 1.0],
             [0.0, 0.5, 0.0, 1.0],
@@ -239,19 +252,6 @@ fn varying_output_count_vertex_data(test: VaryingSource, instanced: bool) -> Ver
             num_draw_vertices: 4,
             positions,
             attributes,
-            indices: None,
-        }
-    } else {
-        let attribute = if test == VaryingSource::ReadAttribute {
-            [emit_count(0), emit_count(1), emit_count(2), emit_count(3)]
-        } else {
-            [0.0; 4]
-        };
-        VertexData {
-            primitive_type: vk::PrimitiveTopology::POINT_LIST,
-            num_draw_vertices: 1,
-            positions: vec![[0.0, 0.0, 0.0, 1.0]],
-            attributes: vec![attribute],
             indices: None,
         }
     }
@@ -393,7 +393,7 @@ fn create_descriptor_resources<'a>(
                 emit_count.as_ptr().cast::<u8>(),
                 buffer.get_allocation().get_host_ptr(),
                 size,
-            )
+            );
         };
         flush_alloc(device, buffer.get_allocation())?;
 
@@ -454,7 +454,7 @@ fn create_descriptor_resources<'a>(
                 texel_data.as_ptr(),
                 staging.get_allocation().get_host_ptr(),
                 texel_data.len(),
-            )
+            );
         };
         flush_alloc(device, staging.get_allocation())?;
 
@@ -701,7 +701,7 @@ fn run_expander<'a>(context: &'a Context<'a>, name: &str, kind: ExpanderKind) ->
                 interleaved.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 interleaved.len() * 32,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
         // No barrier needed, flushed memory is automatically visible
@@ -722,7 +722,7 @@ fn run_expander<'a>(context: &'a Context<'a>, name: &str, kind: ExpanderKind) ->
                     indices.as_ptr().cast::<u8>(),
                     buffer.get_allocation().get_host_ptr(),
                     size,
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
             Some(buffer)
@@ -783,7 +783,7 @@ fn run_expander<'a>(context: &'a Context<'a>, name: &str, kind: ExpanderKind) ->
                 0,
                 &[resources.set],
                 &[],
-            )
+            );
         };
     }
 
@@ -872,7 +872,7 @@ impl TestCase for ExpanderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if portability.triangle_fans == vk::FALSE {
                 return Err(TestError::NotSupported(

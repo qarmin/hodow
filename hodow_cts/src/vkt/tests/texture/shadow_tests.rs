@@ -175,7 +175,7 @@ impl TestCase for ShadowCase {
                 context.get_physical_device(),
                 self.params.format,
                 &mut properties2,
-            )
+            );
         };
         if !properties3
             .optimal_tiling_features
@@ -466,7 +466,7 @@ fn check_shadow_support(
             context.get_physical_device(),
             format,
             &mut properties2,
-        )
+        );
     };
     if !properties3
         .optimal_tiling_features
@@ -685,7 +685,7 @@ impl TestInstance for ShadowArrayInstance<'_> {
             let s_x = lod_x.exp2() * TEX2D_VIEWPORT_WIDTH as f32 / params.width as f32;
             let s_y = lod_y.exp2() * TEX2D_VIEWPORT_HEIGHT as f32 / params.height as f32;
             let (min_coord, max_coord) = ([o_x, o_y, min_layer], [o_x + s_x, o_y + s_y, max_layer]);
-            let middle = (min_coord[2] + max_coord[2]) / 2.0;
+            let middle = f32::midpoint(min_coord[2], max_coord[2]);
             let tex_coord: [f32; 12] = [
                 min_coord[0],
                 min_coord[1],
@@ -1435,7 +1435,7 @@ impl TestInstance for Shadow1dInstance<'_> {
                 if let Some(num_layers) = params.num_layers {
                     let min_layer = -0.5f32;
                     let max_layer = num_layers as f32;
-                    let mid_layer = (min_layer + max_layer) / 2.0;
+                    let mid_layer = f32::midpoint(min_layer, max_layer);
                     let render_coord = vec![
                         min_coord_x,
                         min_layer,

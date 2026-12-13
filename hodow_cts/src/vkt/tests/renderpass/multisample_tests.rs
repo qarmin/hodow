@@ -107,7 +107,7 @@ impl TestCase for MultisampleTestCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
                 if properties14.dynamic_rendering_local_read_multisampled_attachments == vk::FALSE {
                     return Err(TestError::NotSupported(
@@ -680,7 +680,7 @@ impl MultisampleRenderPassTestInstance<'_> {
     fn create_buffer(&self) -> Result<BufferWithMemory<'_>, TestError> {
         let pixel_size = vk::DeviceSize::from(
             map_vk_format(self.dst_format())
-                .and_then(|f| f.pixel_size())
+                .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
                 .expect("the dst formats all map"),
         );
         let info = make_buffer_create_info(
@@ -952,14 +952,14 @@ impl MultisampleRenderPassTestInstance<'_> {
     }
 
     /// `createSplitDescriptorSet`
-    fn create_split_descriptor_set<'b>(
-        &'b self,
+    fn create_split_descriptor_set(
+        &self,
         pool: vk::DescriptorPool,
         layout: vk::DescriptorSetLayout,
         primary_image_view: vk::ImageView,
         secondary_image_view: Option<vk::ImageView>,
         image_layout: vk::ImageLayout,
-    ) -> Result<UniqueDescriptorSet<'b>, TestError> {
+    ) -> Result<UniqueDescriptorSet<'_>, TestError> {
         use vulkanalia::vk::DeviceV1_0;
 
         let device = self.context.get_device();
@@ -1194,12 +1194,12 @@ impl MultisampleRenderPassTestInstance<'_> {
                     color_attachment_count,
                     color_attachment_input_indices: color_attachment_input_indices.as_ptr(),
                     depth_input_attachment_index: if self.is_depth_format() {
-                        &depth_attachment_input_index
+                        &raw const depth_attachment_input_index
                     } else {
                         std::ptr::null()
                     },
                     stencil_input_attachment_index: if self.is_stencil_format() {
-                        &stencil_attachment_input_index
+                        &raw const stencil_attachment_input_index
                     } else {
                         std::ptr::null()
                     },
@@ -1471,7 +1471,7 @@ fn float_threshold_compare(
             let a = reference.get_pixel(x, y, 0);
             let b = result.get_pixel(x, y, 0);
             // NaN must fail, so the comparison is written the way `tcu` writes it
-            #[allow(clippy::neg_cmp_op_on_partial_ord)]
+            #[expect(clippy::neg_cmp_op_on_partial_ord)]
             if (0..4).any(|i| !((a[i] - b[i]).abs() <= threshold[i])) {
                 return false;
             }
@@ -2007,7 +2007,7 @@ impl TestInstance for MultisampleRenderPassTestInstance<'_> {
 
 impl MultisampleRenderPassTestInstance<'_> {
     /// `iterateInternalDynamicRendering` with `preRenderCommands` and `inbetweenRenderCommands`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn iterate_dynamic_rendering(
         &self,
         command_pool: &Unique<'_, vk::CommandPool>,
@@ -2131,12 +2131,12 @@ impl MultisampleRenderPassTestInstance<'_> {
             color_attachment_count,
             color_attachment_input_indices: color_attachment_input_indices.as_ptr(),
             depth_input_attachment_index: if is_depth_format {
-                &depth_attachment_input_index
+                &raw const depth_attachment_input_index
             } else {
                 std::ptr::null()
             },
             stencil_input_attachment_index: if is_stencil_format {
-                &stencil_attachment_input_index
+                &raw const stencil_attachment_input_index
             } else {
                 std::ptr::null()
             },

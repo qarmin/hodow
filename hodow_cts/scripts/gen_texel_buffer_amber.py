@@ -9,6 +9,7 @@ two `IMAGE .. DATA`), the framebuffer size, the clear colour, the `DRAW_RECT` an
 
 Run from hodow_cts/:  python3 scripts/gen_texel_buffer_amber.py   (then `just cts-shaders`)
 """
+
 import re
 import struct
 from pathlib import Path
@@ -19,7 +20,9 @@ SRC = ROOT / "shaders" / "src" / "texture_texel_buffer"
 MANIFEST = ROOT / "shaders" / "manifest" / "texture_texel_buffer.toml"
 TABLE = ROOT / "src" / "vkt" / "tests" / "texture" / "texel_buffer_cases.rs"
 
-PASSTHROUGH_VERTEX = "#version 430\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+PASSTHROUGH_VERTEX = (
+    "#version 430\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+)
 
 
 def component_bytes(format_name):
@@ -115,15 +118,28 @@ def main():
             rect = tuple(int(v) for v in re.search(r"DRAW_RECT POS (\d+) (\d+) SIZE (\d+) (\d+)", text).groups())
             reference = "false"
         expects = []
-        for m in re.finditer(r"EXPECT framebuffer IDX (\d+) (\d+) SIZE (\d+) (\d+) EQ_RGBA +(\d+) +(\d+) +(\d+) +(\d+)(?: TOLERANCE (\d+))?", text):
+        for m in re.finditer(
+            r"EXPECT framebuffer IDX (\d+) (\d+) SIZE (\d+) (\d+) EQ_RGBA +(\d+) +(\d+) +(\d+) +(\d+)(?: TOLERANCE (\d+))?",
+            text,
+        ):
             x, y, w, h, r, g, b, a = (int(v) for v in m.groups()[:8])
             tolerance = int(m.group(9) or 0)
-            expects.append(f"Expectation {{ x: {x}, y: {y}, width: {w}, height: {h}, rgba: [{r}, {g}, {b}, {a}], tolerance: {tolerance} }}")
+            expects.append(
+                f"Expectation {{ x: {x}, y: {y}, width: {w}, height: {h}, rgba: [{r}, {g}, {b}, {a}], tolerance: {tolerance} }}"
+            )
 
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for program_name, stage, source in (("vert", "vert", vertex), ("frag", "frag", fragment)):
             (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-            out.append(f'    {{ name = "{program_name}", template = "texture_texel_buffer/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "texture_texel_buffer/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
         table.append(
             f'    TexelBufferCase {{ group: "{group}", name: "{name}", key: "{key}", format: vk::Format::{fmt}, data: {rust_bytes(data)}, size: ({size[0]}, {size[1]}), '

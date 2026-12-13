@@ -19,7 +19,11 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use super::common::*;
+use super::common::{
+    CommandBufferType, CopyType, GenericParameters, HEIGHT, ResetType, ResultReader, StrideType, WIDTH,
+    begin_secondary_command_buffer, calculate_pearson_correlation, common_check_support, create_reset_buffer,
+    host_reset_query_pool, make_query_pool, record_query_copy, verify_unavailable,
+};
 use super::{ALL_STATISTICS_PROGRAM, StatisticsProgram};
 use crate::tcu::image_compare::float_threshold_compare;
 use crate::tcu::pixel::TextureLevel;
@@ -302,10 +306,10 @@ fn build_vertex_data(
     // These coordinates will be used with different topologies, so we try to avoid drawing points on the edges.
     let left = -1.0 + margin_w;
     let right = 1.0 - margin_w;
-    let center = (left + right) / 2.0;
+    let center = f32::midpoint(left, right);
     let top = -1.0 + margin_h;
     let bottom = -1.0 + 2.0 / block_count as f32 - margin_h;
-    let middle = (top + bottom) / 2.0;
+    let middle = f32::midpoint(top, bottom);
 
     let red = vec4_array(RGBA::red().to_vec());
     let green = vec4_array(RGBA::green().to_vec());
@@ -364,7 +368,7 @@ fn build_vertex_data(
     }
 
     if params.primitive_restart {
-        let first_vertex = if is_line_strip_adj { 1u32 } else { 0 };
+        let first_vertex = u32::from(is_line_strip_adj);
         const RESTART_VAL: u32 = 0xFFFF_FFFF;
         let segment_count = 4u32;
         let vps = 4u32;
@@ -690,7 +694,7 @@ impl<'a> GraphicInstance<'a> {
                     DEPTH_VALUES.as_ptr().cast::<u8>(),
                     allocation.get_host_ptr(),
                     size as usize,
-                )
+                );
             };
             flush_alloc(device, allocation)?;
         }
@@ -968,7 +972,7 @@ impl<'a> GraphicInstance<'a> {
             } else {
                 vk::ImageAspectFlags::DEPTH
             },
-            color_attachment: if clear_color { 0 } else { 1 },
+            color_attachment: u32::from(!clear_color),
             clear_value: if clear_color {
                 vk::ClearValue {
                     color: vk::ClearColorValue {
@@ -1042,7 +1046,7 @@ impl<'a> GraphicInstance<'a> {
 
     /// What one query's worth of commands is, wherever they are recorded: the query (unless the primary command buffer holds it
     /// around the render pass), the pipeline and buffers, the draws and for the vertex pipeline the clear.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_query_commands(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -1112,7 +1116,6 @@ impl<'a> GraphicInstance<'a> {
     }
 
     /// The four `executeTest` functions and their secondary variants.
-    #[allow(clippy::too_many_arguments)]
     fn execute_test(
         &self,
         targets: &Targets<'a>,
@@ -1530,7 +1533,7 @@ fn expected_min(stage: Stage, params: &ParametersGraphic) -> u64 {
 
 impl<'a> GraphicInstance<'a> {
     /// The four `checkResult` functions.
-    #[allow(unused_assignments)]
+    #[expect(unused_assignments)]
     fn check_result(
         &self,
         targets: &Targets<'a>,

@@ -100,7 +100,7 @@ fn run(args: cli::RunArgs) -> std::io::Result<ExitCode> {
     let label = args.label.clone().unwrap_or_else(|| next_free_label(&base));
 
     let mut runner = Runner::create(
-        base.clone(),
+        base,
         label,
         NewCampaign {
             seed,
@@ -213,10 +213,7 @@ fn replay(args: cli::ReplayArgs) -> std::io::Result<ExitCode> {
         before.kind,
         before.repro.summary()
     );
-    println!(
-        "  {}",
-        before.culprit.clone().unwrap_or_else(|| "(no case named)".to_string())
-    );
+    println!("  {}", before.culprit.unwrap_or_else(|| "(no case named)".to_string()));
     println!();
 
     let attempts = args.attempts.max(1);
@@ -242,7 +239,7 @@ fn minimize(args: cli::MinimizeArgs) -> std::io::Result<ExitCode> {
     let before = runner.store().read_finding_list(args.id, args.full)?.len();
     let outcome = runner.minimize_finding(args.id, args.full)?;
     let state = minimize::load_state(runner.store(), args.id);
-    let now = state.as_ref().map(|s| s.current.len()).unwrap_or(before);
+    let now = state.as_ref().map_or(before, |s| s.current.len());
 
     println!();
     println!("finding {}: {before} case(s) -> {now}", args.id);
@@ -555,8 +552,7 @@ fn random_seed() -> u64 {
     // all a seed needs: it is recorded, and reproducing a run means reusing it.
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos() as u64)
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos() as u64);
     rng::derive(nanos, "seed", u64::from(std::process::id()))
 }
 

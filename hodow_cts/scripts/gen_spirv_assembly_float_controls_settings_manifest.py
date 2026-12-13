@@ -127,7 +127,9 @@ def multi_store_results(width):
     )
 
 
-FP16_TYPE_DEFINITIONS = "%type_u32_uptr       = OpTypePointer Uniform %type_u32\n%type_u32_arr_1      = OpTypeArray %type_u32 %c_i32_1\n"
+FP16_TYPE_DEFINITIONS = (
+    "%type_u32_uptr       = OpTypePointer Uniform %type_u32\n%type_u32_arr_1      = OpTypeArray %type_u32 %c_i32_1\n"
+)
 FP16_MULTI_OUTPUT_ANNOTATIONS = (
     "OpMemberDecorate %SSBO_u32_out 0 Offset 0\n"
     "OpDecorate %type_u32_arr_1 ArrayStride 4\n"
@@ -193,10 +195,15 @@ def settings_code(mode, options, fp16_without_16bit_storage):
                 + FP16_MULTI_OUTPUT_ANNOTATIONS
                 + f"OpDecorate %ssbo_u32_out Binding {attribute_index + 1}\n"
             )
-            types += min_type_definitions(16) + FP16_TYPE_DEFINITIONS + "%type_f16_vec2        = OpTypeVector %type_f16 2\n"
+            types += (
+                min_type_definitions(16) + FP16_TYPE_DEFINITIONS + "%type_f16_vec2        = OpTypeVector %type_f16 2\n"
+            )
             in_struct += " %type_u32_arr_1"
             out_definitions += FP16_MULTI_OUTPUT_DEFINITIONS
-            commands += fp16_multi_arguments_from_input(attribute) + "%result16             = OpFAdd %type_f16 %arg1_f16 %arg2_f16\n"
+            commands += (
+                fp16_multi_arguments_from_input(attribute)
+                + "%result16             = OpFAdd %type_f16 %arg1_f16 %arg2_f16\n"
+            )
             save_result += FP16_MULTI_STORE_RESULTS
             continue
         if width == 16:
@@ -285,6 +292,7 @@ DENORM_THREE = [
     ("denorm_ind_all_fp16_flush_fp32_flush_fp64_preserve", "all", "flush", "flush", "preserve"),
     ("denorm_ind_all_fp16_flush_fp32_preserve_fp64_preserve", "all", "flush", "preserve", "preserve"),
 ]
+
 
 # The upstream order: rounding (two widths, three widths), denorm (two, three), then the same without 16bit storage for the cases that use fp16.
 def with_mode(mode, rows):

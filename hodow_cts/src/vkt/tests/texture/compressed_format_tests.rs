@@ -185,7 +185,7 @@ struct CompressedParams {
     void_extent: bool,
     use_compute: bool,
     is_3d: bool,
-    /// the 3D ASTC cases sample with a plain NEAREST min filter, every other case with NEAREST_MIPMAP_NEAREST
+    /// the 3D ASTC cases sample with a plain NEAREST min filter, every other case with `NEAREST_MIPMAP_NEAREST`
     mipmap_filter: bool,
 }
 
@@ -219,7 +219,7 @@ impl TestCase for CompressedCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if astc_3d_features.textureCompressionASTC_3D != vk::TRUE {
                 return unsupported();

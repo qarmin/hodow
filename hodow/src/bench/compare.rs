@@ -128,7 +128,7 @@ pub fn run(a_path: &Path, b_path: &Path) -> i32 {
             "\n{}",
             paint("1", &format!("== best per backend: {title} (ms per frame)"))
         );
-        let width = columns.iter().map(|c| c.len()).max().unwrap_or(8) + 2;
+        let width = columns.iter().map(std::string::String::len).max().unwrap_or(8) + 2;
         let mut head = format!("{:<6}", "");
         for c in columns {
             let _ = write!(head, "{c:>width$}");

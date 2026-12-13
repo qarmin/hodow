@@ -313,7 +313,7 @@ pub fn create_tests() -> TestCaseGroup {
         let mut param_group = TestCaseGroup::new("teximage2d_unpack_params");
 
         // (name, format, width, height, rowLength, skipRows, skipPixels, alignment); `rgba32f_complex` follows below.
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         let cases: [(&str, &SizedFormat, i32, i32, i32, i32, i32, i32); 12] = [
             ("rgb8_alignment", &RGB8, 31, 30, 0, 0, 0, 2),
             ("rgb8_row_length", &RGB8, 31, 30, 50, 0, 0, 4),
@@ -477,7 +477,7 @@ pub fn create_tests() -> TestCaseGroup {
         let mut param_group = TestCaseGroup::new("texsubimage2d_unpack_params");
 
         // (name, internal format, width, height, subX, subY, subW, subH, rowLength, skipRows, skipPixels, alignment)
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         const CASES: [(&str, u32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32); 13] = [
             ("rgb8_alignment", glw::GL_RGB8, 54, 60, 11, 7, 31, 30, 0, 0, 0, 2),
             ("rgb8_row_length", glw::GL_RGB8, 54, 60, 11, 7, 31, 30, 50, 0, 0, 4),
@@ -582,7 +582,7 @@ pub fn create_tests() -> TestCaseGroup {
         let mut param_group = TestCaseGroup::new("teximage3d_unpack_params");
 
         // (name, internal format, width, height, depth, imageHeight, rowLength, skipImages, skipRows, skipPixels, alignment)
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         const CASES: [(&str, u32, i32, i32, i32, i32, i32, i32, i32, i32, i32); 14] = [
             ("rgb8_image_height", glw::GL_RGB8, 23, 19, 8, 26, 0, 0, 0, 0, 4),
             ("rgb8_row_length", glw::GL_RGB8, 23, 19, 8, 0, 27, 0, 0, 0, 4),
@@ -723,7 +723,7 @@ pub fn create_tests() -> TestCaseGroup {
         // (name, internal format, width, height, depth, subX, subY, subZ, subW, subH, subD,
         //  imageHeight, rowLength, skipImages, skipRows, skipPixels, alignment)
         #[rustfmt::skip]
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         const CASES: [(&str, u32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32); 14] = [
             ("rgb8_image_height", glw::GL_RGB8, 26, 25, 10, 1, 2, 1, 23, 19, 8, 26, 0, 0, 0, 0, 4),
             ("rgb8_row_length", glw::GL_RGB8, 26, 25, 10, 1, 2, 1, 23, 19, 8, 0, 27, 0, 0, 0, 4),
@@ -983,7 +983,7 @@ pub fn create_tests() -> TestCaseGroup {
         let mut pbo_group = TestCaseGroup::new("teximage2d_pbo");
 
         // (name, internal format, width, height, rowLength, skipRows, skipPixels, alignment, offset)
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         const PARAMETER_CASES: [(&str, u32, i32, i32, i32, i32, i32, i32, i32); 5] = [
             ("rgb8_offset", glw::GL_RGB8, 31, 30, 0, 0, 0, 4, 67),
             ("rgb8_alignment", glw::GL_RGB8, 31, 30, 0, 0, 0, 2, 0),
@@ -1073,7 +1073,7 @@ pub fn create_tests() -> TestCaseGroup {
         let mut pbo_group = TestCaseGroup::new("texsubimage2d_pbo");
 
         // (name, internal format, width, height, subX, subY, subW, subH, rowLength, skipRows, skipPixels, alignment, offset)
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         const PARAM_CASES: [(&str, u32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32); 5] = [
             ("rgb8_offset", glw::GL_RGB8, 54, 60, 11, 7, 31, 30, 0, 0, 0, 4, 67),
             ("rgb8_alignment", glw::GL_RGB8, 54, 60, 11, 7, 31, 30, 0, 0, 0, 2, 0),
@@ -1180,7 +1180,7 @@ pub fn create_tests() -> TestCaseGroup {
         let mut pbo_group = TestCaseGroup::new("teximage3d_pbo");
 
         // (name, internal format, width, height, depth, imageHeight, rowLength, skipImages, skipRows, skipPixels, alignment, offset)
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         const PARAMETER_CASES: [(&str, u32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32); 7] = [
             ("rgb8_offset", glw::GL_RGB8, 23, 19, 8, 0, 0, 0, 0, 0, 1, 67),
             ("rgb8_alignment", glw::GL_RGB8, 23, 19, 8, 0, 0, 0, 0, 0, 2, 0),
@@ -1296,7 +1296,7 @@ pub fn create_tests() -> TestCaseGroup {
         // (name, internal format, width, height, depth, subX, subY, subZ, subW, subH, subD,
         //  imageHeight, rowLength, skipImages, skipRows, skipPixels, alignment, offset)
         #[rustfmt::skip]
-        #[allow(clippy::type_complexity)]
+        #[expect(clippy::type_complexity)]
         const PARAM_CASES: [(&str, u32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32); 6] = [
             ("rgb8_offset", glw::GL_RGB8, 26, 25, 10, 1, 2, 1, 23, 19, 8, 0, 0, 0, 0, 0, 4, 67),
             ("rgb8_image_height", glw::GL_RGB8, 26, 25, 10, 1, 2, 1, 23, 19, 8, 26, 0, 0, 0, 0, 4, 0),

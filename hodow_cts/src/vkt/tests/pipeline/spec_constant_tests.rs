@@ -222,7 +222,7 @@ impl TestCase for SpecConstantCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
 
             if requirements.contains(&"int8") && f16_i8_features.shader_int8 == vk::FALSE {
@@ -593,7 +593,7 @@ impl TestInstance for SpecConstantInstance<'_> {
 
 /// A node of the tree of groups, built from the case names.
 enum Node {
-    Group(String, Vec<Node>),
+    Group(String, Vec<Self>),
     Case(Box<dyn TestCase>),
 }
 
@@ -639,7 +639,7 @@ pub fn create_spec_constant_tests() -> TestCaseGroup {
 pub fn create_spec_constant_tests_for(monolithic: bool) -> TestCaseGroup {
     let mut nodes = Vec::new();
 
-    for &entry in ALL_SPEC_CONSTANT_PROGRAMS.iter() {
+    for &entry in &ALL_SPEC_CONSTANT_PROGRAMS {
         if !monolithic && entry.stage == "compute" {
             continue;
         }

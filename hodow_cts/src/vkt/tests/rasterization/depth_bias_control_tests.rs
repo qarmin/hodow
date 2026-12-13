@@ -236,7 +236,7 @@ impl TestCase for DepthBiasControlCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
 
             if repr_info.exact && dbc_features.depth_bias_exact == vk::FALSE {
@@ -395,10 +395,10 @@ impl TestInstance for DepthBiasControlInstance<'_> {
         let vertex_alloc = vertex_buffer.get_allocation();
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_alloc.get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_alloc)?;
 
@@ -682,7 +682,7 @@ impl TestInstance for DepthBiasControlInstance<'_> {
                 }
                 SetMechanism::Dynamic2 => {
                     let next = repr_info_vk.as_ref().map_or(std::ptr::null(), |info| {
-                        info as *const vk::DepthBiasRepresentationInfoEXT as *const std::ffi::c_void
+                        std::ptr::from_ref::<vk::DepthBiasRepresentationInfoEXT>(info).cast::<std::ffi::c_void>()
                     });
                     let depth_bias_info = vk::DepthBiasInfoEXT {
                         next,

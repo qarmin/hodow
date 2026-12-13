@@ -344,7 +344,13 @@ fn get_format_threshold(format: TextureFormat, scale: i32) -> [f32; 4] {
 
 /// `isLegalExpandableFormat`
 fn is_legal_expandable_format(channel_type: ChannelType) -> bool {
-    use ChannelType::*;
+    use ChannelType::{
+        FLOAT_UNSIGNED_INT_24_8_REV, SIGNED_INT_1010102_REV, SNORM_INT_1010102_REV, UNORM_BYTE_44, UNORM_INT_101010,
+        UNORM_INT_1010102_REV, UNORM_INT24, UNORM_SHORT_10, UNORM_SHORT_555, UNORM_SHORT_565, UNORM_SHORT_1555,
+        UNORM_SHORT_4444, UNORM_SHORT_5551, UNSIGNED_BYTE_44, UNSIGNED_INT_11F_11F_10F_REV, UNSIGNED_INT_24_8,
+        UNSIGNED_INT_24_8_REV, UNSIGNED_INT_999_E5_REV, UNSIGNED_INT_1010102_REV, UNSIGNED_INT24, UNSIGNED_SHORT_565,
+        UNSIGNED_SHORT_4444, UNSIGNED_SHORT_5551,
+    };
 
     matches!(
         channel_type,
@@ -376,7 +382,10 @@ fn is_legal_expandable_format(channel_type: ChannelType) -> bool {
 
 /// `isSmallerThan8BitFormat` - only meaningful for the legal expandable formats.
 fn is_smaller_than_8_bit_format(channel_type: ChannelType) -> bool {
-    use ChannelType::*;
+    use ChannelType::{
+        UNORM_BYTE_44, UNORM_SHORT_555, UNORM_SHORT_565, UNORM_SHORT_1555, UNORM_SHORT_4444, UNORM_SHORT_5551,
+        UNSIGNED_BYTE_44, UNSIGNED_SHORT_565, UNSIGNED_SHORT_4444, UNSIGNED_SHORT_5551,
+    };
 
     matches!(
         channel_type,
@@ -842,7 +851,7 @@ impl BlendTestInstance<'_> {
         let mut vertices = create_overlapping_quads();
         if !is_float_format(color_format) {
             let format_info = get_texture_format_info(tcu_color_format);
-            for vertex in vertices.iter_mut() {
+            for vertex in &mut vertices {
                 vertex.color = std::array::from_fn(|c| {
                     (vertex.color[c] - format_info.look_up_bias[c]) / format_info.look_up_scale[c]
                 });
@@ -936,7 +945,7 @@ impl BlendTestInstance<'_> {
         let mut vertices = create_overlapping_quads_dual_source(force_alpha_one);
         if !is_float_format(color_format) {
             let format_info = get_texture_format_info(tcu_color_format);
-            for vertex in vertices.iter_mut() {
+            for vertex in &mut vertices {
                 vertex.color0 = std::array::from_fn(|c| {
                     (vertex.color0[c] - format_info.look_up_bias[c]) / format_info.look_up_scale[c]
                 });

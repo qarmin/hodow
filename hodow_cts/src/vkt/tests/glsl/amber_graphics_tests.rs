@@ -18,7 +18,7 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use crate::generated::shaders::glsl_amber_graphics::*;
+use crate::generated::shaders::glsl_amber_graphics::GLSL_AMBER_GRAPHICS;
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{
@@ -222,7 +222,7 @@ impl TestInstance for AmberGraphicsInstance<'_> {
                     bytes.as_ptr(),
                     storage_buffer.get_allocation().get_host_ptr(),
                     bytes.len(),
-                )
+                );
             };
             flush_alloc(device, storage_buffer.get_allocation())?;
         }
@@ -400,7 +400,7 @@ impl TestInstance for AmberGraphicsInstance<'_> {
                 positions.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

@@ -63,27 +63,27 @@ enum Stat {
 impl Stat {
     fn flags(self) -> vk::QueryPipelineStatisticFlags {
         match self {
-            Stat::InputVert => vk::QueryPipelineStatisticFlags::INPUT_ASSEMBLY_VERTICES,
-            Stat::InputPrim => vk::QueryPipelineStatisticFlags::INPUT_ASSEMBLY_PRIMITIVES,
-            Stat::VertInv => vk::QueryPipelineStatisticFlags::VERTEX_SHADER_INVOCATIONS,
-            Stat::FragInv => vk::QueryPipelineStatisticFlags::FRAGMENT_SHADER_INVOCATIONS,
-            Stat::TescPatch => vk::QueryPipelineStatisticFlags::TESSELLATION_CONTROL_SHADER_PATCHES,
-            Stat::TeseInv => vk::QueryPipelineStatisticFlags::TESSELLATION_EVALUATION_SHADER_INVOCATIONS,
-            Stat::GeomInv => vk::QueryPipelineStatisticFlags::GEOMETRY_SHADER_INVOCATIONS,
-            Stat::GeomPrim => vk::QueryPipelineStatisticFlags::GEOMETRY_SHADER_PRIMITIVES,
+            Self::InputVert => vk::QueryPipelineStatisticFlags::INPUT_ASSEMBLY_VERTICES,
+            Self::InputPrim => vk::QueryPipelineStatisticFlags::INPUT_ASSEMBLY_PRIMITIVES,
+            Self::VertInv => vk::QueryPipelineStatisticFlags::VERTEX_SHADER_INVOCATIONS,
+            Self::FragInv => vk::QueryPipelineStatisticFlags::FRAGMENT_SHADER_INVOCATIONS,
+            Self::TescPatch => vk::QueryPipelineStatisticFlags::TESSELLATION_CONTROL_SHADER_PATCHES,
+            Self::TeseInv => vk::QueryPipelineStatisticFlags::TESSELLATION_EVALUATION_SHADER_INVOCATIONS,
+            Self::GeomInv => vk::QueryPipelineStatisticFlags::GEOMETRY_SHADER_INVOCATIONS,
+            Self::GeomPrim => vk::QueryPipelineStatisticFlags::GEOMETRY_SHADER_PRIMITIVES,
         }
     }
 
     fn name(self) -> &'static str {
         match self {
-            Stat::InputVert => "input_vert",
-            Stat::InputPrim => "input_prim",
-            Stat::VertInv => "vert_inv",
-            Stat::FragInv => "frag_inv",
-            Stat::TescPatch => "tesc_patch",
-            Stat::TeseInv => "tese_inv",
-            Stat::GeomInv => "geom_inv",
-            Stat::GeomPrim => "geom_prim",
+            Self::InputVert => "input_vert",
+            Self::InputPrim => "input_prim",
+            Self::VertInv => "vert_inv",
+            Self::FragInv => "frag_inv",
+            Self::TescPatch => "tesc_patch",
+            Self::TeseInv => "tese_inv",
+            Self::GeomInv => "geom_inv",
+            Self::GeomPrim => "geom_prim",
         }
     }
 }
@@ -314,7 +314,7 @@ impl TestInstance for StatQueryInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     vert_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -562,7 +562,7 @@ impl TestInstance for StatQueryInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -633,7 +633,7 @@ impl TestInstance for StatQueryInstance<'_> {
         };
         let preprocess_cmd = preprocess_cmd_owner
             .as_ref()
-            .map_or(vk::CommandBuffer::null(), |owner| owner.get());
+            .map_or(vk::CommandBuffer::null(), hodow_cts_base::vk::UniqueCommandBuffer::get);
 
         let query_pool_create_info = vk::QueryPoolCreateInfo {
             query_type: vk::QueryType::PIPELINE_STATISTICS,
@@ -891,7 +891,7 @@ impl TestInstance for StatQueryInstance<'_> {
                             unsafe {
                                 context
                                     .get_instance()
-                                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                             };
                         }
                         (

@@ -189,7 +189,7 @@ impl TestInstance for TexelBufferInstance<'_> {
         let mut texture = None;
         if data.reference_texture {
             let texel_size = map_vk_format(data.format)
-                .and_then(|format| format.pixel_size())
+                .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
                 .map_or(data.data.len() / (width * height) as usize, |size| size as usize);
             let mut bytes = data.data.to_vec();
             bytes.resize(texel_size * (width * height) as usize, 0);
@@ -290,7 +290,7 @@ impl TestInstance for TexelBufferInstance<'_> {
         }
 
         // Descriptors
-        let texel_binding = if data.reference_texture { 1 } else { 0 };
+        let texel_binding = u32::from(data.reference_texture);
         let mut layout_builder = DescriptorSetLayoutBuilder::new();
         let mut pool_builder = DescriptorPoolBuilder::new();
         if data.reference_texture {

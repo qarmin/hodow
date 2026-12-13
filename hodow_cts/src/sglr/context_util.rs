@@ -33,7 +33,7 @@ pub fn draw_quad(ctx: &mut dyn Context, program: u32, p0: Vec3, p1: Vec3) {
 
 /// `sglr::drawQuadWithVaoBuffers`
 pub fn draw_quad_with_vao_buffers(ctx: &mut dyn Context, program: u32, p0: Vec3, p1: Vec3) {
-    let hz = (p0.z() + p1.z()) * 0.5;
+    let hz = f32::midpoint(p0.z(), p1.z());
     #[rustfmt::skip]
     let position: [f32; 16] = [
         p0.x(), p0.y(), p0.z(), 1.0,

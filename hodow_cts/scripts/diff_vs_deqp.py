@@ -31,10 +31,10 @@ import json
 import os
 import re
 import subprocess
-import threading
-import time
 import sys
 import tempfile
+import threading
+import time
 from pathlib import Path
 
 CRATE_DIR = Path(__file__).resolve().parent.parent
@@ -64,7 +64,6 @@ KNOWN_STATUSES = {
     "DeviceLost",
     "Waiver",
 }
-
 
 
 _builtin_print = print
@@ -184,7 +183,12 @@ def main() -> int:
     ap.add_argument("--deqp-gles2", type=Path, default=None, help="path to the upstream deqp-gles2 binary")
     ap.add_argument("--deqp-gles3", type=Path, default=None, help="path to the upstream deqp-gles3 binary")
     ap.add_argument("--deqp-gles31", type=Path, default=None, help="path to the upstream deqp-gles31 binary")
-    ap.add_argument("--glcts", type=Path, default=None, help="path to the Khronos glcts binary (just glcts-build); compares the KHR-GL46 cases")
+    ap.add_argument(
+        "--glcts",
+        type=Path,
+        default=None,
+        help="path to the Khronos glcts binary (just glcts-build); compares the KHR-GL46 cases",
+    )
     ap.add_argument(
         "--case",
         action="append",
@@ -210,11 +214,19 @@ def main() -> int:
 
     binaries = [
         (api, path)
-        for api, path in (("vk", args.deqp_vk), ("gles2", args.deqp_gles2), ("gles3", args.deqp_gles3), ("gles31", args.deqp_gles31), *[(f"gl{v}", args.glcts) for v in GLCTS_VERSIONS])
+        for api, path in (
+            ("vk", args.deqp_vk),
+            ("gles2", args.deqp_gles2),
+            ("gles3", args.deqp_gles3),
+            ("gles31", args.deqp_gles31),
+            *[(f"gl{v}", args.glcts) for v in GLCTS_VERSIONS],
+        )
         if path
     ]
     if not binaries:
-        print("error: pass at least one of --deqp-vk, --deqp-gles2, --deqp-gles3, --deqp-gles31, --glcts", file=sys.stderr)
+        print(
+            "error: pass at least one of --deqp-vk, --deqp-gles2, --deqp-gles3, --deqp-gles31, --glcts", file=sys.stderr
+        )
         return 2
     for api, path in binaries:
         if not path.is_file():
@@ -295,10 +307,14 @@ def compare(api: str, binary: Path, args) -> int:
 
         # 2. Run ours.
         run_args = list_cmd + [
-            "--case-list", str(case_list),
-            "--output", str(ours_path),
-            "--device-id", str(args.device_id),
-            "--jobs", str(args.jobs),
+            "--case-list",
+            str(case_list),
+            "--output",
+            str(ours_path),
+            "--device-id",
+            str(args.device_id),
+            "--jobs",
+            str(args.jobs),
         ]
         print("running hodow_cts:", flush=True)
         ours_proc = subprocess.Popen(run_args, cwd=REPO_DIR, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -363,8 +379,15 @@ def compare(api: str, binary: Path, args) -> int:
             disagree.append((name, a, b))
 
     # A desktop version the driver cannot give a context for: neither side ran anything. Not a disagreement, and the report must say so.
-    if api.startswith("gl") and api[2:].isdigit() and all(a is None and b is None for _, a, b in missing) and len(missing) == len(names):
-        print(f"{spec['prefix'].rstrip('.')}: not run by either side (no OpenGL {api[2]}.{api[3]} context from this driver), {len(names)} case(s) unchecked")
+    if (
+        api.startswith("gl")
+        and api[2:].isdigit()
+        and all(a is None and b is None for _, a, b in missing)
+        and len(missing) == len(names)
+    ):
+        print(
+            f"{spec['prefix'].rstrip('.')}: not run by either side (no OpenGL {api[2]}.{api[3]} context from this driver), {len(names)} case(s) unchecked"
+        )
         return 0
 
     width = max((len(n) for n in names), default=0)

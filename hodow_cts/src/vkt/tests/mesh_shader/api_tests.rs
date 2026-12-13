@@ -53,9 +53,9 @@ enum DrawType {
 impl DrawType {
     fn name(self) -> &'static str {
         match self {
-            DrawType::Draw => "draw",
-            DrawType::DrawIndirect => "draw_indirect",
-            DrawType::DrawIndirectCount => "draw_indirect_count",
+            Self::Draw => "draw",
+            Self::DrawIndirect => "draw_indirect",
+            Self::DrawIndirectCount => "draw_indirect_count",
         }
     }
 }
@@ -91,7 +91,7 @@ struct TestParams {
     indirect_count_offset: Option<u32>,
     use_task: bool,
     use_secondary_cmd_buffer: bool,
-    /// Used to test `vkCmdDrawMeshTasksIndirect2EXT` and `vkCmdDrawMeshTasksIndirectCount2EXT` of VK_KHR_device_address_commands.
+    /// Used to test `vkCmdDrawMeshTasksIndirect2EXT` and `vkCmdDrawMeshTasksIndirectCount2EXT` of `VK_KHR_device_address_commands`.
     use_device_address_commands: bool,
 }
 
@@ -114,7 +114,7 @@ impl PushConstantData {
     fn get_ranges(include_task: bool) -> Vec<vk::PushConstantRange> {
         let offset_mesh = 0u32;
         let size_mesh = OFFSET_TASK;
-        let size_task = std::mem::size_of::<PushConstantData>() as u32 - OFFSET_TASK;
+        let size_task = std::mem::size_of::<Self>() as u32 - OFFSET_TASK;
 
         let mut ranges = vec![vk::PushConstantRange {
             stage_flags: vk::ShaderStageFlags::MESH_EXT,
@@ -226,7 +226,7 @@ pub(super) fn make_strided_buffer<'a, T: Copy>(
     unsafe {
         let mut itr = buffer_alloc.get_host_ptr().add(offset as usize);
         for elem in elements {
-            std::ptr::copy_nonoverlapping((elem as *const T).cast::<u8>(), itr, element_size as usize);
+            std::ptr::copy_nonoverlapping(std::ptr::from_ref::<T>(elem).cast::<u8>(), itr, element_size as usize);
             itr = itr.add(actual_stride as usize);
         }
         if end_padding > 0 {
@@ -555,7 +555,7 @@ impl TestInstance for MeshApiInstance<'_> {
                         draw_args.group_count_x,
                         draw_args.group_count_y,
                         draw_args.group_count_z,
-                    )
+                    );
                 };
             }
             DrawType::DrawIndirect => {
@@ -579,7 +579,7 @@ impl TestInstance for MeshApiInstance<'_> {
                     } else {
                         ADDRESS_COMMAND_FULLY_BOUND
                     };
-                    unsafe { draw_indirect2(rp_cmd_buffer, &draw_info) };
+                    unsafe { draw_indirect2(rp_cmd_buffer, &raw const draw_info) };
                 } else {
                     unsafe {
                         device.cmd_draw_mesh_tasks_indirect_ext(
@@ -588,7 +588,7 @@ impl TestInstance for MeshApiInstance<'_> {
                             indirect_args.offset as vk::DeviceSize,
                             params.draw_count,
                             indirect_args.stride,
-                        )
+                        );
                     };
                 }
             }
@@ -626,7 +626,7 @@ impl TestInstance for MeshApiInstance<'_> {
                         | ADDRESS_COMMAND_FULLY_BOUND;
                     draw_info.address_flags = if params.use_task { 0 } else { address_flags };
                     draw_info.count_address_flags = if params.draw_count > 1 { address_flags } else { 0 };
-                    unsafe { draw_indirect_count2(rp_cmd_buffer, &draw_info) };
+                    unsafe { draw_indirect_count2(rp_cmd_buffer, &raw const draw_info) };
                 } else {
                     unsafe {
                         device.cmd_draw_mesh_tasks_indirect_count_ext(

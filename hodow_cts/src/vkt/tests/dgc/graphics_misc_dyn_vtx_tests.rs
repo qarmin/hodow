@@ -407,7 +407,7 @@ impl TestInstance for DynVtxInstance<'_> {
                 let alloc = buffer.get_allocation();
                 // SAFETY: the buffer was created with the size of the data.
                 unsafe {
-                    std::ptr::copy_nonoverlapping(data.as_ptr().cast::<u8>(), alloc.get_host_ptr(), size as usize)
+                    std::ptr::copy_nonoverlapping(data.as_ptr().cast::<u8>(), alloc.get_host_ptr(), size as usize);
                 };
                 flush_alloc(device, alloc)?;
             }

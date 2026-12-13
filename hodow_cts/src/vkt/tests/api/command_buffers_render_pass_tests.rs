@@ -237,10 +237,10 @@ impl<'a> RenderPassEnvironment<'a> {
         let mut data = vec![0u8; pixel_data_size as usize];
         unsafe {
             std::ptr::copy_nonoverlapping(
-                buffer.get_allocation().get_host_ptr() as *const u8,
+                buffer.get_allocation().get_host_ptr().cast_const(),
                 data.as_mut_ptr(),
                 data.len(),
-            )
+            );
         };
         Ok(data)
     }
@@ -501,7 +501,7 @@ fn check_nested_render_pass_continue_support(context: &Context<'_>) -> Result<()
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     if features.nested_command_buffer == vk::FALSE {
         return Err(TestError::NotSupported(

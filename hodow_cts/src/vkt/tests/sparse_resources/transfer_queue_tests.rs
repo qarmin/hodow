@@ -97,7 +97,7 @@ impl TestCase for SparseResourceTransferQueueCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if atomic_int64_features.sparse_image_int64_atomics == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -209,7 +209,7 @@ impl TestInstance for SparseResourceTransferQueueInstance<'_> {
             ));
         }
 
-        assert!(image_memory_requirements.size % image_memory_requirements.alignment == 0);
+        assert_eq!(image_memory_requirements.size % image_memory_requirements.alignment, 0);
 
         let mut device_memory: Vec<Unique<'_, vk::DeviceMemory>> = Vec::new();
         {
@@ -335,7 +335,7 @@ impl TestInstance for SparseResourceTransferQueueInstance<'_> {
                     reference_data.as_ptr(),
                     input_buffer.get_allocation().get_host_ptr(),
                     image_size_in_bytes as usize,
-                )
+                );
             };
             flush_alloc(device, input_buffer.get_allocation())?;
 
@@ -398,7 +398,7 @@ impl TestInstance for SparseResourceTransferQueueInstance<'_> {
                 *sparse_image,
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &buffer_image_copy,
-            )
+            );
         };
 
         let output_buffer = BufferWithMemory::new(

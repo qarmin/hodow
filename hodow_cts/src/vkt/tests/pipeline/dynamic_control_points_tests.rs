@@ -64,7 +64,7 @@ impl TestCase for DynamicControlPointsTestCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if eds2_features.extended_dynamic_state2_patch_control_points == vk::FALSE {
             return Err(TestError::NotSupported(

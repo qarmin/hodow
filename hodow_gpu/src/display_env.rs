@@ -11,14 +11,13 @@ pub fn default_wayland_env() -> Vec<String> {
     if !cfg!(target_os = "linux") || std::env::var_os("DISPLAY").is_some() {
         return set;
     }
-    let runtime_dir = match std::env::var_os("XDG_RUNTIME_DIR") {
-        Some(dir) => PathBuf::from(dir),
-        None => {
-            let Some(dir) = user_runtime_dir() else { return set };
-            unsafe { std::env::set_var("XDG_RUNTIME_DIR", &dir) };
-            set.push(format!("XDG_RUNTIME_DIR={}", dir.display()));
-            dir
-        }
+    let runtime_dir = if let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR") {
+        PathBuf::from(dir)
+    } else {
+        let Some(dir) = user_runtime_dir() else { return set };
+        unsafe { std::env::set_var("XDG_RUNTIME_DIR", &dir) };
+        set.push(format!("XDG_RUNTIME_DIR={}", dir.display()));
+        dir
     };
     if std::env::var_os("WAYLAND_DISPLAY").is_none()
         && let Some(socket) = wayland_socket(&runtime_dir)

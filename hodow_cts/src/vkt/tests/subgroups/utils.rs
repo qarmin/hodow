@@ -201,7 +201,7 @@ fn format_features(context: &Context<'_>) -> FormatFeatures {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         result.subgroup_extended_types = extended_types.shader_subgroup_extended_types != vk::FALSE;
@@ -225,7 +225,7 @@ pub fn is_format_supported_for_device(context: &Context<'_>, vec_type: VecType) 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if long_vector.long_vector == vk::FALSE {
             return Err(TestError::NotSupported("longVector not supported".to_string()));
@@ -253,7 +253,7 @@ pub fn subgroup_properties(context: &Context<'_>) -> vk::PhysicalDeviceSubgroupP
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     subgroup
 }
@@ -265,7 +265,7 @@ pub fn subgroup_size_control_properties(context: &Context<'_>) -> vk::PhysicalDe
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     size_control
 }
@@ -277,7 +277,7 @@ pub fn subgroup_size_control_features(context: &Context<'_>) -> vk::PhysicalDevi
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     size_control
 }
@@ -299,7 +299,7 @@ pub fn is_16bit_ubo_storage_supported(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     storage16.uniform_and_storage_buffer_16bit_access != vk::FALSE
 }
@@ -311,7 +311,7 @@ pub fn is_8bit_ubo_storage_supported(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     storage8.uniform_and_storage_buffer_8bit_access != vk::FALSE
 }
@@ -421,7 +421,7 @@ pub fn is_subgroup_broadcast_dynamic_id_supported(context: &Context<'_>) -> bool
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     vulkan12.subgroup_broadcast_dynamic_id != vk::FALSE
 }
@@ -433,12 +433,12 @@ pub fn subgroup_rotate_features(context: &Context<'_>) -> vk::PhysicalDeviceShad
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     rotate
 }
 
-/// `isSubgroupRotateSpecVersionValid`: the spec version of "VK_KHR_shader_subgroup_rotate" is at least 2.
+/// `isSubgroupRotateSpecVersionValid`: the spec version of "`VK_KHR_shader_subgroup_rotate`" is at least 2.
 pub fn is_subgroup_rotate_spec_version_valid(context: &Context<'_>) -> Result<bool, TestError> {
     use std::ffi::CStr;
 

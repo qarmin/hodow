@@ -292,11 +292,11 @@ fn read_dispatch_size(image_type: ImageType, layer_size: [u32; 3], layer_count: 
     }
 }
 
-fn compute_pipeline<'a>(
-    device: &'a Device,
+fn compute_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stage = vk::PipelineShaderStageCreateInfo::builder()
         .stage(vk::ShaderStageFlags::COMPUTE)
         .module(module)
@@ -563,12 +563,12 @@ impl<'a> BinaryAtomicInstance<'a> {
         unsafe {
             self.context
                 .get_device()
-                .update_descriptor_sets(&writes, &[] as &[vk::CopyDescriptorSet])
+                .update_descriptor_sets(&writes, &[] as &[vk::CopyDescriptorSet]);
         };
     }
 
     /// `shaderFillImage`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn shader_fill_image(
         &self,
         cmd_buffer: vk::CommandBuffer,
@@ -634,7 +634,7 @@ impl<'a> BinaryAtomicInstance<'a> {
 
     /// `commandsAfterCompute` for an image: copy it to the output buffer or read it with the `readShader`.
     /// `image` is the result image of an end result check and the intermediate values image of the other.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn commands_after_compute_image(
         &self,
         cmd_buffer: vk::CommandBuffer,

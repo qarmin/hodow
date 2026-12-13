@@ -113,7 +113,7 @@ impl TestCase for ColorClearCase {
                         u8::from(clear_mask & 0x2 != 0),
                         u8::from(clear_mask & 0x4 != 0),
                         u8::from(clear_mask & 0x8 != 0),
-                    )
+                    );
                 };
 
                 // Clear & store op.

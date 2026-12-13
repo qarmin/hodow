@@ -244,7 +244,7 @@ struct BuiltinFuncInfo {
     is_unary_prefix: bool,
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn builtin_func_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -276,7 +276,7 @@ const fn builtin_func_info(
 }
 
 /// `BuiltinFuncInfo(...)` with the default `FUNCTION` type.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn func_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -308,7 +308,7 @@ const fn func_info(
 }
 
 /// `BuiltinOperInfo`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn oper_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -340,7 +340,7 @@ const fn oper_info(
 }
 
 /// `BuiltinPostOperInfo` - for postfix (unary) operators.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn post_oper_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -372,7 +372,7 @@ const fn post_oper_info(
 }
 
 /// `BuiltinSideEffOperInfo`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn side_eff_oper_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -404,7 +404,7 @@ const fn side_eff_oper_info(
 }
 
 /// `BuiltinPostSideEffOperInfo` - for postfix (unary) operators, testing side-effect.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn post_side_eff_oper_info(
     case_name: &'static str,
     shader_func_name: &'static str,
@@ -817,10 +817,10 @@ fn apply(func: Func, ins: &[Operand], out_size: usize) -> Result {
             let not_equal = (0..size).any(|ndx| !lanes_equal(ins[0], ins[1], ndx));
             bool_lanes(&|_| not_equal)
         }
-        Func::LessThan => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, |o| o.is_lt())),
-        Func::LessThanEqual => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, |o| o.is_le())),
-        Func::GreaterThan => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, |o| o.is_gt())),
-        Func::GreaterThanEqual => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, |o| o.is_ge())),
+        Func::LessThan => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, std::cmp::Ordering::is_lt)),
+        Func::LessThanEqual => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, std::cmp::Ordering::is_le)),
+        Func::GreaterThan => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, std::cmp::Ordering::is_gt)),
+        Func::GreaterThanEqual => bool_lanes(&|ndx| compare_lane(ins[0], ins[1], ndx, std::cmp::Ordering::is_ge)),
         Func::Equal => bool_lanes(&|ndx| lanes_equal(ins[0], ins[1], ndx)),
         Func::NotEqual => bool_lanes(&|ndx| !lanes_equal(ins[0], ins[1], ndx)),
         Func::Any => {
@@ -970,7 +970,7 @@ fn build_case(
             if is_bool_val || (is_int_val && spec.precision == Some(Precision::LowP)) {
                 Precision::MediumP.name()
             } else {
-                spec.precision.map(Precision::name).unwrap_or(Precision::MediumP.name())
+                spec.precision.map_or(Precision::MediumP.name(), Precision::name)
             }
         })
         .collect();

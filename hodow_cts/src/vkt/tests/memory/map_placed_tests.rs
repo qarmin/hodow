@@ -95,12 +95,12 @@ mod sys {
 struct TestParams {
     memory_size: vk::DeviceSize,
     test_unmap_reserve: bool,
-    #[allow(dead_code)] // upstream's field; `Kind` is what the instance dispatches on here
+    #[expect(dead_code)] // upstream's field; `Kind` is what the instance dispatches on here
     test_gpu_access: bool,
 }
 
 /// `verifyRangeInProcMaps` - that a memory range is still covered by one region of
-/// /proc/self/maps after UNMAP_RESERVE. The `Err` is upstream's `TCU_THROW(QualityWarning, ..)`.
+/// /proc/self/maps after `UNMAP_RESERVE`. The `Err` is upstream's `TCU_THROW(QualityWarning, ..)`.
 fn verify_range_in_proc_maps(range_start: usize, range_end: usize) -> Result<(), String> {
     let maps = std::fs::read_to_string("/proc/self/maps")
         .map_err(|_| "Could not open /proc/self/maps for verification".to_string())?;
@@ -173,7 +173,7 @@ fn query_placed_features(context: &Context<'_>) -> vk::PhysicalDeviceMapMemoryPl
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     placed_features
 }
@@ -189,11 +189,11 @@ fn first_memory_type(
         .find(|&i| allowed_bits & (1u32 << i) != 0 && props.memory_types[i as usize].property_flags.contains(required))
 }
 
-fn allocate<'a>(
-    device: &'a Device,
+fn allocate(
+    device: &Device,
     size: vk::DeviceSize,
     memory_type_index: u32,
-) -> Result<Unique<'a, vk::DeviceMemory>, TestError> {
+) -> Result<Unique<'_, vk::DeviceMemory>, TestError> {
     let info = vk::MemoryAllocateInfo {
         s_type: vk::StructureType::MEMORY_ALLOCATE_INFO,
         next: std::ptr::null(),
@@ -211,7 +211,7 @@ fn placed_map_info(
 ) -> vk::MemoryMapInfo {
     vk::MemoryMapInfo {
         s_type: vk::StructureType::MEMORY_MAP_INFO,
-        next: (placed_info as *const vk::MemoryMapPlacedInfoEXT).cast::<c_void>(),
+        next: std::ptr::from_ref::<vk::MemoryMapPlacedInfoEXT>(placed_info).cast::<c_void>(),
         flags,
         memory,
         offset: 0,
@@ -236,7 +236,10 @@ fn align_up(value: usize, alignment: usize) -> usize {
 /// `MapPlacedExactSizeTestInstance::iterate`
 #[cfg(target_os = "linux")]
 fn iterate_exact_size(context: &Context<'_>, params: TestParams) -> TestOutcome {
-    use sys::*;
+    use sys::{
+        MAP_SHARED, MFD_CLOEXEC, PROT_READ, PROT_WRITE, SC_PAGESIZE, close, ftruncate64, map_failed, memfd_create,
+        mmap64, munmap, sysconf,
+    };
 
     let placed = create_placed_device(context)?;
     let vk = &placed.device;
@@ -361,13 +364,12 @@ fn iterate_exact_size(context: &Context<'_>, params: TestParams) -> TestOutcome 
     };
     let map_info = placed_map_info(&placed_info, *memory, vk::MemoryMapFlags::PLACED_EXT);
 
-    let mapped_ptr = match unsafe { vk.map_memory2_khr(&map_info) } {
-        Ok(ptr) => ptr,
-        Err(_) => {
-            release();
-            result_collector.fail("vkMapMemory2 with VK_MEMORY_MAP_PLACED_BIT_EXT failed");
-            return Ok(result_collector.to_status());
-        }
+    let mapped_ptr = if let Ok(ptr) = unsafe { vk.map_memory2_khr(&map_info) } {
+        ptr
+    } else {
+        release();
+        result_collector.fail("vkMapMemory2 with VK_MEMORY_MAP_PLACED_BIT_EXT failed");
+        return Ok(result_collector.to_status());
     };
 
     if mapped_ptr != placed_addr.cast::<c_void>() {
@@ -508,10 +510,10 @@ fn iterate_exact_size(context: &Context<'_>, params: TestParams) -> TestOutcome 
                     remapped_ptr.cast::<u32>().write_unaligned(verify_pattern);
                     remapped_ptr.cast::<u32>().read_unaligned()
                 };
-                if readback != verify_pattern {
-                    result_collector.fail("CPU read/write verification via re-mapped VkDeviceMemory failed");
-                } else {
+                if readback == verify_pattern {
                     log::info!("CPU read/write via re-mapped memory passed");
+                } else {
+                    result_collector.fail("CPU read/write verification via re-mapped VkDeviceMemory failed");
                 }
                 unsafe { vk.unmap_memory(*memory) };
             }
@@ -528,7 +530,7 @@ fn iterate_exact_size(context: &Context<'_>, params: TestParams) -> TestOutcome 
 /// `MapPlacedGpuAccessTestInstance::iterate`
 #[cfg(target_os = "linux")]
 fn iterate_gpu_access(context: &Context<'_>, params: TestParams) -> TestOutcome {
-    use sys::*;
+    use sys::{MAP_ANONYMOUS, MAP_PRIVATE, PROT_NONE, SC_PAGESIZE, map_failed, mmap64, munmap, sysconf};
 
     let placed = create_placed_device(context)?;
     let vk = &placed.device;
@@ -618,13 +620,12 @@ fn iterate_gpu_access(context: &Context<'_>, params: TestParams) -> TestOutcome 
     };
     let map_info = placed_map_info(&placed_info, *memory, vk::MemoryMapFlags::PLACED_EXT);
 
-    let mapped_ptr = match unsafe { vk.map_memory2_khr(&map_info) } {
-        Ok(ptr) => ptr,
-        Err(_) => {
-            unsafe { munmap(reserved_range, reserve_size) };
-            result_collector.fail("Failed to map memory with MAP_PLACED_BIT");
-            return Ok(result_collector.to_status());
-        }
+    let mapped_ptr = if let Ok(ptr) = unsafe { vk.map_memory2_khr(&map_info) } {
+        ptr
+    } else {
+        unsafe { munmap(reserved_range, reserve_size) };
+        result_collector.fail("Failed to map memory with MAP_PLACED_BIT");
+        return Ok(result_collector.to_status());
     };
 
     // CPU write
@@ -713,7 +714,7 @@ fn iterate_gpu_access(context: &Context<'_>, params: TestParams) -> TestOutcome 
             0,
             &[*descriptor_set],
             &[],
-        )
+        );
     };
 
     // GPU write
@@ -769,10 +770,10 @@ fn iterate_gpu_access(context: &Context<'_>, params: TestParams) -> TestOutcome 
         i += 1;
     }
 
-    if !data_correct {
-        result_collector.fail("GPU access verification failed: values[i] != i+1 after compute dispatch");
-    } else {
+    if data_correct {
         log::info!("GPU access test passed: all {num_elements} values correctly incremented by GPU");
+    } else {
+        result_collector.fail("GPU access verification failed: values[i] != i+1 after compute dispatch");
     }
 
     // Unmap padding regions
@@ -794,7 +795,7 @@ fn iterate_gpu_access(context: &Context<'_>, params: TestParams) -> TestOutcome 
 /// `MapNormalUnmapReserveTestInstance::iterate`
 #[cfg(target_os = "linux")]
 fn iterate_normal_unmap_reserve(context: &Context<'_>, params: TestParams) -> TestOutcome {
-    use sys::*;
+    use sys::{MAP_ANONYMOUS, MAP_PRIVATE, PROT_NONE, SC_PAGESIZE, map_failed, mmap64, munmap, sysconf};
 
     let placed = create_placed_device(context)?;
     let vk = &placed.device;

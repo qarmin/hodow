@@ -397,7 +397,7 @@ fn negative_group() -> TestCaseGroup {
         ("default_vao", BadState::DefaultVao),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            bad_state_case(case, case_type)
+            bad_state_case(case, case_type);
         });
     }
 
@@ -408,7 +408,7 @@ fn negative_group() -> TestCaseGroup {
         ("invalid_type_draw_elements", BadDrawMode::DrawElementsBadIndex),
     ] {
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            bad_draw_mode_case(case, draw_type)
+            bad_draw_mode_case(case, draw_type);
         });
     }
 

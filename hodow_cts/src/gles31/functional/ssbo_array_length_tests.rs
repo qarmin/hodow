@@ -107,10 +107,10 @@ fn check_buffer_var_property(
             glw::GL_BUFFER_VARIABLE,
             index,
             1,
-            &prop,
+            &raw const prop,
             1,
             std::ptr::null_mut(),
-            &mut result,
+            &raw mut result,
         );
     }
 

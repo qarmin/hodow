@@ -81,7 +81,7 @@ struct ImageOffsetInstance<'a> {
 }
 
 /// `createImage`
-fn create_image<'a>(vkd: &'a Device, format: vk::Format, size: (u32, u32)) -> Result<Unique<'a, vk::Image>, TestError> {
+fn create_image(vkd: &Device, format: vk::Format, size: (u32, u32)) -> Result<Unique<'_, vk::Image>, TestError> {
     let create_info = vk::ImageCreateInfo {
         s_type: vk::StructureType::IMAGE_CREATE_INFO,
         next: std::ptr::null(),

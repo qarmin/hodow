@@ -230,7 +230,7 @@ fn preinitialized_queue_pass(
         s_type: vk::StructureType::IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO_EXT,
         next: std::ptr::null(),
         drm_format_modifier_count: 1,
-        drm_format_modifiers: &modifier,
+        drm_format_modifiers: &raw const modifier,
     };
 
     let usage = get_usage(params.src_layout, params.dst_layout);
@@ -382,7 +382,7 @@ fn preinitialized_queue_pass(
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 output_buffer.get(),
                 &[copy_region],
-            )
+            );
         };
 
         let post_buffer_barrier = make_buffer_memory_barrier(
@@ -482,7 +482,7 @@ impl TestCase for PreinitializedTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 
@@ -836,7 +836,7 @@ fn copy_aspect(dst: &mut TextureLevel, src: &ConstPixelBufferAccess<'_>, depth: 
 
 /// The buffer half of `generateImageData`/`generateCompressedImageData`: a host-visible buffer, one buffer to image
 /// copy in `VK_IMAGE_LAYOUT_GENERAL`, and for depth/stencil aspects the leading transfer write barrier.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn upload_buffer_to_image(
     context: &Context<'_>,
     queue_family_index: u32,
@@ -1252,7 +1252,7 @@ impl TestCase for IdenticalMemoryLayoutTestCase {
                     context.get_physical_device(),
                     self.format,
                     &mut format_properties2,
-                )
+                );
             };
         }
         let required_features = vk::FormatFeatureFlags2::HOST_IMAGE_TRANSFER | vk::FormatFeatureFlags2::TRANSFER_DST;

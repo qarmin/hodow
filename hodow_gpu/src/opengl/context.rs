@@ -132,7 +132,7 @@ impl OpenGLMode {
         {
             // Open a real Xlib display if $DISPLAY is set.
             // Mesa's gallium driver spawns background threads during context
-            // creation that dereference the Xlib Display* — passing NULL
+            // creation that dereference the Xlib Display* - passing NULL
             // causes a SEGV in that thread.  A real connection fixes this.
             let xlib_guard = XlibDisplayGuard::open();
             let raw_xlib_ptr: Option<NonNull<std::ffi::c_void>> = xlib_guard

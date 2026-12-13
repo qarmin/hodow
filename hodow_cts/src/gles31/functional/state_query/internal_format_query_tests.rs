@@ -110,7 +110,7 @@ fn format_samples_case(case: &mut ApiCase<'_>, target: GLenum, internal_format: 
             glw::GL_NUM_SAMPLE_COUNTS,
             1,
             &raw mut num_sample_counts,
-        )
+        );
     };
     case.expect_no_error("get GL_NUM_SAMPLE_COUNTS");
 
@@ -141,7 +141,7 @@ fn format_samples_case(case: &mut ApiCase<'_>, target: GLenum, internal_format: 
                 glw::GL_SAMPLES,
                 num_sample_counts as GLsizei,
                 samples.as_mut_ptr(),
-            )
+            );
         };
         case.expect_no_error("get GL_SAMPLES");
     } else {
@@ -195,7 +195,7 @@ fn num_sample_counts_buffer_case(case: &mut ApiCase<'_>) {
                 glw::GL_NUM_SAMPLE_COUNTS,
                 2,
                 buffer.as_mut_ptr(),
-            )
+            );
         };
         case.expect_no_error("get GL_NUM_SAMPLE_COUNTS");
 
@@ -218,7 +218,7 @@ fn num_sample_counts_buffer_case(case: &mut ApiCase<'_>) {
                 glw::GL_NUM_SAMPLE_COUNTS,
                 0,
                 buffer.as_mut_ptr(),
-            )
+            );
         };
         case.expect_no_error("get GL_NUM_SAMPLE_COUNTS");
 
@@ -242,7 +242,7 @@ fn samples_buffer_case(case: &mut ApiCase<'_>) {
             glw::GL_NUM_SAMPLE_COUNTS,
             1,
             &raw mut num_sample_counts,
-        )
+        );
     };
     case.expect_no_error("get GL_NUM_SAMPLE_COUNTS");
 
@@ -268,7 +268,7 @@ fn samples_buffer_case(case: &mut ApiCase<'_>) {
                 glw::GL_SAMPLES,
                 size,
                 buffer.as_mut_ptr(),
-            )
+            );
         };
         case.expect_no_error("get GL_SAMPLES");
 
@@ -291,7 +291,7 @@ fn samples_buffer_case(case: &mut ApiCase<'_>) {
                 glw::GL_SAMPLES,
                 2,
                 buffer.as_mut_ptr(),
-            )
+            );
         };
         case.expect_no_error("get GL_SAMPLES");
 
@@ -314,7 +314,7 @@ fn samples_buffer_case(case: &mut ApiCase<'_>) {
                 glw::GL_SAMPLES,
                 0,
                 buffer.as_mut_ptr(),
-            )
+            );
         };
         case.expect_no_error("get GL_SAMPLES");
 

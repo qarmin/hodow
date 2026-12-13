@@ -11,6 +11,7 @@ and `addExtendedInstructionsTests` are replayed by hand. Written:
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_invariance.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -187,7 +188,10 @@ def main():
     ext_body = function_body(source, "addExtendedInstructionsTests")
     basic_cases = find_cases(basic_body)
     ext_cases = find_cases(ext_body)
-    assert len(basic_cases) == 10 and len(ext_cases) == 5, (len(basic_cases), len(ext_cases))  # 4 subexpression + 1 precision + 5 loops; 5 extended
+    assert len(basic_cases) == 10 and len(ext_cases) == 5, (
+        len(basic_cases),
+        len(ext_cases),
+    )  # 4 subexpression + 1 precision + 5 loops; 5 extended
     basic_fragment = {"basicFragmentShader": fragment_template(basic_body)}
     ext_fragment = {"basicFragmentShader": fragment_template(ext_body)}
 
@@ -204,30 +208,75 @@ def main():
     table = []
 
     def emit(key, path, name, shaders):
-        out.extend(["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["])
-        for program_name, stage, source_text in (("vertex1", "vert", shaders[0]), ("vertex2", "vert", shaders[1]), ("fragment", "frag", shaders[2])):
+        out.extend(
+            [
+                "[[case]]",
+                f'name = "{key}"',
+                f'rust_const = "{key.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+            ]
+        )
+        for program_name, stage, source_text in (
+            ("vertex1", "vert", shaders[0]),
+            ("vertex2", "vert", shaders[1]),
+            ("fragment", "frag", shaders[2]),
+        ):
             (SRC / f"{key}_{program_name}.{stage}").write_text(source_text)
-            out.append(f'    {{ name = "{program_name}", template = "shader_render_invariance/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "shader_render_invariance/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+            )
         out.extend(["]", ""])
         table.append((path, name, key))
 
     for kind, decoration in (("invariance", "invariant"), ("precise", "precise")):
-        vert_declaration = [decoration + " gl_Position;", decoration + " gl_Position;\nlayout(location = 1) " + decoration + " highp out vec4 v_value;"]
+        vert_declaration = [
+            decoration + " gl_Position;",
+            decoration + " gl_Position;\nlayout(location = 1) " + decoration + " highp out vec4 v_value;",
+        ]
         assignment0 = ["gl_Position", "v_value"]
         assignment1 = ["", "gl_Position = v_value;"]
         frag_declaration = ["", "layout(location = 1) highp in vec4 v_value;"]
         var_groups = ["gl_position", "user_defined"]
-        for (precision_name, high, high_inv, medium, low, low_inv, iters, partial, norm_exp, norm_lit, multiplier, sum_norm) in PRECISIONS:
+        for (
+            precision_name,
+            high,
+            high_inv,
+            medium,
+            low,
+            low_inv,
+            iters,
+            partial,
+            norm_exp,
+            norm_lit,
+            multiplier,
+            sum_norm,
+        ) in PRECISIONS:
             args = []
             for group_ndx in range(2):
-                args.append({
-                    "VERSION": "#version 450\n", "IN": "layout(location = 0) in", "OUT": "layout(location = 0) out", "IN_PREC": precision_name,
-                    "VERT_DECLARATION": vert_declaration[group_ndx], "ASSIGN_0": assignment0[group_ndx], "ASSIGN_1": assignment1[group_ndx],
-                    "FRAG_DECLARATION": frag_declaration[group_ndx], "HIGH_VALUE": high, "HIGH_VALUE_INV": high_inv, "MEDIUM_VALUE": medium,
-                    "LOW_VALUE": low, "LOW_VALUE_INV": low_inv, "LOOP_ITERS": str(iters), "LOOP_ITERS_PARTIAL": str(partial),
-                    "LOOP_NORM_FRACT_EXP": str(norm_exp), "LOOP_NORM_LITERAL": norm_lit, "LOOP_MULTIPLIER": multiplier,
-                    "SUM_LOOP_NORM_LITERAL": sum_norm,
-                })
+                args.append(
+                    {
+                        "VERSION": "#version 450\n",
+                        "IN": "layout(location = 0) in",
+                        "OUT": "layout(location = 0) out",
+                        "IN_PREC": precision_name,
+                        "VERT_DECLARATION": vert_declaration[group_ndx],
+                        "ASSIGN_0": assignment0[group_ndx],
+                        "ASSIGN_1": assignment1[group_ndx],
+                        "FRAG_DECLARATION": frag_declaration[group_ndx],
+                        "HIGH_VALUE": high,
+                        "HIGH_VALUE_INV": high_inv,
+                        "MEDIUM_VALUE": medium,
+                        "LOW_VALUE": low,
+                        "LOW_VALUE_INV": low_inv,
+                        "LOOP_ITERS": str(iters),
+                        "LOOP_ITERS_PARTIAL": str(partial),
+                        "LOOP_NORM_FRACT_EXP": str(norm_exp),
+                        "LOOP_NORM_LITERAL": norm_lit,
+                        "LOOP_MULTIPLIER": multiplier,
+                        "SUM_LOOP_NORM_LITERAL": sum_norm,
+                    }
+                )
             precision_index = PRECISION_NAMES.index(precision_name)
 
             def build(case, group_ndx, scope):
@@ -249,8 +298,12 @@ def main():
                     scope = {
                         "unrelatedPrec": unrelated,
                         "multiplierStr": "0.8, 0.4, -0.2, 0.3" if low_min else "1.0e1, 5.0e2, 2.0e2, 1.0",
-                        "normalizationStrUsed": "vec4(fract(used2).xyz, 0.0)" if low_min else "vec4(fract(used2 / 1.0e2).xyz - fract(used2 / 1.0e3).xyz, 0.0)",
-                        "normalizationStrUnrelated": "vec4(fract(unrelated2).xyz, 0.0)" if low_min else "vec4(fract(unrelated2 / 1.0e2).xyz - fract(unrelated2 / 1.0e3).xyz, 0.0)",
+                        "normalizationStrUsed": "vec4(fract(used2).xyz, 0.0)"
+                        if low_min
+                        else "vec4(fract(used2 / 1.0e2).xyz - fract(used2 / 1.0e3).xyz, 0.0)",
+                        "normalizationStrUnrelated": "vec4(fract(unrelated2).xyz, 0.0)"
+                        if low_min
+                        else "vec4(fract(unrelated2 / 1.0e2).xyz - fract(unrelated2 / 1.0e3).xyz, 0.0)",
                         "precisionName": precision_name,
                     }
                     order.append((precision_case, group_ndx, scope))
@@ -262,12 +315,19 @@ def main():
                 path = [kind, precision_name, var_groups[group_ndx]]
                 emit(f"sr_inv_{kind}_{precision_name}_{var_groups[group_ndx]}_{name}", path, name, shaders)
         if kind == "precise":
-            for (precision_name, high, high_inv, medium, low, low_inv, *_rest) in PRECISIONS:
+            for precision_name, high, high_inv, medium, low, low_inv, *_rest in PRECISIONS:
                 for other in range(3):
                     unrelated = PRECISION_NAMES[other]
                     base = {
-                        "IN_PREC": precision_name, "UNRELATED_PREC": unrelated, "VERT_DECLARATION": decoration + " gl_Position;", "DECORATION": decoration,
-                        "HIGH_VALUE": high, "HIGH_VALUE_INV": high_inv, "MEDIUM_VALUE": medium, "LOW_VALUE": low, "LOW_VALUE_INV": low_inv,
+                        "IN_PREC": precision_name,
+                        "UNRELATED_PREC": unrelated,
+                        "VERT_DECLARATION": decoration + " gl_Position;",
+                        "DECORATION": decoration,
+                        "HIGH_VALUE": high,
+                        "HIGH_VALUE_INV": high_inv,
+                        "MEDIUM_VALUE": medium,
+                        "LOW_VALUE": low,
+                        "LOW_VALUE_INV": low_inv,
                     }
                     scope = {"precisionName": precision_name, "unrelatedPrec": unrelated}
                     for case in ext_cases:
@@ -279,7 +339,9 @@ def main():
     rows = [f'    ("{"/".join(path)}", "{name}", "{key}"),' for path, name, key in table]
     TABLE.write_text(
         "// @generated by hodow_cts/scripts/gen_shader_render_invariance.py - do not hand-edit.\n\n"
-        f"/// (tree path under `glsl`, case name, manifest key of the shaders)\npub static INVARIANCE_CASES: [(&str, &str, &str); {len(table)}] = [\n" + "\n".join(rows) + "\n];\n"
+        f"/// (tree path under `glsl`, case name, manifest key of the shaders)\npub static INVARIANCE_CASES: [(&str, &str, &str); {len(table)}] = [\n"
+        + "\n".join(rows)
+        + "\n];\n"
     )
     print(f"{len(table)} cases")
 

@@ -32,7 +32,7 @@ use crate::vkt::TestCaseGroup;
 
 /// `createTests` for the `compute` group.
 ///
-/// Upstream registers the whole subtree once per ComputePipelineConstructionType,
+/// Upstream registers the whole subtree once per `ComputePipelineConstructionType`,
 /// which is where the `pipeline` / `shader_object_spirv` / `shader_object_binary`
 /// level in `dEQP-VK.compute.pipeline.basic.*` comes from. The cases are the statics of
 /// the shader manifests and carry no construction type, so the two shader-object groups

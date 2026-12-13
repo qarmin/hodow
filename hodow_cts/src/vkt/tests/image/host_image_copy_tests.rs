@@ -140,7 +140,7 @@ fn is_block_compressed_format(format: vk::Format) -> bool {
 
 /// `checkSupportedFormatFeatures`; the DRM format modifier that supports host image transfer comes back for that
 /// tiling and 0 for the others.
-#[allow(unused_assignments)]
+#[expect(unused_assignments)]
 pub(super) fn check_supported_format_features(
     context: &Context<'_>,
     format: vk::Format,
@@ -215,7 +215,7 @@ pub(super) fn require_host_image_copy_feature(context: &Context<'_>) -> Result<(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     if host_image_copy_features.host_image_copy != vk::TRUE {
@@ -520,7 +520,7 @@ fn run_array_copy(context: &Context<'_>, params: HostImageArrayCopyTestParameter
 
     let mut create_flags = vk::ImageCreateFlags::empty();
     if params.cube_compatible {
-        debug_assert!(max_layers == 6);
+        debug_assert_eq!(max_layers, 6);
         create_flags |= vk::ImageCreateFlags::CUBE_COMPATIBLE;
     }
 
@@ -696,7 +696,7 @@ impl TestInstance for HostImageArrayCopyTestInstance<'_> {
 struct PropertiesTestCase;
 
 impl TestCase for PropertiesTestCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "properties"
     }
 
@@ -783,7 +783,7 @@ impl TestCase for QueryTestCase {
                     context.get_physical_device(),
                     self.format,
                     &mut format_properties2,
-                )
+                );
             };
         }
         if self.tiling == vk::ImageTiling::OPTIMAL
@@ -881,7 +881,7 @@ impl TestInstance for QueryTestInstance<'_> {
                         physical_device,
                         self.format,
                         &mut format_properties2,
-                    )
+                    );
                 };
             }
 
@@ -1184,8 +1184,8 @@ fn run_simple_copy(context: &Context<'_>, params: SimpleHostImageCopyTestParamet
     generate_data(&mut test_data, params.format);
 
     if params.row_padding > 0 || params.height_padding > 0 {
-        debug_assert!(params.depth == 1);
-        debug_assert!(params.array_layers == 1);
+        debug_assert_eq!(params.depth, 1);
+        debug_assert_eq!(params.array_layers, 1);
         let block_height = if is_compressed_format(params.format) {
             get_block_height(params.format)
         } else {
@@ -1261,14 +1261,14 @@ fn run_simple_copy(context: &Context<'_>, params: SimpleHostImageCopyTestParamet
             image_size,
         );
 
-        if !depth_and_stencil {
-            let info = copy_memory_to_image_info(image.get(), params.dst_layout, &region);
-            unsafe { vk.copy_memory_to_image_ext(&info) }.vk_check("vkCopyMemoryToImageEXT")?;
-        } else {
+        if depth_and_stencil {
             region.image_subresource.aspect_mask = vk::ImageAspectFlags::DEPTH;
             let info = copy_memory_to_image_info(image.get(), params.dst_layout, &region);
             unsafe { vk.copy_memory_to_image_ext(&info) }.vk_check("vkCopyMemoryToImageEXT")?;
             region.image_subresource.aspect_mask = vk::ImageAspectFlags::STENCIL;
+            let info = copy_memory_to_image_info(image.get(), params.dst_layout, &region);
+            unsafe { vk.copy_memory_to_image_ext(&info) }.vk_check("vkCopyMemoryToImageEXT")?;
+        } else {
             let info = copy_memory_to_image_info(image.get(), params.dst_layout, &region);
             unsafe { vk.copy_memory_to_image_ext(&info) }.vk_check("vkCopyMemoryToImageEXT")?;
         }
@@ -1348,10 +1348,7 @@ fn run_simple_copy(context: &Context<'_>, params: SimpleHostImageCopyTestParamet
             image_size,
         );
 
-        if !depth_and_stencil {
-            let info = copy_image_to_memory_info(image.get(), params.src_layout, &region);
-            unsafe { vk.copy_image_to_memory_ext(&info) }.vk_check("vkCopyImageToMemoryEXT")?;
-        } else {
+        if depth_and_stencil {
             region.image_subresource.aspect_mask = vk::ImageAspectFlags::DEPTH;
             let info = copy_image_to_memory_info(image.get(), params.src_layout, &region);
             unsafe { vk.copy_image_to_memory_ext(&info) }.vk_check("vkCopyImageToMemoryEXT")?;
@@ -1359,18 +1356,21 @@ fn run_simple_copy(context: &Context<'_>, params: SimpleHostImageCopyTestParamet
             region.image_subresource.aspect_mask = vk::ImageAspectFlags::STENCIL;
             let info = copy_image_to_memory_info(image.get(), params.src_layout, &region);
             unsafe { vk.copy_image_to_memory_ext(&info) }.vk_check("vkCopyImageToMemoryEXT")?;
+        } else {
+            let info = copy_image_to_memory_info(image.get(), params.src_layout, &region);
+            unsafe { vk.copy_image_to_memory_ext(&info) }.vk_check("vkCopyImageToMemoryEXT")?;
         }
 
         region.host_pointer = result_data2.as_mut_ptr().cast();
-        if !depth_and_stencil {
-            let info = copy_image_to_memory_info(image3.get(), params.src_layout, &region);
-            unsafe { vk.copy_image_to_memory_ext(&info) }.vk_check("vkCopyImageToMemoryEXT")?;
-        } else {
+        if depth_and_stencil {
             region.image_subresource.aspect_mask = vk::ImageAspectFlags::DEPTH;
             let info = copy_image_to_memory_info(image3.get(), params.src_layout, &region);
             unsafe { vk.copy_image_to_memory_ext(&info) }.vk_check("vkCopyImageToMemoryEXT")?;
             region.host_pointer = result_data2_stencil.as_mut_ptr().cast();
             region.image_subresource.aspect_mask = vk::ImageAspectFlags::STENCIL;
+            let info = copy_image_to_memory_info(image3.get(), params.src_layout, &region);
+            unsafe { vk.copy_image_to_memory_ext(&info) }.vk_check("vkCopyImageToMemoryEXT")?;
+        } else {
             let info = copy_image_to_memory_info(image3.get(), params.src_layout, &region);
             unsafe { vk.copy_image_to_memory_ext(&info) }.vk_check("vkCopyImageToMemoryEXT")?;
         }

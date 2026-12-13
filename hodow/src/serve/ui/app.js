@@ -97,7 +97,7 @@ function stepsHtml(steps) {
     const p = pct(s.fraction);
     const cls = s.state === 'running' ? (p == null ? 'indeterminate' : '') : s.state === 'done' ? 'finished' : s.state === 'failed' ? 'failed' : 'finished';
     const width = s.state === 'running' ? (p ?? 100) : 100;
-    const mark = s.state === 'running' ? '' : s.state === 'done' ? '✓ ' : s.state === 'failed' ? '✗ ' : '- ';
+    const mark = s.state === 'running' ? '' : s.state === 'done' ? '<span class="icon icon-check"></span> ' : s.state === 'failed' ? '<span class="icon icon-cross"></span> ' : '- ';
     const current = s.state === 'running' && s.current ? `<div class="muted small mono">${esc(s.current)}</div>` : '';
     return `<div class="label" style="padding-left:${s.depth * 14}px" title="${esc(s.label)}">${mark}${esc(s.label)}</div>
       <div class="bar ${cls}"><i style="width:${width}%"></i></div>
@@ -224,7 +224,7 @@ function detailHtml(detail, view) {
   const last = f ? Math.min(f.offset + f.items.length, f.total) : 0;
   const sortable = (key, label, cls = '') => {
     const active = view.sort === key;
-    const mark = active ? (view.dir === 'asc' ? ' ▲' : ' ▼') : '';
+    const mark = active ? (view.dir === 'asc' ? ' <span class="icon icon-sort-up"></span>' : ' <span class="icon icon-sort-down"></span>') : '';
     return `<th class="${cls}"><button type="button" class="sort ${active ? 'on' : ''}" data-action="sort" data-key="${key}" title="Sort by ${label.toLowerCase()}">${label}${mark}</button></th>`;
   };
   const pages = f && f.total > 0 ? Math.ceil(f.total / view.limit) : 1;

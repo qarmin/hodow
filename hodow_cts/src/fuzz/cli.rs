@@ -252,7 +252,7 @@ pub struct QuarantineArgs {
     pub add: Option<String>,
 
     /// Why, which is mandatory: an exclusion nobody justified is one nobody can safely
-    /// remove later. Same rule as data/cpu/function_policy.toml.
+    /// remove later. Same rule as `data/cpu/function_policy.toml`.
     #[arg(long)]
     pub reason: Option<String>,
 

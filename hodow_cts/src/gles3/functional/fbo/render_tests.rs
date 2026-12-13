@@ -119,8 +119,7 @@ fn get_enabling_extensions(format: GLenum) -> Vec<&'static str> {
 /// `isExtensionSupported`
 fn is_extension_supported(ctx: &mut dyn SglrContext, name: &str) -> bool {
     ctx.get_string(glw::GL_EXTENSIONS)
-        .map(|extensions| extensions.split(' ').any(|e| e == name))
-        .unwrap_or(false)
+        .is_some_and(|extensions| extensions.split(' ').any(|e| e == name))
 }
 
 /// `checkColorFormatSupport`
@@ -439,7 +438,7 @@ struct FboRenderCase {
 }
 
 impl FboRenderCase {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     fn new(kind: Kind, config: FboConfig) -> Box<dyn TestCase> {
         let base = config.name();
         let name = match kind {
@@ -1166,10 +1165,10 @@ impl FboRenderCase {
 
                 match type_ {
                     glw::GL_TEXTURE_2D => {
-                        ctx.framebuffer_texture2d(glw::GL_FRAMEBUFFER, point, glw::GL_TEXTURE_2D, buf, 0)
+                        ctx.framebuffer_texture2d(glw::GL_FRAMEBUFFER, point, glw::GL_TEXTURE_2D, buf, 0);
                     }
                     glw::GL_RENDERBUFFER => {
-                        ctx.framebuffer_renderbuffer(glw::GL_FRAMEBUFFER, point, glw::GL_RENDERBUFFER, buf)
+                        ctx.framebuffer_renderbuffer(glw::GL_FRAMEBUFFER, point, glw::GL_RENDERBUFFER, buf);
                     }
                     _ => return Err(TestError::Fail("Unsupported type".to_string())),
                 }
@@ -1316,7 +1315,7 @@ enum FormatType {
 
 /// `FboRenderTestGroup::init`
 pub fn create_tests() -> TestCaseGroup {
-    use FormatType::*;
+    use FormatType::{Fixed, Float, Int, Uint};
 
     let object_types: [GLenum; 2] = [glw::GL_TEXTURE_2D, glw::GL_RENDERBUFFER];
 

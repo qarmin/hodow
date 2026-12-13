@@ -57,7 +57,7 @@ fn num_samples_of(samples: vk::SampleCountFlags) -> u32 {
 /// What the tests need to know about their four colour formats.
 #[derive(Clone, Copy)]
 struct FormatInfo {
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     components: u32,
     is_uint: bool,
     is_sint: bool,
@@ -220,7 +220,7 @@ fn gen_per_sample_triangle_vertices(samples: u32) -> Result<Vec<Vertex4Rgba>, Te
     Ok(res)
 }
 
-/// `genFullQuadVertices` - a full-viewport quad. Use with TRIANGLE_STRIP topology.
+/// `genFullQuadVertices` - a full-viewport quad. Use with `TRIANGLE_STRIP` topology.
 fn gen_full_quad_vertices() -> Vec<Vertex4Rgba> {
     let unused = [0.0f32; 4]; // unused
     vec![
@@ -620,7 +620,7 @@ fn run_sample_pass<'a>(
             checksum_buffer.get_allocation().get_host_ptr(),
             0,
             checksum_buffer_size as usize,
-        )
+        );
     };
     flush_alloc(device, checksum_buffer.get_allocation())?;
 
@@ -737,7 +737,7 @@ fn run_sample_pass<'a>(
         cmd,
         shader_objects.as_ref(),
         &state,
-        pipeline.as_ref().map(|pipeline| pipeline.get()),
+        pipeline.as_ref().map(hodow_cts_base::vk::Unique::get),
         *render_pass,
         *framebuffer,
         rect_2d(width, height),

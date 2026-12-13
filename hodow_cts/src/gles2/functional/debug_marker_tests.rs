@@ -35,7 +35,7 @@ fn check_support(context: &Context) -> Result<(), TestError> {
 struct IsSupportedCase;
 
 impl TestCase for IsSupportedCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "supported"
     }
 
@@ -71,7 +71,7 @@ fn get_complex_rnd_string(rnd: &mut Random, max_len: i32) -> Vec<u8> {
 struct RandomCase;
 
 impl TestCase for RandomCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "random"
     }
 
@@ -145,7 +145,7 @@ impl TestCase for RandomCase {
 struct InvalidCase;
 
 impl TestCase for InvalidCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "invalid"
     }
 

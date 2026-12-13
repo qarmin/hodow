@@ -690,7 +690,7 @@ fn device_subgroup_size(context: &Context<'_>) -> u32 {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     subgroup_properties.subgroup_size
 }
@@ -701,7 +701,7 @@ fn compute_full_subgroups(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     size_control.compute_full_subgroups != vk::FALSE
 }
@@ -758,7 +758,7 @@ fn create_compute_pipeline<'a>(
     let stage = vk::PipelineShaderStageCreateInfo {
         s_type: vk::StructureType::PIPELINE_SHADER_STAGE_CREATE_INFO,
         next: if full_subgroups {
-            (&subgroup_size_info as *const vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo).cast()
+            (&raw const subgroup_size_info).cast()
         } else {
             std::ptr::null()
         },
@@ -770,7 +770,7 @@ fn create_compute_pipeline<'a>(
         stage: vk::ShaderStageFlags::COMPUTE,
         module: shader,
         name: c"main".as_ptr().cast(),
-        specialization_info: &spec_info,
+        specialization_info: &raw const spec_info,
     };
     let create_info = vk::ComputePipelineCreateInfo {
         s_type: vk::StructureType::COMPUTE_PIPELINE_CREATE_INFO,
@@ -1101,12 +1101,11 @@ impl TestInstance for ReconvergenceInstance<'_> {
 pub fn create_compute_tests() -> Vec<(&'static str, TestCaseGroup)> {
     let mut groups: Vec<(&'static str, TestCaseGroup)> = Vec::new();
     for data in COMPUTE_CASES {
-        let position = match groups.iter().position(|(name, _)| *name == data.group) {
-            Some(position) => position,
-            None => {
-                groups.push((data.group, TestCaseGroup::new("compute")));
-                groups.len() - 1
-            }
+        let position = if let Some(position) = groups.iter().position(|(name, _)| *name == data.group) {
+            position
+        } else {
+            groups.push((data.group, TestCaseGroup::new("compute")));
+            groups.len() - 1
         };
         let compute = &mut groups[position].1;
 

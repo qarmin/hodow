@@ -233,7 +233,7 @@ fn create_instance_with_invalid_api_version_test(context: &Context<'_>) -> TestO
         if major_num == 1 && minor_num == 0 {
             match result {
                 Err(vk::ErrorCode::INCOMPATIBLE_DRIVER) => {
-                    log::info!("Pass, instance creation with invalid apiVersion is rejected")
+                    log::info!("Pass, instance creation with invalid apiVersion is rejected");
                 }
                 Err(_) => result_collector.fail("Fail, instance creation with invalid apiVersion is not rejected"),
                 Ok(instance) => {
@@ -825,7 +825,7 @@ fn create_device_with_queue_priorities_contention_test(context: &Context<'_>) ->
                     0,
                     buffer_size,
                     fill_value,
-                )
+                );
             };
             end_command_buffer(vkd, *command_buffer)?;
 
@@ -849,7 +849,7 @@ fn create_device_with_queue_priorities_contention_test(context: &Context<'_>) ->
             fences.push(fence);
         }
 
-        let fence_handles: Vec<vk::Fence> = fences.iter().map(|f| f.get()).collect();
+        let fence_handles: Vec<vk::Fence> = fences.iter().map(hodow_cts_base::vk::Unique::get).collect();
         unsafe { vkd.wait_for_fences(&fence_handles, true, u64::MAX) }.vk_check("vkWaitForFences")?;
 
         for queue_index in 0..queue_count as usize {

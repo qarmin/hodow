@@ -82,7 +82,9 @@ def main():
             out.append(f"derived = {{ frag_source = {literal(frag(prefix, gather))} }}\n")
             key = f"bs_comp_{letter}_{gather}"
             out.append(f'\n[[case]]\nname = "{key}"\nrust_const = "{key.upper()}"\nrust_type = "SharedProgram"\n')
-            out.append('programs = [{ name = "comp", template = "pipeline/border_swizzle/border_swizzle.comp", stage = "comp" }]\n')
+            out.append(
+                'programs = [{ name = "comp", template = "pipeline/border_swizzle/border_swizzle.comp", stage = "comp" }]\n'
+            )
             out.append(f"derived = {{ comp_source = {literal(comp(prefix, image_type, qualifier, gather))} }}\n")
     MANIFEST.write_text("".join(out))
     print("24 entries")

@@ -418,7 +418,7 @@ enum SwizzledTexture {
 }
 
 /// The three driver textures upstream keeps as `m_texture`.
-#[allow(dead_code)] // held only to keep the driver texture alive
+#[expect(dead_code)] // held only to keep the driver texture alive
 enum GlTexture<'a> {
     Tex2D(Texture2D<'a>),
     Tex2DArray(Texture2DArray<'a>),
@@ -592,7 +592,7 @@ struct TextureGatherCase {
 }
 
 impl TextureGatherCase {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn new(
         name: &str,
         kind: TexKind,
@@ -609,8 +609,8 @@ impl TextureGatherCase {
         texture_size: [u32; 3],
         flags: u32,
     ) -> Self {
-        debug_assert!((gather_type == GatherType::Basic) == (offset_size == OffsetSize::None));
-        debug_assert!((shadow_compare_mode != CompareMode::None) == format.is_depth());
+        debug_assert_eq!((gather_type == GatherType::Basic), (offset_size == OffsetSize::None));
+        debug_assert_eq!((shadow_compare_mode != CompareMode::None), format.is_depth());
         debug_assert!(is_mipmap_filter(min_filter) || (flags & FLAG_MIPMAP_INCOMPLETE) == 0);
         debug_assert!(kind == TexKind::Cube || (flags & FLAG_DONT_SAMPLE_CUBE_CORNERS) == 0);
         debug_assert!(!((flags & FLAG_MIPMAP_INCOMPLETE) != 0 && format.is_depth()));
@@ -904,7 +904,7 @@ impl TextureGatherCase {
             }
             TexKind::Tex2DArray => {
                 // \note Out-of-bounds layer indices are tested too.
-                for layer_ndx in -1..(self.texture_size[2] as i32 + 1) {
+                for layer_ndx in (-1)..=(self.texture_size[2] as i32) {
                     // Don't duplicate all cases for all layers.
                     if layer_ndx == 0 {
                         for gather_args in &basic_iterations {
@@ -1172,7 +1172,7 @@ impl TextureGatherCase {
     }
 
     /// One pixel's `isGather*ResultValid` call, in place of upstream's ideal-image shortcut.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn pixel_valid(
         &self,
         swizzled: &SwizzledTexture,
@@ -1672,7 +1672,7 @@ impl TestCase for TextureGatherCase {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn make_texture_gather_case(
     kind: TexKind,
     name: &str,
@@ -1690,8 +1690,8 @@ fn make_texture_gather_case(
     flags: u32,
 ) -> Box<dyn TestCase> {
     if kind == TexKind::Cube {
-        debug_assert!(gather_type == GatherType::Basic);
-        debug_assert!(offset_size == OffsetSize::None);
+        debug_assert_eq!(gather_type, GatherType::Basic);
+        debug_assert_eq!(offset_size, OffsetSize::None);
     }
 
     Box::new(TextureGatherCase::new(
@@ -1752,7 +1752,7 @@ fn create_texture_type_groups(gather_type: GatherType, offset_size: OffsetSize) 
         for format in gather_formats() {
             let mut format_group = TestCaseGroup::new(format.name);
 
-            for no_corners_i in 0..=(if kind == TexKind::Cube { 1 } else { 0 }) {
+            for no_corners_i in 0..=i32::from(kind == TexKind::Cube) {
                 let no_corners = no_corners_i != 0;
                 let mut size_groups = Vec::new();
 

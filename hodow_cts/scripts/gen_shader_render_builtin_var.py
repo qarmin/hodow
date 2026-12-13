@@ -7,6 +7,7 @@ Covers `simple.fragcoord_xyz`, `simple.fragcoord_w` and the eight `input_variati
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_builtin_var.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,9 +21,7 @@ FRAGCOORD_XYZ_FRAG = (
 )
 FRAGCOORD_W_FRAG = "#version 310 es\nlayout(location = 0) out highp vec4 o_color;\nvoid main (void)\n{\n       o_color = vec4(0.0, 1.0 / gl_FragCoord.w - 1.0, 0.0, 1.0);\n}\n"
 
-FRONTFACING_VERT = (
-    "#version 310 es\n\nlayout(location = 0) in highp vec4 position;\nvoid main()\n{\ngl_Position = position;\ngl_PointSize = 1.0;\n}\n"
-)
+FRONTFACING_VERT = "#version 310 es\n\nlayout(location = 0) in highp vec4 position;\nvoid main()\n{\ngl_Position = position;\ngl_PointSize = 1.0;\n}\n"
 FRONTFACING_SIMPLE_FRAG = (
     "#version 310 es\n\nlayout(location = 0) out mediump vec4 color;\nvoid main()\n{\nif (gl_FrontFacing)\n    color = vec4(1.0, 0.0, 0.0, 1.0);\n"
     "else\n    color = vec4(0.0, 1.0, 0.0, 1.0);\n}\n"
@@ -52,7 +51,11 @@ def input_variation_shaders(types):
     varying = types & VARYING
     vertex = (
         "#version 450\nlayout(location = 0) in highp vec4 a_position;\nout gl_PerVertex {\n    vec4 gl_Position;\n};\n"
-        + ("layout(location = 1) in highp vec4 a_color;\nlayout(location = 0) out highp vec4 v_color;\n" if varying else "")
+        + (
+            "layout(location = 1) in highp vec4 a_color;\nlayout(location = 0) out highp vec4 v_color;\n"
+            if varying
+            else ""
+        )
         + "void main (void)\n{\n    gl_Position = a_position;\n    "
         + ("v_color = a_color;\n" if varying else "")
         + "}\n"
@@ -76,9 +79,7 @@ POINTCOORD_VERT = (
     "#version 310 es\nlayout(location = 0) in highp vec3 a_position;\nvoid main (void)\n{\n    gl_Position = vec4(a_position.xy, 0.0, 1.0);\n"
     "    gl_PointSize = a_position.z;\n}\n"
 )
-POINTCOORD_FRAG = (
-    "#version 310 es\nlayout(location = 0) out lowp vec4 o_color;\nvoid main (void)\n{\n    o_color = vec4(gl_PointCoord, 0.0, 1.0);\n}\n"
-)
+POINTCOORD_FRAG = "#version 310 es\nlayout(location = 0) out lowp vec4 o_color;\nvoid main (void)\n{\n    o_color = vec4(gl_PointCoord, 0.0, 1.0);\n}\n"
 POINTCOORD_UNIFORM_FRAGMENT_FRAG = (
     "#version 310 es\nlayout(set=0, binding=0) uniform Scale { highp vec3 u_scale; };\nlayout(location = 0) out lowp vec4 o_color;\n"
     "void main (void)\n{\n    o_color = vec4(gl_PointCoord, 0.0, 1.0) * vec4(u_scale, 1.0);\n}\n"
@@ -141,75 +142,85 @@ def fragcoord_msaa_programs():
             f"    ivec2 imageCoord = ivec2(sampleNdx + int(gl_FragCoord.x) * {samples}, int(gl_FragCoord.y));\n"
             "    imageStore(storageImage, imageCoord, gl_FragCoord);\n    color = vec4(1.0, 0.0, 0.0, 1.0);\n}\n"
         )
-        entries.append((f"fragcoord_msaa_s{samples}", (("FragCoordMsaaVert", "vert", vert), ("FragCoordMsaaFrag", "frag", frag))))
+        entries.append(
+            (f"fragcoord_msaa_s{samples}", (("FragCoordMsaaVert", "vert", vert), ("FragCoordMsaaFrag", "frag", frag)))
+        )
     frag = (
         "#version 450\n\nlayout (location = 0) out mediump vec4 color;\nlayout (set = 0, binding = 0, rgba32f) writeonly uniform image2D storageImage;\n"
         "void main()\n{\n    ivec2 imageCoord = ivec2(int(gl_FragCoord.x), int(gl_FragCoord.y));\n"
         "    imageStore(storageImage, imageCoord, gl_FragCoord);\n    color = vec4(1.0, 0.0, 0.0, 1.0);\n}\n"
     )
-    entries.append(("fragcoord_msaa_noshading", (("FragCoordMsaaVert", "vert", vert), ("FragCoordMsaaFrag", "frag", frag))))
-    asm = "; SPIR - V\n; Version: 1.0\n; Generator: Khronos Glslang Reference Front End; 10\n; Bound: 36\n; Schema: 0\n" + "\n".join(
-        [
-            "OpCapability Shader",
-            '%1 = OpExtInstImport "GLSL.std.450"',
-            "OpMemoryModel Logical GLSL450",
-            'OpEntryPoint Fragment %main "main" %gl_FragCoord %color',
-            "OpExecutionMode %main OriginUpperLeft",
-            "OpSource GLSL 450",
-            'OpName %main "main"',
-            'OpName %imageCoord "imageCoord"',
-            'OpName %gl_FragCoord "gl_FragCoord"',
-            'OpName %storageImage "storageImage"',
-            'OpName %color "color"',
-            "OpDecorate %gl_FragCoord BuiltIn FragCoord",
-            "OpDecorate %gl_FragCoord Centroid",
-            "OpDecorate %storageImage DescriptorSet 0",
-            "OpDecorate %storageImage Binding 0",
-            "OpDecorate %storageImage NonReadable",
-            "OpDecorate %color RelaxedPrecision",
-            "OpDecorate %color Location 0",
-            "%void = OpTypeVoid",
-            "%3 = OpTypeFunction %void",
-            "%int = OpTypeInt 32 1",
-            "%v2int = OpTypeVector %int 2",
-            "%_ptr_Function_v2int = OpTypePointer Function %v2int",
-            "%float = OpTypeFloat 32",
-            "%v4float = OpTypeVector %float 4",
-            "%_ptr_Input_v4float = OpTypePointer Input %v4float",
-            "%gl_FragCoord = OpVariable %_ptr_Input_v4float Input",
-            "%uint = OpTypeInt 32 0",
-            "%uint_0 = OpConstant %uint 0",
-            "%_ptr_Input_float = OpTypePointer Input %float",
-            "%uint_1 = OpConstant %uint 1",
-            "%25 = OpTypeImage %float 2D 0 0 0 2 Rgba32f",
-            "%_ptr_UniformConstant_25 = OpTypePointer UniformConstant %25",
-            "%storageImage = OpVariable %_ptr_UniformConstant_25 UniformConstant",
-            "%_ptr_Output_v4float = OpTypePointer Output %v4float",
-            "%color = OpVariable %_ptr_Output_v4float Output",
-            "%float_1 = OpConstant %float 1",
-            "%float_0 = OpConstant %float 0",
-            "%35 = OpConstantComposite %v4float %float_1 %float_0 %float_0 %float_1",
-            "%main = OpFunction %void None %3",
-            "%5 = OpLabel",
-            "%imageCoord = OpVariable %_ptr_Function_v2int Function",
-            "%17 = OpAccessChain %_ptr_Input_float %gl_FragCoord %uint_0",
-            "%18 = OpLoad %float %17",
-            "%19 = OpConvertFToS %int %18",
-            "%21 = OpAccessChain %_ptr_Input_float %gl_FragCoord %uint_1",
-            "%22 = OpLoad %float %21",
-            "%23 = OpConvertFToS %int %22",
-            "%24 = OpCompositeConstruct %v2int %19 %23",
-            "OpStore %imageCoord %24",
-            "%28 = OpLoad %25 %storageImage",
-            "%29 = OpLoad %v2int %imageCoord",
-            "%30 = OpLoad %v4float %gl_FragCoord",
-            "OpImageWrite %28 %29 %30",
-            "OpStore %color %35",
-            "OpReturn",
-            "OpFunctionEnd",
-        ]
-    ) + "\n"
-    entries.append(("fragcoord_msaa_centroid", (("FragCoordMsaaVert", "vert", vert), ("FragCoordMsaaFrag", "asm", asm))))
+    entries.append(
+        ("fragcoord_msaa_noshading", (("FragCoordMsaaVert", "vert", vert), ("FragCoordMsaaFrag", "frag", frag)))
+    )
+    asm = (
+        "; SPIR - V\n; Version: 1.0\n; Generator: Khronos Glslang Reference Front End; 10\n; Bound: 36\n; Schema: 0\n"
+        + "\n".join(
+            [
+                "OpCapability Shader",
+                '%1 = OpExtInstImport "GLSL.std.450"',
+                "OpMemoryModel Logical GLSL450",
+                'OpEntryPoint Fragment %main "main" %gl_FragCoord %color',
+                "OpExecutionMode %main OriginUpperLeft",
+                "OpSource GLSL 450",
+                'OpName %main "main"',
+                'OpName %imageCoord "imageCoord"',
+                'OpName %gl_FragCoord "gl_FragCoord"',
+                'OpName %storageImage "storageImage"',
+                'OpName %color "color"',
+                "OpDecorate %gl_FragCoord BuiltIn FragCoord",
+                "OpDecorate %gl_FragCoord Centroid",
+                "OpDecorate %storageImage DescriptorSet 0",
+                "OpDecorate %storageImage Binding 0",
+                "OpDecorate %storageImage NonReadable",
+                "OpDecorate %color RelaxedPrecision",
+                "OpDecorate %color Location 0",
+                "%void = OpTypeVoid",
+                "%3 = OpTypeFunction %void",
+                "%int = OpTypeInt 32 1",
+                "%v2int = OpTypeVector %int 2",
+                "%_ptr_Function_v2int = OpTypePointer Function %v2int",
+                "%float = OpTypeFloat 32",
+                "%v4float = OpTypeVector %float 4",
+                "%_ptr_Input_v4float = OpTypePointer Input %v4float",
+                "%gl_FragCoord = OpVariable %_ptr_Input_v4float Input",
+                "%uint = OpTypeInt 32 0",
+                "%uint_0 = OpConstant %uint 0",
+                "%_ptr_Input_float = OpTypePointer Input %float",
+                "%uint_1 = OpConstant %uint 1",
+                "%25 = OpTypeImage %float 2D 0 0 0 2 Rgba32f",
+                "%_ptr_UniformConstant_25 = OpTypePointer UniformConstant %25",
+                "%storageImage = OpVariable %_ptr_UniformConstant_25 UniformConstant",
+                "%_ptr_Output_v4float = OpTypePointer Output %v4float",
+                "%color = OpVariable %_ptr_Output_v4float Output",
+                "%float_1 = OpConstant %float 1",
+                "%float_0 = OpConstant %float 0",
+                "%35 = OpConstantComposite %v4float %float_1 %float_0 %float_0 %float_1",
+                "%main = OpFunction %void None %3",
+                "%5 = OpLabel",
+                "%imageCoord = OpVariable %_ptr_Function_v2int Function",
+                "%17 = OpAccessChain %_ptr_Input_float %gl_FragCoord %uint_0",
+                "%18 = OpLoad %float %17",
+                "%19 = OpConvertFToS %int %18",
+                "%21 = OpAccessChain %_ptr_Input_float %gl_FragCoord %uint_1",
+                "%22 = OpLoad %float %21",
+                "%23 = OpConvertFToS %int %22",
+                "%24 = OpCompositeConstruct %v2int %19 %23",
+                "OpStore %imageCoord %24",
+                "%28 = OpLoad %25 %storageImage",
+                "%29 = OpLoad %v2int %imageCoord",
+                "%30 = OpLoad %v4float %gl_FragCoord",
+                "OpImageWrite %28 %29 %30",
+                "OpStore %color %35",
+                "OpReturn",
+                "OpFunctionEnd",
+            ]
+        )
+        + "\n"
+    )
+    entries.append(
+        ("fragcoord_msaa_centroid", (("FragCoordMsaaVert", "vert", vert), ("FragCoordMsaaFrag", "asm", asm)))
+    )
     return entries
 
 
@@ -240,10 +251,18 @@ def main():
     entries += fragcoord_msaa_programs()
     for name, programs in entries:
         key = f"sr_builtin_var_{name}"
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for program_name, stage, source in programs:
             (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-            out.append(f'    {{ name = "{program_name}", template = "shader_render_builtin_var/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "shader_render_builtin_var/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
     MANIFEST.write_text("\n".join(out))
     print(len(cases), "cases")

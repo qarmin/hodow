@@ -15,22 +15,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import xml.etree.ElementTree as ET
-import urllib.request
-import urllib.error
-import tempfile
-import shutil
+import csv
+import json
 import os
 import sys
 import time
-import json
-import csv
+import urllib.error
+import urllib.request
 import uuid
-from typing import Dict, List, Optional, Tuple
+import xml.etree.ElementTree as ET
 
-DEFAULT_URL = (
-    "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/main/xml/gl.xml"
-)
+DEFAULT_URL = "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/main/xml/gl.xml"
 
 
 def download_registry(url: str, timeout: int = 10, retries: int = 2) -> bytes:
@@ -54,7 +49,7 @@ def download_registry(url: str, timeout: int = 10, retries: int = 2) -> bytes:
     raise RuntimeError(f"Failed to download {url}: {last_err}")
 
 
-def parse_version_number(s: str) -> Tuple[int, int]:
+def parse_version_number(s: str) -> tuple[int, int]:
     # "1.0" -> (1,0) ; fallback to (0,0)
     try:
         parts = s.split(".")
@@ -65,11 +60,11 @@ def parse_version_number(s: str) -> Tuple[int, int]:
         return (0, 0)
 
 
-def version_to_str(v: Tuple[int, int]) -> str:
+def version_to_str(v: tuple[int, int]) -> str:
     return f"{v[0]}.{v[1]}"
 
 
-def find_command_name(cmd_elem: ET.Element) -> Optional[str]:
+def find_command_name(cmd_elem: ET.Element) -> str | None:
     # command proto/name
     # Find the first descendant named 'name'
     name = cmd_elem.find("name")
@@ -82,7 +77,7 @@ def find_command_name(cmd_elem: ET.Element) -> Optional[str]:
     return None
 
 
-def build_signature(cmd_elem: ET.Element) -> Optional[str]:
+def build_signature(cmd_elem: ET.Element) -> str | None:
     # Build signature string like: name(arg: type, ...) -> return_type
     name = find_command_name(cmd_elem)
     if name is None:
@@ -118,13 +113,13 @@ def build_signature(cmd_elem: ET.Element) -> Optional[str]:
     # use '; ' as parameter separator to avoid commas inside the CSV field (prevents quoting)
     sig = f"{name}({'; '.join(params)}) -> {return_type}"
     # sanitize to avoid commas or double quotes inside the CSV field
-    sig = sig.replace(',', ';')
+    sig = sig.replace(",", ";")
     sig = sig.replace('"', "'")
-    sig = ' '.join(sig.split())
+    sig = " ".join(sig.split())
     return sig
 
 
-def parse_registry(xml_bytes: bytes) -> Dict[str, Dict]:
+def parse_registry(xml_bytes: bytes) -> dict[str, dict]:
     """Return mapping name -> { core_version: Optional[str], extensions: List[str], signature: Optional[str] }
 
     Strategy:
@@ -136,7 +131,7 @@ def parse_registry(xml_bytes: bytes) -> Dict[str, Dict]:
 
     # Prepare command map from <commands> section to ensure we know all command names
     commands_section = root.find("commands")
-    all_commands: Dict[str, Dict] = {}
+    all_commands: dict[str, dict] = {}
     if commands_section is not None:
         for cmd in commands_section.findall("command"):
             name = find_command_name(cmd)
@@ -169,9 +164,8 @@ def parse_registry(xml_bytes: bytes) -> Dict[str, Dict]:
                     continue
                 if name not in all_commands:
                     all_commands[name] = {"core_version": number_str, "extensions": [], "signature": None}
-                else:
-                    if all_commands[name]["core_version"] is None:
-                        all_commands[name]["core_version"] = number_str
+                elif all_commands[name]["core_version"] is None:
+                    all_commands[name]["core_version"] = number_str
 
     # Parse extensions (search recursively for extension elements)
     for ext in root.findall(".//extension"):
@@ -185,9 +179,8 @@ def parse_registry(xml_bytes: bytes) -> Dict[str, Dict]:
                     continue
                 if name not in all_commands:
                     all_commands[name] = {"core_version": None, "extensions": [ext_name], "signature": None}
-                else:
-                    if ext_name not in all_commands[name]["extensions"]:
-                        all_commands[name]["extensions"].append(ext_name)
+                elif ext_name not in all_commands[name]["extensions"]:
+                    all_commands[name]["extensions"].append(ext_name)
 
     # Remove duplicates and sort extensions
     for v in all_commands.values():
@@ -224,7 +217,7 @@ def write_json_atomic(path: str, data) -> None:
                 pass
 
 
-def write_csv_atomic(path: str, commands_map: Dict[str, Dict]) -> None:
+def write_csv_atomic(path: str, commands_map: dict[str, dict]) -> None:
     dirpath = os.path.dirname(path)
     if dirpath and not os.path.exists(dirpath):
         os.makedirs(dirpath, exist_ok=True)
@@ -238,7 +231,7 @@ def write_csv_atomic(path: str, commands_map: Dict[str, Dict]) -> None:
                 rec = commands_map[name]
                 sig = (rec.get("signature") or f"{name}() ->").strip()
                 # final sanitize: replace any commas/double quotes to avoid CSV quoting
-                sig = sig.replace(',', ';').replace('"', "'")
+                sig = sig.replace(",", ";").replace('"', "'")
                 core_ver = (rec.get("core_version") or "").strip()
                 exts = ";".join(e.strip() for e in rec.get("extensions", []))
                 writer.writerow([sig, core_ver, exts])
@@ -251,10 +244,14 @@ def write_csv_atomic(path: str, commands_map: Dict[str, Dict]) -> None:
                 pass
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Fetch and map OpenGL functions to core versions and extensions")
     p.add_argument("--source-url", default=DEFAULT_URL, help="URL or file:// path to gl.xml")
-    p.add_argument("--output", default="gl_functions.csv", help="Output file path (json or csv based on --format). Defaults to gl_functions.csv")
+    p.add_argument(
+        "--output",
+        default="gl_functions.csv",
+        help="Output file path (json or csv based on --format). Defaults to gl_functions.csv",
+    )
     p.add_argument("--format", choices=["json", "csv"], default="csv", help="Output format (default: csv)")
     p.add_argument("--timeout", type=int, default=10, help="HTTP timeout in seconds")
     p.add_argument("--retries", type=int, default=2, help="Number of download retries")
@@ -276,11 +273,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             out = {"metadata": metadata, "commands": []}
             for name in sorted(commands_map.keys()):
                 rec = commands_map[name]
-                out["commands"].append({
-                    "name": name,
-                    "core_version": rec.get("core_version"),
-                    "extensions": rec.get("extensions", []),
-                })
+                out["commands"].append(
+                    {
+                        "name": name,
+                        "core_version": rec.get("core_version"),
+                        "extensions": rec.get("extensions", []),
+                    }
+                )
             print(f"Writing JSON to {args.output} ({len(out['commands'])} commands)")
             write_json_atomic(args.output, out)
         else:
@@ -296,4 +295,3 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

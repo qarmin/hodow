@@ -16,7 +16,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
 
@@ -36,32 +35,129 @@ FILES = [
 ]
 
 NAMED = {
-    "true": "TRUE", "false": "FALSE", "desc": "DESC", "expect": "EXPECT", "group": "GROUP", "case": "CASE", "end": "END", "values": "VALUES", "both": "BOTH", "vertex": "VERTEX",
-    "fragment": "FRAGMENT", "uniform": "UNIFORM", "input": "INPUT", "output": "OUTPUT", "version": "VERSION",
+    "true": "TRUE",
+    "false": "FALSE",
+    "desc": "DESC",
+    "expect": "EXPECT",
+    "group": "GROUP",
+    "case": "CASE",
+    "end": "END",
+    "values": "VALUES",
+    "both": "BOTH",
+    "vertex": "VERTEX",
+    "fragment": "FRAGMENT",
+    "uniform": "UNIFORM",
+    "input": "INPUT",
+    "output": "OUTPUT",
+    "version": "VERSION",
 }
 DATA_TYPES = {
-    "float": "Float", "vec2": "FloatVec2", "vec3": "FloatVec3", "vec4": "FloatVec4", "mat2": "FloatMat2", "mat2x3": "FloatMat2x3", "mat2x4": "FloatMat2x4", "mat3x2": "FloatMat3x2",
-    "mat3": "FloatMat3", "mat3x4": "FloatMat3x4", "mat4x2": "FloatMat4x2", "mat4x3": "FloatMat4x3", "mat4": "FloatMat4", "int": "Int", "ivec2": "IntVec2", "ivec3": "IntVec3",
-    "ivec4": "IntVec4", "uint": "Uint", "uvec2": "UintVec2", "uvec3": "UintVec3", "uvec4": "UintVec4", "bool": "Bool", "bvec2": "BoolVec2", "bvec3": "BoolVec3", "bvec4": "BoolVec4",
+    "float": "Float",
+    "vec2": "FloatVec2",
+    "vec3": "FloatVec3",
+    "vec4": "FloatVec4",
+    "mat2": "FloatMat2",
+    "mat2x3": "FloatMat2x3",
+    "mat2x4": "FloatMat2x4",
+    "mat3x2": "FloatMat3x2",
+    "mat3": "FloatMat3",
+    "mat3x4": "FloatMat3x4",
+    "mat4x2": "FloatMat4x2",
+    "mat4x3": "FloatMat4x3",
+    "mat4": "FloatMat4",
+    "int": "Int",
+    "ivec2": "IntVec2",
+    "ivec3": "IntVec3",
+    "ivec4": "IntVec4",
+    "uint": "Uint",
+    "uvec2": "UintVec2",
+    "uvec3": "UintVec3",
+    "uvec4": "UintVec4",
+    "bool": "Bool",
+    "bvec2": "BoolVec2",
+    "bvec3": "BoolVec3",
+    "bvec4": "BoolVec4",
 }
 for _name in DATA_TYPES:
     NAMED[_name] = "TYPE:" + DATA_TYPES[_name]
-SCALAR_SIZE = {"Float": 1, "FloatVec2": 2, "FloatVec3": 3, "FloatVec4": 4, "Int": 1, "IntVec2": 2, "IntVec3": 3, "IntVec4": 4, "Uint": 1, "UintVec2": 2, "UintVec3": 3, "UintVec4": 4,
-               "Bool": 1, "BoolVec2": 2, "BoolVec3": 3, "BoolVec4": 4, "FloatMat2": 4, "FloatMat2x3": 6, "FloatMat2x4": 8, "FloatMat3x2": 6, "FloatMat3": 9, "FloatMat3x4": 12,
-               "FloatMat4x2": 8, "FloatMat4x3": 12, "FloatMat4": 16}
-SIMPLE = {"=": "ASSIGN", "+": "PLUS", "-": "MINUS", ",": "COMMA", "|": "VERTICAL_BAR", ";": "SEMI_COLON", "(": "LEFT_PAREN", ")": "RIGHT_PAREN", "[": "LEFT_BRACKET", "]": "RIGHT_BRACKET",
-          "{": "LEFT_BRACE", "}": "RIGHT_BRACE"}
+SCALAR_SIZE = {
+    "Float": 1,
+    "FloatVec2": 2,
+    "FloatVec3": 3,
+    "FloatVec4": 4,
+    "Int": 1,
+    "IntVec2": 2,
+    "IntVec3": 3,
+    "IntVec4": 4,
+    "Uint": 1,
+    "UintVec2": 2,
+    "UintVec3": 3,
+    "UintVec4": 4,
+    "Bool": 1,
+    "BoolVec2": 2,
+    "BoolVec3": 3,
+    "BoolVec4": 4,
+    "FloatMat2": 4,
+    "FloatMat2x3": 6,
+    "FloatMat2x4": 8,
+    "FloatMat3x2": 6,
+    "FloatMat3": 9,
+    "FloatMat3x4": 12,
+    "FloatMat4x2": 8,
+    "FloatMat4x3": 12,
+    "FloatMat4": 16,
+}
+SIMPLE = {
+    "=": "ASSIGN",
+    "+": "PLUS",
+    "-": "MINUS",
+    ",": "COMMA",
+    "|": "VERTICAL_BAR",
+    ";": "SEMI_COLON",
+    "(": "LEFT_PAREN",
+    ")": "RIGHT_PAREN",
+    "[": "LEFT_BRACKET",
+    "]": "RIGHT_BRACKET",
+    "{": "LEFT_BRACE",
+    "}": "RIGHT_BRACE",
+}
 
 # `parseShaderCase`'s version ladder, as the `GlslVersion` variant each maps to.
-VERSIONS = {(100, "es"): "Es100", (300, "es"): "Es300", (310, "es"): "Es310", (130, ""): "Glsl130", (140, ""): "Glsl140", (150, ""): "Glsl150", (330, ""): "Glsl330", (400, ""): "Glsl400",
-            (410, ""): "Glsl410", (420, ""): "Glsl420", (430, ""): "Glsl430", (440, ""): "Glsl440", (450, ""): "Glsl450"}
+VERSIONS = {
+    (100, "es"): "Es100",
+    (300, "es"): "Es300",
+    (310, "es"): "Es310",
+    (130, ""): "Glsl130",
+    (140, ""): "Glsl140",
+    (150, ""): "Glsl150",
+    (330, ""): "Glsl330",
+    (400, ""): "Glsl400",
+    (410, ""): "Glsl410",
+    (420, ""): "Glsl420",
+    (430, ""): "Glsl430",
+    (440, ""): "Glsl440",
+    (450, ""): "Glsl450",
+}
 
 
-def is_ws(c): return c in " \t\r\n"
-def is_eol(c): return c in "\r\n"
-def is_alpha(c): return c.isascii() and c.isalpha()
-def is_num(c): return "0" <= c <= "9"
-def is_case_name_char(c): return is_alpha(c) or is_num(c) or c in "_-."
+def is_ws(c):
+    return c in " \t\r\n"
+
+
+def is_eol(c):
+    return c in "\r\n"
+
+
+def is_alpha(c):
+    return c.isascii() and c.isalpha()
+
+
+def is_num(c):
+    return "0" <= c <= "9"
+
+
+def is_case_name_char(c):
+    return is_alpha(c) or is_num(c) or c in "_-."
 
 
 class ParseError(Exception):
@@ -89,7 +185,7 @@ class Parser:
 
     def error(self, message: str):
         line = self.src.count("\n", 0, self.pos) + 1
-        raise ParseError(f"{self.path.name}:{line}: {message} near '{self.src[self.pos:self.pos + 40]}'")
+        raise ParseError(f"{self.path.name}:{line}: {message} near '{self.src[self.pos : self.pos + 40]}'")
 
     def advance(self):
         self.pos += len(self.text)
@@ -111,7 +207,7 @@ class Parser:
             end = self.pos + 1
             while end < len(s) and is_case_name_char(s[end]):
                 end += 1
-            self.text = s[self.pos:end]
+            self.text = s[self.pos : end]
             self.token = NAMED.get(self.text, "IDENTIFIER")
         elif is_num(c):
             p = self.pos
@@ -130,19 +226,19 @@ class Parser:
                 self.token = "FLOAT_LITERAL"
             else:
                 self.token = "INT_LITERAL"
-            self.text = s[self.pos:p]
-        elif c == '"' and s[self.pos + 1:self.pos + 2] == '"':
+            self.text = s[self.pos : p]
+        elif c == '"' and s[self.pos + 1 : self.pos + 2] == '"':
             p = self.pos + 2
             while not (s[p] == '"' and s[p + 1] == '"'):
                 p += 2 if s[p] == "\\" else 1
             p += 2
-            self.token, self.text = "SHADER_SOURCE", s[self.pos:p]
+            self.token, self.text = "SHADER_SOURCE", s[self.pos : p]
         elif c in "\"'":
             p = self.pos + 1
             while s[p] != c:
                 p += 2 if s[p] == "\\" else 1
             p += 1
-            self.token, self.text = "STRING", s[self.pos:p]
+            self.token, self.text = "STRING", s[self.pos : p]
         elif c in SIMPLE:
             self.token, self.text = SIMPLE[c], c
         else:
@@ -178,7 +274,7 @@ class Parser:
             if at_start and omitted < indent and c in " \t":
                 omitted += 4 if c == "\t" else 1
             elif is_eol(c):
-                if c == "\r" and source[i + 1:i + 2] == "\n":
+                if c == "\r" and source[i + 1 : i + 2] == "\n":
                     i += 1
                     out.append("\n")
                 else:
@@ -207,7 +303,9 @@ class Parser:
         return self.remove_extra_indentation("".join(out))
 
     def value_element(self, data_type: str, value: Value):
-        scalar = "Float" if data_type.startswith("Float") else "Int" if data_type.startswith(("Int", "Uint")) else "Bool"
+        scalar = (
+            "Float" if data_type.startswith("Float") else "Int" if data_type.startswith(("Int", "Uint")) else "Bool"
+        )
         size = SCALAR_SIZE[data_type]
         if size > 1:
             if not self.token.startswith("TYPE:"):
@@ -309,7 +407,7 @@ class Parser:
         while True:
             if self.token == "END":
                 break
-            elif self.token == "DESC":
+            if self.token == "DESC":
                 self.advance()
                 if self.token != "STRING":
                     self.error("expecting a string")
@@ -375,7 +473,7 @@ class Parser:
         while True:
             if self.token == "END":
                 break
-            elif self.token == "GROUP":
+            if self.token == "GROUP":
                 self.group(children)
             elif self.token == "CASE":
                 self.case(children)
@@ -447,9 +545,13 @@ class Emitter:
         return f"Some(S{self.source_index[text]})"
 
     def value(self, v: Value) -> str:
-        elements = ", ".join(f"Element::Float({rust_float(x)})" if kind == "f" else f"Element::Int({x})" for kind, x in v.elements)
-        return (f"Value {{ storage: Storage::{v.storage}, name: {rust_string(v.name)}, data_type: DataType::{v.data_type}, array_length: {v.array_length}, "
-                f"elements: &[{elements}] }}")
+        elements = ", ".join(
+            f"Element::Float({rust_float(x)})" if kind == "f" else f"Element::Int({x})" for kind, x in v.elements
+        )
+        return (
+            f"Value {{ storage: Storage::{v.storage}, name: {rust_string(v.name)}, data_type: DataType::{v.data_type}, array_length: {v.array_length}, "
+            f"elements: &[{elements}] }}"
+        )
 
     def node(self, node, indent: str) -> str:
         if node[0] == "group":
@@ -459,9 +561,14 @@ class Emitter:
         _, name, expect, version, blocks, vertex, fragment = node
         self.num_cases += 1
         block_text = ", ".join(
-            "ValueBlock { array_length: %d, values: &[%s] }" % (b["array_length"], ", ".join(self.value(v) for v in b["values"])) for b in blocks)
-        return (f"{indent}Node::Case(&Case {{ name: {rust_string(name)}, spec: CaseSpec {{ expect_result: ExpectResult::{expect}, target_version: GlslVersion::{version}, "
-                f"value_blocks: &[{block_text}], vertex_source: {self.source(vertex)}, fragment_source: {self.source(fragment)} }} }}),")
+            "ValueBlock { array_length: %d, values: &[%s] }"
+            % (b["array_length"], ", ".join(self.value(v) for v in b["values"]))
+            for b in blocks
+        )
+        return (
+            f"{indent}Node::Case(&Case {{ name: {rust_string(name)}, spec: CaseSpec {{ expect_result: ExpectResult::{expect}, target_version: GlslVersion::{version}, "
+            f"value_blocks: &[{block_text}], vertex_source: {self.source(vertex)}, fragment_source: {self.source(fragment)} }} }}),"
+        )
 
     def finish(self, nodes) -> str:
         body = "\n".join(self.node(n, "        ") for n in nodes)
@@ -482,7 +589,7 @@ class Emitter:
             "",
         ]
         consts = [f"const S{i}: &[u8] = {rust_bytes(text)};" for i, text in enumerate(self.sources)]
-        root = f"pub static ROOT: Group = Group {{ name: \"\", children: &[\n{body}\n] }};\n"
+        root = f'pub static ROOT: Group = Group {{ name: "", children: &[\n{body}\n] }};\n'
         return "\n".join(header + consts + ["", root])
 
 
@@ -494,7 +601,10 @@ def main() -> int:
 
     data_dir = Path(args.cts_dir) / "external" / "openglcts" / "data" / "gl_cts" / "data"
     if not data_dir.is_dir():
-        print(f"error: no shader-library data at {data_dir} (a checkout at the pinned commit, see `just glcts-build`)", file=sys.stderr)
+        print(
+            f"error: no shader-library data at {data_dir} (a checkout at the pinned commit, see `just glcts-build`)",
+            file=sys.stderr,
+        )
         return 1
 
     generated: dict[Path, str] = {}

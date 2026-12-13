@@ -8,6 +8,7 @@ the name ends up in a file name), which the Rust side looks up through `ALL_SHAR
 
 Run from hodow_cts/:  python3 scripts/gen_clipping_programs.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,14 +24,7 @@ MAX_COMBINED = 8
 
 def simple_vert(point_size):
     use = point_size > 0.0
-    s = (
-        "#version 450\n"
-        "\n"
-        "layout(location = 0) in vec4 v_position;\n"
-        "\n"
-        "out gl_PerVertex {\n"
-        "    vec4  gl_Position;\n"
-    )
+    s = "#version 450\n\nlayout(location = 0) in vec4 v_position;\n\nout gl_PerVertex {\n    vec4  gl_Position;\n"
     if use:
         s += "    float gl_PointSize;\n"
     s += "};\n\nvoid main (void)\n{\n    gl_Position = v_position;\n"
@@ -133,7 +127,9 @@ def distance_programs(num_clip, num_cull, tess, geom, dynamic, read_frag):
                 s += "    }\n"
         else:
             for i in range(num_clip):
-                s += f"    gl_out[gl_InvocationID].gl_ClipDistance[{i}] = gl_in[gl_InvocationID].gl_ClipDistance[{i}];\n"
+                s += (
+                    f"    gl_out[gl_InvocationID].gl_ClipDistance[{i}] = gl_in[gl_InvocationID].gl_ClipDistance[{i}];\n"
+                )
             for i in range(num_cull):
                 if not read_frag:
                     s += f"    gl_out[gl_InvocationID].gl_CullDistance[{i}] = (gl_in[gl_InvocationID].gl_Position.x >= 0.75f) ? -0.5f : 0.5f;\n"
@@ -234,11 +230,7 @@ def distance_programs(num_clip, num_cull, tess, geom, dynamic, read_frag):
         s += "}\n"
         out["geom"] = s
 
-    s = (
-        "#version 450\n\n"
-        "layout(location = 0) in flat vec4 in_color;\n"
-        "layout(location = 0) out vec4 o_color;\n"
-    )
+    s = "#version 450\n\nlayout(location = 0) in flat vec4 in_color;\nlayout(location = 0) out vec4 o_color;\n"
     if read_frag:
         if num_clip > 0:
             s += f"in float gl_ClipDistance[{num_clip}];\n"
@@ -320,17 +312,37 @@ def main():
     write("point_size_large.vert", simple_vert(0.75 * RENDER_SIZE))
     write("simple.frag", SIMPLE_FRAG)
     cases.append(("SIMPLE", "simple", [("vert", "simple.vert", "vert"), ("frag", "simple.frag", "frag")]))
-    cases.append(("SIMPLE_POINT", "simple_point", [("vert", "simple_point.vert", "vert"), ("frag", "simple.frag", "frag")]))
-    cases.append(("POINT_SIZE_LARGE", "point_size_large", [("vert", "point_size_large.vert", "vert"), ("frag", "simple.frag", "frag")]))
+    cases.append(
+        ("SIMPLE_POINT", "simple_point", [("vert", "simple_point.vert", "vert"), ("frag", "simple.frag", "frag")])
+    )
+    cases.append(
+        (
+            "POINT_SIZE_LARGE",
+            "point_size_large",
+            [("vert", "point_size_large.vert", "vert"), ("frag", "simple.frag", "frag")],
+        )
+    )
 
     write("complementarity.frag", COMPLEMENTARITY_FRAG)
     for n in range(1, MAX_CLIP_DISTANCES + 1):
         write(f"complementarity_{n}.vert", complementarity_vert(n))
-        cases.append((f"COMPLEMENTARITY_{n}", f"complementarity__{n}", [("vert", f"complementarity_{n}.vert", "vert"), ("frag", "complementarity.frag", "frag")]))
+        cases.append(
+            (
+                f"COMPLEMENTARITY_{n}",
+                f"complementarity__{n}",
+                [("vert", f"complementarity_{n}.vert", "vert"), ("frag", "complementarity.frag", "frag")],
+            )
+        )
 
     write("cull_distance.vert", CULL_VERT)
     write("cull_distance.frag", CULL_FRAG)
-    cases.append(("CULL_DISTANCE", "cull_distance", [("vert", "cull_distance.vert", "vert"), ("frag", "cull_distance.frag", "frag")]))
+    cases.append(
+        (
+            "CULL_DISTANCE",
+            "cull_distance",
+            [("vert", "cull_distance.vert", "vert"), ("frag", "cull_distance.frag", "frag")],
+        )
+    )
 
     count = 0
     for group_name, use_cull in (("clip_distance", False), ("clip_cull_distance", True)):

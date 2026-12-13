@@ -9,6 +9,7 @@ dispatches, `EXPECT compare IDX 0 EQ ..` and `EXPECT b EQ_BUFFER compare`) are r
 
 Run from hodow_cts/:  python3 scripts/gen_subgroup_uniform_control_flow_amber.py   (then `just cts-shaders`)
 """
+
 import re
 from pathlib import Path
 
@@ -18,7 +19,12 @@ SRC = ROOT / "shaders" / "src" / "subgroups_uniform_control_flow"
 MANIFEST = ROOT / "shaders" / "manifest" / "subgroups_uniform_control_flow.toml"
 TABLE = ROOT / "src" / "vkt" / "tests" / "subgroups" / "uniform_control_flow_cases.rs"
 
-GROUPS = [("large", "large_full"), ("large_control", "large_full_control"), ("small", "small_full"), ("small_control", "small_full_control")]
+GROUPS = [
+    ("large", "large_full"),
+    ("large_control", "large_full_control"),
+    ("small", "small_full"),
+    ("small_control", "small_full_control"),
+]
 
 
 def shaders(text):
@@ -68,34 +74,51 @@ def main():
             key = f"subgroup_ucf_{group}_{name}"
             programs = shaders(text)
             buffers = []
-            for m in re.finditer(r"BUFFER (\w+) DATA_TYPE uint32 SIZE (\d+) (?:FILL (\d+)|SERIES_FROM (\d+) INC_BY (\d+))", text):
+            for m in re.finditer(
+                r"BUFFER (\w+) DATA_TYPE uint32 SIZE (\d+) (?:FILL (\d+)|SERIES_FROM (\d+) INC_BY (\d+))", text
+            ):
                 buffer_name, size, fill, series_from, series_inc = m.groups()
                 if fill is not None:
                     buffers.append(f'BufferSpec {{ name: "{buffer_name}", count: {size}, from: {fill}, step: 0 }}')
                 else:
-                    buffers.append(f'BufferSpec {{ name: "{buffer_name}", count: {size}, from: {series_from}, step: {series_inc} }}')
+                    buffers.append(
+                        f'BufferSpec {{ name: "{buffer_name}", count: {size}, from: {series_from}, step: {series_inc} }}'
+                    )
             pipelines = []
-            for block in re.finditer(r"PIPELINE compute (\w+)\n(.*?)\nEND\n", text, re.S):
+            for block in re.finditer(r"PIPELINE compute (\w+)\n(.*?)\nEND\n", text, re.DOTALL):
                 body = block.group(2)
                 program = re.search(r"ATTACH (\w+)", body).group(1)
-                bindings = sorted((int(b), n) for n, b in re.findall(r"BIND BUFFER (\w+) AS storage DESCRIPTOR_SET 0 BINDING (\d+)", body))
+                bindings = sorted(
+                    (int(b), n)
+                    for n, b in re.findall(r"BIND BUFFER (\w+) AS storage DESCRIPTOR_SET 0 BINDING (\d+)", body)
+                )
                 assert [b for b, _ in bindings] == list(range(len(bindings)))
                 names = ", ".join(f'"{n}"' for _, n in bindings)
-                pipelines.append(f'PipelineSpec {{ program: "{program}", fully_populated: {str("FULLY_POPULATED on" in body).lower()}, bindings: &[{names}] }}')
+                pipelines.append(
+                    f'PipelineSpec {{ program: "{program}", fully_populated: {str("FULLY_POPULATED on" in body).lower()}, bindings: &[{names}] }}'
+                )
             run_order = re.findall(r"RUN (\w+) 1 1 1", text)
             assert run_order == ["fill_pipe", "test_pipe"], run_order
             expect = re.search(r"EXPECT compare IDX 0 EQ (\d+) (\d+) (\d+) (\d+)", text).groups()
             size_control = "DEVICE_FEATURE SubgroupSizeControl.subgroupSizeControl" in text
 
-            out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+            out += [
+                "[[case]]",
+                f'name = "{key}"',
+                f'rust_const = "{key.upper()}"',
+                'rust_type = "SharedProgram"',
+                "programs = [",
+            ]
             for program_name in ("fill", "test"):
                 spirv, source = programs[program_name]
                 (SRC / f"{key}_{program_name}.comp").write_text(source)
-                out.append(f'    {{ name = "{program_name}", template = "subgroups_uniform_control_flow/{key}_{program_name}.comp", stage = "comp", spirv_version = "{spirv}" }},')
+                out.append(
+                    f'    {{ name = "{program_name}", template = "subgroups_uniform_control_flow/{key}_{program_name}.comp", stage = "comp", spirv_version = "{spirv}" }},'
+                )
             out += ["]", ""]
             table.append(
                 f'    UniformControlFlowCase {{ group: "{group}", name: "{name}", key: "{key}", size_control: {str(size_control).lower()}, buffers: &[{", ".join(buffers)}], '
-                f'pipelines: &[{", ".join(pipelines)}], expected_compare: [{", ".join(expect)}] }},'
+                f"pipelines: &[{', '.join(pipelines)}], expected_compare: [{', '.join(expect)}] }},"
             )
             count += 1
     table.append("];")

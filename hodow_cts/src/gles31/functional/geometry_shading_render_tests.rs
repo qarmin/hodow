@@ -122,7 +122,7 @@ impl VertexShader for PassthroughShader {
                 let mut point_size = Vec4::splat(0.0);
                 // SAFETY: as above.
                 unsafe {
-                    read_vertex_attrib_float(&mut point_size, &inputs[2], packet.instance_ndx, packet.vertex_ndx, 0)
+                    read_vertex_attrib_float(&mut point_size, &inputs[2], packet.instance_ndx, packet.vertex_ndx, 0);
                 };
                 packet.point_size = point_size.x();
             }
@@ -190,18 +190,18 @@ enum OutputType {
 impl OutputType {
     fn from_gl(output: GLenum) -> Self {
         match output {
-            glw::GL_POINTS => OutputType::Points,
-            glw::GL_LINE_STRIP => OutputType::LineStrip,
-            glw::GL_TRIANGLE_STRIP => OutputType::TriangleStrip,
+            glw::GL_POINTS => Self::Points,
+            glw::GL_LINE_STRIP => Self::LineStrip,
+            glw::GL_TRIANGLE_STRIP => Self::TriangleStrip,
             other => panic!("unexpected geometry shader output type {other:#x}"),
         }
     }
 
     fn glsl(self) -> &'static str {
         match self {
-            OutputType::Points => "points",
-            OutputType::LineStrip => "line_strip",
-            OutputType::TriangleStrip => "triangle_strip",
+            Self::Points => "points",
+            Self::LineStrip => "line_strip",
+            Self::TriangleStrip => "triangle_strip",
         }
     }
 }
@@ -1305,9 +1305,9 @@ impl VariableTest {
     /// `BuiltinVariableShader::getTestAttributeName`
     fn attribute_name(self) -> &'static str {
         match self {
-            VariableTest::PointSize => "a_pointSize",
-            VariableTest::PrimitiveIdIn => "",
-            VariableTest::PrimitiveId => "a_primitiveID",
+            Self::PointSize => "a_pointSize",
+            Self::PrimitiveIdIn => "",
+            Self::PrimitiveId => "a_primitiveID",
         }
     }
 }
@@ -1827,7 +1827,7 @@ pub fn add_invocation_cases(group: &mut TestCaseGroup) {
                 group,
                 format!("geometry_output_different_{name}_invocations"),
                 move |case: &mut ApiCase<'_>| {
-                    geometry_invocation_case(case, num_invocations, InvocationOutput::Different)
+                    geometry_invocation_case(case, num_invocations, InvocationOutput::Different);
                 },
             );
         }
@@ -1865,8 +1865,8 @@ impl VaryingSource {
     /// `VaryingOutputCountShader::getAttributeName`
     fn attribute_name(self) -> &'static str {
         match self {
-            VaryingSource::Attribute => "a_emitCount",
-            VaryingSource::Uniform | VaryingSource::Texture => "a_vertexNdx",
+            Self::Attribute => "a_emitCount",
+            Self::Uniform | Self::Texture => "a_vertexNdx",
         }
     }
 }
@@ -1908,7 +1908,7 @@ fn varying_output_geometry_source(test: VaryingSource, max_emit_count: i32, inst
         VaryingSource::Attribute => buf.push_str("in highp vec4 v_geom_emitCount[];\n"),
         VaryingSource::Uniform => buf.push_str("in highp vec4 v_geom_vertexNdx[];\nuniform highp ivec4 u_emitCount;\n"),
         VaryingSource::Texture => {
-            buf.push_str("in highp vec4 v_geom_vertexNdx[];\nuniform highp sampler2D u_sampler;\n")
+            buf.push_str("in highp vec4 v_geom_vertexNdx[];\nuniform highp sampler2D u_sampler;\n");
         }
     }
     buf.push_str("out highp vec4 v_frag_FragColor;\n\nvoid main (void)\n{\n");
@@ -2012,7 +2012,19 @@ fn varying_output_count_spec(test: VaryingSource, instanced: bool, max_emit_coun
     });
     let uniform_emit_count: [i32; 4] = [6, 0, max_emit_count, 10];
 
-    let (positions, attributes): (Vec<V4>, Vec<V4>) = if !instanced {
+    let (positions, attributes): (Vec<V4>, Vec<V4>) = if instanced {
+        let attribute = if test == VaryingSource::Attribute {
+            [
+                emit_counts[0] as f32,
+                emit_counts[1] as f32,
+                emit_counts[2] as f32,
+                emit_counts[3] as f32,
+            ]
+        } else {
+            [0.0; 4]
+        };
+        (vec![[0.0, 0.0, 0.0, 1.0]], vec![attribute])
+    } else {
         let positions = vec![
             [0.5, 0.0, 0.0, 1.0],
             [0.0, 0.5, 0.0, 1.0],
@@ -2025,18 +2037,6 @@ fn varying_output_count_spec(test: VaryingSource, instanced: bool, max_emit_coun
             (0..4).map(|ndx| [ndx as f32, 0.0, 0.0, 0.0]).collect()
         };
         (positions, attributes)
-    } else {
-        let attribute = if test == VaryingSource::Attribute {
-            [
-                emit_counts[0] as f32,
-                emit_counts[1] as f32,
-                emit_counts[2] as f32,
-                emit_counts[3] as f32,
-            ]
-        } else {
-            [0.0; 4]
-        };
-        (vec![[0.0, 0.0, 0.0, 1.0]], vec![attribute])
     };
 
     // One (vertex, invocation) pair after another.
@@ -2167,13 +2167,13 @@ fn varying_output_count_case(case: &mut ApiCase<'_>, test: VaryingSource, instan
 /// `basic`'s three `output_vary_by_*` cases.
 fn add_varying_output_count_basic(group: &mut TestCaseGroup) {
     add_api_case(group, "output_vary_by_attribute", |case: &mut ApiCase<'_>| {
-        varying_output_count_case(case, VaryingSource::Attribute, false)
+        varying_output_count_case(case, VaryingSource::Attribute, false);
     });
     add_api_case(group, "output_vary_by_uniform", |case: &mut ApiCase<'_>| {
-        varying_output_count_case(case, VaryingSource::Uniform, false)
+        varying_output_count_case(case, VaryingSource::Uniform, false);
     });
     add_api_case(group, "output_vary_by_texture", |case: &mut ApiCase<'_>| {
-        varying_output_count_case(case, VaryingSource::Texture, false)
+        varying_output_count_case(case, VaryingSource::Texture, false);
     });
 }
 
@@ -2185,10 +2185,10 @@ pub fn add_invocation_varying_output_count_cases(group: &mut TestCaseGroup) {
         |case: &mut ApiCase<'_>| varying_output_count_case(case, VaryingSource::Attribute, true),
     );
     add_api_case(group, "invocation_output_vary_by_uniform", |case: &mut ApiCase<'_>| {
-        varying_output_count_case(case, VaryingSource::Uniform, true)
+        varying_output_count_case(case, VaryingSource::Uniform, true);
     });
     add_api_case(group, "invocation_output_vary_by_texture", |case: &mut ApiCase<'_>| {
-        varying_output_count_case(case, VaryingSource::Texture, true)
+        varying_output_count_case(case, VaryingSource::Texture, true);
     });
 }
 
@@ -2207,22 +2207,22 @@ fn basic_group() -> TestCaseGroup {
     for (name, pattern) in patterns {
         let pattern = pattern.to_vec();
         add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-            output_count_case(case, &pattern)
+            output_count_case(case, &pattern);
         });
     }
 
     add_varying_output_count_basic(&mut group);
     add_api_case(&mut group, "point_size", |case: &mut ApiCase<'_>| {
-        builtin_variable_case(case, VariableTest::PointSize, false)
+        builtin_variable_case(case, VariableTest::PointSize, false);
     });
     add_api_case(&mut group, "primitive_id_in", |case: &mut ApiCase<'_>| {
-        builtin_variable_case(case, VariableTest::PrimitiveIdIn, false)
+        builtin_variable_case(case, VariableTest::PrimitiveIdIn, false);
     });
     add_api_case(&mut group, "primitive_id_in_restarted", |case: &mut ApiCase<'_>| {
-        builtin_variable_case(case, VariableTest::PrimitiveIdIn, true)
+        builtin_variable_case(case, VariableTest::PrimitiveIdIn, true);
     });
     add_api_case(&mut group, "primitive_id", |case: &mut ApiCase<'_>| {
-        builtin_variable_case(case, VariableTest::PrimitiveId, false)
+        builtin_variable_case(case, VariableTest::PrimitiveId, false);
     });
     group
 }

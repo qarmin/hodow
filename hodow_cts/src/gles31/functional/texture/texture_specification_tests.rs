@@ -98,7 +98,7 @@ enum Kind {
 
 impl Kind {
     fn is_depth(self) -> bool {
-        matches!(self, Kind::DepthImage | Kind::DepthSubImage | Kind::DepthImagePbo)
+        matches!(self, Self::DepthImage | Self::DepthSubImage | Self::DepthImagePbo)
     }
 }
 
@@ -720,7 +720,7 @@ fn add_case(
 ) {
     let seed_name = name.clone();
     add_api_case(group, name, move |case: &mut ApiCase<'_>| {
-        run_case(case, &seed_name, internal_format, size, depth, num_levels, kind)
+        run_case(case, &seed_name, internal_format, size, depth, num_levels, kind);
     });
 }
 
@@ -815,7 +815,7 @@ fn basic_teximage3d_group() -> TestCaseGroup {
 
 fn teximage3d_pbo_group() -> TestCaseGroup {
     // name, size, depth, imageHeight, rowLength, skipImages, skipRows, skipPixels, alignment, offset
-    #[allow(clippy::type_complexity)]
+    #[expect(clippy::type_complexity)]
     const PARAMETER_CASES: [(&str, i32, i32, i32, i32, i32, i32, i32, i32, i32); 7] = [
         ("rgb8_offset", 23, 6, 0, 0, 0, 0, 0, 1, 67),
         ("rgb8_alignment", 23, 6, 0, 0, 0, 0, 0, 2, 0),
@@ -899,7 +899,7 @@ fn teximage3d_depth_pbo_group() -> TestCaseGroup {
 fn texsubimage3d_pbo_group() -> TestCaseGroup {
     // name, imageHeight, rowLength, skipImages, skipRows, skipPixels, alignment, offset
     // (size 26, depth 12, sub box 1,2,1 23x19x8 for every row)
-    #[allow(clippy::type_complexity)]
+    #[expect(clippy::type_complexity)]
     const PARAM_CASES: [(&str, i32, i32, i32, i32, i32, i32, i32); 6] = [
         ("rgb8_offset", 0, 0, 0, 0, 0, 4, 67),
         ("rgb8_image_height", 26, 0, 0, 0, 0, 4, 0),

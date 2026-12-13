@@ -8,6 +8,7 @@ The create*Case functions of upstream are reproduced statement by statement (`vt
 
 Run from hodow_cts/:  python3 scripts/gen_shader_render_indexing.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,7 +19,14 @@ TABLE = ROOT / "src" / "vkt" / "tests" / "glsl" / "shader_render_indexing_cases.
 STATIC, DYNAMIC, STATIC_LOOP, DYNAMIC_LOOP, CONST = range(5)
 INDEX_ACCESS_NAMES = ["static", "dynamic", "static_loop", "dynamic_loop", "const"]
 DIRECT, COMPONENT, SUBSCRIPT_STATIC, SUBSCRIPT_DYNAMIC, SUBSCRIPT_STATIC_LOOP, SUBSCRIPT_DYNAMIC_LOOP = range(6)
-VECTOR_ACCESS_NAMES = ["direct", "component", "static_subscript", "dynamic_subscript", "static_loop_subscript", "dynamic_loop_subscript"]
+VECTOR_ACCESS_NAMES = [
+    "direct",
+    "component",
+    "static_subscript",
+    "dynamic_subscript",
+    "static_loop_subscript",
+    "dynamic_loop_subscript",
+]
 INT_UNIFORM_NAMES = {0: "ui_zero", 1: "ui_one", 2: "ui_two", 3: "ui_three", 4: "ui_four"}
 FLOAT_VEC = {1: "float", 2: "vec2", 3: "vec3", 4: "vec4"}
 CONST_COORDS = [0.125, 0.25, 0.5, 1.0]
@@ -98,7 +106,19 @@ def stage_headers(is_vertex, color_type="vec4"):
     return vtx, frag
 
 
-def finish(is_vertex, vtx_head, frag_head, uniform_decls, vtx_main, frag_main, body, vtx_tail_vertex, frag_tail_vertex, vtx_tail_frag, frag_tail_frag):
+def finish(
+    is_vertex,
+    vtx_head,
+    frag_head,
+    uniform_decls,
+    vtx_main,
+    frag_main,
+    body,
+    vtx_tail_vertex,
+    frag_tail_vertex,
+    vtx_tail_frag,
+    frag_tail_frag,
+):
     """vtx/frag text: header, the uniform declarations into the stage that runs the body, main, the body and the tails."""
     if is_vertex:
         vtx = vtx_head + uniform_decls + vtx_main + body + vtx_tail_vertex + "}\n"
@@ -115,12 +135,25 @@ FRAG_MAIN = "\nvoid main()\n{\n"
 
 def uniform_array_case(is_vertex, var_type, read_access):
     vtx, frag = stage_headers(is_vertex)
-    decls = dynamic_uniforms(read_access == DYNAMIC, read_access == DYNAMIC_LOOP, "layout(std140, binding = 4) uniform something4 { mediump int ui_four; };\n")
+    decls = dynamic_uniforms(
+        read_access == DYNAMIC,
+        read_access == DYNAMIC_LOOP,
+        "layout(std140, binding = 4) uniform something4 { mediump int ui_four; };\n",
+    )
     decls += "layout(std140, binding = 5) uniform something5 { ${PRECISION} ${VAR_TYPE} u_arr[${ARRAY_LEN}]; };\n"
     body = "    ${PRECISION} ${VAR_TYPE} res = ${VAR_TYPE}(0.0);\n" + read_loop("u_arr", read_access)
     vtx, frag = finish(
-        is_vertex, vtx, frag, decls, VTX_MAIN, FRAG_MAIN, body,
-        "    v_color = vec4(res${PADDING});\n", "    o_color = v_color;\n", "    v_coords = a_coords;\n", "    o_color = vec4(res${PADDING});\n",
+        is_vertex,
+        vtx,
+        frag,
+        decls,
+        VTX_MAIN,
+        FRAG_MAIN,
+        body,
+        "    v_color = vec4(res${PADDING});\n",
+        "    o_color = v_color;\n",
+        "    v_coords = a_coords;\n",
+        "    o_color = vec4(res${PADDING});\n",
     )
     params = {"VAR_TYPE": var_type, "ARRAY_LEN": "4", "PRECISION": "mediump", "PADDING": padding_for(var_type)}
     return specialize(vtx, params), specialize(frag, params)
@@ -157,10 +190,24 @@ def tmp_array_case(is_vertex, var_type, write_access, read_access):
     body += "    ${PRECISION} ${VAR_TYPE} res = ${VAR_TYPE}(0.0);\n" + read_loop("arr", read_access)
     vtx_tail_frag = "" if write_access == CONST else "    v_coords = a_coords;\n"
     vtx, frag = finish(
-        is_vertex, vtx, frag, decls, VTX_MAIN, FRAG_MAIN, body,
-        "    v_color = vec4(res${PADDING});\n", "    o_color = v_color;\n", vtx_tail_frag, "    o_color = vec4(res${PADDING});\n",
+        is_vertex,
+        vtx,
+        frag,
+        decls,
+        VTX_MAIN,
+        FRAG_MAIN,
+        body,
+        "    v_color = vec4(res${PADDING});\n",
+        "    o_color = v_color;\n",
+        vtx_tail_frag,
+        "    o_color = vec4(res${PADDING});\n",
     )
-    params = {"VAR_TYPE": var_type, "ARRAY_LEN": "40" if write_access == CONST else "4", "PRECISION": "mediump", "PADDING": padding_for(var_type)}
+    params = {
+        "VAR_TYPE": var_type,
+        "ARRAY_LEN": "40" if write_access == CONST else "4",
+        "PRECISION": "mediump",
+        "PADDING": padding_for(var_type),
+    }
     return specialize(vtx, params), specialize(frag, params)
 
 
@@ -225,12 +272,26 @@ def vector_subscript_case(is_vertex, var_type, write_access, read_access):
         body += f"    for (int i = 0; i < {vec_len_name}; i++)\n        res += tmp[i];\n"
 
     vtx, frag = finish(
-        is_vertex, vtx, frag, decls, VTX_MAIN, FRAG_MAIN, body,
-        "    v_color = vec3(res);\n", "    o_color = vec4(v_color.rgb, 1.0);\n", "    v_coords = a_coords;\n", "    o_color = vec4(vec3(res), 1.0);\n",
+        is_vertex,
+        vtx,
+        frag,
+        decls,
+        VTX_MAIN,
+        FRAG_MAIN,
+        body,
+        "    v_color = vec3(res);\n",
+        "    o_color = vec4(v_color.rgb, 1.0);\n",
+        "    v_coords = a_coords;\n",
+        "    o_color = vec4(vec3(res), 1.0);\n",
     )
     swizzles = ["", "x", "xy", "xyz", "xyzw"]
     rot_swizzles = ["", "x", "yx", "yzx", "yzwx"]
-    params = {"VAR_TYPE": var_type, "PRECISION": "mediump", "SWIZZLE": swizzles[vec_len], "ROT_SWIZZLE": rot_swizzles[vec_len]}
+    params = {
+        "VAR_TYPE": var_type,
+        "PRECISION": "mediump",
+        "SWIZZLE": swizzles[vec_len],
+        "ROT_SWIZZLE": rot_swizzles[vec_len],
+    }
     return specialize(vtx, params), specialize(frag, params)
 
 
@@ -249,7 +310,9 @@ def matrix_subscript_case(is_vertex, mat_type, write_access, read_access):
         if num_cols >= 4:
             decls += "layout(std140, binding = 3) uniform something3 { mediump int ui_three; };\n"
     if write_access == DYNAMIC_LOOP or read_access == DYNAMIC_LOOP:
-        decls += f"layout(std140, binding = {num_cols}) uniform something{num_cols} {{ mediump int {mat_size_name}; }};\n"
+        decls += (
+            f"layout(std140, binding = {num_cols}) uniform something{num_cols} {{ mediump int {mat_size_name}; }};\n"
+        )
 
     body = "    ${PRECISION} vec4 coords = " + ("a_coords" if is_vertex else "v_coords") + ";\n"
     body += "    ${PRECISION} ${MAT_TYPE} tmp;\n"
@@ -284,15 +347,34 @@ def matrix_subscript_case(is_vertex, mat_type, write_access, read_access):
         body += f"    for (int i = 0; i < {mat_size_name}; i++)\n        res += tmp[i];\n"
 
     vtx, frag = finish(
-        is_vertex, vtx, frag, decls, VTX_MAIN, FRAG_MAIN, body,
-        "    v_color = vec4(res${PADDING});\n", "    o_color = v_color;\n", "    v_coords = a_coords;\n", "    o_color = vec4(res${PADDING});\n",
+        is_vertex,
+        vtx,
+        frag,
+        decls,
+        VTX_MAIN,
+        FRAG_MAIN,
+        body,
+        "    v_color = vec4(res${PADDING});\n",
+        "    o_color = v_color;\n",
+        "    v_coords = a_coords;\n",
+        "    o_color = vec4(res${PADDING});\n",
     )
     padding = {2: ", 0.0, 1.0", 3: ", 1.0"}.get(num_rows, "")
     params = {"MAT_TYPE": mat_type, "VEC_TYPE": vec_type, "PRECISION": "mediump", "PADDING": padding}
     return specialize(vtx, params), specialize(frag, params)
 
 
-MATRIX_SIZES = {"mat2": (2, 2), "mat2x3": (2, 3), "mat2x4": (2, 4), "mat3x2": (3, 2), "mat3": (3, 3), "mat3x4": (3, 4), "mat4x2": (4, 2), "mat4x3": (4, 3), "mat4": (4, 4)}
+MATRIX_SIZES = {
+    "mat2": (2, 2),
+    "mat2x3": (2, 3),
+    "mat2x4": (2, 4),
+    "mat3x2": (3, 2),
+    "mat3": (3, 3),
+    "mat3x4": (3, 4),
+    "mat4x2": (4, 2),
+    "mat4x3": (4, 3),
+    "mat4": (4, 4),
+}
 
 
 def array_uniform_data(var_type):
@@ -332,7 +414,17 @@ def main():
             for shader_name, is_vertex in shaders:
                 name = f"{var_type}_{INDEX_ACCESS_NAMES[read_access]}_read_{shader_name}"
                 vtx, frag = uniform_array_case(is_vertex, var_type, read_access)
-                cases.append(("uniform_array", name, is_vertex, vtx, frag, eval_for("uniform_array", var_type), array_uniform_data(var_type)))
+                cases.append(
+                    (
+                        "uniform_array",
+                        name,
+                        is_vertex,
+                        vtx,
+                        frag,
+                        eval_for("uniform_array", var_type),
+                        array_uniform_data(var_type),
+                    )
+                )
     for var_type in float_and_vec:
         for write_access in range(5):
             for read_access in range(CONST):
@@ -348,14 +440,18 @@ def main():
                 for shader_name, is_vertex in shaders:
                     name = f"{var_type}_{VECTOR_ACCESS_NAMES[write_access]}_write_{VECTOR_ACCESS_NAMES[read_access]}_read_{shader_name}"
                     vtx, frag = vector_subscript_case(is_vertex, var_type, write_access, read_access)
-                    cases.append(("vector_subscript", name, is_vertex, vtx, frag, eval_for("vector_subscript", var_type), None))
+                    cases.append(
+                        ("vector_subscript", name, is_vertex, vtx, frag, eval_for("vector_subscript", var_type), None)
+                    )
     for mat_type in MATRIX_SIZES:
         for write_access in range(CONST):
             for read_access in range(CONST):
                 for shader_name, is_vertex in shaders:
                     name = f"{mat_type}_{INDEX_ACCESS_NAMES[write_access]}_write_{INDEX_ACCESS_NAMES[read_access]}_read_{shader_name}"
                     vtx, frag = matrix_subscript_case(is_vertex, mat_type, write_access, read_access)
-                    cases.append(("matrix_subscript", name, is_vertex, vtx, frag, eval_for("matrix_subscript", mat_type), None))
+                    cases.append(
+                        ("matrix_subscript", name, is_vertex, vtx, frag, eval_for("matrix_subscript", mat_type), None)
+                    )
 
     out = [
         "# Shader manifest for dEQP-VK.glsl.indexing.",
@@ -377,13 +473,27 @@ def main():
     ]
     for group, name, is_vertex, vtx, frag, evaluator, array in cases:
         key = f"sr_indexing_{group}_{name}"
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for program_name, stage, source in (("vert", "vert", vtx), ("frag", "frag", frag)):
             (SRC / f"{key}_{program_name}.{stage}").write_text(source)
-            out.append(f'    {{ name = "{program_name}", template = "shader_render_indexing/{key}_{program_name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{program_name}", template = "shader_render_indexing/{key}_{program_name}.{stage}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
-        array_literal = "None" if array is None else "Some([" + ", ".join("[" + ", ".join(f"{v!r}_f32" for v in row) + "]" for row in array) + "])"
-        table.append(f'    IndexCaseData {{ group: "{group}", name: "{name}", is_vertex: {str(is_vertex).lower()}, eval: {evaluator}, array: {array_literal} }},')
+        array_literal = (
+            "None"
+            if array is None
+            else "Some([" + ", ".join("[" + ", ".join(f"{v!r}_f32" for v in row) + "]" for row in array) + "])"
+        )
+        table.append(
+            f'    IndexCaseData {{ group: "{group}", name: "{name}", is_vertex: {str(is_vertex).lower()}, eval: {evaluator}, array: {array_literal} }},'
+        )
     table.append("];")
     MANIFEST.write_text("\n".join(out))
     TABLE.write_text("\n".join(table) + "\n")

@@ -106,7 +106,7 @@ struct ConditionalDispatchTestInstance<'a> {
     test_spec: ConditionalTestSpec,
 }
 
-impl<'a> ConditionalDispatchTestInstance<'a> {
+impl ConditionalDispatchTestInstance<'_> {
     /// `recordDispatch`
     fn record_dispatch(&self, cmd_buffer: vk::CommandBuffer, indirect_buffer: &BufferWithMemory<'_>) {
         let device = self.context.get_device();
@@ -115,7 +115,7 @@ impl<'a> ConditionalDispatchTestInstance<'a> {
                 match self.test_spec.command {
                     DispatchCommandType::Dispatch => device.cmd_dispatch(cmd_buffer, 1, 1, 1),
                     DispatchCommandType::DispatchIndirect => {
-                        device.cmd_dispatch_indirect(cmd_buffer, indirect_buffer.get(), 0)
+                        device.cmd_dispatch_indirect(cmd_buffer, indirect_buffer.get(), 0);
                     }
                     DispatchCommandType::DispatchBase => device.cmd_dispatch_base(cmd_buffer, 0, 0, 0, 1, 1, 1),
                 }

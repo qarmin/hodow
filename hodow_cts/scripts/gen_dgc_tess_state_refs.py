@@ -6,8 +6,27 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HPP = ROOT.parent / "tmp" / "glcts-src" / "external" / "vulkancts" / "modules" / "vulkan" / "device_generated_commands" / "vktDGCGraphicsTessStateRefImages.hpp"
-UPSTREAM_HPP = ROOT / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "device_generated_commands" / "vktDGCGraphicsTessStateRefImages.hpp"
+HPP = (
+    ROOT.parent
+    / "tmp"
+    / "glcts-src"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "device_generated_commands"
+    / "vktDGCGraphicsTessStateRefImages.hpp"
+)
+UPSTREAM_HPP = (
+    ROOT
+    / "upstream"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "device_generated_commands"
+    / "vktDGCGraphicsTessStateRefImages.hpp"
+)
 OUT_DIR = ROOT / "src" / "vkt" / "tests" / "dgc" / "tess_state_ref"
 
 HEADER = b"P6\n32 32\n255\n"
@@ -18,7 +37,7 @@ def main():
     text = src.read_text()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     count = 0
-    for match in re.finditer(r"static const uint8_t (\w+)\[\] = \{(.*?)\};", text, re.S):
+    for match in re.finditer(r"static const uint8_t (\w+)\[\] = \{(.*?)\};", text, re.DOTALL):
         name, body = match.group(1), match.group(2)
         values = bytes(int(v, 0) for v in re.findall(r"0x[0-9a-fA-F]+|\d+", body))
         assert values.startswith(HEADER), name

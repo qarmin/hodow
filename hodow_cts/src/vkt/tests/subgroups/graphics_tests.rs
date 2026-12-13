@@ -96,7 +96,7 @@ fn get_result_binding(stage: vk::ShaderStageFlags) -> u32 {
     } else if stage == vk::ShaderStageFlags::TESSELLATION_EVALUATION {
         2
     } else {
-        debug_assert!(stage == vk::ShaderStageFlags::GEOMETRY);
+        debug_assert_eq!(stage, vk::ShaderStageFlags::GEOMETRY);
         3
     }
 }
@@ -279,8 +279,7 @@ fn make_graphics_pipeline<'a>(
             if let Some((flags, size)) = stage_options {
                 info.flags = flags;
                 if size != 0 {
-                    info.next =
-                        (&subgroup_size_info as *const vk::PipelineShaderStageRequiredSubgroupSizeCreateInfo).cast();
+                    info.next = (&raw const subgroup_size_info).cast();
                 }
             }
             info
@@ -412,11 +411,11 @@ fn all_stages(context: &Context<'_>, params: &Params, shader_stage_tested: vk::S
     let geometry_point_size = if context
         .get_device_features()
         .shader_tessellation_and_geometry_point_size
-        != vk::FALSE
+        == vk::FALSE
     {
-        "_ps"
-    } else {
         ""
+    } else {
+        "_ps"
     };
     let vert = if shader_stage_required.contains(vk::ShaderStageFlags::VERTEX) {
         "vert_noSubgroup".to_string()

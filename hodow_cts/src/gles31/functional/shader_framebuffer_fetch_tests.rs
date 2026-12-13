@@ -356,13 +356,13 @@ fn build_program<'gl>(gl: &'gl glw::Functions, sources: &ProgramSources) -> Resu
 }
 
 /// `genAttachementTexture`
-fn gen_attachment_texture<'gl>(
-    gl: &'gl glw::Functions,
+fn gen_attachment_texture(
+    gl: &glw::Functions,
     format: GLenum,
     tex_fmt: TextureFormat,
     transfer_fmt: TransferFormat,
     color: [f32; 4],
-) -> Result<Texture<'gl>, TestError> {
+) -> Result<Texture<'_>, TestError> {
     let mut data = TextureLevel::new(tex_fmt, VIEWPORT_WIDTH as u32, VIEWPORT_HEIGHT as u32, 1)?;
     fill_solid(&mut data.get_access(), tex_fmt, color)?;
 
@@ -411,13 +411,13 @@ fn gen_attachment_texture<'gl>(
 }
 
 /// `genFramebufferWithTexture`
-fn gen_framebuffer_with_texture<'gl>(
-    gl: &'gl glw::Functions,
+fn gen_framebuffer_with_texture(
+    gl: &glw::Functions,
     format: GLenum,
     tex_fmt: TextureFormat,
     transfer_fmt: TransferFormat,
     color: [f32; 4],
-) -> Result<(Framebuffer<'gl>, Texture<'gl>), TestError> {
+) -> Result<(Framebuffer<'_>, Texture<'_>), TestError> {
     let framebuffer = Framebuffer::new(gl);
     // SAFETY: binding a framebuffer this function owns.
     unsafe { gl.bind_framebuffer(glw::GL_FRAMEBUFFER, framebuffer.get()) };
@@ -474,7 +474,7 @@ fn render(gl: &glw::Functions, program: &ShaderProgram<'_>) -> Result<(), TestEr
     // this function returns.
     unsafe {
         let mut vao: GLuint = 0;
-        gl.gen_vertex_arrays(1, &mut vao);
+        gl.gen_vertex_arrays(1, &raw mut vao);
         gl.bind_vertex_array(vao);
 
         let coord_location = gl.get_attrib_location(program.program(), c"a_position".as_ptr()) as GLuint;
@@ -508,7 +508,7 @@ fn render(gl: &glw::Functions, program: &ShaderProgram<'_>) -> Result<(), TestEr
 
         gl.draw_elements(glw::GL_TRIANGLES, 6, glw::GL_UNSIGNED_SHORT, std::ptr::null());
 
-        gl.delete_vertex_arrays(1, &vao);
+        gl.delete_vertex_arrays(1, &raw const vao);
     }
 
     expect_no_error(gl, "render()")
@@ -712,7 +712,7 @@ fn create_framebuffer_format_tests() -> TestCaseGroup {
 struct TexelFetchCase;
 
 impl TestCase for TexelFetchCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "texel_fetch"
     }
 
@@ -754,7 +754,7 @@ impl TestCase for TexelFetchCase {
         // generated and later deleted without ever being bound to anything.
         let mut sampler_texture: GLuint = 0;
         // SAFETY: writes exactly one name, deleted below.
-        unsafe { gl.gen_textures(1, &mut sampler_texture) };
+        unsafe { gl.gen_textures(1, &raw mut sampler_texture) };
 
         let mut grid = TextureLevel::new(tex_fmt, VIEWPORT_WIDTH as u32, VIEWPORT_HEIGHT as u32, 1)?;
         fill_with_grid_2d(&mut grid.get_access(), 8, color_even, color_odd);
@@ -804,7 +804,7 @@ impl TestCase for TexelFetchCase {
         read_pixels(&context.render_context, 0, 0, &mut result.get_access())?;
 
         // SAFETY: deletes exactly the name generated above, never bound anywhere.
-        unsafe { gl.delete_textures(1, &sampler_texture) };
+        unsafe { gl.delete_textures(1, &raw const sampler_texture) };
 
         verify_renderbuffer(tex_fmt, &reference, &result)
     }
@@ -814,7 +814,7 @@ impl TestCase for TexelFetchCase {
 struct LastFragDataCase;
 
 impl TestCase for LastFragDataCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "last_frag_data"
     }
 
@@ -878,7 +878,7 @@ impl TestCase for LastFragDataCase {
 struct FragmentDiscardCase;
 
 impl TestCase for FragmentDiscardCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "fragment_discard"
     }
 
@@ -1010,7 +1010,7 @@ fn fill_multiple_assignment_reference(access: &mut PixelBufferAccess<'_>, fb_col
 }
 
 impl TestCase for MultipleAssignmentCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "multiple_assignment"
     }
 
@@ -1089,7 +1089,7 @@ const MRT_ATTACHMENTS: [GLenum; 4] = [
 ];
 
 impl TestCase for MultipleRenderTargetsCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "multiple_render_targets"
     }
 
@@ -1214,7 +1214,7 @@ struct MultipleRenderTargetsOverdrawCase;
 const OVERDRAW_ATTACHMENTS: [GLenum; 2] = [glw::GL_COLOR_ATTACHMENT0, glw::GL_COLOR_ATTACHMENT1];
 
 impl TestCase for MultipleRenderTargetsOverdrawCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "multiple_render_targets_overdraw"
     }
 
@@ -1370,7 +1370,7 @@ fn fill_quadrant_reference(access: &mut PixelBufferAccess<'_>, color: [f32; 4]) 
 struct TextureLevelCase;
 
 impl TestCase for TextureLevelCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "framebuffer_texture_level"
     }
 
@@ -1459,7 +1459,7 @@ impl TestCase for TextureLevelCase {
                     texture.get(),
                     level as GLint,
                     0,
-                )
+                );
             };
 
             gen_uniform_color(gl, &program, tex_fmt, uniform_color)?;
@@ -1482,7 +1482,7 @@ impl TestCase for TextureLevelCase {
 struct TextureLayerCase;
 
 impl TestCase for TextureLayerCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "framebuffer_texture_layer"
     }
 
@@ -1578,7 +1578,7 @@ impl TestCase for TextureLayerCase {
                     texture.get(),
                     0,
                     layer as GLint,
-                )
+                );
             };
 
             gen_uniform_color(gl, &program, tex_fmt, uniform_color)?;

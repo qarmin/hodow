@@ -18,7 +18,7 @@ use crate::tcu::{TestError, TestOutcome, TestStatus};
 struct MultisampledRenderToTextureReadPixelsCase;
 
 impl TestCase for MultisampledRenderToTextureReadPixelsCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "readpixels"
     }
 
@@ -66,7 +66,7 @@ impl TestCase for MultisampledRenderToTextureReadPixelsCase {
                 std::ptr::null(),
             );
             let mut max_samples: GLint = 0;
-            gl.get_integerv(glw::GL_MAX_SAMPLES_EXT, &mut max_samples);
+            gl.get_integerv(glw::GL_MAX_SAMPLES_EXT, &raw mut max_samples);
             gl.framebuffer_texture_2d_multisample_ext(
                 glw::GL_FRAMEBUFFER,
                 glw::GL_COLOR_ATTACHMENT0,
@@ -115,17 +115,17 @@ impl TestCase for MultisampledRenderToTextureReadPixelsCase {
                 glw::GL_RGBA,
                 glw::GL_UNSIGNED_BYTE,
                 pixel.as_mut_ptr().cast(),
-            )
+            );
         };
         glu::expect_no_error(gl, "ReadPixels")?;
 
-        let result = if pixel != [255, 0, 255, 0] {
+        let result = if pixel == [255, 0, 255, 0] {
+            TestStatus::pass("Pass")
+        } else {
             TestStatus::fail(format!(
                 "ReadPixels read incorrect values: [{}, {}, {}, {}]",
                 pixel[0], pixel[1], pixel[2], pixel[3]
             ))
-        } else {
-            TestStatus::pass("Pass")
         };
 
         Self::restore_bindings(context);

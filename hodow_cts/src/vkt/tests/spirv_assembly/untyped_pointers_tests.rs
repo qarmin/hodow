@@ -320,8 +320,8 @@ fn second_type_size(type_name: &str) -> usize {
     }
 }
 
-/// The variable_pointers group of the tests with one case per type: op_select and op_phi (first/second, `addVariablePtrOpSelectTests`), op_function_call, op_ptr_access_chain, function_variable,
-/// private_variable, multiple_access_chains and workgroup_memory.
+/// The `variable_pointers` group of the tests with one case per type: `op_select` and `op_phi` (first/second, `addVariablePtrOpSelectTests`), `op_function_call`, `op_ptr_access_chain`, `function_variable`,
+/// `private_variable`, `multiple_access_chains` and `workgroup_memory`.
 fn variable_pointers_spec(model: &str, op: &str, sub: &str, type_name: &str) -> ComputeShaderSpec {
     let (mut extensions, mut features) = common_requirements(model, type_name);
     extensions.push("VK_KHR_variable_pointers".to_string());
@@ -354,7 +354,7 @@ fn variable_pointers_spec(model: &str, op: &str, sub: &str, type_name: &str) -> 
                 match type_name {
                     "uint8" | "int8" => features.push(RequiredFeature::WorkgroupMemoryExplicitLayout8BitAccess),
                     "uint16" | "int16" | "float16" => {
-                        features.push(RequiredFeature::WorkgroupMemoryExplicitLayout16BitAccess)
+                        features.push(RequiredFeature::WorkgroupMemoryExplicitLayout16BitAccess);
                     }
                     _ => {}
                 }
@@ -488,8 +488,8 @@ fn min_max_test_value(type_name: &str) -> i64 {
     }
 }
 
-/// `addAtomicAddTests` ... `addAtomicCompareExchangeTests`: one element, which the shader stores 0 into (1 for compare_exchange) before the one atomic operation; the output is what the
-/// `AtomicBuffer` of upstream expects after applying the operation (`comp` is the compare value of compare_exchange).
+/// `addAtomicAddTests` ... `addAtomicCompareExchangeTests`: one element, which the shader stores 0 into (1 for `compare_exchange`) before the one atomic operation; the output is what the
+/// `AtomicBuffer` of upstream expects after applying the operation (`comp` is the compare value of `compare_exchange`).
 fn atomic_op_spec(model: &str, op: &str, comp: &str, type_name: &str) -> ComputeShaderSpec {
     let mut spec = atomic_spec(model, "load", type_name);
     let is_float = matches!(type_name, "float16" | "float32" | "float64");
@@ -506,13 +506,7 @@ fn atomic_op_spec(model: &str, op: &str, comp: &str, type_name: &str) -> Compute
                 0
             }
         }
-        "max" => {
-            if min_max_test_value(type_name) > 0 {
-                1
-            } else {
-                0
-            }
-        }
+        "max" => i64::from(min_max_test_value(type_name) > 0),
         "and" => 0,
         "or" | "xor" | "exchange" => 1,
         _ => {

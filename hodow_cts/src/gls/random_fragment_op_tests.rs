@@ -64,7 +64,7 @@ fn translate_blend_state(src: &crate::gls::interaction_test_util::BlendState) ->
 }
 
 /// `translateState`
-#[allow(clippy::field_reassign_with_default)]
+#[expect(clippy::field_reassign_with_default)]
 fn translate_state(src: &RenderState, depth_bits: i32, stencil_bits: i32) -> Option<FragmentOperationState> {
     let has_depth = depth_bits > 0;
     let has_stencil = stencil_bits > 0;
@@ -104,7 +104,7 @@ fn translate_state(src: &RenderState, depth_bits: i32, stencil_bits: i32) -> Opt
 }
 
 /// `renderQuad`
-#[allow(clippy::field_reassign_with_default)]
+#[expect(clippy::field_reassign_with_default)]
 fn render_quad(gl: &glw::Functions, renderer: &QuadRenderer<'_>, quad: &IntegerQuad, base_x: i32, base_y: i32) {
     let flip_x = quad.pos_b[0] < quad.pos_a[0];
     let flip_y = quad.pos_b[1] < quad.pos_a[1];
@@ -409,7 +409,7 @@ pub fn create_tests(glsl: QuadRendererGlslVersion) -> TestCaseGroup {
     for ndx in 0..100u32 {
         let seed = ndx * NUM_ITERATIONS_PER_CASE as u32;
         add_api_case(&mut group, ndx.to_string(), move |case: &mut ApiCase<'_>| {
-            random_fragment_op_case(case, seed, glsl, api_type, default_offset)
+            random_fragment_op_case(case, seed, glsl, api_type, default_offset);
         });
     }
     group

@@ -147,7 +147,7 @@ fix:
     cargo +{{NIGHTLY}} clippy --fix --allow-dirty --allow-staged --all-features --all-targets
     cargo +{{NIGHTLY}} fmt --all
 
-# rustfmt on everything that is not generated (.rustfmt.toml lists what is). Pinned to the nightly at the top of the justfile: a different rustfmt formats differently.
+# rustfmt on everything that is not generated (.rustfmt.toml lists what is). Pinned nightly only: the `ignore` list that protects the generated trees is nightly-only, stable rustfmt would reformat them.
 [group('dev')]
 fmt:
     cargo +{{NIGHTLY}} fmt --all

@@ -271,7 +271,7 @@ pub struct Shader {
 
     /// The generator's variable arena, kept so the `VariableId`s above stay resolvable
     /// after generation (upstream's `Variable*` stay valid for as long as the shader).
-    #[allow(clippy::vec_box)]
+    #[expect(clippy::vec_box)]
     variables: Vec<Box<Variable>>,
 }
 
@@ -306,13 +306,13 @@ impl Shader {
     }
 
     /// Stores the arena of the `VariableManager` that generated this shader.
-    #[allow(clippy::vec_box)]
+    #[expect(clippy::vec_box)]
     pub fn set_variables(&mut self, variables: Vec<Box<Variable>>) {
         self.variables = variables;
     }
 
     /// Hands the arena out, for `VariableManager::from_variables`; leaves the shader without one.
-    #[allow(clippy::vec_box)]
+    #[expect(clippy::vec_box)]
     pub fn take_variables(&mut self) -> Vec<Box<Variable>> {
         std::mem::take(&mut self.variables)
     }

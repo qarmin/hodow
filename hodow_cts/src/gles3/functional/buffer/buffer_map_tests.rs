@@ -324,7 +324,7 @@ impl BufferMapCase {
         let gl = context.gl();
         let verifier = BufferVerifier::new(gl, verify)?;
         let data_seed = de_string_hash(&self.name);
-        let slice_a_offs = if partial_write { 1 } else { 0 };
+        let slice_a_offs = i32::from(partial_write);
         let slice_a_size = if partial_write { 96 } else { 473 };
         let slice_b_offs = if partial_write {
             503

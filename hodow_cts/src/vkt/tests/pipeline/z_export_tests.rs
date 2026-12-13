@@ -45,7 +45,7 @@ use crate::vkt::tests::pipeline::shader_object_draw::{end_dynamic_rendering, mak
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
 const ZEXP_DEPTH_BIT: u32 = 0x1;
-/// Requires VK_EXT_shader_stencil_export
+/// Requires `VK_EXT_shader_stencil_export`
 const ZEXP_STENCIL_BIT: u32 = 0x2;
 const ZEXP_SAMPLE_MASK_SHADER_BIT: u32 = 0x4;
 const ZEXP_SAMPLE_MASK_PIPELINE_BIT: u32 = 0x8;
@@ -65,7 +65,7 @@ struct ZExportParams {
 }
 
 impl ZExportParams {
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     fn test_depth(&self) -> bool {
         self.test_flags & ZEXP_DEPTH_BIT != 0
     }
@@ -105,7 +105,7 @@ impl TestCase for ZExportCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
         }
 
@@ -139,7 +139,7 @@ impl TestCase for ZExportCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if eds3_features.extended_dynamic_state3_alpha_to_coverage_enable == vk::FALSE {
                 return Err(TestError::NotSupported(

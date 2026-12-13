@@ -20,7 +20,10 @@ OUT = CRATE / "shaders" / "manifest" / "spirv_assembly_16bit_storage.toml"
 SOURCE = "external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsm16bitStorageTests.cpp"
 TEMPLATE = "spirv_assembly/source.asm"
 
-CAPABILITIES = [("uniform_buffer_block", "StorageUniformBufferBlock16", "BufferBlock"), ("uniform", "StorageUniform16", "Block")]
+CAPABILITIES = [
+    ("uniform_buffer_block", "StorageUniformBufferBlock16", "BufferBlock"),
+    ("uniform", "StorageUniform16", "Block"),
+]
 
 CHAIN_ACCESS_TEMPLATE = (
     "                              OpCapability Shader\n"
@@ -132,11 +135,14 @@ def chain_access_cases():
                     "convert": convert,
                     "type2D": type_2d,
                     "accessChain": access,
-                    "decoration": "OpMemberDecorate %S 1 ColMajor\nOpMemberDecorate %S 1 MatrixStride 48\n" if type_index == 0 else "",
+                    "decoration": "OpMemberDecorate %S 1 ColMajor\nOpMemberDecorate %S 1 MatrixStride 48\n"
+                    if type_index == 0
+                    else "",
                 }
                 name = f"16bit_storage/uniform_16_to_32_chainaccess/{cap_name}_{index_string}_{type_name}"
                 spec = f"group=chain;cap={cap_index};type={type_index};idx={index[0]}.{index[1]}.{index[2]}.{index[3]}"
                 yield name, spec, specialize(CHAIN_ACCESS_TEMPLATE, values)
+
 
 UNIFORM_16_TO_32_TEMPLATE = (
     "OpCapability Shader\n"
@@ -261,18 +267,98 @@ MATRIX_STORE = "".join(
 NUM_ELEMENTS = 128
 FLOAT_COMPOSITES = [
     [
-        ("scalar", "f32", "f16", "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 2\n", None, NUM_ELEMENTS, 1),
-        ("scalar_const_idx_5", "f32", "f16", "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 2\n", 5, NUM_ELEMENTS, 1),
-        ("scalar_const_idx_8", "f32", "f16", "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 2\n", 8, NUM_ELEMENTS, 1),
-        ("vector", "v2f32", "v2f16", "OpDecorate %v2f32arr ArrayStride 8\nOpDecorate %v2f16arr ArrayStride 4\n", None, NUM_ELEMENTS // 2, 2),
-        ("matrix", "v2f32", "v2f16", "OpDecorate %m4v2f32arr ArrayStride 32\nOpDecorate %m4v2f16arr ArrayStride 64\n", None, NUM_ELEMENTS // 8, 8),
+        (
+            "scalar",
+            "f32",
+            "f16",
+            "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 2\n",
+            None,
+            NUM_ELEMENTS,
+            1,
+        ),
+        (
+            "scalar_const_idx_5",
+            "f32",
+            "f16",
+            "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 2\n",
+            5,
+            NUM_ELEMENTS,
+            1,
+        ),
+        (
+            "scalar_const_idx_8",
+            "f32",
+            "f16",
+            "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 2\n",
+            8,
+            NUM_ELEMENTS,
+            1,
+        ),
+        (
+            "vector",
+            "v2f32",
+            "v2f16",
+            "OpDecorate %v2f32arr ArrayStride 8\nOpDecorate %v2f16arr ArrayStride 4\n",
+            None,
+            NUM_ELEMENTS // 2,
+            2,
+        ),
+        (
+            "matrix",
+            "v2f32",
+            "v2f16",
+            "OpDecorate %m4v2f32arr ArrayStride 32\nOpDecorate %m4v2f16arr ArrayStride 64\n",
+            None,
+            NUM_ELEMENTS // 8,
+            8,
+        ),
     ],
     [
-        ("scalar", "f32", "f16", "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 16\n", None, NUM_ELEMENTS, 8),
-        ("scalar_const_idx_5", "f32", "f16", "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 16\n", 5, NUM_ELEMENTS, 8),
-        ("scalar_const_idx_8", "f32", "f16", "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 16\n", 8, NUM_ELEMENTS, 8),
-        ("vector", "v2f32", "v2f16", "OpDecorate %v2f32arr ArrayStride 8\nOpDecorate %v2f16arr ArrayStride 16\n", None, NUM_ELEMENTS // 2, 8),
-        ("matrix", "v2f32", "v2f16", "OpDecorate %m4v2f32arr ArrayStride 32\nOpDecorate %m4v2f16arr ArrayStride 64\n", None, NUM_ELEMENTS // 8, 8),
+        (
+            "scalar",
+            "f32",
+            "f16",
+            "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 16\n",
+            None,
+            NUM_ELEMENTS,
+            8,
+        ),
+        (
+            "scalar_const_idx_5",
+            "f32",
+            "f16",
+            "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 16\n",
+            5,
+            NUM_ELEMENTS,
+            8,
+        ),
+        (
+            "scalar_const_idx_8",
+            "f32",
+            "f16",
+            "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 16\n",
+            8,
+            NUM_ELEMENTS,
+            8,
+        ),
+        (
+            "vector",
+            "v2f32",
+            "v2f16",
+            "OpDecorate %v2f32arr ArrayStride 8\nOpDecorate %v2f16arr ArrayStride 16\n",
+            None,
+            NUM_ELEMENTS // 2,
+            8,
+        ),
+        (
+            "matrix",
+            "v2f32",
+            "v2f16",
+            "OpDecorate %m4v2f32arr ArrayStride 32\nOpDecorate %m4v2f16arr ArrayStride 64\n",
+            None,
+            NUM_ELEMENTS // 8,
+            8,
+        ),
     ],
 ]
 
@@ -283,14 +369,102 @@ def int_composites(input_stride_scalar, input_stride_vector):
     v4i = f"OpDecorate %v4i32arr ArrayStride 16\nOpDecorate %v4i16arr ArrayStride {8 if input_stride_scalar == 1 else 16}\n"
     v4u = f"OpDecorate %v4u32arr ArrayStride 16\nOpDecorate %v4u16arr ArrayStride {8 if input_stride_scalar == 1 else 16}\n"
     return [
-        ("scalar_sint", True, SINT_TYPES_16_TO_32, "i32", "i16", "OpSConvert", s16, None, NUM_ELEMENTS, input_stride_scalar),
-        ("scalar_sint_const_idx_5", True, SINT_TYPES_16_TO_32, "i32", "i16", "OpSConvert", s16, 5, NUM_ELEMENTS, input_stride_scalar),
-        ("scalar_sint_const_idx_8", True, SINT_TYPES_16_TO_32, "i32", "i16", "OpSConvert", s16, 8, NUM_ELEMENTS, input_stride_scalar),
-        ("scalar_uint", False, UINT_TYPES_16_TO_32, "u32", "u16", "OpUConvert", u16, None, NUM_ELEMENTS, input_stride_scalar),
-        ("scalar_uint_const_idx_5", False, UINT_TYPES_16_TO_32, "u32", "u16", "OpUConvert", u16, 5, NUM_ELEMENTS, input_stride_scalar),
-        ("scalar_uint_const_idx_8", False, UINT_TYPES_16_TO_32, "u32", "u16", "OpUConvert", u16, 8, NUM_ELEMENTS, input_stride_scalar),
-        ("vector_sint", True, SINT_TYPES_16_TO_32, "v4i32", "v4i16", "OpSConvert", v4i, None, NUM_ELEMENTS // 4, input_stride_vector),
-        ("vector_uint", False, UINT_TYPES_16_TO_32, "v4u32", "v4u16", "OpUConvert", v4u, None, NUM_ELEMENTS // 4, input_stride_vector),
+        (
+            "scalar_sint",
+            True,
+            SINT_TYPES_16_TO_32,
+            "i32",
+            "i16",
+            "OpSConvert",
+            s16,
+            None,
+            NUM_ELEMENTS,
+            input_stride_scalar,
+        ),
+        (
+            "scalar_sint_const_idx_5",
+            True,
+            SINT_TYPES_16_TO_32,
+            "i32",
+            "i16",
+            "OpSConvert",
+            s16,
+            5,
+            NUM_ELEMENTS,
+            input_stride_scalar,
+        ),
+        (
+            "scalar_sint_const_idx_8",
+            True,
+            SINT_TYPES_16_TO_32,
+            "i32",
+            "i16",
+            "OpSConvert",
+            s16,
+            8,
+            NUM_ELEMENTS,
+            input_stride_scalar,
+        ),
+        (
+            "scalar_uint",
+            False,
+            UINT_TYPES_16_TO_32,
+            "u32",
+            "u16",
+            "OpUConvert",
+            u16,
+            None,
+            NUM_ELEMENTS,
+            input_stride_scalar,
+        ),
+        (
+            "scalar_uint_const_idx_5",
+            False,
+            UINT_TYPES_16_TO_32,
+            "u32",
+            "u16",
+            "OpUConvert",
+            u16,
+            5,
+            NUM_ELEMENTS,
+            input_stride_scalar,
+        ),
+        (
+            "scalar_uint_const_idx_8",
+            False,
+            UINT_TYPES_16_TO_32,
+            "u32",
+            "u16",
+            "OpUConvert",
+            u16,
+            8,
+            NUM_ELEMENTS,
+            input_stride_scalar,
+        ),
+        (
+            "vector_sint",
+            True,
+            SINT_TYPES_16_TO_32,
+            "v4i32",
+            "v4i16",
+            "OpSConvert",
+            v4i,
+            None,
+            NUM_ELEMENTS // 4,
+            input_stride_vector,
+        ),
+        (
+            "vector_uint",
+            False,
+            UINT_TYPES_16_TO_32,
+            "v4u32",
+            "v4u16",
+            "OpUConvert",
+            v4u,
+            None,
+            NUM_ELEMENTS // 4,
+            input_stride_vector,
+        ),
     ]
 
 
@@ -303,24 +477,64 @@ def uniform_16_to_32_cases():
     for cap_index, (cap_name, capability, decor) in enumerate(CAPABILITIES):
         for name, base32, base16, stride, const_idx, count, input_stride in FLOAT_COMPOSITES[cap_index]:
             values = {
-                "capability": capability, "storage": decor, "stride": stride, "base32": base32, "base16": base16, "types": FLOAT_TYPES_16_TO_32, "convert": "OpFConvert",
-                "constarrayidx": str(const_idx or 0), "arrayindex": "c_i32_ci" if const_idx is not None else "x",
-                "index0": "", "matrix_prefix": "", "matrix_types": "", "matrix_decor": "", "matrix_store": "",
+                "capability": capability,
+                "storage": decor,
+                "stride": stride,
+                "base32": base32,
+                "base16": base16,
+                "types": FLOAT_TYPES_16_TO_32,
+                "convert": "OpFConvert",
+                "constarrayidx": str(const_idx or 0),
+                "arrayindex": "c_i32_ci" if const_idx is not None else "x",
+                "index0": "",
+                "matrix_prefix": "",
+                "matrix_types": "",
+                "matrix_decor": "",
+                "matrix_store": "",
             }
             if name == "matrix":
-                values.update({"index0": "%zero", "matrix_prefix": "m4", "matrix_types": MATRIX_TYPES, "matrix_decor": MATRIX_DECOR, "matrix_store": MATRIX_STORE})
+                values.update(
+                    {
+                        "index0": "%zero",
+                        "matrix_prefix": "m4",
+                        "matrix_types": MATRIX_TYPES,
+                        "matrix_decor": MATRIX_DECOR,
+                        "matrix_store": MATRIX_STORE,
+                    }
+                )
             spec = f"group=u16to32;skip={skip};cap={cap_index};kind=float;count={count};stride={input_stride};const={-1 if const_idx is None else const_idx};matrix={int(name == 'matrix')};signed=0"
-            yield f"16bit_storage/uniform_16_to_32/{cap_name}_{name}_float", spec, specialize(UNIFORM_16_TO_32_TEMPLATE, values)
+            yield (
+                f"16bit_storage/uniform_16_to_32/{cap_name}_{name}_float",
+                spec,
+                specialize(UNIFORM_16_TO_32_TEMPLATE, values),
+            )
             skip += NUM_ELEMENTS * input_stride - 14
     for cap_index, (cap_name, capability, decor) in enumerate(CAPABILITIES):
-        for name, is_signed, types, base32, base16, opcode, stride, const_idx, count, input_stride in INT_COMPOSITES[cap_index]:
+        for name, is_signed, types, base32, base16, opcode, stride, const_idx, count, input_stride in INT_COMPOSITES[
+            cap_index
+        ]:
             values = {
-                "capability": capability, "storage": decor, "stride": stride, "base32": base32, "base16": base16, "types": types, "convert": opcode,
-                "constarrayidx": str(const_idx or 0), "arrayindex": "c_i32_ci" if const_idx is not None else "x",
-                "index0": "", "matrix_prefix": "", "matrix_types": "", "matrix_decor": "", "matrix_store": "",
+                "capability": capability,
+                "storage": decor,
+                "stride": stride,
+                "base32": base32,
+                "base16": base16,
+                "types": types,
+                "convert": opcode,
+                "constarrayidx": str(const_idx or 0),
+                "arrayindex": "c_i32_ci" if const_idx is not None else "x",
+                "index0": "",
+                "matrix_prefix": "",
+                "matrix_types": "",
+                "matrix_decor": "",
+                "matrix_store": "",
             }
             spec = f"group=u16to32;skip={skip};cap={cap_index};kind=int;count={count};stride={input_stride};const={-1 if const_idx is None else const_idx};matrix=0;signed={int(is_signed)}"
-            yield f"16bit_storage/uniform_16_to_32/{cap_name}_{name}", spec, specialize(UNIFORM_16_TO_32_TEMPLATE, values)
+            yield (
+                f"16bit_storage/uniform_16_to_32/{cap_name}_{name}",
+                spec,
+                specialize(UNIFORM_16_TO_32_TEMPLATE, values),
+            )
             skip += NUM_ELEMENTS * input_stride - 8
 
 
@@ -421,18 +635,64 @@ UINT_TYPES_32_TO_16 = (
 )
 
 # (name, decoration, flags): the flags are the rounding modes the check accepts, RTE = 1 and RTZ = 2.
-ROUNDING_MODES = [("rtz", "OpDecorate %val16  FPRoundingMode RTZ", 2), ("rte", "OpDecorate %val16  FPRoundingMode RTE", 1), ("unspecified_rnd_mode", "", 3)]
+ROUNDING_MODES = [
+    ("rtz", "OpDecorate %val16  FPRoundingMode RTZ", 2),
+    ("rte", "OpDecorate %val16  FPRoundingMode RTE", 1),
+    ("unspecified_rnd_mode", "", 3),
+]
 
 FLOAT_COMPOSITES_32_TO_16 = [
     [
-        ("scalar", "f32", "f16", "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 2\n", NUM_ELEMENTS, 1),
-        ("vector", "v4f32", "v4f16", "OpDecorate %v4f32arr ArrayStride 16\nOpDecorate %v4f16arr ArrayStride 8\n", NUM_ELEMENTS // 4, 1),
-        ("matrix", "v4f32", "v4f16", "OpDecorate %m2v4f32arr ArrayStride 32\nOpDecorate %m2v4f16arr ArrayStride 16\n", NUM_ELEMENTS // 8, 1),
+        (
+            "scalar",
+            "f32",
+            "f16",
+            "OpDecorate %f32arr ArrayStride 4\nOpDecorate %f16arr ArrayStride 2\n",
+            NUM_ELEMENTS,
+            1,
+        ),
+        (
+            "vector",
+            "v4f32",
+            "v4f16",
+            "OpDecorate %v4f32arr ArrayStride 16\nOpDecorate %v4f16arr ArrayStride 8\n",
+            NUM_ELEMENTS // 4,
+            1,
+        ),
+        (
+            "matrix",
+            "v4f32",
+            "v4f16",
+            "OpDecorate %m2v4f32arr ArrayStride 32\nOpDecorate %m2v4f16arr ArrayStride 16\n",
+            NUM_ELEMENTS // 8,
+            1,
+        ),
     ],
     [
-        ("scalar", "f32", "f16", "OpDecorate %f32arr ArrayStride 16\nOpDecorate %f16arr ArrayStride 2\n", NUM_ELEMENTS, 4),
-        ("vector", "v4f32", "v4f16", "OpDecorate %v4f32arr ArrayStride 16\nOpDecorate %v4f16arr ArrayStride 8\n", NUM_ELEMENTS // 4, 1),
-        ("matrix", "v4f32", "v4f16", "OpDecorate %m2v4f32arr ArrayStride 32\nOpDecorate %m2v4f16arr ArrayStride 16\n", NUM_ELEMENTS // 8, 1),
+        (
+            "scalar",
+            "f32",
+            "f16",
+            "OpDecorate %f32arr ArrayStride 16\nOpDecorate %f16arr ArrayStride 2\n",
+            NUM_ELEMENTS,
+            4,
+        ),
+        (
+            "vector",
+            "v4f32",
+            "v4f16",
+            "OpDecorate %v4f32arr ArrayStride 16\nOpDecorate %v4f16arr ArrayStride 8\n",
+            NUM_ELEMENTS // 4,
+            1,
+        ),
+        (
+            "matrix",
+            "v4f32",
+            "v4f16",
+            "OpDecorate %m2v4f32arr ArrayStride 32\nOpDecorate %m2v4f16arr ArrayStride 16\n",
+            NUM_ELEMENTS // 8,
+            1,
+        ),
     ],
 ]
 
@@ -441,10 +701,46 @@ def int_composites_32_to_16(scalar_stride, vector_stride):
     sc = (4, 2) if scalar_stride == 1 else (16, 2)
     ve = (8, 4) if vector_stride == 2 else (16, 4)
     return [
-        ("scalar_sint", SINT_TYPES_32_TO_16, "i32", "i16", "OpSConvert", f"OpDecorate %i32arr ArrayStride {sc[0]}\nOpDecorate %i16arr ArrayStride {sc[1]}\n", NUM_ELEMENTS, scalar_stride),
-        ("scalar_uint", UINT_TYPES_32_TO_16, "u32", "u16", "OpUConvert", f"OpDecorate %u32arr ArrayStride {sc[0]}\nOpDecorate %u16arr ArrayStride {sc[1]}\n", NUM_ELEMENTS, scalar_stride),
-        ("vector_sint", SINT_TYPES_32_TO_16, "v2i32", "v2i16", "OpSConvert", f"OpDecorate %v2i32arr ArrayStride {ve[0]}\nOpDecorate %v2i16arr ArrayStride {ve[1]}\n", NUM_ELEMENTS // 2, vector_stride),
-        ("vector_uint", UINT_TYPES_32_TO_16, "v2u32", "v2u16", "OpUConvert", f"OpDecorate %v2u32arr ArrayStride {ve[0]}\nOpDecorate %v2u16arr ArrayStride {ve[1]}\n", NUM_ELEMENTS // 2, vector_stride),
+        (
+            "scalar_sint",
+            SINT_TYPES_32_TO_16,
+            "i32",
+            "i16",
+            "OpSConvert",
+            f"OpDecorate %i32arr ArrayStride {sc[0]}\nOpDecorate %i16arr ArrayStride {sc[1]}\n",
+            NUM_ELEMENTS,
+            scalar_stride,
+        ),
+        (
+            "scalar_uint",
+            UINT_TYPES_32_TO_16,
+            "u32",
+            "u16",
+            "OpUConvert",
+            f"OpDecorate %u32arr ArrayStride {sc[0]}\nOpDecorate %u16arr ArrayStride {sc[1]}\n",
+            NUM_ELEMENTS,
+            scalar_stride,
+        ),
+        (
+            "vector_sint",
+            SINT_TYPES_32_TO_16,
+            "v2i32",
+            "v2i16",
+            "OpSConvert",
+            f"OpDecorate %v2i32arr ArrayStride {ve[0]}\nOpDecorate %v2i16arr ArrayStride {ve[1]}\n",
+            NUM_ELEMENTS // 2,
+            vector_stride,
+        ),
+        (
+            "vector_uint",
+            UINT_TYPES_32_TO_16,
+            "v2u32",
+            "v2u16",
+            "OpUConvert",
+            f"OpDecorate %v2u32arr ArrayStride {ve[0]}\nOpDecorate %v2u16arr ArrayStride {ve[1]}\n",
+            NUM_ELEMENTS // 2,
+            vector_stride,
+        ),
     ]
 
 
@@ -457,34 +753,66 @@ def uniform_32_to_16_cases():
         for name, base32, base16, stride, count, input_stride in FLOAT_COMPOSITES_32_TO_16[cap_index]:
             for mode_name, mode_decor, flags in ROUNDING_MODES:
                 values = {
-                    "capability": capability, "storage": decor, "stride": stride, "base32": base32, "base16": base16, "rounding": mode_decor, "types": FLOAT_TYPES_32_TO_16,
-                    "convert": "OpFConvert", "index0": "", "matrix_prefix": "", "matrix_types": "", "matrix_decor": "", "matrix_store": "",
+                    "capability": capability,
+                    "storage": decor,
+                    "stride": stride,
+                    "base32": base32,
+                    "base16": base16,
+                    "rounding": mode_decor,
+                    "types": FLOAT_TYPES_32_TO_16,
+                    "convert": "OpFConvert",
+                    "index0": "",
+                    "matrix_prefix": "",
+                    "matrix_types": "",
+                    "matrix_decor": "",
+                    "matrix_store": "",
                 }
                 if name == "matrix":
                     if mode_name == "rtz":
                         values["rounding"] += "\nOpDecorate %val16_1  FPRoundingMode RTZ\n"
                     elif mode_name == "rte":
                         values["rounding"] += "\nOpDecorate %val16_1  FPRoundingMode RTE\n"
-                    values.update({
-                        "index0": "%zero", "matrix_prefix": "m2",
-                        "matrix_types": "%m2v4f16 = OpTypeMatrix %v4f16 2\n%m2v4f32 = OpTypeMatrix %v4f32 2\n%m2v4f16arr = OpTypeArray %m2v4f16 %c_i32_16\n%m2v4f32arr = OpTypeArray %m2v4f32 %c_i32_16\n",
-                        "matrix_decor": "OpMemberDecorate %SSBO32 0 ColMajor\nOpMemberDecorate %SSBO32 0 MatrixStride 16\nOpMemberDecorate %SSBO16 0 ColMajor\nOpMemberDecorate %SSBO16 0 MatrixStride 8\n",
-                        "matrix_store": "%inloc_1  = OpAccessChain %v4f32ptr %ssbo32 %zero %x %c_i32_1\n%val32_1  = OpLoad %v4f32 %inloc_1\n%val16_1  = OpFConvert %v4f16 %val32_1\n"
-                        "%outloc_1 = OpAccessChain %v4f16ptr %ssbo16 %zero %x %c_i32_1\n            OpStore %outloc_1 %val16_1\n",
-                    })
+                    values.update(
+                        {
+                            "index0": "%zero",
+                            "matrix_prefix": "m2",
+                            "matrix_types": "%m2v4f16 = OpTypeMatrix %v4f16 2\n%m2v4f32 = OpTypeMatrix %v4f32 2\n%m2v4f16arr = OpTypeArray %m2v4f16 %c_i32_16\n%m2v4f32arr = OpTypeArray %m2v4f32 %c_i32_16\n",
+                            "matrix_decor": "OpMemberDecorate %SSBO32 0 ColMajor\nOpMemberDecorate %SSBO32 0 MatrixStride 16\nOpMemberDecorate %SSBO16 0 ColMajor\nOpMemberDecorate %SSBO16 0 MatrixStride 8\n",
+                            "matrix_store": "%inloc_1  = OpAccessChain %v4f32ptr %ssbo32 %zero %x %c_i32_1\n%val32_1  = OpLoad %v4f32 %inloc_1\n%val16_1  = OpFConvert %v4f16 %val32_1\n"
+                            "%outloc_1 = OpAccessChain %v4f16ptr %ssbo16 %zero %x %c_i32_1\n            OpStore %outloc_1 %val16_1\n",
+                        }
+                    )
                 spec = f"group=u32to16;skip={skip};cap={cap_index};kind=float;count={count};stride={input_stride};mode={flags}"
-                yield f"16bit_storage/uniform_32_to_16/{cap_name}_{name}_float_{mode_name}", spec, specialize(UNIFORM_32_TO_16_TEMPLATE, values)
+                yield (
+                    f"16bit_storage/uniform_32_to_16/{cap_name}_{name}_float_{mode_name}",
+                    spec,
+                    specialize(UNIFORM_32_TO_16_TEMPLATE, values),
+                )
                 skip += NUM_ELEMENTS * input_stride - 24
     for cap_index, (cap_name, capability, decor) in enumerate(CAPABILITIES):
         for name, types, base32, base16, opcode, stride, count, input_stride in INT_COMPOSITES_32_TO_16[cap_index]:
             values = {
-                "capability": capability, "storage": decor, "stride": stride, "base32": base32, "base16": base16, "rounding": "", "types": types, "convert": opcode,
-                "index0": "", "matrix_prefix": "", "matrix_types": "", "matrix_decor": "", "matrix_store": "",
+                "capability": capability,
+                "storage": decor,
+                "stride": stride,
+                "base32": base32,
+                "base16": base16,
+                "rounding": "",
+                "types": types,
+                "convert": opcode,
+                "index0": "",
+                "matrix_prefix": "",
+                "matrix_types": "",
+                "matrix_decor": "",
+                "matrix_store": "",
             }
             spec = f"group=u32to16;skip={skip};cap={cap_index};kind=int;count={count};stride={input_stride};mode=0"
-            yield f"16bit_storage/uniform_32_to_16/{cap_name}_{name}", spec, specialize(UNIFORM_32_TO_16_TEMPLATE, values)
+            yield (
+                f"16bit_storage/uniform_32_to_16/{cap_name}_{name}",
+                spec,
+                specialize(UNIFORM_32_TO_16_TEMPLATE, values),
+            )
             skip += NUM_ELEMENTS * input_stride - 16
-
 
 
 UNIFORM_64_TO_16_TEMPLATE = (
@@ -553,9 +881,36 @@ FLOAT_TYPES_64_TO_16 = FLOAT_TYPES_32_TO_16.replace("v4f32", "v4f64")
 
 # (name, base64, base16, stride string, count, UBO stride, UBO padding, SSBO stride)
 FLOAT_COMPOSITES_64_TO_16 = [
-    ("scalar", "f64", "f16", "OpDecorate %f16arr ArrayStride 2\nOpDecorate %f64arr ArrayStride ", NUM_ELEMENTS, "16", 8, "8"),
-    ("vector", "v4f64", "v4f16", "OpDecorate %v4f16arr ArrayStride 8\nOpDecorate %v4f64arr ArrayStride ", NUM_ELEMENTS // 4, "32", 0, "32"),
-    ("matrix", "v4f64", "v4f16", "OpDecorate %m2v4f16arr ArrayStride 16\nOpDecorate %m2v4f64arr ArrayStride ", NUM_ELEMENTS // 8, "64", 0, "64"),
+    (
+        "scalar",
+        "f64",
+        "f16",
+        "OpDecorate %f16arr ArrayStride 2\nOpDecorate %f64arr ArrayStride ",
+        NUM_ELEMENTS,
+        "16",
+        8,
+        "8",
+    ),
+    (
+        "vector",
+        "v4f64",
+        "v4f16",
+        "OpDecorate %v4f16arr ArrayStride 8\nOpDecorate %v4f64arr ArrayStride ",
+        NUM_ELEMENTS // 4,
+        "32",
+        0,
+        "32",
+    ),
+    (
+        "matrix",
+        "v4f64",
+        "v4f16",
+        "OpDecorate %m2v4f16arr ArrayStride 16\nOpDecorate %m2v4f64arr ArrayStride ",
+        NUM_ELEMENTS // 8,
+        "64",
+        0,
+        "64",
+    ),
 ]
 
 
@@ -565,25 +920,42 @@ def uniform_64_to_16_cases():
             for mode_name, mode_decor, flags in ROUNDING_MODES:
                 is_ubo = cap_index == 1
                 values = {
-                    "capability": capability, "storage": decor, "stride": stride + (ubo_stride if is_ubo else ssbo_stride) + "\n", "base64": base64, "base16": base16,
-                    "rounding": mode_decor, "types": FLOAT_TYPES_64_TO_16, "convert": "OpFConvert", "index0": "", "matrix_prefix": "", "matrix_types": "",
-                    "matrix_decor": "", "matrix_store": "",
+                    "capability": capability,
+                    "storage": decor,
+                    "stride": stride + (ubo_stride if is_ubo else ssbo_stride) + "\n",
+                    "base64": base64,
+                    "base16": base16,
+                    "rounding": mode_decor,
+                    "types": FLOAT_TYPES_64_TO_16,
+                    "convert": "OpFConvert",
+                    "index0": "",
+                    "matrix_prefix": "",
+                    "matrix_types": "",
+                    "matrix_decor": "",
+                    "matrix_store": "",
                 }
                 if name == "matrix":
                     if mode_name == "rtz":
                         values["rounding"] += "\nOpDecorate %val16_1  FPRoundingMode RTZ\n"
                     elif mode_name == "rte":
                         values["rounding"] += "\nOpDecorate %val16_1  FPRoundingMode RTE\n"
-                    values.update({
-                        "index0": "%zero", "matrix_prefix": "m2",
-                        "matrix_types": "%m2v4f16 = OpTypeMatrix %v4f16 2\n%m2v4f64 = OpTypeMatrix %v4f64 2\n%m2v4f16arr = OpTypeArray %m2v4f16 %c_i32_16\n%m2v4f64arr = OpTypeArray %m2v4f64 %c_i32_16\n",
-                        "matrix_decor": "OpMemberDecorate %SSBO64 0 ColMajor\nOpMemberDecorate %SSBO64 0 MatrixStride 32\nOpMemberDecorate %SSBO16 0 ColMajor\nOpMemberDecorate %SSBO16 0 MatrixStride 8\n",
-                        "matrix_store": "%inloc_1  = OpAccessChain %v4f64ptr %ssbo64 %zero %x %c_i32_1\n%val64_1  = OpLoad %v4f64 %inloc_1\n%val16_1  = OpFConvert %v4f16 %val64_1\n"
-                        "%outloc_1 = OpAccessChain %v4f16ptr %ssbo16 %zero %x %c_i32_1\n            OpStore %outloc_1 %val16_1\n",
-                    })
+                    values.update(
+                        {
+                            "index0": "%zero",
+                            "matrix_prefix": "m2",
+                            "matrix_types": "%m2v4f16 = OpTypeMatrix %v4f16 2\n%m2v4f64 = OpTypeMatrix %v4f64 2\n%m2v4f16arr = OpTypeArray %m2v4f16 %c_i32_16\n%m2v4f64arr = OpTypeArray %m2v4f64 %c_i32_16\n",
+                            "matrix_decor": "OpMemberDecorate %SSBO64 0 ColMajor\nOpMemberDecorate %SSBO64 0 MatrixStride 32\nOpMemberDecorate %SSBO16 0 ColMajor\nOpMemberDecorate %SSBO16 0 MatrixStride 8\n",
+                            "matrix_store": "%inloc_1  = OpAccessChain %v4f64ptr %ssbo64 %zero %x %c_i32_1\n%val64_1  = OpLoad %v4f64 %inloc_1\n%val16_1  = OpFConvert %v4f16 %val64_1\n"
+                            "%outloc_1 = OpAccessChain %v4f16ptr %ssbo16 %zero %x %c_i32_1\n            OpStore %outloc_1 %val16_1\n",
+                        }
+                    )
                 padding = ubo_padding if is_ubo else 0
                 spec = f"group=u64to16;cap={cap_index};count={count};padding={padding};mode={flags}"
-                yield f"16bit_storage/uniform_64_to_16/{cap_name}_{name}_float_{mode_name}", spec, specialize(UNIFORM_64_TO_16_TEMPLATE, values)
+                yield (
+                    f"16bit_storage/uniform_64_to_16/{cap_name}_{name}_float_{mode_name}",
+                    spec,
+                    specialize(UNIFORM_64_TO_16_TEMPLATE, values),
+                )
 
 
 UNIFORM_16_TO_64_TEMPLATE = (
@@ -669,33 +1041,117 @@ MATRIX_STORE_16_TO_64 = "".join(
 
 # (name, base64, base16, stride string, UBO stride, UBO padding, SSBO stride, constant index, count, data kind)
 FLOAT_COMPOSITES_16_TO_64 = [
-    ("scalar", "f64", "f16", "OpDecorate %f64arr ArrayStride 8\nOpDecorate %f16arr ArrayStride ", "16", 14, "2", -1, NUM_ELEMENTS, "scalar"),
-    ("scalar_const_idx_5", "f64", "f16", "OpDecorate %f64arr ArrayStride 8\nOpDecorate %f16arr ArrayStride ", "16", 14, "2", 5, NUM_ELEMENTS, "scalar"),
-    ("scalar_const_idx_8", "f64", "f16", "OpDecorate %f64arr ArrayStride 8\nOpDecorate %f16arr ArrayStride ", "16", 14, "2", 8, NUM_ELEMENTS, "scalar"),
-    ("vector", "v2f64", "v2f16", "OpDecorate %v2f64arr ArrayStride 16\nOpDecorate %v2f16arr ArrayStride ", "16", 12, "4", -1, NUM_ELEMENTS // 2, "vec2"),
-    ("matrix", "v2f64", "v2f16", "OpDecorate %m4v2f64arr ArrayStride 64\nOpDecorate %m4v2f16arr ArrayStride ", "64", 0, "64", -1, NUM_ELEMENTS // 8, "mat"),
+    (
+        "scalar",
+        "f64",
+        "f16",
+        "OpDecorate %f64arr ArrayStride 8\nOpDecorate %f16arr ArrayStride ",
+        "16",
+        14,
+        "2",
+        -1,
+        NUM_ELEMENTS,
+        "scalar",
+    ),
+    (
+        "scalar_const_idx_5",
+        "f64",
+        "f16",
+        "OpDecorate %f64arr ArrayStride 8\nOpDecorate %f16arr ArrayStride ",
+        "16",
+        14,
+        "2",
+        5,
+        NUM_ELEMENTS,
+        "scalar",
+    ),
+    (
+        "scalar_const_idx_8",
+        "f64",
+        "f16",
+        "OpDecorate %f64arr ArrayStride 8\nOpDecorate %f16arr ArrayStride ",
+        "16",
+        14,
+        "2",
+        8,
+        NUM_ELEMENTS,
+        "scalar",
+    ),
+    (
+        "vector",
+        "v2f64",
+        "v2f16",
+        "OpDecorate %v2f64arr ArrayStride 16\nOpDecorate %v2f16arr ArrayStride ",
+        "16",
+        12,
+        "4",
+        -1,
+        NUM_ELEMENTS // 2,
+        "vec2",
+    ),
+    (
+        "matrix",
+        "v2f64",
+        "v2f16",
+        "OpDecorate %m4v2f64arr ArrayStride 64\nOpDecorate %m4v2f16arr ArrayStride ",
+        "64",
+        0,
+        "64",
+        -1,
+        NUM_ELEMENTS // 8,
+        "mat",
+    ),
 ]
 
 
 def uniform_16_to_64_cases():
     for cap_index, (cap_name, capability, decor) in enumerate(CAPABILITIES):
-        for name, base64, base16, stride, ubo_stride, ubo_padding, ssbo_stride, constant, count, kind in FLOAT_COMPOSITES_16_TO_64:
+        for (
+            name,
+            base64,
+            base16,
+            stride,
+            ubo_stride,
+            ubo_padding,
+            ssbo_stride,
+            constant,
+            count,
+            kind,
+        ) in FLOAT_COMPOSITES_16_TO_64:
             is_ubo = cap_index == 1
             values = {
-                "capability": capability, "storage": decor, "stride": stride + (ubo_stride if is_ubo else ssbo_stride), "base64": base64, "base16": base16,
-                "types": FLOAT_TYPES_16_TO_64, "convert": "OpFConvert", "constarrayidx": str(max(constant, 0)), "arrayindex": "c_i32_ci" if constant >= 0 else "x",
-                "index0": "", "matrix_prefix": "", "matrix_types": "", "matrix_decor": "", "matrix_store": "",
+                "capability": capability,
+                "storage": decor,
+                "stride": stride + (ubo_stride if is_ubo else ssbo_stride),
+                "base64": base64,
+                "base16": base16,
+                "types": FLOAT_TYPES_16_TO_64,
+                "convert": "OpFConvert",
+                "constarrayidx": str(max(constant, 0)),
+                "arrayindex": "c_i32_ci" if constant >= 0 else "x",
+                "index0": "",
+                "matrix_prefix": "",
+                "matrix_types": "",
+                "matrix_decor": "",
+                "matrix_store": "",
             }
             if kind == "mat":
-                values.update({
-                    "index0": "%zero", "matrix_prefix": "m4",
-                    "matrix_types": "%m4v2f16 = OpTypeMatrix %v2f16 4\n%m4v2f64 = OpTypeMatrix %v2f64 4\n%m4v2f16arr = OpTypeArray %m4v2f16 %c_i32_16\n%m4v2f64arr = OpTypeArray %m4v2f64 %c_i32_16\n",
-                    "matrix_decor": "OpMemberDecorate %SSBO64 0 ColMajor\nOpMemberDecorate %SSBO64 0 MatrixStride 16\nOpMemberDecorate %SSBO16 0 ColMajor\nOpMemberDecorate %SSBO16 0 MatrixStride 16\n",
-                    "matrix_store": MATRIX_STORE_16_TO_64,
-                })
+                values.update(
+                    {
+                        "index0": "%zero",
+                        "matrix_prefix": "m4",
+                        "matrix_types": "%m4v2f16 = OpTypeMatrix %v2f16 4\n%m4v2f64 = OpTypeMatrix %v2f64 4\n%m4v2f16arr = OpTypeArray %m4v2f16 %c_i32_16\n%m4v2f64arr = OpTypeArray %m4v2f64 %c_i32_16\n",
+                        "matrix_decor": "OpMemberDecorate %SSBO64 0 ColMajor\nOpMemberDecorate %SSBO64 0 MatrixStride 16\nOpMemberDecorate %SSBO16 0 ColMajor\nOpMemberDecorate %SSBO16 0 MatrixStride 16\n",
+                        "matrix_store": MATRIX_STORE_16_TO_64,
+                    }
+                )
             padding = ubo_padding if is_ubo else 0
             spec = f"group=u16to64;cap={cap_index};count={count};padding={padding};const={constant};kind={kind}"
-            yield f"16bit_storage/uniform_16_to_64/{cap_name}_{name}_float", spec, specialize(UNIFORM_16_TO_64_TEMPLATE, values)
+            yield (
+                f"16bit_storage/uniform_16_to_64/{cap_name}_{name}_float",
+                spec,
+                specialize(UNIFORM_16_TO_64_TEMPLATE, values),
+            )
 
 
 PUSH_CONSTANT_TEMPLATE = (
@@ -829,9 +1285,20 @@ PUSH_MATRIX_64 = {
 
 def push_constant_values(wide, basewide, base16, stride, types, convert, constant, arrayindex_default="x"):
     return {
-        "float64_capability": "OpCapability Float64\n" if wide == "64" else "", "wide": wide, "basewide": basewide, "base16": base16, "stride": stride, "types": types,
-        "convert": convert, "constant_index": f"%c_i32_ci  = OpConstant %i32 {constant}\n" if constant >= 0 else "", "arrayindex": "c_i32_ci" if constant >= 0 else "x",
-        "index0": "", "matrix_prefix": "", "matrix_types": "", "matrix_decor": "", "matrix_store": "",
+        "float64_capability": "OpCapability Float64\n" if wide == "64" else "",
+        "wide": wide,
+        "basewide": basewide,
+        "base16": base16,
+        "stride": stride,
+        "types": types,
+        "convert": convert,
+        "constant_index": f"%c_i32_ci  = OpConstant %i32 {constant}\n" if constant >= 0 else "",
+        "arrayindex": "c_i32_ci" if constant >= 0 else "x",
+        "index0": "",
+        "matrix_prefix": "",
+        "matrix_types": "",
+        "matrix_decor": "",
+        "matrix_store": "",
     }
 
 
@@ -842,8 +1309,24 @@ def push_constant_cases():
         ("scalar_float", "f32", "f16", f32_scalar, -1, 64, False),
         ("scalar_const_idx_5_float", "f32", "f16", f32_scalar, 5, 64, False),
         ("scalar_const_idx_8_float", "f32", "f16", f32_scalar, 8, 64, False),
-        ("vector_float", "v4f32", "v4f16", "OpDecorate %v4f32arr ArrayStride 16\nOpDecorate %v4f16arr ArrayStride 8\n", -1, 16, False),
-        ("matrix_float", "v4f32", "v4f16", "OpDecorate %m2v4f32arr ArrayStride 32\nOpDecorate %m2v4f16arr ArrayStride 16\n", -1, 8, True),
+        (
+            "vector_float",
+            "v4f32",
+            "v4f16",
+            "OpDecorate %v4f32arr ArrayStride 16\nOpDecorate %v4f16arr ArrayStride 8\n",
+            -1,
+            16,
+            False,
+        ),
+        (
+            "matrix_float",
+            "v4f32",
+            "v4f16",
+            "OpDecorate %m2v4f32arr ArrayStride 32\nOpDecorate %m2v4f16arr ArrayStride 16\n",
+            -1,
+            8,
+            True,
+        ),
     ]
     for name, base32, base16, stride, constant, count, matrix in float_cases:
         values = push_constant_values("32", base32, base16, stride, PUSH_FLOAT_TYPES_32, "OpFConvert", constant)
@@ -852,23 +1335,124 @@ def push_constant_cases():
         spec = f"group=push16to32;kind=float;count={count};const={constant};signed=0"
         yield f"16bit_storage/push_constant_16_to_32/{name}", spec, specialize(PUSH_CONSTANT_TEMPLATE, values)
     int_cases = [
-        ("scalar_sint", True, PUSH_SINT_TYPES, "i32", "i16", "OpSConvert", "OpDecorate %i32arr ArrayStride 4\nOpDecorate %i16arr ArrayStride 2\n", -1, 64),
-        ("scalar_sint_const_idx_5", True, PUSH_SINT_TYPES, "i32", "i16", "OpSConvert", "OpDecorate %i32arr ArrayStride 4\nOpDecorate %i16arr ArrayStride 2\n", 5, 64),
-        ("scalar_sint_const_idx_8", True, PUSH_SINT_TYPES, "i32", "i16", "OpSConvert", "OpDecorate %i32arr ArrayStride 4\nOpDecorate %i16arr ArrayStride 2\n", 8, 64),
-        ("scalar_uint", False, PUSH_UINT_TYPES, "u32", "u16", "OpUConvert", "OpDecorate %u32arr ArrayStride 4\nOpDecorate %u16arr ArrayStride 2\n", -1, 64),
-        ("scalar_uint_const_idx_5", False, PUSH_UINT_TYPES, "u32", "u16", "OpUConvert", "OpDecorate %u32arr ArrayStride 4\nOpDecorate %u16arr ArrayStride 2\n", 5, 64),
-        ("scalar_uint_const_idx_8", False, PUSH_UINT_TYPES, "u32", "u16", "OpUConvert", "OpDecorate %u32arr ArrayStride 4\nOpDecorate %u16arr ArrayStride 2\n", 8, 64),
-        ("vector_sint", True, PUSH_SINT_TYPES, "v2i32", "v2i16", "OpSConvert", "OpDecorate %v2i32arr ArrayStride 8\nOpDecorate %v2i16arr ArrayStride 4\n", -1, 32),
-        ("vector_uint", False, PUSH_UINT_TYPES, "v2u32", "v2u16", "OpUConvert", "OpDecorate %v2u32arr ArrayStride 8\nOpDecorate %v2u16arr ArrayStride 4\n", -1, 32),
+        (
+            "scalar_sint",
+            True,
+            PUSH_SINT_TYPES,
+            "i32",
+            "i16",
+            "OpSConvert",
+            "OpDecorate %i32arr ArrayStride 4\nOpDecorate %i16arr ArrayStride 2\n",
+            -1,
+            64,
+        ),
+        (
+            "scalar_sint_const_idx_5",
+            True,
+            PUSH_SINT_TYPES,
+            "i32",
+            "i16",
+            "OpSConvert",
+            "OpDecorate %i32arr ArrayStride 4\nOpDecorate %i16arr ArrayStride 2\n",
+            5,
+            64,
+        ),
+        (
+            "scalar_sint_const_idx_8",
+            True,
+            PUSH_SINT_TYPES,
+            "i32",
+            "i16",
+            "OpSConvert",
+            "OpDecorate %i32arr ArrayStride 4\nOpDecorate %i16arr ArrayStride 2\n",
+            8,
+            64,
+        ),
+        (
+            "scalar_uint",
+            False,
+            PUSH_UINT_TYPES,
+            "u32",
+            "u16",
+            "OpUConvert",
+            "OpDecorate %u32arr ArrayStride 4\nOpDecorate %u16arr ArrayStride 2\n",
+            -1,
+            64,
+        ),
+        (
+            "scalar_uint_const_idx_5",
+            False,
+            PUSH_UINT_TYPES,
+            "u32",
+            "u16",
+            "OpUConvert",
+            "OpDecorate %u32arr ArrayStride 4\nOpDecorate %u16arr ArrayStride 2\n",
+            5,
+            64,
+        ),
+        (
+            "scalar_uint_const_idx_8",
+            False,
+            PUSH_UINT_TYPES,
+            "u32",
+            "u16",
+            "OpUConvert",
+            "OpDecorate %u32arr ArrayStride 4\nOpDecorate %u16arr ArrayStride 2\n",
+            8,
+            64,
+        ),
+        (
+            "vector_sint",
+            True,
+            PUSH_SINT_TYPES,
+            "v2i32",
+            "v2i16",
+            "OpSConvert",
+            "OpDecorate %v2i32arr ArrayStride 8\nOpDecorate %v2i16arr ArrayStride 4\n",
+            -1,
+            32,
+        ),
+        (
+            "vector_uint",
+            False,
+            PUSH_UINT_TYPES,
+            "v2u32",
+            "v2u16",
+            "OpUConvert",
+            "OpDecorate %v2u32arr ArrayStride 8\nOpDecorate %v2u16arr ArrayStride 4\n",
+            -1,
+            32,
+        ),
     ]
     for name, is_signed, types, base32, base16, opcode, stride, constant, count in int_cases:
         values = push_constant_values("32", base32, base16, stride, types, opcode, constant)
         spec = f"group=push16to32;kind=int;count={count};const={constant};signed={int(is_signed)}"
         yield f"16bit_storage/push_constant_16_to_32/{name}", spec, specialize(PUSH_CONSTANT_TEMPLATE, values)
     float64_cases = [
-        ("scalar_float", "f64", "f16", "OpDecorate %f64arr ArrayStride 8\nOpDecorate %f16arr ArrayStride 2\n", 64, False),
-        ("vector_float", "v4f64", "v4f16", "OpDecorate %v4f64arr ArrayStride 32\nOpDecorate %v4f16arr ArrayStride 8\n", 16, False),
-        ("matrix_float", "v4f64", "v4f16", "OpDecorate %m2v4f64arr ArrayStride 64\nOpDecorate %m2v4f16arr ArrayStride 16\n", 8, True),
+        (
+            "scalar_float",
+            "f64",
+            "f16",
+            "OpDecorate %f64arr ArrayStride 8\nOpDecorate %f16arr ArrayStride 2\n",
+            64,
+            False,
+        ),
+        (
+            "vector_float",
+            "v4f64",
+            "v4f16",
+            "OpDecorate %v4f64arr ArrayStride 32\nOpDecorate %v4f16arr ArrayStride 8\n",
+            16,
+            False,
+        ),
+        (
+            "matrix_float",
+            "v4f64",
+            "v4f16",
+            "OpDecorate %m2v4f64arr ArrayStride 64\nOpDecorate %m2v4f16arr ArrayStride 16\n",
+            8,
+            True,
+        ),
     ]
     for name, base64, base16, stride, count, matrix in float64_cases:
         values = push_constant_values("64", base64, base16, stride, PUSH_FLOAT_TYPES_64, "OpFConvert", -1)
@@ -876,8 +1460,6 @@ def push_constant_cases():
             values.update(PUSH_MATRIX_64)
         spec = f"group=push16to64;kind=float;count={count};const=-1;signed=0"
         yield f"16bit_storage/push_constant_16_to_64/{name}", spec, specialize(PUSH_CONSTANT_TEMPLATE, values)
-
-
 
 
 STRESS_16_TO_16 = (
@@ -953,7 +1535,15 @@ def main():
         f'upstream_source = "{SOURCE}"\nrust_module = "spirv_assembly/storage16_tests"\n'
     ]
     count = 0
-    for name, spec, assembly in list(uniform_16_to_32_cases()) + list(uniform_32_to_16_cases()) + list(uniform_64_to_16_cases()) + list(uniform_16_to_64_cases()) + list(push_constant_cases()) + list(stress_cases()) + list(chain_access_cases()):
+    for name, spec, assembly in (
+        list(uniform_16_to_32_cases())
+        + list(uniform_32_to_16_cases())
+        + list(uniform_64_to_16_cases())
+        + list(uniform_16_to_64_cases())
+        + list(push_constant_cases())
+        + list(stress_cases())
+        + list(chain_access_cases())
+    ):
         const = "S16_" + "".join(c if c.isalnum() else "_" for c in name).upper()
         out.append(
             f'\n[[case]]\nname = "{name}"\nrust_const = "{const}"\nrust_type = "Storage16Case"\n'

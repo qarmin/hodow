@@ -21,7 +21,7 @@ DEFAULT_OUT = CRATE_DIR / "src" / "khr_gl" / "texture_view" / "tables.rs"
 
 
 def camel(name: str, prefix: str) -> str:
-    return "".join(part.capitalize() for part in name[len(prefix):].lower().split("_"))
+    return "".join(part.capitalize() for part in name[len(prefix) :].lower().split("_"))
 
 
 def function_body(src: str, name: str) -> str:
@@ -45,7 +45,7 @@ def switch_groups(body: str) -> tuple[list[tuple[list[str], list[str]]], bool]:
                 started = True
             continue
         if line.startswith("case "):
-            labels.append(line[len("case "):].rstrip(":").strip())
+            labels.append(line[len("case ") :].rstrip(":").strip())
         elif line.startswith("default:"):
             in_default = True
         elif "TCU_FAIL" in line and in_default:
@@ -65,17 +65,21 @@ def pattern(labels: list[str]) -> str:
 
 def gen_u32_lookup(src: str, cpp_name: str, rust_name: str, param: str) -> str:
     groups, _ = switch_groups(function_body(src, cpp_name))
-    out = [f"/// `TextureViewUtilities::{cpp_name}`\npub(super) fn {rust_name}({param}: GLenum) -> Result<u32, TestError> {{\n    Ok(match {param} {{\n"]
+    out = [
+        f"/// `TextureViewUtilities::{cpp_name}`\npub(super) fn {rust_name}({param}: GLenum) -> Result<u32, TestError> {{\n    Ok(match {param} {{\n"
+    ]
     for labels, stmts in groups:
         value = stmts[0].split("=")[1].strip()
         out.append(f"        {pattern(labels)} => {value},\n")
-    out.append(f'        _ => return Err(TestError::Fail("Unrecognized internalformat".to_string())),\n    }})\n}}\n\n')
+    out.append('        _ => return Err(TestError::Fail("Unrecognized internalformat".to_string())),\n    })\n}\n\n')
     return "".join(out)
 
 
 def gen_rgba_sizes(src: str, cpp_name: str, rust_name: str, param: str, what: str) -> str:
     groups, _ = switch_groups(function_body(src, cpp_name))
-    out = [f"/// `TextureViewUtilities::{cpp_name}`: bits of R, G, B and A.\npub(super) fn {rust_name}({param}: GLenum) -> Result<[u32; 4], TestError> {{\n    Ok(match {param} {{\n"]
+    out = [
+        f"/// `TextureViewUtilities::{cpp_name}`: bits of R, G, B and A.\npub(super) fn {rust_name}({param}: GLenum) -> Result<[u32; 4], TestError> {{\n    Ok(match {param} {{\n"
+    ]
     for labels, stmts in groups:
         values = [0, 0, 0, 0]
         for stmt in stmts:
@@ -88,21 +92,25 @@ def gen_rgba_sizes(src: str, cpp_name: str, rust_name: str, param: str, what: st
 
 def gen_enum_lookup(src: str, cpp_name: str, rust_name: str, param: str, enum_name: str, prefix: str) -> str:
     groups, _ = switch_groups(function_body(src, cpp_name))
-    out = [f"/// `TextureViewUtilities::{cpp_name}`\npub(super) fn {rust_name}({param}: GLenum) -> Result<{enum_name}, TestError> {{\n    Ok(match {param} {{\n"]
+    out = [
+        f"/// `TextureViewUtilities::{cpp_name}`\npub(super) fn {rust_name}({param}: GLenum) -> Result<{enum_name}, TestError> {{\n    Ok(match {param} {{\n"
+    ]
     for labels, stmts in groups:
         value = stmts[0].split("=")[1].strip()
         out.append(f"        {pattern(labels)} => {enum_name}::{camel(value, prefix)},\n")
-    out.append(f'        _ => return Err(TestError::Fail("Unrecognized internalformat".to_string())),\n    }})\n}}\n\n')
+    out.append('        _ => return Err(TestError::Fail("Unrecognized internalformat".to_string())),\n    })\n}\n\n')
     return "".join(out)
 
 
 def gen_glenum_lookup(src: str, cpp_name: str, rust_name: str, param: str) -> str:
     groups, _ = switch_groups(function_body(src, cpp_name))
-    out = [f"/// `TextureViewUtilities::{cpp_name}`\npub(super) fn {rust_name}({param}: GLenum) -> Result<GLenum, TestError> {{\n    Ok(match {param} {{\n"]
+    out = [
+        f"/// `TextureViewUtilities::{cpp_name}`\npub(super) fn {rust_name}({param}: GLenum) -> Result<GLenum, TestError> {{\n    Ok(match {param} {{\n"
+    ]
     for labels, stmts in groups:
         value = stmts[0].split("=")[1].strip()
         out.append(f"        {pattern(labels)} => glw::{value},\n")
-    out.append(f'        _ => return Err(TestError::Fail("Unrecognized internalformat".to_string())),\n    }})\n}}\n\n')
+    out.append('        _ => return Err(TestError::Fail("Unrecognized internalformat".to_string())),\n    })\n}\n\n')
     return "".join(out)
 
 
@@ -110,7 +118,9 @@ def gen_string_lookup(src: str, cpp_name: str, rust_name: str, param: str, falli
     groups, _ = switch_groups(function_body(src, cpp_name))
     ret = "Result<&'static str, TestError>" if fallible else "&'static str"
     wrap = ("Ok(match", ")") if fallible else ("match", "")
-    out = [f"/// `TextureViewUtilities::{cpp_name}`\npub(super) fn {rust_name}({param}: GLenum) -> {ret} {{\n    {wrap[0]} {param} {{\n"]
+    out = [
+        f"/// `TextureViewUtilities::{cpp_name}`\npub(super) fn {rust_name}({param}: GLenum) -> {ret} {{\n    {wrap[0]} {param} {{\n"
+    ]
     for labels, stmts in groups:
         value = stmts[0].split("=")[1].strip()
         out.append(f"        {pattern(labels)} => {value},\n")
@@ -166,15 +176,44 @@ pub(super) enum SamplerType {
 
 def generate(src: str) -> str:
     out = [HEADER]
-    out.append(gen_u32_lookup(src, "getAmountOfComponentsForInternalformat", "amount_of_components_for_internalformat", "internalformat"))
-    out.append(gen_rgba_sizes(src, "getComponentSizeForInternalformat", "component_size_for_internalformat", "internalformat", "internalformat"))
+    out.append(
+        gen_u32_lookup(
+            src, "getAmountOfComponentsForInternalformat", "amount_of_components_for_internalformat", "internalformat"
+        )
+    )
+    out.append(
+        gen_rgba_sizes(
+            src,
+            "getComponentSizeForInternalformat",
+            "component_size_for_internalformat",
+            "internalformat",
+            "internalformat",
+        )
+    )
     out.append(gen_rgba_sizes(src, "getComponentSizeForType", "component_size_for_type", "type_", "type"))
-    out.append(gen_enum_lookup(src, "getFormatOfInternalformat", "format_of_internalformat", "internalformat", "Format", "FORMAT_"))
+    out.append(
+        gen_enum_lookup(
+            src, "getFormatOfInternalformat", "format_of_internalformat", "internalformat", "Format", "FORMAT_"
+        )
+    )
     out.append(gen_glenum_lookup(src, "getGLFormatOfInternalformat", "gl_format_of_internalformat", "internalformat"))
     out.append(gen_string_lookup(src, "getInternalformatString", "internalformat_string", "internalformat", True))
-    out.append(gen_enum_lookup(src, "getSamplerTypeForInternalformat", "sampler_type_for_internalformat", "internalformat", "SamplerType", "SAMPLER_TYPE_"))
+    out.append(
+        gen_enum_lookup(
+            src,
+            "getSamplerTypeForInternalformat",
+            "sampler_type_for_internalformat",
+            "internalformat",
+            "SamplerType",
+            "SAMPLER_TYPE_",
+        )
+    )
     out.append(gen_string_lookup(src, "getTextureTargetString", "texture_target_string", "texture_target", False))
-    out.append(gen_glenum_lookup(src, "getTypeCompatibleWithInternalformat", "type_compatible_with_internalformat", "internalformat"))
+    out.append(
+        gen_glenum_lookup(
+            src, "getTypeCompatibleWithInternalformat", "type_compatible_with_internalformat", "internalformat"
+        )
+    )
     out.append(gen_bool_lookup(src, "isInternalformatCompressed", "is_internalformat_compressed", "internalformat"))
     return "".join(out).rstrip("\n") + "\n"
 

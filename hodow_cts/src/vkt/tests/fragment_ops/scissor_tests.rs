@@ -32,7 +32,7 @@ use crate::vk::ref_util::Unique;
 use crate::vkt::tests::fragment_ops::copy_image_to_buffer;
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
-/// The manifest declares its cases with this: the shader pair plus whether the vertex shader writes gl_PointSize.
+/// The manifest declares its cases with this: the shader pair plus whether the vertex shader writes `gl_PointSize`.
 pub struct ScissorProgram {
     pub name: &'static str,
     pub point_size: bool,
@@ -91,7 +91,7 @@ fn make_vertex(x: f32, y: f32, color: [f32; 4]) -> VertexData {
 /// `genVertices`
 fn gen_vertices(primitive: TestPrimitive, render_area: [f32; 4], primitive_color: [f32; 4]) -> Vec<VertexData> {
     let mut vertices = Vec::new();
-    let mut rng = XorShift(0x9E37_79B9_7F4A_7C15 ^ 1234);
+    let mut rng = XorShift(0x9E37_79B9_7F4A_7C15 ^ 0x4D2);
 
     let x0 = 2.0 * render_area[0] - 1.0;
     let y0 = 2.0 * render_area[1] - 1.0;
@@ -276,10 +276,10 @@ impl<'a> ScissorRenderer<'a> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_buffer_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 

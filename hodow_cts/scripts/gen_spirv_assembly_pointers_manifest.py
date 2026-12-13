@@ -77,7 +77,9 @@ def mux_template(phys):
         "${ExtraDecorations}"
     )
     if phys:
-        text += PHYS_STRUCT_DECORATIONS + "OpDecorate %first_ptr_param Restrict\nOpDecorate %second_ptr_param Restrict\n"
+        text += (
+            PHYS_STRUCT_DECORATIONS + "OpDecorate %first_ptr_param Restrict\nOpDecorate %second_ptr_param Restrict\n"
+        )
     else:
         text += (
             "OpDecorate %indata_a DescriptorSet 0\nOpDecorate %indata_a Binding 0\n"
@@ -198,10 +200,18 @@ def mux_cases(phys):
             values.update(specs)
             cases.append((name, specialize(template, values), is_single, vp, vpsb, name.startswith("writes_")))
 
-        add("reads_opselect_" + buffer_type, {"ResultStrategy": "%mux_output_var_ptr = OpSelect %sb_f32ptr %is_neg" + mux_input1 + mux_input2 + "\n"})
+        add(
+            "reads_opselect_" + buffer_type,
+            {"ResultStrategy": "%mux_output_var_ptr = OpSelect %sb_f32ptr %is_neg" + mux_input1 + mux_input2 + "\n"},
+        )
         add(
             "reads_opfunctioncall_" + buffer_type,
-            {"ResultStrategy": "%mux_output_var_ptr = OpFunctionCall %sb_f32ptr %choose_input_func %is_neg" + mux_input1 + mux_input2 + "\n"},
+            {
+                "ResultStrategy": "%mux_output_var_ptr = OpFunctionCall %sb_f32ptr %choose_input_func %is_neg"
+                + mux_input1
+                + mux_input2
+                + "\n"
+            },
         )
         add(
             "reads_opphi_" + buffer_type,
@@ -213,7 +223,11 @@ def mux_cases(phys):
                 "%take_mux_input_2 = OpLabel\n"
                 "                              OpBranch %end_label\n"
                 "%end_label = OpLabel\n"
-                "%mux_output_var_ptr = OpPhi %sb_f32ptr" + mux_input1 + "%take_mux_input_1" + mux_input2 + "%take_mux_input_2\n"
+                "%mux_output_var_ptr = OpPhi %sb_f32ptr"
+                + mux_input1
+                + "%take_mux_input_1"
+                + mux_input2
+                + "%take_mux_input_2\n"
             },
         )
         add(
@@ -427,11 +441,23 @@ def base_offset_single(outer, row, col, inner, vec4_array, vec4):
 def complex_cases(phys):
     """`addComplexTypesPhysicalOrVariablePointersComputeGroup`: (name, assembly, single, select_a, offset, features)."""
     template = complex_template(phys)
-    ab_decorations = "" if phys else "OpDecorate %inputA DescriptorSet 0                \nOpDecorate %inputB DescriptorSet 0                \nOpDecorate %inputA Binding 0                    \nOpDecorate %inputB Binding 1                    \n"
+    ab_decorations = (
+        ""
+        if phys
+        else "OpDecorate %inputA DescriptorSet 0                \nOpDecorate %inputB DescriptorSet 0                \nOpDecorate %inputA Binding 0                    \nOpDecorate %inputB Binding 1                    \n"
+    )
     ab_decorations += "OpDecorate %outer_struct    Block                \n"
-    c_decorations = "" if phys else "OpDecorate %inputC DescriptorSet 0                \nOpDecorate %inputC Binding 2                    \n"
+    c_decorations = (
+        ""
+        if phys
+        else "OpDecorate %inputC DescriptorSet 0                \nOpDecorate %inputC Binding 2                    \n"
+    )
     c_decorations += "" if phys else "OpDecorate %input_buffer    Block                \n"
-    ab_variables = "" if phys else "%inputA = OpVariable %outer_struct_ptr    StorageBuffer        \n%inputB = OpVariable %outer_struct_ptr    StorageBuffer        \n"
+    ab_variables = (
+        ""
+        if phys
+        else "%inputA = OpVariable %outer_struct_ptr    StorageBuffer        \n%inputB = OpVariable %outer_struct_ptr    StorageBuffer        \n"
+    )
     c_variables = "" if phys else "%inputC = OpVariable %input_buffer_ptr    StorageBuffer        \n"
     c_intermediates = "%inputC_a = OpAccessChain %outer_struct_ptr %inputC %c_i32_0\n%inputC_b = OpAccessChain %outer_struct_ptr %inputC %c_i32_1\n"
 
@@ -448,7 +474,9 @@ def complex_cases(phys):
             extra_cap = (
                 "OpCapability PhysicalStorageBufferAddressesEXT\n"
                 if phys
-                else ("OpCapability VariablePointersStorageBuffer\n" if is_single else "OpCapability VariablePointers\n")
+                else (
+                    "OpCapability VariablePointersStorageBuffer\n" if is_single else "OpCapability VariablePointers\n"
+                )
             )
             input_decorations = c_decorations if is_single else ab_decorations
             input_variables = c_variables if is_single else ab_variables
@@ -461,10 +489,23 @@ def complex_cases(phys):
             outer = (0 if select_a else 1) if is_single else 0
 
             indexes = [
-                (outer, 0, 0, 0, 0, 1), (outer, 1, 0, 1, 0, 2), (outer, 0, 1, 0, 1, 3), (outer, 1, 1, 1, 0, 0),
-                (outer, 0, 0, 1, 1, 1), (outer, 1, 0, 0, 0, 2), (outer, 1, 1, 1, 1, 3),
+                (outer, 0, 0, 0, 0, 1),
+                (outer, 1, 0, 1, 0, 2),
+                (outer, 0, 1, 0, 1, 3),
+                (outer, 1, 1, 1, 0, 0),
+                (outer, 0, 0, 1, 1, 1),
+                (outer, 1, 0, 0, 0, 2),
+                (outer, 1, 1, 1, 1, 3),
             ]
-            level_names = ["_outer_struct_", "_matrices_", "_arrays_", "_inner_structs_", "_vec4arr_", "_vec4_", "_float_"]
+            level_names = [
+                "_outer_struct_",
+                "_matrices_",
+                "_arrays_",
+                "_inner_structs_",
+                "_vec4arr_",
+                "_vec4_",
+                "_float_",
+            ]
 
             def locations(base, tag, chain_op):
                 if chain_op == "OpAccessChain":
@@ -473,18 +514,30 @@ def complex_cases(phys):
                         f"%{tag}_loc = OpAccessChain %mat2x2_ptr       " + base + " %c_i32_0",
                         f"%{tag}_loc = OpAccessChain %arr2_ptr         " + base + " %c_i32_0 %c_i32_0",
                         f"%{tag}_loc = OpAccessChain %inner_struct_ptr " + base + " %c_i32_0 %c_i32_1 %c_i32_1",
-                        f"%{tag}_loc = OpAccessChain %arr_v4f32_ptr    " + base + " %c_i32_0 %c_i32_0 %c_i32_0 %c_i32_1",
-                        f"%{tag}_loc = OpAccessChain %v4f32_ptr        " + base + " %c_i32_0 %c_i32_1 %c_i32_0 %c_i32_0 %c_i32_0",
-                        f"%{tag}_loc = OpAccessChain %sb_f32ptr        " + base + " %c_i32_0 %c_i32_1 %c_i32_1 %c_i32_1 %c_i32_1 %c_i32_3",
+                        f"%{tag}_loc = OpAccessChain %arr_v4f32_ptr    "
+                        + base
+                        + " %c_i32_0 %c_i32_0 %c_i32_0 %c_i32_1",
+                        f"%{tag}_loc = OpAccessChain %v4f32_ptr        "
+                        + base
+                        + " %c_i32_0 %c_i32_1 %c_i32_0 %c_i32_0 %c_i32_0",
+                        f"%{tag}_loc = OpAccessChain %sb_f32ptr        "
+                        + base
+                        + " %c_i32_0 %c_i32_1 %c_i32_1 %c_i32_1 %c_i32_1 %c_i32_3",
                     ]
                 return [
                     "",
                     f"%{tag}_loc = OpPtrAccessChain %mat2x2_ptr       " + base + " %c_i32_0 %c_i32_0",
                     f"%{tag}_loc = OpPtrAccessChain %arr2_ptr         " + base + " %c_i32_0 %c_i32_0 %c_i32_0",
                     f"%{tag}_loc = OpPtrAccessChain %inner_struct_ptr " + base + " %c_i32_0 %c_i32_0 %c_i32_1 %c_i32_1",
-                    f"%{tag}_loc = OpPtrAccessChain %arr_v4f32_ptr    " + base + " %c_i32_0 %c_i32_0 %c_i32_0 %c_i32_0 %c_i32_1",
-                    f"%{tag}_loc = OpPtrAccessChain %v4f32_ptr        " + base + " %c_i32_0 %c_i32_0 %c_i32_1 %c_i32_0 %c_i32_0 %c_i32_0",
-                    f"%{tag}_loc_arr = OpPtrAccessChain %arr_v4f32_ptr " + base + " %c_i32_0 %c_i32_0 %c_i32_1 %c_i32_1 %c_i32_1 "
+                    f"%{tag}_loc = OpPtrAccessChain %arr_v4f32_ptr    "
+                    + base
+                    + " %c_i32_0 %c_i32_0 %c_i32_0 %c_i32_0 %c_i32_1",
+                    f"%{tag}_loc = OpPtrAccessChain %v4f32_ptr        "
+                    + base
+                    + " %c_i32_0 %c_i32_0 %c_i32_1 %c_i32_0 %c_i32_0 %c_i32_0",
+                    f"%{tag}_loc_arr = OpPtrAccessChain %arr_v4f32_ptr "
+                    + base
+                    + " %c_i32_0 %c_i32_0 %c_i32_1 %c_i32_1 %c_i32_1 "
                     f"%{tag}_loc_first_elem = OpAccessChain %v4f32_ptr %{tag}_loc_arr %c_i32_0 "
                     f"%{tag}_loc = OpPtrAccessChain %sb_f32ptr %{tag}_loc_first_elem %c_i32_1 %c_i32_3",
                 ]
@@ -502,7 +555,15 @@ def complex_cases(phys):
                 "%c_i32_2",
                 "",
             ]
-            pointer_types = ["%outer_struct_ptr", "%mat2x2_ptr", "%arr2_ptr", "%inner_struct_ptr", "%arr_v4f32_ptr", "%v4f32_ptr", "%sb_f32ptr"]
+            pointer_types = [
+                "%outer_struct_ptr",
+                "%mat2x2_ptr",
+                "%arr2_ptr",
+                "%inner_struct_ptr",
+                "%arr_v4f32_ptr",
+                "%v4f32_ptr",
+                "%sb_f32ptr",
+            ]
             base_a_names = [base_a] + ["%a_loc"] * 6
             base_b_names = [base_b] + ["%b_loc"] * 6
 
@@ -510,8 +571,24 @@ def complex_cases(phys):
                 offset = base_offset_single(*indexes[level])
                 pointer_type = pointer_types[level]
                 strategies = {
-                    "opselect": "%var_ptr = OpSelect " + pointer_type + " " + spirv_select_a + " " + base_a_names[level] + " " + base_b_names[level] + "\n",
-                    "opfunctioncall": "%var_ptr = OpFunctionCall " + pointer_type + " %choose_input_func " + spirv_select_a + " " + base_a_names[level] + " " + base_b_names[level] + "\n",
+                    "opselect": "%var_ptr = OpSelect "
+                    + pointer_type
+                    + " "
+                    + spirv_select_a
+                    + " "
+                    + base_a_names[level]
+                    + " "
+                    + base_b_names[level]
+                    + "\n",
+                    "opfunctioncall": "%var_ptr = OpFunctionCall "
+                    + pointer_type
+                    + " %choose_input_func "
+                    + spirv_select_a
+                    + " "
+                    + base_a_names[level]
+                    + " "
+                    + base_b_names[level]
+                    + "\n",
                     "opphi": "                  OpSelectionMerge %end_label None\n"
                     "                  OpBranchConditional " + spirv_select_a + " %take_input_a %take_input_b\n"
                     "%take_input_a = OpLabel\n"
@@ -519,11 +596,25 @@ def complex_cases(phys):
                     "%take_input_b = OpLabel\n"
                     "                  OpBranch %end_label\n"
                     "%end_label = OpLabel\n"
-                    "%var_ptr = OpPhi " + pointer_type + " " + base_a_names[level] + " %take_input_a " + base_b_names[level] + " %take_input_b\n",
+                    "%var_ptr = OpPhi "
+                    + pointer_type
+                    + " "
+                    + base_a_names[level]
+                    + " %take_input_a "
+                    + base_b_names[level]
+                    + " %take_input_b\n",
                     "opcopyobject": "%in_a_copy = OpCopyObject " + pointer_type + " " + base_a_names[level] + "\n"
                     "%in_b_copy = OpCopyObject " + pointer_type + " " + base_b_names[level] + "\n"
                     "%var_ptr = OpSelect " + pointer_type + " " + spirv_select_a + " %in_a_copy %in_b_copy\n",
-                    "opptraccesschain": "%var_ptr = OpSelect " + pointer_type + " " + spirv_select_a + " " + base_a_names[level] + " " + base_b_names[level] + "\n",
+                    "opptraccesschain": "%var_ptr = OpSelect "
+                    + pointer_type
+                    + " "
+                    + spirv_select_a
+                    + " "
+                    + base_a_names[level]
+                    + " "
+                    + base_b_names[level]
+                    + "\n",
                 }
                 for op in ("opselect", "opfunctioncall", "opphi", "opcopyobject", "opptraccesschain"):
                     ptr_chain = op == "opptraccesschain"
@@ -540,7 +631,9 @@ def complex_cases(phys):
                         "selection_strategy": strategies[op],
                     }
                     name = op + level_names[level] + buffer_type + selected_input
-                    cases.append((name, specialize(template, values), bool(is_single), bool(select_a), offset, vp, vpsb))
+                    cases.append(
+                        (name, specialize(template, values), bool(is_single), bool(select_a), offset, vp, vpsb)
+                    )
     return cases
 
 
@@ -623,12 +716,24 @@ def main():
             prefix = [kind] + (["64b_indexing"] if b64 else [])
             flags = f"phys={int(phys)};b64={int(b64)}"
             for name, assembly, single, vp, vpsb, is_write in mux_cases(phys):
-                emit(prefix + ["compute", name], assembly, f"group=mux;single={int(single)};write={int(is_write)};vp={int(vp)};vpsb={int(vpsb)};{flags}")
+                emit(
+                    prefix + ["compute", name],
+                    assembly,
+                    f"group=mux;single={int(single)};write={int(is_write)};vp={int(vp)};vpsb={int(vpsb)};{flags}",
+                )
             for name, assembly, single, select_a, offset, vp, vpsb in complex_cases(phys):
-                emit(prefix + ["complex_types_compute", name], assembly, f"group=complex;single={int(single)};sel={int(select_a)};offset={offset};vp={int(vp)};vpsb={int(vpsb)};{flags}")
+                emit(
+                    prefix + ["complex_types_compute", name],
+                    assembly,
+                    f"group=complex;single={int(single)};sel={int(select_a)};offset={offset};vp={int(vp)};vpsb={int(vpsb)};{flags}",
+                )
             if not phys:
                 for name, strategy in NULLPTR_STRATEGIES:
-                    emit(prefix + ["nullptr_compute", name], specialize(NULLPTR_TEMPLATE, {"NullptrTestingStrategy": strategy}), f"group=nullptr;single=0;vp=1;vpsb=0;{flags}")
+                    emit(
+                        prefix + ["nullptr_compute", name],
+                        specialize(NULLPTR_TEMPLATE, {"NullptrTestingStrategy": strategy}),
+                        f"group=nullptr;single=0;vp=1;vpsb=0;{flags}",
+                    )
 
     OUT.write_text("".join(out), encoding="utf-8")
     print(f"wrote {count} cases")

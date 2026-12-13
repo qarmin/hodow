@@ -41,7 +41,6 @@ pub struct TestConfig {
     pub render_area: vk::Rect2D,
     /// Written by `initTests` and never read, exactly as upstream; the instance derives
     /// the aspects it needs from the format instead.
-    #[allow(dead_code)]
     pub aspect_flag: vk::ImageAspectFlags,
     pub sample_count: u32,
     pub depth_resolve_mode: vk::ResolveModeFlags,
@@ -146,7 +145,7 @@ impl TestCase for DepthStencilResolveTestCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut device_properties)
+                .get_physical_device_properties2(context.get_physical_device(), &mut device_properties);
         };
 
         let depth_resolve_mode = c.depth_resolve_mode;
@@ -555,7 +554,7 @@ impl TestInstance for DepthStencilResolveInstance<'_> {
 
         // `createBuffer`
         let pixel_size = crate::tcu::map_vk_format(c.format)
-            .and_then(|f| f.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .ok_or_else(|| TestError::NotPorted(format!("no pixel size for {:?}", c.format)))?;
         let buffer_size = (c.width * c.height * c.image_layers * pixel_size) as vk::DeviceSize;
         let buffer = BufferWithMemory::new(
@@ -1046,7 +1045,7 @@ impl DepthStencilResolveInstance<'_> {
     }
 
     /// `preRenderBarriers`. VUID-vkCmdBeginRendering-pRenderingInfo-09588 is why the
-    /// resolve image is moved out of TRANSFER_DST before the rendering starts.
+    /// resolve image is moved out of `TRANSFER_DST` before the rendering starts.
     fn pre_render_barriers(&self, r: &Resources) -> [vk::ImageMemoryBarrier; 2] {
         let range = self.image_range();
         let singlesample = vk::ImageMemoryBarrier::builder()
@@ -1259,7 +1258,7 @@ impl DepthStencilResolveInstance<'_> {
                         vk::RenderingFlags::CONTENTS_SECONDARY_COMMAND_BUFFERS,
                     )?;
                     unsafe {
-                        device.cmd_begin_rendering(sec_cmd_buffer, &make_rendering_info(vk::RenderingFlags::empty()))
+                        device.cmd_begin_rendering(sec_cmd_buffer, &make_rendering_info(vk::RenderingFlags::empty()));
                     };
                 } else {
                     self.begin_secondary_command_buffer(
@@ -1286,7 +1285,7 @@ impl DepthStencilResolveInstance<'_> {
                         device.cmd_begin_rendering(
                             *cmd_buffer,
                             &make_rendering_info(vk::RenderingFlags::CONTENTS_SECONDARY_COMMAND_BUFFERS),
-                        )
+                        );
                     };
                 }
                 unsafe { device.cmd_execute_commands(*cmd_buffer, &[sec_cmd_buffer]) };
@@ -1335,20 +1334,22 @@ impl DepthStencilResolveInstance<'_> {
 
                         if completely_contains {
                             unsafe {
-                                device
-                                    .cmd_begin_rendering(draw_target, &make_rendering_info(vk::RenderingFlags::empty()))
+                                device.cmd_begin_rendering(
+                                    draw_target,
+                                    &make_rendering_info(vk::RenderingFlags::empty()),
+                                );
                             };
                         } else {
                             unsafe {
                                 device.cmd_begin_rendering(
                                     *cmd_buffer,
                                     &make_rendering_info(vk::RenderingFlags::CONTENTS_SECONDARY_COMMAND_BUFFERS),
-                                )
+                                );
                             };
                         }
                     } else {
                         unsafe {
-                            device.cmd_begin_rendering(*cmd_buffer, &make_rendering_info(vk::RenderingFlags::empty()))
+                            device.cmd_begin_rendering(*cmd_buffer, &make_rendering_info(vk::RenderingFlags::empty()));
                         };
                     }
                 }

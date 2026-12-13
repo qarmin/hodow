@@ -465,14 +465,32 @@ def composites(narrow, wide, narrow_stride, wide_stride, vec, vec_narrow_stride,
         k = "i" if signed else "u"
         op = "OpSConvert" if signed else "OpUConvert"
         sname = "sint" if signed else "uint"
-        rows.append((f"scalar_{sname}", signed, f"{k}{wide}", f"{k}{narrow}", op,
-                     f"OpDecorate %{k}{wide}arr ArrayStride {wide_stride}\nOpDecorate %{k}{narrow}arr ArrayStride {narrow_stride}\n", None))
+        rows.append(
+            (
+                f"scalar_{sname}",
+                signed,
+                f"{k}{wide}",
+                f"{k}{narrow}",
+                op,
+                f"OpDecorate %{k}{wide}arr ArrayStride {wide_stride}\nOpDecorate %{k}{narrow}arr ArrayStride {narrow_stride}\n",
+                None,
+            )
+        )
     for signed in (True, False):
         k = "i" if signed else "u"
         op = "OpSConvert" if signed else "OpUConvert"
         sname = "sint" if signed else "uint"
-        rows.append((f"vector_{sname}", signed, f"v{vec}{k}{wide}", f"v{vec}{k}{narrow}", op,
-                     f"OpDecorate %v{vec}{k}{wide}arr ArrayStride {vec_wide_stride}\nOpDecorate %v{vec}{k}{narrow}arr ArrayStride {vec_narrow_stride}\n", count_vec))
+        rows.append(
+            (
+                f"vector_{sname}",
+                signed,
+                f"v{vec}{k}{wide}",
+                f"v{vec}{k}{narrow}",
+                op,
+                f"OpDecorate %v{vec}{k}{wide}arr ArrayStride {vec_wide_stride}\nOpDecorate %v{vec}{k}{narrow}arr ArrayStride {vec_narrow_stride}\n",
+                count_vec,
+            )
+        )
     return rows
 
 
@@ -480,42 +498,88 @@ def cases():
     # storagebuffer_32_to_8: scalar and vector of two, three-way strides 4/1 and 8/2.
     for name, signed, base_w, base_n, op, stride, vec in composites(8, 32, 1, 4, 2, 2, 8, True):
         count = 128 if not vec else 64
-        values = {"capability": "StorageBuffer8BitAccess", "capability16": "", "extension16": "", "stride": stride, "base32": base_w, "base8": base_n,
-                  "types": types_32_to_8(signed), "convert": op}
+        values = {
+            "capability": "StorageBuffer8BitAccess",
+            "capability16": "",
+            "extension16": "",
+            "stride": stride,
+            "base32": base_w,
+            "base8": base_n,
+            "types": types_32_to_8(signed),
+            "convert": op,
+        }
         spec = f"group=s32to8;count={count};signed={int(signed)}"
         yield f"8bit_storage/storagebuffer_32_to_8/storage_buffer_{name}", spec, specialize(STORAGE_32_TO_8, values)
     # uniform_8_to_32: the narrow side is a uniform with an array stride of 16, four to a vector.
     for idx, (name, signed, base_w, base_n, op, stride, vec) in enumerate(composites(8, 32, 16, 4, 4, 16, 16, True)):
         comp = 4 if vec else 1
-        values = {"capability": "UniformAndStorageBuffer8BitAccess", "capability16": "", "extension16": "", "stride": stride, "base32": base_w, "base8": base_n,
-                  "types": types_8_to_wide(signed, 32, "Uniform", "StorageBuffer", 4), "convert": op}
+        values = {
+            "capability": "UniformAndStorageBuffer8BitAccess",
+            "capability16": "",
+            "extension16": "",
+            "stride": stride,
+            "base32": base_w,
+            "base8": base_n,
+            "types": types_8_to_wide(signed, 32, "Uniform", "StorageBuffer", 4),
+            "convert": op,
+        }
         spec = f"group=u8to32;idx={idx};comp={comp};signed={int(signed)}"
         yield f"8bit_storage/uniform_8_to_32/uniform_{name}", spec, specialize(UNIFORM_8_TO_32, values)
     # push_constant_8_to_32
     for name, signed, base_w, base_n, op, stride, vec in composites(8, 32, 1, 4, 2, 2, 8, True):
         count = 64 if not vec else 32
-        values = {"capability": "StoragePushConstant8", "capability16": "", "extension16": "", "stride": stride, "base32": base_w, "base8": base_n,
-                  "types": types_8_to_wide(signed, 32, "PushConstant", "StorageBuffer", 2, push=True), "convert": op}
+        values = {
+            "capability": "StoragePushConstant8",
+            "capability16": "",
+            "extension16": "",
+            "stride": stride,
+            "base32": base_w,
+            "base8": base_n,
+            "types": types_8_to_wide(signed, 32, "PushConstant", "StorageBuffer", 2, push=True),
+            "convert": op,
+        }
         spec = f"group=p8to32;count={count};signed={int(signed)}"
         yield f"8bit_storage/push_constant_8_to_32/{name}", spec, specialize(PUSH_8_TO_32, values)
     # storagebuffer_16_to_8
     for name, signed, base_w, base_n, op, stride, vec in composites(8, 16, 1, 2, 2, 2, 4, True):
         count = 128 if not vec else 64
-        values = {"capability": "StorageBuffer8BitAccess", "capability16": "OpCapability StorageUniform16\n", "extension16": 'OpExtension "SPV_KHR_16bit_storage"\n', "stride": stride,
-                  "base16": base_w, "base8": base_n, "types": types_16_to_8(signed), "convert": op}
+        values = {
+            "capability": "StorageBuffer8BitAccess",
+            "capability16": "OpCapability StorageUniform16\n",
+            "extension16": 'OpExtension "SPV_KHR_16bit_storage"\n',
+            "stride": stride,
+            "base16": base_w,
+            "base8": base_n,
+            "types": types_16_to_8(signed),
+            "convert": op,
+        }
         spec = f"group=s16to8;count={count};signed={int(signed)}"
         yield f"8bit_storage/storagebuffer_16_to_8/storage_buffer_{name}", spec, specialize(STORAGE_16_TO_8, values)
     # uniform_8_to_16
     for idx, (name, signed, base_w, base_n, op, stride, vec) in enumerate(composites(8, 16, 16, 2, 4, 16, 8, True)):
         comp = 4 if vec else 1
-        values = {"capability": "UniformAndStorageBuffer8BitAccess", "capability16": "OpCapability StorageUniform16\n", "extension16": 'OpExtension "SPV_KHR_16bit_storage"\n',
-                  "stride": stride, "base16": base_w, "base8": base_n, "types": types_8_to_wide(signed, 16, "Uniform", "StorageBuffer", 4), "convert": op}
+        values = {
+            "capability": "UniformAndStorageBuffer8BitAccess",
+            "capability16": "OpCapability StorageUniform16\n",
+            "extension16": 'OpExtension "SPV_KHR_16bit_storage"\n',
+            "stride": stride,
+            "base16": base_w,
+            "base8": base_n,
+            "types": types_8_to_wide(signed, 16, "Uniform", "StorageBuffer", 4),
+            "convert": op,
+        }
         spec = f"group=u8to16;idx={idx};comp={comp};signed={int(signed)}"
         yield f"8bit_storage/uniform_8_to_16/uniform_{name}", spec, specialize(UNIFORM_8_TO_16, values)
     # push_constant_8_to_16
     for name, signed, base_w, base_n, op, stride, vec in composites(8, 16, 1, 2, 2, 2, 4, True):
         count = 64 if not vec else 32
-        values = {"stride": stride, "base16": base_w, "base8": base_n, "types": types_8_to_wide(signed, 16, "PushConstant", "StorageBuffer", 2, push=True), "convert": op}
+        values = {
+            "stride": stride,
+            "base16": base_w,
+            "base8": base_n,
+            "types": types_8_to_wide(signed, 16, "PushConstant", "StorageBuffer", 2, push=True),
+            "convert": op,
+        }
         spec = f"group=p8to16;count={count};signed={int(signed)}"
         yield f"8bit_storage/push_constant_8_to_16/{name}", spec, specialize(PUSH_8_TO_16, values)
     yield "8bit_storage/uniform_8_to_8/stress_test", "group=stress8", STRESS_8_TO_8

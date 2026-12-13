@@ -144,7 +144,7 @@ fn a_run_silent_for_an_hour_reads_as_interrupted_and_can_be_reaped() {
     let writer = store.open_run(meta("old", "cpu", 1)).unwrap();
     std::mem::forget(writer);
     let dir = store.run_dir("old").unwrap();
-    let long_ago = std::time::SystemTime::now() - std::time::Duration::from_secs(2 * 3600);
+    let long_ago = std::time::SystemTime::now() - std::time::Duration::from_hours(2);
     for f in [EVENTS_FILE, META_FILE] {
         std::fs::File::options()
             .write(true)

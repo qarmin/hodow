@@ -13,7 +13,9 @@
 
 use vulkanalia::prelude::v1_0::*;
 
-use crate::generated::shaders::image_sample_compressed_texture::*;
+use crate::generated::shaders::image_sample_compressed_texture::{
+    SAMPLE_TEXTURE_BC1, SAMPLE_TEXTURE_BC1_TWO_SAMPLERS, SAMPLE_TEXTURE_BC3, SAMPLE_TEXTURE_BC3_TWO_SAMPLERS,
+};
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{DescriptorPoolBuilder, DescriptorSetLayoutBuilder};
@@ -209,13 +211,13 @@ fn pipeline_state(width: u32, height: u32) -> DrawPipelineState {
 }
 
 /// `makeImageView` with a `VkImageViewUsageCreateInfo` chained
-fn make_image_view_with_usage<'a>(
-    device: &'a Device,
+fn make_image_view_with_usage(
+    device: &Device,
     image: vk::Image,
     format: vk::Format,
     subresource_range: vk::ImageSubresourceRange,
     usage: vk::ImageUsageFlags,
-) -> Result<Unique<'a, vk::ImageView>, TestError> {
+) -> Result<Unique<'_, vk::ImageView>, TestError> {
     let mut usage_info = vk::ImageViewUsageCreateInfo::builder().usage(usage);
     let info = vk::ImageViewCreateInfo::builder()
         .image(image)
@@ -567,7 +569,7 @@ impl TestInstance for SampleDrawnTextureTestInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(vertices.as_slice()),
-            )
+            );
         };
         flush_alloc(vk, vertex_buffer.get_allocation())?;
 
@@ -735,7 +737,7 @@ impl TestInstance for SampleDrawnTextureTestInstance<'_> {
                         0,
                         &[**set],
                         &[],
-                    )
+                    );
                 };
 
                 begin_render_pass(

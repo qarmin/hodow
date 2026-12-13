@@ -55,9 +55,7 @@ TESC = (
 
 TESE = (
     "#version 460\n"
-    "#extension GL_EXT_tessellation_shader : require\n"
-    + PC_DECL
-    + "layout(triangles) in;\n"
+    "#extension GL_EXT_tessellation_shader : require\n" + PC_DECL + "layout(triangles) in;\n"
     "in gl_PerVertex {\n"
     "    vec4 gl_Position;\n"
     "} gl_in[gl_MaxPatchVertices];\n"
@@ -74,9 +72,7 @@ TESE = (
 )
 
 GEOM = (
-    "#version 460\n"
-    + PC_DECL
-    + "layout (triangles) in;\n"
+    "#version 460\n" + PC_DECL + "layout (triangles) in;\n"
     "layout (triangle_strip, max_vertices=3) out;\n"
     "in gl_PerVertex {\n"
     "    vec4 gl_Position;\n"

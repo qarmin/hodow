@@ -21,11 +21,17 @@ OUT = CRATE / "shaders" / "manifest" / "spirv_assembly_16bit_struct.toml"
 SOURCE8 = "external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsm8bitStorageTests.cpp"
 SOURCE = "external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsm16bitStorageTests.cpp"
 TEMPLATE = "spirv_assembly/source.asm"
-CAPABILITIES = [("uniform_buffer_block", "StorageUniformBufferBlock16", "BufferBlock"), ("uniform", "StorageUniform16", "Block")]
+CAPABILITIES = [
+    ("uniform_buffer_block", "StorageUniformBufferBlock16", "BufferBlock"),
+    ("uniform", "StorageUniform16", "Block"),
+]
 
 
 def literals(text):
-    return "".join(bytes(literal, "utf-8").decode("unicode_escape") for literal in re.findall(r'"((?:[^"\\]|\\.)*)"', re.sub(r"//[^\n]*", "", text)))
+    return "".join(
+        bytes(literal, "utf-8").decode("unicode_escape")
+        for literal in re.findall(r'"((?:[^"\\]|\\.)*)"', re.sub(r"//[^\n]*", "", text))
+    )
 
 
 def function_text(source, name):
@@ -51,7 +57,11 @@ def loop_template(source, name):
 
 def mix_component(source, label):
     start = source.index(f"case SHADERTEMPLATE_{label}:", source.index("string getStructShaderComponet("))
-    ends = [source.index(marker, start + 10) for marker in ("    case SHADERTEMPLATE_", "    default:") if marker in source[start + 10 :]]
+    ends = [
+        source.index(marker, start + 10)
+        for marker in ("    case SHADERTEMPLATE_", "    default:")
+        if marker in source[start + 10 :]
+    ]
     return literals(source[start : min(ends)])
 
 
@@ -64,8 +74,14 @@ def mixed_cases(source):
     for index, (name, capability, storage) in enumerate(CAPABILITIES):
         uniform = index == 1
         values = {
-            "capability": f"OpCapability {capability}" if uniform else " ", "inPtr": "outPtr", "storage": "Block" if uniform else "BufferBlock", "zBeginLoop": loop_begin, "zEndLoop": loop_end,
-            "InOffsets": mix_component(source, "STRIDEMIX_STD140" if uniform else "STRIDEMIX_STD430").replace("${InOut}", "In"),
+            "capability": f"OpCapability {capability}" if uniform else " ",
+            "inPtr": "outPtr",
+            "storage": "Block" if uniform else "BufferBlock",
+            "zBeginLoop": loop_begin,
+            "zEndLoop": loop_end,
+            "InOffsets": mix_component(source, "STRIDEMIX_STD140" if uniform else "STRIDEMIX_STD430").replace(
+                "${InOut}", "In"
+            ),
             "OutOffsets": mix_component(source, "STRIDEMIX_STD430").replace("${InOut}", "Out"),
         }
         assembly = template
@@ -89,28 +105,48 @@ def storage8_cases(source8):
     cases = []
     template = template_of(function_text(source8, "addCompute8bitStorageUniform8StructTo32StructGroup"))
     values = {
-        "capability": "UniformAndStorageBuffer8BitAccess", "stridei8": mix_component(source8, "STRIDE8BIT_STD140"), "stridei32": mix_component(source8, "STRIDE32BIT_STD430"),
-        "32Storage": "StorageBuffer", "8Storage": "Uniform",
+        "capability": "UniformAndStorageBuffer8BitAccess",
+        "stridei8": mix_component(source8, "STRIDE8BIT_STD140"),
+        "stridei32": mix_component(source8, "STRIDE32BIT_STD430"),
+        "32Storage": "StorageBuffer",
+        "8Storage": "Uniform",
     }
     cases.append(("uniform_8struct_to_32struct", "uniform", "group=8to32c;cap=1", specialized(template, values)))
     template = template_of(function_text(source8, "addCompute8bitStorageUniform32StructTo8StructGroup"))
     values = {
-        "capability": "StorageBuffer8BitAccess", "stridei8": mix_component(source8, "STRIDE8BIT_STD430"), "stridei32": mix_component(source8, "STRIDE32BIT_STD140"),
-        "8Storage": "StorageBuffer", "32Storage": "Uniform",
+        "capability": "StorageBuffer8BitAccess",
+        "stridei8": mix_component(source8, "STRIDE8BIT_STD430"),
+        "stridei32": mix_component(source8, "STRIDE32BIT_STD140"),
+        "8Storage": "StorageBuffer",
+        "32Storage": "Uniform",
     }
-    cases.append(("storagebuffer_32struct_to_8struct", "storage_buffer", "group=32to8c;cap=0", specialized(template, values)))
+    cases.append(
+        ("storagebuffer_32struct_to_8struct", "storage_buffer", "group=32to8c;cap=0", specialized(template, values))
+    )
 
     function = function_text(source8, "addCompute8bitStorage8bitStructMixedTypesGroup")
     template = template_of(function)
     loop_begin = loop_template(source8, "loopBegin").replace("${loopName}", "z").replace("${exeCount}", "c_i32_11")
     loop_end = loop_template(source8, "loopEnd").replace("${loopName}", "z")
-    pointer_types = literals(function[function.index('specs["uniformPtr"]') : function.index('specs["inPtr"]')].split("?", 1)[1].split(":", 1)[0])
-    for index, (name, capability) in enumerate((("storage_buffer", "StorageBuffer8BitAccess"), ("uniform", "UniformAndStorageBuffer8BitAccess"))):
+    pointer_types = literals(
+        function[function.index('specs["uniformPtr"]') : function.index('specs["inPtr"]')]
+        .split("?", 1)[1]
+        .split(":", 1)[0]
+    )
+    for index, (name, capability) in enumerate(
+        (("storage_buffer", "StorageBuffer8BitAccess"), ("uniform", "UniformAndStorageBuffer8BitAccess"))
+    ):
         uniform = index == 1
         values = {
-            "zBeginLoop": loop_begin, "zEndLoop": loop_end, "inStorage": "Uniform" if uniform else "StorageBuffer", "capability": f"OpCapability {capability}" if uniform else "",
-            "uniformPtr": pointer_types if uniform else "", "inPtr": "inPtr" if uniform else "outPtr",
-            "InOffsets": mix_component(source8, "STRIDEMIX_STD140" if uniform else "STRIDEMIX_STD430").replace("${InOut}", "In"),
+            "zBeginLoop": loop_begin,
+            "zEndLoop": loop_end,
+            "inStorage": "Uniform" if uniform else "StorageBuffer",
+            "capability": f"OpCapability {capability}" if uniform else "",
+            "uniformPtr": pointer_types if uniform else "",
+            "inPtr": "inPtr" if uniform else "outPtr",
+            "InOffsets": mix_component(source8, "STRIDEMIX_STD140" if uniform else "STRIDEMIX_STD430").replace(
+                "${InOut}", "In"
+            ),
             "OutOffsets": mix_component(source8, "STRIDEMIX_STD430").replace("${InOut}", "Out"),
         }
         cases.append(("struct_mixed_types", name, f"group=mix8;cap={index}", specialized(template, values)))
@@ -124,8 +160,12 @@ def main():
     source = (Path(parser_args.cts_dir) / SOURCE).read_text()
     types = component(source, "TYPES")
     templates = {
-        "uniform_16struct_to_32struct": template_of(function_text(source, "addCompute16bitStorageUniform16StructTo32StructGroup")),
-        "uniform_32struct_to_16struct": template_of(function_text(source, "addCompute16bitStorageUniform32StructTo16StructGroup")),
+        "uniform_16struct_to_32struct": template_of(
+            function_text(source, "addCompute16bitStorageUniform16StructTo32StructGroup")
+        ),
+        "uniform_32struct_to_16struct": template_of(
+            function_text(source, "addCompute16bitStorageUniform32StructTo16StructGroup")
+        ),
     }
     out = [
         "# Shader manifest for dEQP-VK.spirv_assembly.instruction.compute.16bit_storage.uniform_{16struct_to_32struct,32struct_to_16struct}.*\n#\n"
@@ -158,7 +198,9 @@ def main():
             )
             count += 1
     source8 = (Path(parser_args.cts_dir) / SOURCE8).read_text()
-    extra = [("16bit_storage", "struct_mixed_types", name, spec, assembly) for name, spec, assembly in mixed_cases(source)]
+    extra = [
+        ("16bit_storage", "struct_mixed_types", name, spec, assembly) for name, spec, assembly in mixed_cases(source)
+    ]
     extra += [("8bit_storage", group, name, spec, assembly) for group, name, spec, assembly in storage8_cases(source8)]
     for api, group, name, spec, assembly in extra:
         out.append(

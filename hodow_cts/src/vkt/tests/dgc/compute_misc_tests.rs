@@ -95,7 +95,7 @@ struct MaxPcParams {
 }
 
 impl MaxPcParams {
-    /// Each item is going to be a uint32_t, so given pc_bytes we can calculate the number of items.
+    /// Each item is going to be a `uint32_t`, so given `pc_bytes` we can calculate the number of items.
     fn item_count(&self) -> u32 {
         self.pc_bytes / std::mem::size_of::<u32>() as u32
     }
@@ -105,20 +105,20 @@ impl Variant {
     fn pipeline_binds(&self) -> bool {
         matches!(
             self,
-            Variant::MultipleSets { .. }
-                | Variant::InlineUniformBlocks {
+            Self::MultipleSets { .. }
+                | Self::InlineUniformBlocks {
                     use_execution_set: true,
                     ..
                 }
-                | Variant::TwoCmdBuffers {
+                | Self::TwoCmdBuffers {
                     use_execution_set: true,
                     ..
                 }
-                | Variant::ScratchSpace
-                | Variant::DescriptorBufferPushDescriptor {
+                | Self::ScratchSpace
+                | Self::DescriptorBufferPushDescriptor {
                     use_execution_set: true
                 }
-                | Variant::MaxPushConstantRange(MaxPcParams {
+                | Self::MaxPushConstantRange(MaxPcParams {
                     use_execution_set: true,
                     ..
                 })
@@ -127,14 +127,14 @@ impl Variant {
 
     fn compute_queue(&self) -> bool {
         match *self {
-            Variant::ManyExecutes { compute_queue, .. }
-            | Variant::ManySequences { compute_queue, .. }
-            | Variant::TwoCmdBuffers { compute_queue, .. }
-            | Variant::MultipleSets { compute_queue, .. }
-            | Variant::InlineUniformBlocks { compute_queue, .. } => compute_queue,
-            Variant::MaxPushConstantRange(params) => params.use_compute_queue,
-            Variant::ScratchSpace => true,
-            Variant::NullSetLayoutsInfo | Variant::DescriptorBufferPushDescriptor { .. } => false,
+            Self::ManyExecutes { compute_queue, .. }
+            | Self::ManySequences { compute_queue, .. }
+            | Self::TwoCmdBuffers { compute_queue, .. }
+            | Self::MultipleSets { compute_queue, .. }
+            | Self::InlineUniformBlocks { compute_queue, .. } => compute_queue,
+            Self::MaxPushConstantRange(params) => params.use_compute_queue,
+            Self::ScratchSpace => true,
+            Self::NullSetLayoutsInfo | Self::DescriptorBufferPushDescriptor { .. } => false,
         }
     }
 }
@@ -151,7 +151,7 @@ impl TestCase for MiscCase {
 
     /// `generalCheckSupport`
     fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
-        if let Variant::NullSetLayoutsInfo = self.variant {
+        if matches!(self.variant, Variant::NullSetLayoutsInfo) {
             context.require_device_functionality("VK_EXT_shader_object")?;
             return check_dgc_ext_compute_support(context, DgcComputeSupportType::BindShader);
         }
@@ -174,7 +174,7 @@ impl TestCase for MiscCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.descriptor_buffer_push_descriptors == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -356,7 +356,7 @@ impl<'a> MiscInstance<'a> {
                 alloc.get_host_ptr().cast::<u32>(),
                 output_values.as_mut_ptr(),
                 output_values.len(),
-            )
+            );
         };
 
         let mut fail = false;
@@ -386,7 +386,7 @@ impl<'a> MiscInstance<'a> {
         )?;
         let alloc = buffer.get_allocation();
         unsafe {
-            std::ptr::copy_nonoverlapping(gen_cmds_data.as_ptr().cast::<u8>(), alloc.get_host_ptr(), size as usize)
+            std::ptr::copy_nonoverlapping(gen_cmds_data.as_ptr().cast::<u8>(), alloc.get_host_ptr(), size as usize);
         };
         flush_alloc(device, alloc)?;
         Ok(buffer)
@@ -578,11 +578,11 @@ impl<'a> MiscInstance<'a> {
                     dst_array_element: 0,
                     descriptor_count: 1,
                     descriptor_type: desc_type,
-                    buffer_info: &buffer_desc_info,
+                    buffer_info: &raw const buffer_desc_info,
                     ..Default::default()
                 };
                 unsafe {
-                    device.cmd_push_descriptor_set_khr(cmd_buffer, bind_point, pipeline_layout, 0, &[push_write])
+                    device.cmd_push_descriptor_set_khr(cmd_buffer, bind_point, pipeline_layout, 0, &[push_write]);
                 };
             }
             Some((set, _pool)) => unsafe {
@@ -609,7 +609,7 @@ impl<'a> MiscInstance<'a> {
                     shader_stages,
                     middle_items_range.offset,
                     &middle_bytes,
-                )
+                );
             };
         }
         pipeline.bind(cmd_buffer);
@@ -631,7 +631,7 @@ impl<'a> MiscInstance<'a> {
                 output_alloc.get_host_ptr().cast::<u32>(),
                 result_values.as_mut_ptr(),
                 result_values.len(),
-            )
+            );
         };
 
         let mut result_ok = true;
@@ -795,7 +795,7 @@ impl<'a> MiscInstance<'a> {
                 output_alloc.get_host_ptr().cast::<u32>(),
                 result_values.as_mut_ptr(),
                 result_values.len(),
-            )
+            );
         };
 
         let mut result_ok = true;
@@ -933,7 +933,7 @@ impl<'a> MiscInstance<'a> {
             let mut binding_index = 0u32;
             for i in 0..IUB_COUNT as usize {
                 writes.push(vk::WriteDescriptorSet {
-                    next: (&iub_writes[i] as *const vk::WriteDescriptorSetInlineUniformBlock).cast(),
+                    next: (&raw const iub_writes[i]).cast(),
                     dst_set: descriptor_sets[set_index].get(),
                     dst_binding: binding_index,
                     dst_array_element: 0,
@@ -949,7 +949,7 @@ impl<'a> MiscInstance<'a> {
                     dst_array_element: 0,
                     descriptor_count: 1,
                     descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
-                    buffer_info: &buffer_infos[i],
+                    buffer_info: &raw const buffer_infos[i],
                     ..Default::default()
                 });
                 binding_index += 1;
@@ -1119,7 +1119,7 @@ impl<'a> MiscInstance<'a> {
                     alloc.get_host_ptr().cast::<[u32; 4]>(),
                     result_values.as_mut_ptr(),
                     result_values.len(),
-                )
+                );
             };
 
             for j in 0..IUB_ITEM_COUNT as usize {
@@ -1454,7 +1454,7 @@ impl<'a> MiscInstance<'a> {
             )?;
             let alloc = buffer.get_allocation();
             unsafe {
-                std::ptr::copy_nonoverlapping(values.as_ptr().cast::<u8>(), alloc.get_host_ptr(), buffer_size as usize)
+                std::ptr::copy_nonoverlapping(values.as_ptr().cast::<u8>(), alloc.get_host_ptr(), buffer_size as usize);
             };
             flush_alloc(device, alloc)?;
             Ok(buffer)
@@ -1560,7 +1560,7 @@ impl<'a> MiscInstance<'a> {
                 output_alloc.get_host_ptr().cast::<i32>(),
                 output_values.as_mut_ptr(),
                 LOCAL_INVOCATIONS,
-            )
+            );
         };
 
         let mut fail = false;
@@ -1611,7 +1611,7 @@ impl<'a> MiscInstance<'a> {
                     input_values.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -1746,7 +1746,7 @@ impl<'a> MiscInstance<'a> {
                 alloc.get_host_ptr().cast::<u32>(),
                 output_values.as_mut_ptr(),
                 output_values.len(),
-            )
+            );
         };
 
         let mut fail = false;
@@ -1806,7 +1806,7 @@ impl<'a> MiscInstance<'a> {
                     initial_values.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -1892,7 +1892,7 @@ impl<'a> MiscInstance<'a> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
         }
 
@@ -2013,7 +2013,7 @@ impl<'a> MiscInstance<'a> {
                 alloc.get_host_ptr().cast::<u32>(),
                 output_values.as_mut_ptr(),
                 output_values.len(),
-            )
+            );
         };
 
         let mut result_ok = true;

@@ -58,8 +58,7 @@ def render(crates: dict[str, list[str]]) -> dict[Path, str]:
         groups = sorted(groups)
         root = CRATE_DIR / "src" / f"vk_{name}.rs"
         files[root] = (
-            HEADER
-            + f"//\n//! Vulkan test groups: {', '.join(groups)}.\n//!\n"
+            HEADER + f"//\n//! Vulkan test groups: {', '.join(groups)}.\n//!\n"
             "//! The groups say `crate::tcu`, `crate::vk`, `crate::vkt::...` and `crate::generated::shaders::...`, as they did\n"
             "//! when the whole Vulkan half was one crate, so every crate of the half has those paths: the framework is\n"
             "//! re-exported from `hodow_cts_base`, and the groups of `main` appear under `vkt::tests`.\n\n"
@@ -140,9 +139,13 @@ def main() -> int:
     if check:
         stale = [p for p, text in files.items() if not p.exists() or p.read_text() != text]
         for p in stale:
-            print(f"error: {p.relative_to(CRATE_DIR)} is out of date; run hodow_cts/scripts/vk_crates.py", file=sys.stderr)
+            print(
+                f"error: {p.relative_to(CRATE_DIR)} is out of date; run hodow_cts/scripts/vk_crates.py", file=sys.stderr
+            )
         if not stale:
-            print(f"ok: {len(crates)} crates, {sum(len(g) for g in crates.values())} groups, {len(files)} files up to date")
+            print(
+                f"ok: {len(crates)} crates, {sum(len(g) for g in crates.values())} groups, {len(files)} files up to date"
+            )
         return 1 if stale else 0
     for path, text in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)

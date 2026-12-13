@@ -27,25 +27,48 @@ upstream_source = "external/vulkancts/modules/vulkan/image/vktImageLoadStoreTest
 rust_module = "image/store_tests"
 """
 
-S_FORMATS = """R32G32B32A32_SFLOAT R16G16B16A16_SFLOAT R32_SFLOAT R32G32B32A32_UINT R16G16B16A16_UINT R8G8B8A8_UINT R32_UINT R32G32B32A32_SINT
-R16G16B16A16_SINT R8G8B8A8_SINT R32_SINT R8G8B8A8_UNORM B8G8R8A8_UNORM B8G8R8A8_UINT R8G8B8A8_SNORM B10G11R11_UFLOAT_PACK32 R32G32_SFLOAT R16G16_SFLOAT
-R16_SFLOAT A2B10G10R10_UINT_PACK32 R32G32_UINT R16G16_UINT R16_UINT R8G8_UINT R8_UINT R32G32_SINT R16G16_SINT R16_SINT R8G8_SINT R8_SINT
-A2B10G10R10_UNORM_PACK32 R16G16B16A16_UNORM R16G16B16A16_SNORM R16G16_UNORM R16_UNORM R8G8_UNORM R8_UNORM A8_UNORM R16G16_SNORM R16_SNORM R8G8_SNORM R8_SNORM
-R10X6_UNORM_PACK16 R10X6G10X6_UNORM_2PACK16 R10X6G10X6B10X6A10X6_UNORM_4PACK16 R4G4_UNORM_PACK8 R4G4B4A4_UNORM_PACK16 B4G4R4A4_UNORM_PACK16
-R5G6B5_UNORM_PACK16 B5G6R5_UNORM_PACK16 R5G5B5A1_UNORM_PACK16 B5G5R5A1_UNORM_PACK16 A1R5G5B5_UNORM_PACK16 A1B5G5R5_UNORM_PACK16
-B8G8R8A8_SNORM B8G8R8A8_SINT A8B8G8R8_UNORM_PACK32 A8B8G8R8_SNORM_PACK32 A8B8G8R8_UINT_PACK32 A8B8G8R8_SINT_PACK32 A2R10G10B10_UNORM_PACK32
-A2R10G10B10_SNORM_PACK32 A2R10G10B10_UINT_PACK32 A2R10G10B10_SINT_PACK32 A2B10G10R10_SNORM_PACK32 A2B10G10R10_SINT_PACK32 R32G32B32_UINT R32G32B32_SINT
-R32G32B32_SFLOAT E5B9G9R9_UFLOAT_PACK32 R8G8_SRGB R8G8B8_SRGB B8G8R8_SRGB R8G8B8A8_SRGB B8G8R8A8_SRGB A8B8G8R8_SRGB_PACK32""".split()
+S_FORMATS = ["R32G32B32A32_SFLOAT", "R16G16B16A16_SFLOAT", "R32_SFLOAT", "R32G32B32A32_UINT", "R16G16B16A16_UINT", "R8G8B8A8_UINT", "R32_UINT", "R32G32B32A32_SINT", "R16G16B16A16_SINT", "R8G8B8A8_SINT", "R32_SINT", "R8G8B8A8_UNORM", "B8G8R8A8_UNORM", "B8G8R8A8_UINT", "R8G8B8A8_SNORM", "B10G11R11_UFLOAT_PACK32", "R32G32_SFLOAT", "R16G16_SFLOAT", "R16_SFLOAT", "A2B10G10R10_UINT_PACK32", "R32G32_UINT", "R16G16_UINT", "R16_UINT", "R8G8_UINT", "R8_UINT", "R32G32_SINT", "R16G16_SINT", "R16_SINT", "R8G8_SINT", "R8_SINT", "A2B10G10R10_UNORM_PACK32", "R16G16B16A16_UNORM", "R16G16B16A16_SNORM", "R16G16_UNORM", "R16_UNORM", "R8G8_UNORM", "R8_UNORM", "A8_UNORM", "R16G16_SNORM", "R16_SNORM", "R8G8_SNORM", "R8_SNORM", "R10X6_UNORM_PACK16", "R10X6G10X6_UNORM_2PACK16", "R10X6G10X6B10X6A10X6_UNORM_4PACK16", "R4G4_UNORM_PACK8", "R4G4B4A4_UNORM_PACK16", "B4G4R4A4_UNORM_PACK16", "R5G6B5_UNORM_PACK16", "B5G6R5_UNORM_PACK16", "R5G5B5A1_UNORM_PACK16", "B5G5R5A1_UNORM_PACK16", "A1R5G5B5_UNORM_PACK16", "A1B5G5R5_UNORM_PACK16", "B8G8R8A8_SNORM", "B8G8R8A8_SINT", "A8B8G8R8_UNORM_PACK32", "A8B8G8R8_SNORM_PACK32", "A8B8G8R8_UINT_PACK32", "A8B8G8R8_SINT_PACK32", "A2R10G10B10_UNORM_PACK32", "A2R10G10B10_SNORM_PACK32", "A2R10G10B10_UINT_PACK32", "A2R10G10B10_SINT_PACK32", "A2B10G10R10_SNORM_PACK32", "A2B10G10R10_SINT_PACK32", "R32G32B32_UINT", "R32G32B32_SINT", "R32G32B32_SFLOAT", "E5B9G9R9_UFLOAT_PACK32", "R8G8_SRGB", "R8G8B8_SRGB", "B8G8R8_SRGB", "R8G8B8A8_SRGB", "B8G8R8A8_SRGB", "A8B8G8R8_SRGB_PACK32"]
 
 # GLSL qualifiers of the formats that have a SPIR-V format
 QUALIFIERS = {
-    "R32G32B32A32_SFLOAT": "rgba32f", "R16G16B16A16_SFLOAT": "rgba16f", "R32_SFLOAT": "r32f", "R32G32B32A32_UINT": "rgba32ui", "R16G16B16A16_UINT": "rgba16ui",
-    "R8G8B8A8_UINT": "rgba8ui", "R32_UINT": "r32ui", "R32G32B32A32_SINT": "rgba32i", "R16G16B16A16_SINT": "rgba16i", "R8G8B8A8_SINT": "rgba8i",
-    "R32_SINT": "r32i", "R8G8B8A8_UNORM": "rgba8", "R8G8B8A8_SNORM": "rgba8_snorm", "B10G11R11_UFLOAT_PACK32": "r11f_g11f_b10f", "R32G32_SFLOAT": "rg32f",
-    "R16G16_SFLOAT": "rg16f", "R16_SFLOAT": "r16f", "A2B10G10R10_UINT_PACK32": "rgb10_a2ui", "R32G32_UINT": "rg32ui", "R16G16_UINT": "rg16ui",
-    "R16_UINT": "r16ui", "R8G8_UINT": "rg8ui", "R8_UINT": "r8ui", "R32G32_SINT": "rg32i", "R16G16_SINT": "rg16i", "R16_SINT": "r16i", "R8G8_SINT": "rg8i",
-    "R8_SINT": "r8i", "A2B10G10R10_UNORM_PACK32": "rgb10_a2", "R16G16B16A16_UNORM": "rgba16", "R16G16B16A16_SNORM": "rgba16_snorm", "R16G16_UNORM": "rg16",
-    "R16_UNORM": "r16", "R8G8_UNORM": "rg8", "R8_UNORM": "r8", "R16G16_SNORM": "rg16_snorm", "R16_SNORM": "r16_snorm", "R8G8_SNORM": "rg8_snorm",
+    "R32G32B32A32_SFLOAT": "rgba32f",
+    "R16G16B16A16_SFLOAT": "rgba16f",
+    "R32_SFLOAT": "r32f",
+    "R32G32B32A32_UINT": "rgba32ui",
+    "R16G16B16A16_UINT": "rgba16ui",
+    "R8G8B8A8_UINT": "rgba8ui",
+    "R32_UINT": "r32ui",
+    "R32G32B32A32_SINT": "rgba32i",
+    "R16G16B16A16_SINT": "rgba16i",
+    "R8G8B8A8_SINT": "rgba8i",
+    "R32_SINT": "r32i",
+    "R8G8B8A8_UNORM": "rgba8",
+    "R8G8B8A8_SNORM": "rgba8_snorm",
+    "B10G11R11_UFLOAT_PACK32": "r11f_g11f_b10f",
+    "R32G32_SFLOAT": "rg32f",
+    "R16G16_SFLOAT": "rg16f",
+    "R16_SFLOAT": "r16f",
+    "A2B10G10R10_UINT_PACK32": "rgb10_a2ui",
+    "R32G32_UINT": "rg32ui",
+    "R16G16_UINT": "rg16ui",
+    "R16_UINT": "r16ui",
+    "R8G8_UINT": "rg8ui",
+    "R8_UINT": "r8ui",
+    "R32G32_SINT": "rg32i",
+    "R16G16_SINT": "rg16i",
+    "R16_SINT": "r16i",
+    "R8G8_SINT": "rg8i",
+    "R8_SINT": "r8i",
+    "A2B10G10R10_UNORM_PACK32": "rgb10_a2",
+    "R16G16B16A16_UNORM": "rgba16",
+    "R16G16B16A16_SNORM": "rgba16_snorm",
+    "R16G16_UNORM": "rg16",
+    "R16_UNORM": "r16",
+    "R8G8_UNORM": "rg8",
+    "R8_UNORM": "r8",
+    "R16G16_SNORM": "rg16_snorm",
+    "R16_SNORM": "r16_snorm",
+    "R8G8_SNORM": "rg8_snorm",
     "R8_SNORM": "r8_snorm",
 }
 
@@ -85,8 +108,17 @@ CLASS = {"UINT": "uint", "SINT": "int", "UNORM": "unorm", "SNORM": "snorm", "SFL
 
 # value ranges of the colour channels (`getFloatChannelValueRange`) per type key
 RANGES = {
-    "unorm": (0.0, 1.0), "snorm": (-1.0, 1.0), "uint8": (0.0, 255.0), "sint8": (-128.0, 127.0), "uint16": (0.0, 65535.0), "sint16": (-32768.0, 32767.0),
-    "uint32": (0.0, 4294967040.0), "sint32": (-2147483520.0, 2147483520.0), "float16": (-1e3, 1e3), "float32": (-1e5, 1e5), "ufloat11": (0.0, 1e4),
+    "unorm": (0.0, 1.0),
+    "snorm": (-1.0, 1.0),
+    "uint8": (0.0, 255.0),
+    "sint8": (-128.0, 127.0),
+    "uint16": (0.0, 65535.0),
+    "sint16": (-32768.0, 32767.0),
+    "uint32": (0.0, 4294967040.0),
+    "sint32": (-2147483520.0, 2147483520.0),
+    "float16": (-1e3, 1e3),
+    "float32": (-1e5, 1e5),
+    "ufloat11": (0.0, 1e4),
     "ufloat999": (0.0, 0.5e5),
 }
 
@@ -117,8 +149,21 @@ def format_info(name: str) -> dict:
         bits = int(channels[0])
         nch = len(channels)
         depths = ([bits] * nch + [0] * 4)[:4]
-        range_key = {"uint": f"uint{bits}", "int": f"sint{bits}", "unorm": "unorm", "snorm": "snorm", "float": f"float{bits}"}[cls]
-    return {"name": name, "cls": cls, "nch": nch, "depths": depths, "range_key": range_key, "qualifier": QUALIFIERS.get(name)}
+        range_key = {
+            "uint": f"uint{bits}",
+            "int": f"sint{bits}",
+            "unorm": "unorm",
+            "snorm": "snorm",
+            "float": f"float{bits}",
+        }[cls]
+    return {
+        "name": name,
+        "cls": cls,
+        "nch": nch,
+        "depths": depths,
+        "range_key": range_key,
+        "qualifier": QUALIFIERS.get(name),
+    }
 
 
 def middle_value(info: dict) -> list:
@@ -152,9 +197,8 @@ def representable(value: int, info: dict) -> bool:
         if info["cls"] == "uint":
             if value > 0 and math.floor(math.log2(value) + 1) > info["depths"][channel]:
                 return False
-        else:
-            if value != 0 and math.floor(math.log2(abs(value)) + 1) + 1 > info["depths"][channel]:
-                return False
+        elif value != 0 and math.floor(math.log2(abs(value)) + 1) + 1 > info["depths"][channel]:
+            return False
     return True
 
 
@@ -176,7 +220,9 @@ def color_expression(info: dict, x_max: int, y_max: int, constant: bool) -> str:
     elif cls == "snorm":
         scale = 2.0 / 63.0
         bias = -1.0
-    is_signed = cls in ("int", "snorm", "float") and not (cls == "float" and info["name"] in ("B10G11R11_UFLOAT_PACK32", "E5B9G9R9_UFLOAT_PACK32"))
+    is_signed = cls in ("int", "snorm", "float") and not (
+        cls == "float" and info["name"] in ("B10G11R11_UFLOAT_PACK32", "E5B9G9R9_UFLOAT_PACK32")
+    )
     store_negative = is_signed and bias == 0.0
     half = math.floor(max(x_max, y_max) / 2.0 + 0.5)
     use_clamp = False
@@ -213,7 +259,9 @@ def entry(texture: tuple, info: dict, with_format: bool, single_layer: bool, con
     derived = {
         "format_qualifier": f", {info['qualifier']}" if with_format else "",
         "image_type": f"{image_prefix}image{image_type_name}",
-        "layer_block": "layout (binding = 1) readonly uniform Constants {\n    int u_layerNdx;\n};\n" if single_layer else "",
+        "layer_block": "layout (binding = 1) readonly uniform Constants {\n    int u_layerNdx;\n};\n"
+        if single_layer
+        else "",
         "gz": "u_layerNdx" if single_layer else "int(gl_GlobalInvocationID.z)",
         "color_type": color_type,
         "color_expression": expression,

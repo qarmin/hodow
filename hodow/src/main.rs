@@ -32,8 +32,8 @@ mod vulkan;
 
 use crate::cli::{Cli, Commands};
 
-/// Parses a RUST_LOG value into a single global level. Accepts a bare level ("debug"), or
-/// the common env_logger "target=level[,target=level...]" shorthand - since this project's
+/// Parses a `RUST_LOG` value into a single global level. Accepts a bare level ("debug"), or
+/// the common `env_logger` "target=level[,target=level...]" shorthand - since this project's
 /// logger only supports one global level (not per-target filtering), the most verbose
 /// level mentioned anywhere in the value wins.
 fn parse_rust_log_level(s: &str) -> Option<log::LevelFilter> {

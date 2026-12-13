@@ -21,8 +21,22 @@ TEMPLATE_DIR = CRATE / "shaders" / "src" / "texture_shadow_1d"
 SOURCE = "external/vulkancts/modules/vulkan/texture/vktTextureTestUtil.cpp"
 
 PROGRAMS = [
-    ("1D_SHADOW", "float", "sampler1DShadow", "vec4(texture(u_sampler, vec3(texCoord, 0.0, u_ref)), 0.0, 0.0, 1.0)", "vec4(textureGrad(u_sampler, vec3(texCoord, 0.0, u_ref), dPdx, dPdy), 0.0, 0.0, 1.0)", True),
-    ("1D_ARRAY_SHADOW", "vec2", "sampler1DArrayShadow", "vec4(texture(u_sampler, vec3(texCoord, u_ref)), 0.0, 0.0, 1.0)", "vec4(textureGrad(u_sampler, vec3(texCoord, u_ref), dPdx.x, dPdy.x), 0.0, 0.0, 1.0)", False),
+    (
+        "1D_SHADOW",
+        "float",
+        "sampler1DShadow",
+        "vec4(texture(u_sampler, vec3(texCoord, 0.0, u_ref)), 0.0, 0.0, 1.0)",
+        "vec4(textureGrad(u_sampler, vec3(texCoord, 0.0, u_ref), dPdx, dPdy), 0.0, 0.0, 1.0)",
+        True,
+    ),
+    (
+        "1D_ARRAY_SHADOW",
+        "vec2",
+        "sampler1DArrayShadow",
+        "vec4(texture(u_sampler, vec3(texCoord, u_ref)), 0.0, 0.0, 1.0)",
+        "vec4(textureGrad(u_sampler, vec3(texCoord, u_ref), dPdx.x, dPdy.x), 0.0, 0.0, 1.0)",
+        False,
+    ),
 ]
 
 
@@ -37,13 +51,26 @@ def main():
         key = program.lower()
         for stage in ("vert", "frag", "comp"):
             (TEMPLATE_DIR / f"{key}_{stage}.glsl").write_text("${src_" + stage + "}")
-        comp = swz.COMP.replace("{imgfmt}", "rgba8").replace("{tctype}", tc).replace("{sampler}", sampler).replace("{swz}", "").replace("{lookup}", comp_lookup)
+        comp = (
+            swz.COMP.replace("{imgfmt}", "rgba8")
+            .replace("{tctype}", tc)
+            .replace("{sampler}", sampler)
+            .replace("{swz}", "")
+            .replace("{lookup}", comp_lookup)
+        )
         if output_1d:
-            comp = comp.replace("image2D u_outputImage", "image1D u_outputImage").replace("imageStore(u_outputImage, coord + pc.u_offset, result)", "imageStore(u_outputImage, int(coord.x + pc.u_offset.x), result)")
+            comp = comp.replace("image2D u_outputImage", "image1D u_outputImage").replace(
+                "imageStore(u_outputImage, coord + pc.u_offset, result)",
+                "imageStore(u_outputImage, int(coord.x + pc.u_offset.x), result)",
+            )
             assert "image1D" in comp and "int(coord.x" in comp
         sources = {
             "src_vert": swz.VERT.replace("{tctype}", tc),
-            "src_frag": swz.FRAG.replace("{fragprec}", "mediump").replace("{tctype}", tc).replace("{sampler}", sampler).replace("{swz}", "").replace("{lookup}", frag_lookup),
+            "src_frag": swz.FRAG.replace("{fragprec}", "mediump")
+            .replace("{tctype}", tc)
+            .replace("{sampler}", sampler)
+            .replace("{swz}", "")
+            .replace("{lookup}", frag_lookup),
             "src_comp": comp,
         }
         programs = ", ".join(

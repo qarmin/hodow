@@ -30,23 +30,42 @@ upstream_source = "external/vulkancts/modules/vulkan/binding_model/vktBindingDes
 rust_module = "binding_model/descriptor_copy_tests"
 """
 
-KIND_VARIANTS = ["Ubo", "DynUbo", "Ssbo", "DynSsbo", "Utb", "Stb", "Iub", "Input", "Combined", "Sampled", "Sampler", "StorageImage"]
+KIND_VARIANTS = [
+    "Ubo",
+    "DynUbo",
+    "Ssbo",
+    "DynSsbo",
+    "Utb",
+    "Stb",
+    "Iub",
+    "Input",
+    "Combined",
+    "Sampled",
+    "Sampler",
+    "StorageImage",
+]
 
-VERTEX = ("#version 450\nout gl_PerVertex\n{\n    vec4 gl_Position;\n};\nvoid main()\n{\n"
-          "    gl_Position = vec4(((gl_VertexIndex + 2) / 3) % 2 == 0 ? -1.0 : 1.0,\n"
-          "                       ((gl_VertexIndex + 1) / 3) % 2 == 0 ? -1.0 : 1.0, 0.0, 1.0);\n}\n")
+VERTEX = (
+    "#version 450\nout gl_PerVertex\n{\n    vec4 gl_Position;\n};\nvoid main()\n{\n"
+    "    gl_Position = vec4(((gl_VertexIndex + 2) / 3) % 2 == 0 ? -1.0 : 1.0,\n"
+    "                       ((gl_VertexIndex + 1) / 3) % 2 == 0 ? -1.0 : 1.0, 0.0, 1.0);\n}\n"
+)
 
 
 def immutable_sampler_programs(sampler_count: int, buffer_first: bool) -> tuple[str, str]:
     """`CopyImmutableSamplerCase::initPrograms`"""
-    vert = ("#version 460\nlayout (location=0) in vec4 inPos;\nlayout (location=0) out flat int quadrant;\nvoid main(void) {\n"
-            "    gl_Position = inPos;\n    gl_PointSize = 1.0;\n")
+    vert = (
+        "#version 460\nlayout (location=0) in vec4 inPos;\nlayout (location=0) out flat int quadrant;\nvoid main(void) {\n"
+        "    gl_Position = inPos;\n    gl_PointSize = 1.0;\n"
+    )
     if sampler_count == 1:
         vert += "    quadrant = 0;\n"
     else:
-        vert += ("    if (inPos.x < 0.0) {\n        if (inPos.y < 0.0) {\n            quadrant = 0;\n        } else {\n            quadrant = 1;\n"
-                 "        }\n    } else {\n        if (inPos.y < 0.0) {\n            quadrant = 2;\n        } else {\n            quadrant = 3;\n"
-                 "        }\n    }\n")
+        vert += (
+            "    if (inPos.x < 0.0) {\n        if (inPos.y < 0.0) {\n            quadrant = 0;\n        } else {\n            quadrant = 1;\n"
+            "        }\n    } else {\n        if (inPos.y < 0.0) {\n            quadrant = 2;\n        } else {\n            quadrant = 3;\n"
+            "        }\n    }\n"
+        )
     vert += "}\n"
 
     buffer_binding = 0 if buffer_first else sampler_count
@@ -54,13 +73,18 @@ def immutable_sampler_programs(sampler_count: int, buffer_first: bool) -> tuple[
     frag = "#version 460\nlayout (location=0) in flat int quadrant;\nlayout (location=0) out vec4 outColor;\n"
     for i in range(sampler_count):
         frag += "layout (set=0, binding=%d) uniform sampler2D inSampler%d;\n" % (i + img_offset, i)
-    frag += "layout (set=0, binding=%d) readonly buffer BufferBlock { float red; } inBuffer;\nvoid main(void) {\n    vec4 sampledColor = vec4(0.0);\n" % buffer_binding
+    frag += (
+        "layout (set=0, binding=%d) readonly buffer BufferBlock { float red; } inBuffer;\nvoid main(void) {\n    vec4 sampledColor = vec4(0.0);\n"
+        % buffer_binding
+    )
     if sampler_count == 1:
         frag += "    sampledColor = texture(inSampler0, vec2(0.0));\n"
     else:
-        frag += ("    if (quadrant == 0) {\n        sampledColor = texture(inSampler0, vec2(0.0));\n    } else if (quadrant == 1) {\n"
-                 "        sampledColor = texture(inSampler1, vec2(0.0));\n    } else if (quadrant == 2) {\n        sampledColor = texture(inSampler2, vec2(0.0));\n"
-                 "    } else if (quadrant == 3) {\n        sampledColor = texture(inSampler3, vec2(0.0));\n    }\n")
+        frag += (
+            "    if (quadrant == 0) {\n        sampledColor = texture(inSampler0, vec2(0.0));\n    } else if (quadrant == 1) {\n"
+            "        sampledColor = texture(inSampler1, vec2(0.0));\n    } else if (quadrant == 2) {\n        sampledColor = texture(inSampler2, vec2(0.0));\n"
+            "    } else if (quadrant == 3) {\n        sampledColor = texture(inSampler3, vec2(0.0));\n    }\n"
+        )
     frag += "    sampledColor.r = inBuffer.red;\n    outColor = sampledColor;\n}\n"
     return vert, frag
 
@@ -89,10 +113,14 @@ def main() -> None:
                 progs = '{ name = "compute", template = "binding_model/descriptor_copy/compute.comp", stage = "comp" }'
                 derived = f"src_compute = {py(programs['compute'][1])}"
             else:
-                progs = ('{ name = "vertex", template = "binding_model/descriptor_copy/vertex.vert", stage = "vert" }, '
-                         '{ name = "fragment", template = "binding_model/descriptor_copy/fragment.frag", stage = "frag" }')
+                progs = (
+                    '{ name = "vertex", template = "binding_model/descriptor_copy/vertex.vert", stage = "vert" }, '
+                    '{ name = "fragment", template = "binding_model/descriptor_copy/fragment.frag", stage = "frag" }'
+                )
                 derived = f"src_fragment = {py(programs['fragment'][1])}"
-            entries.append(f'\n[[case]]\nname = "dc_{digest}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{progs}]\nderived = {{ {derived} }}\n')
+            entries.append(
+                f'\n[[case]]\nname = "dc_{digest}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [{progs}]\nderived = {{ {derived} }}\n'
+            )
 
         descriptors = []
         for d in commands.descriptors:
@@ -102,7 +130,11 @@ def main() -> None:
                 f"elements_to_write: {d.elements_to_write}, areas: {d.areas}, set: {d.set}, original_attachment: {d.original_attachment}, "
                 f"attachment_indices: &[{attachments}] }}"
             )
-        copies = ", ".join("CopyDef { src_set: %d, src_binding: %d, src_element: %d, dst_set: %d, dst_binding: %d, dst_element: %d, count: %d }" % c for c in commands.copies)
+        copies = ", ".join(
+            "CopyDef { src_set: %d, src_binding: %d, src_element: %d, dst_set: %d, dst_binding: %d, dst_element: %d, count: %d }"
+            % c
+            for c in commands.copies
+        )
         areas = ", ".join(str(a) for a in commands.dynamic_areas)
         rows.append(
             f'    CaseDef {{ group: "{group}", name: "{name}", pipeline: Pipeline::{"Compute" if commands.pipeline == dc.COMPUTE else "Graphics"}, '

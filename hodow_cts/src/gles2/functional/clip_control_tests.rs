@@ -40,7 +40,7 @@ fn check_supported(context: &Context) -> Result<(), TestError> {
 }
 
 /// Every rendering case reaches `glGenVertexArrays`/`glBindVertexArray` on an ES 2.0
-/// context, where they only exist via GL_OES_vertex_array_object (`glwInitExtES.inl`
+/// context, where they only exist via `GL_OES_vertex_array_object` (`glwInitExtES.inl`
 /// loads the OES entry point into the core slot); without the extension the call is
 /// not there at all.
 fn check_vertex_array_object_supported(context: &Context) -> Result<(), TestError> {
@@ -62,13 +62,13 @@ fn verify_state(context: &Context, origin: GLenum, depth: GLenum) -> Result<bool
 
     let mut ret_i = 0;
     // SAFETY: both queries write a single integer.
-    unsafe { gl.get_integerv(glw::GL_CLIP_ORIGIN, &mut ret_i) };
+    unsafe { gl.get_integerv(glw::GL_CLIP_ORIGIN, &raw mut ret_i) };
     glu::expect_no_error(gl, "get GL_CLIP_ORIGIN")?;
 
     ret &= ret_i as GLenum == origin;
 
     // SAFETY: as above.
-    unsafe { gl.get_integerv(glw::GL_CLIP_DEPTH_MODE, &mut ret_i) };
+    unsafe { gl.get_integerv(glw::GL_CLIP_DEPTH_MODE, &raw mut ret_i) };
     glu::expect_no_error(gl, "get GL_CLIP_DEPTH_MODE")?;
 
     ret &= ret_i as GLenum == depth;
@@ -216,7 +216,7 @@ fn fuzzy_depth_compare(
 struct ClipControlInitialState;
 
 impl TestCase for ClipControlInitialState {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "initial"
     }
 
@@ -238,7 +238,7 @@ impl TestCase for ClipControlInitialState {
 struct ClipControlModifyGetState;
 
 impl TestCase for ClipControlModifyGetState {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "modify_get"
     }
 
@@ -275,7 +275,7 @@ impl TestCase for ClipControlModifyGetState {
 struct ClipControlErrors;
 
 impl TestCase for ClipControlErrors {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "errors"
     }
 
@@ -378,7 +378,7 @@ impl ClipControlOriginTest {
 }
 
 impl TestCase for ClipControlOriginTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "origin"
     }
 
@@ -689,7 +689,7 @@ impl ClipControlDepthModeZeroToOneTest {
 }
 
 impl TestCase for ClipControlDepthModeZeroToOneTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "depth_mode_zero_to_one"
     }
 
@@ -794,7 +794,7 @@ impl ClipControlDepthModeOneToOneTest {
                     let x_coord = x as f32 / rendered_color_frame.get_width() as f32;
 
                     reference_color_frame.set_pixel(x, y, RGBA::green());
-                    reference_depth_access.set_pix_depth((x_coord + y_coord) * 0.5, x as u32, y as u32, 0);
+                    reference_depth_access.set_pix_depth(f32::midpoint(x_coord, y_coord), x as u32, y as u32, 0);
                 }
             }
         }
@@ -820,7 +820,7 @@ impl ClipControlDepthModeOneToOneTest {
 }
 
 impl TestCase for ClipControlDepthModeOneToOneTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "depth_mode_one_to_one"
     }
 
@@ -938,7 +938,7 @@ impl ClipControlFaceCulling {
 }
 
 impl TestCase for ClipControlFaceCulling {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "face_culling"
     }
 
@@ -1098,7 +1098,7 @@ impl ClipControlViewportBounds {
 }
 
 impl TestCase for ClipControlViewportBounds {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "viewport_bounds"
     }
 

@@ -83,7 +83,7 @@ impl VertexGen {
         }
     }
 
-    /// The strides of the bindings; the first two come from the config, the rest are fixed (`MultipleBindingsVertex`: Zeros, PaddingOnes, Zeros, CoordsData, Zeros, OneZeroPadding).
+    /// The strides of the bindings; the first two come from the config, the rest are fixed (`MultipleBindingsVertex`: Zeros, `PaddingOnes`, Zeros, `CoordsData`, Zeros, `OneZeroPadding`).
     fn binding_strides(self, first_two: [u32; 2]) -> Vec<u32> {
         match self {
             Self::Instance => vec![first_two[0], first_two[1]],
@@ -327,7 +327,7 @@ impl ColorBlendEq {
         }
     }
 
-    /// `isAdvancedBlendOp`: the operations of VK_EXT_blend_operation_advanced.
+    /// `isAdvancedBlendOp`: the operations of `VK_EXT_blend_operation_advanced`.
     fn is_advanced(self) -> bool {
         self.color_op.as_raw() >= 1000148000
     }
@@ -1302,7 +1302,7 @@ fn set_extra_static_states(config: &Config, device: &Device, cmd: vk::CommandBuf
 
 /// `vkCmdBeginRendering` for what the case's render pass and framebuffer held: the colour image (resolved into
 /// `resolve_view` when multisampled) and the depth and stencil image.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn begin_rendering(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -1456,7 +1456,7 @@ fn select_line_raster_mode(
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut chain)
+                .get_physical_device_features2(context.get_physical_device(), &mut chain);
         };
     }
     let wants = |mode| preference.is_none_or(|preferred| preferred == mode);
@@ -1505,7 +1505,7 @@ impl TestCase for ExtendedDynamicStateCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut chain)
+                    .get_physical_device_features2(context.get_physical_device(), &mut chain);
             };
         }
         let config = &self.config;
@@ -1581,7 +1581,7 @@ impl TestCase for ExtendedDynamicStateCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut chain)
+                        .get_physical_device_features2(context.get_physical_device(), &mut chain);
                 };
             }
             if color_write.color_write_enable == vk::FALSE {
@@ -1660,7 +1660,7 @@ impl TestCase for ExtendedDynamicStateCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut chain)
+                        .get_physical_device_features2(context.get_physical_device(), &mut chain);
                 };
             }
             if provoking.provoking_vertex_last == vk::FALSE {
@@ -1692,7 +1692,7 @@ impl TestCase for ExtendedDynamicStateCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut chain)
+                        .get_physical_device_features2(context.get_physical_device(), &mut chain);
                 };
             }
             if exact && depth_bias_control.depth_bias_exact == vk::FALSE {
@@ -1730,7 +1730,7 @@ impl TestCase for ExtendedDynamicStateCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             if eds3_properties.dynamic_primitive_topology_unrestricted == vk::FALSE {
@@ -1753,7 +1753,7 @@ impl TestCase for ExtendedDynamicStateCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if !sample_location_properties
                 .sample_location_sample_counts
@@ -1775,7 +1775,7 @@ impl TestCase for ExtendedDynamicStateCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut chain)
+                        .get_physical_device_features2(context.get_physical_device(), &mut chain);
                 };
                 if float16_features.shader_float16 == vk::FALSE {
                     return Err(TestError::NotSupported("shaderFloat16 not supported".to_string()));
@@ -1791,7 +1791,7 @@ impl TestCase for ExtendedDynamicStateCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut chain)
+                    .get_physical_device_features2(context.get_physical_device(), &mut chain);
             };
             if vertex_input_features.vertex_input_dynamic_state == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -1929,7 +1929,7 @@ impl TestCase for ExtendedDynamicStateCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if config
                 .conservative_mode
@@ -2674,7 +2674,7 @@ impl TestInstance for ExtendedDynamicStateInstance<'_> {
                     MemoryRequirement::HOST_VISIBLE,
                 )?;
                 unsafe {
-                    std::ptr::copy_nonoverlapping(full.as_ptr(), buffer.get_allocation().get_host_ptr(), full.len())
+                    std::ptr::copy_nonoverlapping(full.as_ptr(), buffer.get_allocation().get_host_ptr(), full.len());
                 };
                 flush_alloc(device, buffer.get_allocation())?;
                 buffers.push((buffer, size));
@@ -2691,10 +2691,10 @@ impl TestInstance for ExtendedDynamicStateInstance<'_> {
         if !indices.is_empty() {
             unsafe {
                 std::ptr::copy_nonoverlapping(
-                    indices.as_ptr() as *const u8,
+                    indices.as_ptr().cast::<u8>(),
                     index_buffer.get_allocation().get_host_ptr(),
                     indices.len() * 4,
-                )
+                );
             };
             flush_alloc(device, index_buffer.get_allocation())?;
         }
@@ -3087,7 +3087,7 @@ impl TestInstance for ExtendedDynamicStateInstance<'_> {
                         0,
                         &[descriptor_sets[0]],
                         &[],
-                    )
+                    );
                 };
             }
             if config.shading_rate_image {
@@ -3168,7 +3168,7 @@ impl TestInstance for ExtendedDynamicStateInstance<'_> {
                             push_stages,
                             0,
                             &push_constants(mesh, viewport_idx as i32, forced_offset),
-                        )
+                        );
                     };
                     if ordering == SequenceOrdering::BeforeDraw || ordering == SequenceOrdering::AfterPipelines {
                         set_dynamic_states(&config, device, cmd);
@@ -3218,7 +3218,7 @@ impl TestInstance for ExtendedDynamicStateInstance<'_> {
                             .map(u64::from)
                             .collect();
                         unsafe {
-                            device.cmd_bind_vertex_buffers2_ext(cmd, 0, &bound_buffers, &offsets, &sizes, &strides)
+                            device.cmd_bind_vertex_buffers2_ext(cmd, 0, &bound_buffers, &offsets, &sizes, &strides);
                         };
                     } else {
                         unsafe { device.cmd_bind_vertex_buffers(cmd, 0, &bound_buffers, &offsets) };
@@ -3253,7 +3253,7 @@ impl TestInstance for ExtendedDynamicStateInstance<'_> {
                                 config.instance_count,
                                 0,
                                 0,
-                            )
+                            );
                         };
                     }
                 }
@@ -3275,7 +3275,7 @@ impl TestInstance for ExtendedDynamicStateInstance<'_> {
                     counter_buffer.get_allocation().get_host_ptr(),
                     counter_bytes.as_mut_ptr(),
                     4,
-                )
+                );
             };
             let frag_counter = u32::from_ne_bytes(counter_bytes);
             // Only the last two draws count when there are three; the first is off screen.

@@ -184,7 +184,7 @@ test('result columns sort, and the pager sits below the table next to no stray i
   const meta = { id: 'x', title: 'CTS', status: 'failed', os: 'linux', arch: 'x86_64', version: '1', summary: summary(), args: [] };
   const view = { verdict: 'all', q: '', offset: 100, limit: 100, sort: 'time', dir: 'asc', findings: { total: 250, offset: 100, items: Array.from({ length: 100 }, (_, i) => ({ name: `t${i}`, verdict: 'passed' })) } };
   const html = ui.detailHtml({ meta, pinned: false, files: [] }, view);
-  assert.match(html, /data-action="sort" data-key="time"[^>]*>Time ▲</);
+  assert.match(html, /data-action="sort" data-key="time"[^>]*>Time <span class="icon icon-sort-up"><\/span></);
   assert.match(html, /data-key="verdict"[^>]*>Verdict</);
   assert.ok(html.indexOf('</table>') < html.indexOf('class="pager"'));
   assert.match(html, /Page 2 of 3 \(101-200 of 250\)/);

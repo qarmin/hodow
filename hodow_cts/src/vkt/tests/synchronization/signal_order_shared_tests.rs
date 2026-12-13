@@ -193,7 +193,7 @@ impl TestCase for SignalOrderSharedTestCase {
                     context.get_physical_device(),
                     &info,
                     &mut properties,
-                )
+                );
         };
 
         let features = properties.external_semaphore_features;
@@ -238,7 +238,7 @@ struct SignalOrderSharedTestInstance<'a> {
 
 /// `addSemaphore` - one more write (or read) signal. A timeline case allocates one exportable semaphore once and every call after
 /// that advances its value; a binary one allocates a semaphore per call, exportable only when asked.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn add_semaphore<'a>(
     device: &'a Device,
     semaphores: &mut Vec<Unique<'a, vk::Semaphore>>,

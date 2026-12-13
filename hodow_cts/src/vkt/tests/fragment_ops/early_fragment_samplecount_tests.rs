@@ -277,7 +277,7 @@ impl TestInstance for EarlyFragmentSampleCountInstance<'_> {
                 vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(&vertices),
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -590,7 +590,7 @@ impl TestInstance for EarlyFragmentSampleCountInstance<'_> {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
                 if maintenance5.early_fragment_multisample_coverage_after_sample_counting != vk::FALSE {
                     return Ok(TestStatus::fail("Fail"));
@@ -613,7 +613,7 @@ impl TestInstance for EarlyFragmentSampleCountInstance<'_> {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
                 if maintenance5.early_fragment_sample_mask_test_before_sample_counting != vk::FALSE {
                     return Ok(TestStatus::fail("Fail"));

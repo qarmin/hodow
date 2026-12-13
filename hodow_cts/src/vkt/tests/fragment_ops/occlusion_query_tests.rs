@@ -286,10 +286,10 @@ impl TestInstance for OcclusionQueryInstance<'_> {
             )?;
             unsafe {
                 std::ptr::copy_nonoverlapping(
-                    vertices.as_ptr() as *const u8,
+                    vertices.as_ptr().cast::<u8>(),
                     buffer.get_allocation().get_host_ptr(),
                     std::mem::size_of_val(vertices),
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
             Ok(buffer)
@@ -437,7 +437,7 @@ impl TestInstance for OcclusionQueryInstance<'_> {
                 })
                 .compare_mask(0xff)
                 .write_mask(0xff)
-                .reference(if enable_stencil_write { 0 } else { 1 })
+                .reference(u32::from(!enable_stencil_write))
                 .build();
             let stencil_state = if enable_stencil_test {
                 stencil_op_state

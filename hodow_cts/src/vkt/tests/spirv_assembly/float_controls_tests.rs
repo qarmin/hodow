@@ -272,7 +272,7 @@ fn verify_settings(inputs: &[Vec<u8>], outputs: &[Vec<u8>], expected_outputs: &[
 struct IndependenceSettingsCase;
 
 impl TestCase for IndependenceSettingsCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "independence_settings"
     }
 
@@ -301,7 +301,7 @@ impl TestInstance for IndependenceSettingsInstance<'_> {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         let is_float16_supported = float16_int8.shader_float16 != vk::FALSE;
         let is_float64_supported = context.get_device_features().shader_float64 != vk::FALSE;
@@ -311,7 +311,7 @@ impl TestInstance for IndependenceSettingsInstance<'_> {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
 
         let fail = |feature_group: &str| {

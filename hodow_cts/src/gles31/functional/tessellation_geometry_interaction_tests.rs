@@ -148,7 +148,7 @@ impl PointSizeCase {
         } else if flags & FLAG_TESSELLATION_ADD != 0 {
             addition += 2;
         } else if flags & (FLAG_TESSELLATION_CONTROL_SET | FLAG_TESSELLATION_DONT_SET) != 0 {
-            debug_assert!(flags & FLAG_GEOMETRY_ADD == 0); // reading pointSize undefined
+            debug_assert_eq!(flags & FLAG_GEOMETRY_ADD, 0); // reading pointSize undefined
             return 1;
         }
 
@@ -712,7 +712,7 @@ impl TestCase for FeedbackRecordVariableSelectionCase {
                     map_ptr.cast::<u8>(),
                     feedback_values.as_mut_ptr().cast::<u8>(),
                     byte_size,
-                )
+                );
             };
 
             // SAFETY: unmapping the mapping made above.
@@ -1066,7 +1066,7 @@ impl TestCase for IdentityGeometryShaderCase {
                     } else {
                         4
                     },
-                )
+                );
             };
             glu::expect_no_error(gl, "set patch param")?;
 
@@ -1364,7 +1364,7 @@ impl TestCase for IdentityTessellationShaderCase {
                         if triangles { glw::GL_TRIANGLES } else { glw::GL_LINES },
                         0,
                         num_primitive_vertices,
-                    )
+                    );
                 };
                 glu::expect_no_error(gl, "draw primitives")?;
             }
@@ -1444,9 +1444,9 @@ impl GridRenderCase {
             flags & GRID_FLAG_GEOMETRY_INVOCATIONS_MAX_SPEC == 0
                 || flags & GRID_FLAG_GEOMETRY_INVOCATIONS_MAX_IMPLEMENTATION == 0
         );
-        debug_assert!(
-            (flags & (GRID_FLAG_GEOMETRY_SCATTER_PRIMITIVES | GRID_FLAG_GEOMETRY_SCATTER_LAYERS) != 0)
-                == (flags & GRID_FLAG_GEOMETRY_SEPARATE_PRIMITIVES != 0)
+        debug_assert_eq!(
+            (flags & (GRID_FLAG_GEOMETRY_SCATTER_PRIMITIVES | GRID_FLAG_GEOMETRY_SCATTER_LAYERS) != 0),
+            (flags & GRID_FLAG_GEOMETRY_SEPARATE_PRIMITIVES != 0)
         );
 
         Self {
@@ -1628,7 +1628,7 @@ impl GridRenderCase {
             buf.push_str("        EndPrimitive();\n    }\n");
         } else if self.flags & GRID_FLAG_GEOMETRY_SCATTER_LAYERS != 0 {
             // Number of subrectangle instances = num layers
-            debug_assert!(num_layers == num_instances * 2);
+            debug_assert_eq!(num_layers, num_instances * 2);
 
             buf.push_str(&format!(
                 "    // Draw grid cells, send each primitive to a separate layer\n\
@@ -1710,7 +1710,7 @@ impl GridRenderCase {
                  \x20       v_color = outputColor;\n\
                  \x20       EmitVertex();\n\
                  \x20   }}\n",
-                (num_primitives + 2) / 2,
+                i32::midpoint(num_primitives, 2),
                 num_primitives / 2
             ));
         }
@@ -1738,12 +1738,12 @@ impl GridRenderCase {
             }
         }
 
-        if !found_error {
-            log::info!("Image valid.");
-            true
-        } else {
+        if found_error {
             log::warn!("Image verification failed, found invalid pixels.");
             false
+        } else {
+            log::info!("Image valid.");
+            true
         }
     }
 }
@@ -1783,7 +1783,7 @@ impl TestCase for GridRenderCase {
         let get_integer = |pname: glw::GLenum| -> i32 {
             let mut value = -1;
             // SAFETY: one integer of output for a single-value query.
-            unsafe { gl.get_integerv(pname, &mut value) };
+            unsafe { gl.get_integerv(pname, &raw mut value) };
             value
         };
 
@@ -2097,7 +2097,7 @@ impl TestCase for GridRenderCase {
                         texture.get(),
                         0,
                         layer_ndx as i32,
-                    )
+                    );
                 };
                 glu::read_pixels(&context.render_context, 0, 0, &mut layer.get_access())?;
                 glu::expect_no_error(gl, "read pixels")?;
@@ -2218,17 +2218,17 @@ impl FeedbackPrimitiveTypeCase {
     fn get_num_tessellated_primitives(&self) -> i32 {
         let tessellation_level = 3;
 
-        if !self.tessellation_point_mode {
-            match self.tessellation_output {
-                TessellationOutputType::Triangles => get_triangle_num_output_primitives(tessellation_level),
-                TessellationOutputType::Quads => tessellation_level * tessellation_level * 2, // tessellated as triangles
-                TessellationOutputType::Isolines => tessellation_level * tessellation_level,
-            }
-        } else {
+        if self.tessellation_point_mode {
             match self.tessellation_output {
                 TessellationOutputType::Triangles => get_triangle_num_output_primitives_points(tessellation_level),
                 TessellationOutputType::Quads => (tessellation_level + 1) * (tessellation_level + 1),
                 TessellationOutputType::Isolines => tessellation_level * (tessellation_level + 1),
+            }
+        } else {
+            match self.tessellation_output {
+                TessellationOutputType::Triangles => get_triangle_num_output_primitives(tessellation_level),
+                TessellationOutputType::Quads => tessellation_level * tessellation_level * 2, // tessellated as triangles
+                TessellationOutputType::Isolines => tessellation_level * tessellation_level,
             }
         }
     }
@@ -2521,7 +2521,7 @@ impl FeedbackPrimitiveTypeCase {
     }
 
     /// `verifyRenderedImage`
-    #[allow(clippy::if_same_then_else)]
+    #[expect(clippy::if_same_then_else)]
     fn verify_rendered_image(&self, image: &Surface, tf_vertices: &[[f32; 4]], failure: &mut Option<&'static str>) {
         log::info!("Comparing result image against feedback results.");
 
@@ -2659,8 +2659,8 @@ impl FeedbackPrimitiveTypeCase {
                 gl.get_query_objectuiv(
                     primitives_generated_query.get(),
                     glw::GL_QUERY_RESULT,
-                    &mut primitives_generated_result,
-                )
+                    &raw mut primitives_generated_result,
+                );
             };
             glu::expect_no_error(gl, "get GL_PRIMITIVES_GENERATED value")?;
 
@@ -2669,11 +2669,11 @@ impl FeedbackPrimitiveTypeCase {
                 self.get_num_generated_primitives()
             );
 
-            if primitives_generated_result as i32 != self.get_num_generated_primitives() {
+            if primitives_generated_result as i32 == self.get_num_generated_primitives() {
+                log::info!("GL_PRIMITIVES_GENERATED valid.");
+            } else {
                 log::warn!("Error, GL_PRIMITIVES_GENERATED was {primitives_generated_result}");
                 *failure = Some("Got unexpected GL_PRIMITIVES_GENERATED");
-            } else {
-                log::info!("GL_PRIMITIVES_GENERATED valid.");
             }
         }
 
@@ -2706,7 +2706,7 @@ impl FeedbackPrimitiveTypeCase {
                     mapped_ptr.cast::<u8>(),
                     feedback_results.as_mut_ptr().cast::<u8>(),
                     byte_size,
-                )
+                );
             };
 
             // SAFETY: unmapping the mapping made above.

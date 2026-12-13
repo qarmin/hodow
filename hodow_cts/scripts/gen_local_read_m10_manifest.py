@@ -5,6 +5,7 @@
 shaders do not depend on the image format beyond which aspects it has, nor on the layout, so a manifest case is one combination of
 (aspects, attachment count, multisample, sample id, feedback pattern).
 """
+
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parent.parent
@@ -212,9 +213,15 @@ def main() -> None:
         for name, text in stages.items():
             path = f"{key}_{name}.frag"
             (SRC / path).write_text(text)
-            programs.append(f'    {{ name = "{name}", template = "renderpass/local_read_m10/{path}", stage = "frag" }},')
+            programs.append(
+                f'    {{ name = "{name}", template = "renderpass/local_read_m10/{path}", stage = "frag" }},'
+            )
         const = "LRM10_" + key.upper()
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{const}"', 'rust_type = "SharedProgram"', "programs = ["] + programs + ["]", ""]
+        out += (
+            ["[[case]]", f'name = "{key}"', f'rust_const = "{const}"', 'rust_type = "SharedProgram"', "programs = ["]
+            + programs
+            + ["]", ""]
+        )
         table.append((key, const))
     MANIFEST.write_text("\n".join(out))
 

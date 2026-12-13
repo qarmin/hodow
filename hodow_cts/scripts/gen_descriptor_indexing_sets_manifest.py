@@ -19,7 +19,14 @@ from pathlib import Path
 CRATE = Path(__file__).resolve().parent.parent
 OUT = CRATE / "shaders" / "manifest" / "descriptor_indexing_sets.toml"
 UPSTREAM_CPP = (
-    CRATE / "upstream" / "external" / "vulkancts" / "modules" / "vulkan" / "descriptor_indexing" / "vktDescriptorSetsIndexingTests.cpp"
+    CRATE
+    / "upstream"
+    / "external"
+    / "vulkancts"
+    / "modules"
+    / "vulkan"
+    / "descriptor_indexing"
+    / "vktDescriptorSetsIndexingTests.cpp"
 )
 ASM_TEMPLATE = "descriptor_indexing/sets_asm_{}.asm"
 
@@ -176,9 +183,11 @@ def shader_source(stage, descriptor_type, calculate_in_loop, uses_mip_maps, uses
         STORAGE_IMAGE: "uniform uimage2D",
     }[descriptor_type]
 
-    extra_layout = {STORAGE_TEXEL: "rgba32f,", INPUT_ATTACHMENT: "input_attachment_index=1,", STORAGE_IMAGE: "r32ui,"}.get(
-        descriptor_type, ""
-    )
+    extra_layout = {
+        STORAGE_TEXEL: "rgba32f,",
+        INPUT_ATTACHMENT: "input_attachment_index=1,",
+        STORAGE_IMAGE: "r32ui,",
+    }.get(descriptor_type, "")
 
     if descriptor_type != INPUT_ATTACHMENT or stage == "frag":
         s += f"layout({extra_layout}set=0, binding = {BINDING_TEST_OBJECT}) {decl_type}"
@@ -208,32 +217,32 @@ def shader_source(stage, descriptor_type, calculate_in_loop, uses_mip_maps, uses
     elif stage == "frag":
         if calculate_in_loop:
             s += fragment_loop_source(
-                color_access(descriptor_type, "rIndex", uses_mip_maps), color_access(descriptor_type, "loopIdx", uses_mip_maps)
+                color_access(descriptor_type, "rIndex", uses_mip_maps),
+                color_access(descriptor_type, "loopIdx", uses_mip_maps),
             )
         else:
             s += "  FragColor = " + color_access(descriptor_type, "rIndex", uses_mip_maps) + ";\n"
+    elif calculate_in_loop:
+        s += (
+            "  const int totalAdds = pc.upperBound - pc.lowerBound;\n"
+            "  const int totalInvs = int(gl_WorkGroupSize.x);\n"
+            "  // Round number up so we never fall short in the number of additions\n"
+            "  const int addsPerInv = (totalAdds + totalInvs - 1) / totalInvs;\n"
+            "  const int baseAdd = int(gl_LocalInvocationID.x) * addsPerInv;\n"
+            "  for (int i = 0; i < addsPerInv; ++i) {\n"
+            "    const int addIdx = i + baseAdd + pc.lowerBound;\n"
+            "    if (addIdx < pc.upperBound) {\n"
+            "      imageAtomicAdd(data[nonuniformEXT(texelFetch(iter, addIdx).x)], ivec2(0, 0), 1);\n"
+            "    }\n"
+            "  }\n"
+        )
     else:
-        if calculate_in_loop:
-            s += (
-                "  const int totalAdds = pc.upperBound - pc.lowerBound;\n"
-                "  const int totalInvs = int(gl_WorkGroupSize.x);\n"
-                "  // Round number up so we never fall short in the number of additions\n"
-                "  const int addsPerInv = (totalAdds + totalInvs - 1) / totalInvs;\n"
-                "  const int baseAdd = int(gl_LocalInvocationID.x) * addsPerInv;\n"
-                "  for (int i = 0; i < addsPerInv; ++i) {\n"
-                "    const int addIdx = i + baseAdd + pc.lowerBound;\n"
-                "    if (addIdx < pc.upperBound) {\n"
-                "      imageAtomicAdd(data[nonuniformEXT(texelFetch(iter, addIdx).x)], ivec2(0, 0), 1);\n"
-                "    }\n"
-                "  }\n"
-            )
-        else:
-            s += (
-                "  const int xCoord = int(gl_WorkGroupID.x * gl_WorkGroupSize.x + gl_LocalInvocationID.x);\n"
-                "  const int yCoord = int(gl_WorkGroupID.y);\n"
-                "  uvec4 c = imageLoad(idxs, ivec2(xCoord, yCoord));\n"
-                "  imageAtomicAdd( data[nonuniformEXT(c.r)], ivec2(0, 0), 1);\n"
-            )
+        s += (
+            "  const int xCoord = int(gl_WorkGroupID.x * gl_WorkGroupSize.x + gl_LocalInvocationID.x);\n"
+            "  const int yCoord = int(gl_WorkGroupID.y);\n"
+            "  uvec4 c = imageLoad(idxs, ivec2(xCoord, yCoord));\n"
+            "  imageAtomicAdd( data[nonuniformEXT(c.r)], ivec2(0, 0), 1);\n"
+        )
     return s + EPILOG
 
 
@@ -340,7 +349,11 @@ class AsmBreak(Exception):
 
 
 BINDINGS = {"BINDING_TestObject": "0", "BINDING_Additional": "1", "BINDING_DescriptorEnumerator": "2"}
-STAGE_NAMES = {"vert": "VK_SHADER_STAGE_VERTEX_BIT", "frag": "VK_SHADER_STAGE_FRAGMENT_BIT", "comp": "VK_SHADER_STAGE_COMPUTE_BIT"}
+STAGE_NAMES = {
+    "vert": "VK_SHADER_STAGE_VERTEX_BIT",
+    "frag": "VK_SHADER_STAGE_FRAGMENT_BIT",
+    "comp": "VK_SHADER_STAGE_COMPUTE_BIT",
+}
 TYPE_NAMES = {
     SAMPLER: "VK_DESCRIPTOR_TYPE_SAMPLER",
     COMBINED: "VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER",
@@ -418,7 +431,16 @@ def shader_asm(function, stage, descriptor_type, uses_mip_maps, allow_vertex_sto
     return "".join(out)
 
 
-def toml_case(name, descriptor_type, update_after_bind, calculate_in_loop, uses_mip_maps, uses_runtime_array, lifetime_check, asm_function=None):
+def toml_case(
+    name,
+    descriptor_type,
+    update_after_bind,
+    calculate_in_loop,
+    uses_mip_maps,
+    uses_runtime_array,
+    lifetime_check,
+    asm_function=None,
+):
     const = name.upper()  # minNonUniform names have mixed case
     args = (descriptor_type, calculate_in_loop, uses_mip_maps, uses_runtime_array)
     programs, derived = [], []
@@ -532,7 +554,15 @@ def main():
                             + ("_lifetime" if lifetime_check else "")
                         )
                         out.append(
-                            toml_case(name, descriptor_type, update_after_bind, calculate_in_loop, uses_mip_maps, True, lifetime_check)
+                            toml_case(
+                                name,
+                                descriptor_type,
+                                update_after_bind,
+                                calculate_in_loop,
+                                uses_mip_maps,
+                                True,
+                                lifetime_check,
+                            )
                         )
                         written += 1
     for uses_mip_maps in (False, True):

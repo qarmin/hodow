@@ -124,7 +124,7 @@ impl TestCase for ArrayCompatibleTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if view_features.sampler_2d_view_of_3d == vk::FALSE {
                 return Err(TestError::NotSupported("sampler2DViewOf3D not supported.".to_string()));
@@ -188,7 +188,7 @@ fn image_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -365,7 +365,7 @@ impl ArrayCompatibleTestInstance<'_> {
 
         let src_buffer_alloc = src_buffer.get_allocation();
         unsafe {
-            std::ptr::copy_nonoverlapping(test_data.as_ptr(), src_buffer_alloc.get_host_ptr(), layer_size as usize)
+            std::ptr::copy_nonoverlapping(test_data.as_ptr(), src_buffer_alloc.get_host_ptr(), layer_size as usize);
         };
         flush_alloc(device, src_buffer_alloc)?;
 
@@ -489,7 +489,7 @@ impl ArrayCompatibleTestInstance<'_> {
                     image_handle,
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[region],
-                )
+                );
             };
         }
         self.transition_unused_layers(device, cmd, image_handle);
@@ -543,7 +543,7 @@ impl ArrayCompatibleTestInstance<'_> {
                     image_handle,
                     vk::ImageLayout::GENERAL,
                     &[region],
-                )
+                );
             };
         }
         self.transition_unused_layers(device, cmd, image_handle);
@@ -628,7 +628,7 @@ impl ArrayCompatibleTestInstance<'_> {
                     vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                     dst_buffer.get(),
                     &[region],
-                )
+                );
             };
         }
         self.transition_unused_layers(device, cmd, image_handle);

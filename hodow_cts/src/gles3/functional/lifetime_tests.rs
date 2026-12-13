@@ -41,7 +41,7 @@ impl lt::Binder for VertexArrayBinder {
     fn get_binding(&self, gl: &glw::Functions) -> GLuint {
         let mut ret: GLint = 0;
         // SAFETY: `GL_VERTEX_ARRAY_BINDING` is a single-integer query.
-        unsafe { gl.get_integerv(glw::GL_VERTEX_ARRAY_BINDING, &mut ret) };
+        unsafe { gl.get_integerv(glw::GL_VERTEX_ARRAY_BINDING, &raw mut ret) };
         ret as GLuint
     }
     fn gen_required(&self) -> bool {
@@ -232,7 +232,7 @@ fn init_buffer(gl: &glw::Functions, seed: u32, usage: GLenum, buffer: GLuint) {
                 std::mem::size_of_val(&VARR_DATA) as glw::GLsizeiptr,
                 VARR_DATA.as_ptr().cast(),
                 usage,
-            )
+            );
         };
     } else {
         let mut rnd = Random::new(seed);
@@ -251,7 +251,7 @@ fn init_buffer(gl: &glw::Functions, seed: u32, usage: GLenum, buffer: GLuint) {
                 std::mem::size_of_val(&data) as glw::GLsizeiptr,
                 data.as_ptr().cast(),
                 usage,
-            )
+            );
         };
     }
     // SAFETY: plain binding state change.
@@ -286,7 +286,7 @@ impl lt::Attacher for BufferVAOAttacher {
         // `pos_loc` - kept exactly as found.
         unsafe {
             gl.bind_vertex_array(vao);
-            gl.get_vertex_attribiv(0, glw::GL_VERTEX_ATTRIB_ARRAY_BUFFER_BINDING, &mut name);
+            gl.get_vertex_attribiv(0, glw::GL_VERTEX_ATTRIB_ARRAY_BUFFER_BINDING, &raw mut name);
             gl.bind_vertex_array(0);
         }
         name as GLuint
@@ -357,7 +357,7 @@ impl lt::Attacher for BufferTfAttacher {
         // SAFETY: `tf` is a real transform feedback object name.
         unsafe {
             gl.bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, tf);
-            gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &mut ret);
+            gl.get_integeri_v(glw::GL_TRANSFORM_FEEDBACK_BUFFER_BINDING, 0, &raw mut ret);
             gl.bind_transform_feedback(glw::GL_TRANSFORM_FEEDBACK, 0);
         }
         ret as GLuint
@@ -500,7 +500,7 @@ const XFB_FRAGMENT_SRC: &str = "#version 300 es\nlayout(location=0) out mediump 
 struct TfDeleteActiveTest;
 
 impl TestCase for TfDeleteActiveTest {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "transform_feedback"
     }
     fn iterate(&self, context: &Context) -> TestOutcome {

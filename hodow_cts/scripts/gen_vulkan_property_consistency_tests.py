@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_vulkan_feature_consistency_tests import (  # noqa: E402
+from gen_vulkan_feature_consistency_tests import (
     CRATE_DIR,
     UPSTREAM,
     balanced,
@@ -38,7 +38,11 @@ STRING = re.compile(rf"strncmp\({MEMBER},\s*{MEMBER},\s*\w+\)\s*!=\s*0$")
 
 
 def term(variables: dict, text: str) -> str:
-    text = re.sub(r"^[()\s]+|[()\s]+$", "", text) if not text.strip().startswith(("deMemCmp", "strncmp")) else text.strip().strip("()")
+    text = (
+        re.sub(r"^[()\s]+|[()\s]+$", "", text)
+        if not text.strip().startswith(("deMemCmp", "strncmp"))
+        else text.strip().strip("()")
+    )
     text = text.strip()
     if text.startswith(("deMemCmp", "strncmp")):
         text = text if text.endswith("0") else text + "0"
@@ -86,7 +90,7 @@ def main() -> int:
         "fn require_api_version(context: &Context<'_>, version: (u32, u32)) -> Result<(), TestError> {",
         "    let (major, minor, _) = context.api_version();",
         "    if (major, minor) < version {",
-        "        return Err(TestError::NotSupported(format!(\"At least Vulkan {}.{} required to run test\", version.0, version.1)));",
+        '        return Err(TestError::NotSupported(format!("At least Vulkan {}.{} required to run test", version.0, version.1)));',
         "    }",
         "    Ok(())",
         "}",
@@ -120,7 +124,11 @@ def main() -> int:
             ]
             return lines
 
-        out += [f"pub fn device_property_extensions_consistency_vulkan{suffix}(context: &Context<'_>) -> TestOutcome {{", f"    require_api_version(context, {version})?;", ""]
+        out += [
+            f"pub fn device_property_extensions_consistency_vulkan{suffix}(context: &Context<'_>) -> TestOutcome {{",
+            f"    require_api_version(context, {version})?;",
+            "",
+        ]
         out += query(core) + query(ext)
 
         body = text[text.index("Validate all fields initialized") :]
@@ -135,11 +143,22 @@ def main() -> int:
             condition = re.sub(r"\s*\.\s*", ".", re.sub(r"\s+", " ", condition))
             parts = [term(variables, part) for part in condition.split("||")]
             expression = " || ".join(parts)
-            if any(name in condition for name in ("deviceLUID,", "deviceNodeMask")) and "deviceLUIDValid" not in condition:
+            if (
+                any(name in condition for name in ("deviceLUID,", "deviceNodeMask"))
+                and "deviceLUIDValid" not in condition
+            ):
                 expression = f"id_properties.device_luid_valid != vk::FALSE && ({expression})"
-            out += [f"    if {expression} {{", f'        return Ok(TestStatus::fail("{message}".to_string()));', "    }"]
+            out += [
+                f"    if {expression} {{",
+                f'        return Ok(TestStatus::fail("{message}".to_string()));',
+                "    }",
+            ]
 
-        out += [f'    Ok(TestStatus::pass("Vulkan {version[0]}.{version[1]} device properties are consistent with extension properties"))', "}", ""]
+        out += [
+            f'    Ok(TestStatus::pass("Vulkan {version[0]}.{version[1]} device properties are consistent with extension properties"))',
+            "}",
+            "",
+        ]
 
     OUT.write_text("\n".join(out))
     print(f"wrote {OUT.relative_to(CRATE_DIR.parent)}")

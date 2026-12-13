@@ -95,8 +95,8 @@ impl TestCase for FenceSyncCase {
                 let mut wait_value = 0;
 
                 if self.wait_command & COMMAND_WAIT_SYNC != 0 {
-                    debug_assert!(self.timeout == glw::GL_TIMEOUT_IGNORED);
-                    debug_assert!(self.wait_flags == 0);
+                    debug_assert_eq!(self.timeout, glw::GL_TIMEOUT_IGNORED);
+                    debug_assert_eq!(self.wait_flags, 0);
                     gl.wait_sync(sync_object, self.wait_flags, self.timeout);
                 }
                 if self.wait_command & COMMAND_CLIENT_WAIT_SYNC != 0 {

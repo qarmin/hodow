@@ -33,7 +33,7 @@ use crate::vk::ref_util::Unique;
 use crate::vkt::{Context, TestCase, TestCaseGroup, TestInstance};
 
 fn div_round_up(a: u64, b: u64) -> u64 {
-    (a / b) + if a.is_multiple_of(b) { 0 } else { 1 }
+    (a / b) + u64::from(!a.is_multiple_of(b))
 }
 
 fn round_down_to_multiple(a: u64, b: u64) -> u64 {
@@ -41,7 +41,7 @@ fn round_down_to_multiple(a: u64, b: u64) -> u64 {
 }
 
 fn round_up_to_multiple(a: u64, b: u64) -> u64 {
-    b * (a / b + if a.is_multiple_of(b) { 0 } else { 1 })
+    b * (a / b + u64::from(!a.is_multiple_of(b)))
 }
 
 /// `de::Random::getUint8`, which `tcu::Random` does not carry yet.
@@ -83,10 +83,7 @@ fn map_memory_wrapper(
     mapping_size: vk::DeviceSize,
     use_map2: bool,
 ) -> Result<*mut c_void, TestError> {
-    if !use_map2 {
-        unsafe { vkd.map_memory(memory, mapping_offset, mapping_size, vk::MemoryMapFlags::empty()) }
-            .vk_check("vkMapMemory")
-    } else {
+    if use_map2 {
         let info = vk::MemoryMapInfo {
             s_type: vk::StructureType::MEMORY_MAP_INFO,
             next: std::ptr::null(),
@@ -96,15 +93,15 @@ fn map_memory_wrapper(
             size: mapping_size,
         };
         unsafe { vkd.map_memory2_khr(&info) }.vk_check("vkMapMemory2")
+    } else {
+        unsafe { vkd.map_memory(memory, mapping_offset, mapping_size, vk::MemoryMapFlags::empty()) }
+            .vk_check("vkMapMemory")
     }
 }
 
 /// `unmapMemoryWrapper`
 fn unmap_memory_wrapper(vkd: &Device, memory: vk::DeviceMemory, use_map2: bool) -> Result<(), TestError> {
-    if !use_map2 {
-        unsafe { vkd.unmap_memory(memory) };
-        Ok(())
-    } else {
+    if use_map2 {
         let unmap = vk::MemoryUnmapInfo {
             s_type: vk::StructureType::MEMORY_UNMAP_INFO,
             next: std::ptr::null(),
@@ -112,6 +109,9 @@ fn unmap_memory_wrapper(vkd: &Device, memory: vk::DeviceMemory, use_map2: bool) 
             memory,
         };
         unsafe { vkd.unmap_memory2_khr(&unmap) }.vk_check("vkUnmapMemory2")
+    } else {
+        unsafe { vkd.unmap_memory(memory) };
+        Ok(())
     }
 }
 
@@ -175,7 +175,7 @@ impl BitVector {
         }
     }
 
-    fn vector_and(&mut self, other: &BitVector, offset: usize, count: usize) {
+    fn vector_and(&mut self, other: &Self, offset: usize, count: usize) {
         let mut ndx = offset;
 
         while ndx < offset + count && !ndx.is_multiple_of(Self::BLOCK_BIT_SIZE) {
@@ -265,7 +265,7 @@ struct MemoryType {
     index: u32,
     /// Kept because upstream's `MemoryType` carries it, even though only the index is
     /// read here.
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     ty: vk::MemoryType,
 }
 
@@ -571,7 +571,7 @@ struct ScopedDeviceMemory<'a> {
     allocator: Option<&'a vk::AllocationCallbacks>,
 }
 
-impl<'a> ScopedDeviceMemory<'a> {
+impl ScopedDeviceMemory<'_> {
     fn get(&self) -> vk::DeviceMemory {
         self.memory
     }
@@ -854,7 +854,7 @@ fn create_protected_memory_device<'a>(
 
     let device_info = vk::DeviceCreateInfo {
         s_type: vk::StructureType::DEVICE_CREATE_INFO,
-        next: (features2 as *const vk::PhysicalDeviceFeatures2).cast(),
+        next: std::ptr::from_ref::<vk::PhysicalDeviceFeatures2>(features2).cast(),
         flags: vk::DeviceCreateFlags::empty(),
         queue_create_info_count: 1,
         queue_create_infos: &raw const queue_info,
@@ -915,7 +915,7 @@ fn test_memory_mapping(context: &Context<'_>, config: &TestConfig) -> TestOutcom
             &mut at_least_one_test_performed,
         ) {
             Ok(()) => {}
-            Err(TestError::InternalError(msg)) | Err(TestError::NotPorted(msg)) => result.fail(msg),
+            Err(TestError::InternalError(msg) | TestError::NotPorted(msg)) => result.fail(msg),
             Err(e) => return Err(e),
         }
     }
@@ -933,7 +933,7 @@ fn test_memory_mapping(context: &Context<'_>, config: &TestConfig) -> TestOutcom
 /// The body of `testMemoryMapping`'s per-memory-type loop, split out so the `continue`
 /// statements upstream uses become early returns and so the exception boundary is a
 /// single `Result`.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn run_memory_type(
     vkd: &Device,
     config: &TestConfig,
@@ -1279,7 +1279,7 @@ struct MemoryObject<'a> {
     vkd: &'a Device,
 
     /// Upstream keeps this member; nothing reads it back after the allocation.
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     memory_type_index: u32,
     size: vk::DeviceSize,
     atom_size: vk::DeviceSize,
@@ -1318,7 +1318,7 @@ impl<'a> MemoryObject<'a> {
     }
 
     /// `MemoryObject::getSize`, kept for parity with upstream.
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     fn get_size(&self) -> vk::DeviceSize {
         self.size
     }
@@ -1506,10 +1506,10 @@ fn get_host_page_size() -> vk::DeviceSize {
     4096
 }
 
-/// `tcu::PlatformMemoryLimits`. hodow_cts has no platform layer; these are the defaults
+/// `tcu::PlatformMemoryLimits`. `hodow_cts` has no platform layer; these are the defaults
 /// `tcu::Platform::getMemoryLimits` hands out, which every platform upstream except
 /// Android and the null platform uses unchanged.
-#[allow(dead_code)]
+#[expect(dead_code)]
 #[derive(Debug, Clone, Copy)]
 struct PlatformMemoryLimits {
     total_system_memory: vk::DeviceSize,
@@ -1566,10 +1566,10 @@ impl<'a> MemoryHeap<'a> {
     }
 
     fn get_memory_class(&self) -> MemoryClass {
-        if !(self.heap.flags & vk::MemoryHeapFlags::DEVICE_LOCAL).is_empty() {
-            MemoryClass::Device
-        } else {
+        if (self.heap.flags & vk::MemoryHeapFlags::DEVICE_LOCAL).is_empty() {
             MemoryClass::System
+        } else {
+            MemoryClass::Device
         }
     }
 
@@ -1771,7 +1771,7 @@ struct RandomMappingConfig {
 /// `RandomMemoryMappingInstance`
 ///
 /// Upstream's `iterate` runs one operation per call and returns `incomplete()` until
-/// the hundredth; hodow_cts calls `iterate` exactly once, so the op loop lives inside
+/// the hundredth; `hodow_cts` calls `iterate` exactly once, so the op loop lives inside
 /// it. Everything the upstream constructor does happens at the top of `iterate` for
 /// the same reason: `create_instance` cannot fail, and building the heap list can.
 struct RandomMemoryMappingInstance<'a> {
@@ -2094,13 +2094,13 @@ enum Op {
     Flush,
     SubFlush,
     SubFlushSeparate,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     SubFlushOverlapping,
 
     Invalidate,
     SubInvalidate,
     SubInvalidateSeparate,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     SubInvalidateOverlapping,
 
     Remap,
@@ -2109,10 +2109,10 @@ enum Op {
 
 /// The size upstream hands to `vkFlushMappedMemoryRanges`/`vkInvalidateMappedMemoryRanges`.
 ///
-/// `subMappedConfig` rewrites a range that runs past the mapping to VK_WHOLE_SIZE, and
+/// `subMappedConfig` rewrites a range that runs past the mapping to `VK_WHOLE_SIZE`, and
 /// this rounding then adds to it - so in C++ the arithmetic wraps and the driver is
 /// handed 0. Reproducing the wrap rather than the intent is deliberate: the point of
-/// the port is to make the same call upstream makes, and a size of VK_WHOLE_SIZE here
+/// the port is to make the same call upstream makes, and a size of `VK_WHOLE_SIZE` here
 /// would be a different test. In Rust the addition has to say so explicitly, since a
 /// debug build traps on overflow instead.
 fn round_size_up_to_atom(size: vk::DeviceSize, atom_size: vk::DeviceSize) -> vk::DeviceSize {
@@ -2154,7 +2154,7 @@ fn sub_mapped_config(
         Op::Flush => config.flush_mappings = vec![MemoryRange::new(mapping.offset, mapping.size)],
 
         Op::SubFlush => {
-            config.flush_mappings = vec![MemoryRange::new(mapping.offset + mapping.size / 4, mapping.size / 2)]
+            config.flush_mappings = vec![MemoryRange::new(mapping.offset + mapping.size / 4, mapping.size / 2)];
         }
 
         Op::SubFlushSeparate => {
@@ -2288,7 +2288,7 @@ impl TestCase for MemoryMappingCase {
     /// `checkSupport(Context&, TestConfig)`
     ///
     /// Upstream also does `requireInstanceFunctionality("VK_KHR_get_physical_device_properties2")`;
-    /// hodow_cts creates a Vulkan 1.1 instance, where that extension is core, so the
+    /// `hodow_cts` creates a Vulkan 1.1 instance, where that extension is core, so the
     /// check can never fail here.
     fn check_support(&self, context: &Context<'_>) -> Result<(), TestError> {
         if self.config.allocation_kind == AllocationKind::DedicatedImage

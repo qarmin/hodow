@@ -48,7 +48,7 @@ impl Worker {
         let tail = stderr.clone();
         std::thread::spawn(move || {
             for line in BufReader::new(pipe).lines().map_while(Result::ok) {
-                let mut tail = tail.lock().unwrap_or_else(|e| e.into_inner());
+                let mut tail = tail.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
                 if tail.len() == STDERR_TAIL {
                     tail.pop_front();
                 }
@@ -72,9 +72,10 @@ impl Worker {
 
     /// Why the worker ended, once its stdout has closed.
     fn death(&mut self) -> String {
-        let status = (0..50).find_map(|_| match self.child.try_wait() {
-            Ok(Some(status)) => Some(status),
-            _ => {
+        let status = (0..50).find_map(|_| {
+            if let Ok(Some(status)) = self.child.try_wait() {
+                Some(status)
+            } else {
                 std::thread::sleep(Duration::from_millis(20));
                 None
             }
@@ -84,7 +85,7 @@ impl Worker {
             Some(s) => crate::isolate::crash_reason(Some(s)),
             None => "the worker closed its output and did not exit".to_string(),
         };
-        let tail = self.stderr.lock().unwrap_or_else(|e| e.into_inner());
+        let tail = self.stderr.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         if !tail.is_empty() {
             reason.push_str(&format!(
                 " - stderr: {}",
@@ -134,7 +135,7 @@ impl Pool {
         Ok(self.workers.get_mut(key).expect("just inserted"))
     }
 
-    /// The OpenCL libraries and devices here, asked of a worker of its own since loading a
+    /// The `OpenCL` libraries and devices here, asked of a worker of its own since loading a
     /// driver is already the kind of thing that can crash.
     pub fn probe() -> Result<Probe, String> {
         let mut worker = Worker::spawn().map_err(|e| format!("could not start a worker: {e}"))?;

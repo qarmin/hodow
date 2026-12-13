@@ -75,8 +75,8 @@ impl QuadGrid {
             indices: Vec::with_capacity(3 * num_triangles as usize),
         };
 
-        for y in 0..grid_size + 1 {
-            for x in 0..grid_size + 1 {
+        for y in 0..=grid_size {
+            for x in 0..=grid_size {
                 let sx = x as f32 / grid_size as f32;
                 let sy = y as f32 / grid_size as f32;
                 let fx = 2.0 * sx - 1.0;
@@ -283,7 +283,7 @@ pub trait ShaderRenderCaseSpec: Send + Sync {
     }
 
     /// What a `CompileFailed` from `ShaderRenderCase::init` should become. ES 2.0 leaves
-    /// dynamic loops optional, so a case that needs one reports NotSupported instead of a
+    /// dynamic loops optional, so a case that needs one reports `NotSupported` instead of a
     /// failure when the driver cannot compile one at all.
     ///
     /// `failure` is upstream's `TCU_FAIL` wording with the driver's own error appended.
@@ -360,49 +360,46 @@ impl<S: ShaderRenderCaseSpec> TestCase for ShaderRenderCase<S> {
             None
         };
 
-        match level_format {
-            Some(format) => {
-                let mut res_level = TextureLevel::new(format, width as u32, height as u32, 1)?;
-                let mut ref_level = TextureLevel::new(format, width as u32, height as u32, 1)?;
+        if let Some(format) = level_format {
+            let mut res_level = TextureLevel::new(format, width as u32, height as u32, 1)?;
+            let mut ref_level = TextureLevel::new(format, width as u32, height as u32, 1)?;
 
-                render(
-                    context,
-                    &self.spec,
-                    program_id,
-                    &grid,
-                    &mut InternalSurface::Level(&mut res_level),
-                )?;
-                self.compute_reference(context, &grid, &mut InternalSurface::Level(&mut ref_level));
+            render(
+                context,
+                &self.spec,
+                program_id,
+                &grid,
+                &mut InternalSurface::Level(&mut res_level),
+            )?;
+            self.compute_reference(context, &grid, &mut InternalSurface::Level(&mut ref_level));
 
-                for y in 0..height {
-                    for x in 0..width {
-                        res_image.set_pixel(
-                            x,
-                            y,
-                            RGBA::from_vec(Vec4::from_array(
-                                res_level.get_const_access().get_pixel(x as u32, y as u32, 0),
-                            )),
-                        );
-                        ref_image.set_pixel(
-                            x,
-                            y,
-                            RGBA::from_vec(Vec4::from_array(
-                                ref_level.get_const_access().get_pixel(x as u32, y as u32, 0),
-                            )),
-                        );
-                    }
+            for y in 0..height {
+                for x in 0..width {
+                    res_image.set_pixel(
+                        x,
+                        y,
+                        RGBA::from_vec(Vec4::from_array(
+                            res_level.get_const_access().get_pixel(x as u32, y as u32, 0),
+                        )),
+                    );
+                    ref_image.set_pixel(
+                        x,
+                        y,
+                        RGBA::from_vec(Vec4::from_array(
+                            ref_level.get_const_access().get_pixel(x as u32, y as u32, 0),
+                        )),
+                    );
                 }
             }
-            None => {
-                render(
-                    context,
-                    &self.spec,
-                    program_id,
-                    &grid,
-                    &mut InternalSurface::Surface(&mut res_image),
-                )?;
-                self.compute_reference(context, &grid, &mut InternalSurface::Surface(&mut ref_image));
-            }
+        } else {
+            render(
+                context,
+                &self.spec,
+                program_id,
+                &grid,
+                &mut InternalSurface::Surface(&mut res_image),
+            )?;
+            self.compute_reference(context, &grid, &mut InternalSurface::Surface(&mut ref_image));
         }
 
         // SAFETY: unbinding is always valid.
@@ -616,8 +613,8 @@ fn compute_vertex_reference<S: ShaderRenderCaseSpec>(
     let mut ctx = ShaderEvalContext::new(grid.const_coords());
 
     let mut colors = vec![Vec4::splat(0.0); ((grid_size + 1) * (grid_size + 1)) as usize];
-    for y in 0..grid_size + 1 {
-        for x in 0..grid_size + 1 {
+    for y in 0..=grid_size {
+        for x in 0..=grid_size {
             let sx = x as f32 / grid_size as f32;
             let sy = y as f32 / grid_size as f32;
 

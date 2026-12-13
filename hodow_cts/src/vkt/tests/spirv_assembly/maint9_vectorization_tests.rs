@@ -336,7 +336,7 @@ impl TestCase for M9vCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
 
         if vulkan12.buffer_device_address == vk::FALSE {
@@ -419,7 +419,7 @@ impl TestInstance for M9vInstance<'_> {
                         bytes.as_ptr(),
                         buffer.get_allocation().get_host_ptr().add(bytes.len() * i),
                         bytes.len(),
-                    )
+                    );
                 };
             }
             operations.push(values);
@@ -449,7 +449,7 @@ impl TestInstance for M9vInstance<'_> {
                 addresses.as_ptr(),
                 references_buffer.get_allocation().get_host_ptr(),
                 addresses.len(),
-            )
+            );
         };
         flush_alloc(device, references_buffer.get_allocation())?;
 

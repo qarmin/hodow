@@ -81,10 +81,10 @@ impl FboRender for BasicFboMultisampleCase {
 
     fn render(&self, ctx: &mut dyn SglrContext, dst: &mut Surface) -> Result<(), TestError> {
         let color_fmt = map_format(self.color_format)?;
-        let depth_stencil_fmt = if self.depth_stencil_format != glw::GL_NONE {
-            Some(map_format(self.depth_stencil_format)?)
-        } else {
+        let depth_stencil_fmt = if self.depth_stencil_format == glw::GL_NONE {
             None
+        } else {
+            Some(map_format(self.depth_stencil_format)?)
         };
         let color_fmt_info = get_texture_format_info(color_fmt);
         let (min, max) = (color_fmt_info.value_min, color_fmt_info.value_max);
@@ -327,7 +327,7 @@ fn renderbuffer_resize_case(case: &mut ApiCase<'_>, multisampled1: bool, multisa
             glw::GL_RGBA8,
             glw::GL_SAMPLES,
             1,
-            &mut max_samples,
+            &raw mut max_samples,
         );
     }
     let samp1 = if multisampled1 { max_samples } else { 0 };
@@ -339,9 +339,9 @@ fn renderbuffer_resize_case(case: &mut ApiCase<'_>, multisampled1: bool, multisa
     {
         // SAFETY: as above.
         let status = unsafe {
-            gl.gen_framebuffers(1, &mut fbo_resolve);
+            gl.gen_framebuffers(1, &raw mut fbo_resolve);
             gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo_resolve);
-            gl.gen_renderbuffers(1, &mut rbo_resolve);
+            gl.gen_renderbuffers(1, &raw mut rbo_resolve);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo_resolve);
             gl.renderbuffer_storage(glw::GL_RENDERBUFFER, glw::GL_RGBA8, W2, H2);
             gl.framebuffer_renderbuffer(
@@ -369,9 +369,9 @@ fn renderbuffer_resize_case(case: &mut ApiCase<'_>, multisampled1: bool, multisa
     {
         // SAFETY: as above.
         let (status1, status2) = unsafe {
-            gl.gen_framebuffers(1, &mut fbo_multisampled);
+            gl.gen_framebuffers(1, &raw mut fbo_multisampled);
             gl.bind_framebuffer(glw::GL_FRAMEBUFFER, fbo_multisampled);
-            gl.gen_renderbuffers(1, &mut rbo_multisampled);
+            gl.gen_renderbuffers(1, &raw mut rbo_multisampled);
             gl.bind_renderbuffer(glw::GL_RENDERBUFFER, rbo_multisampled);
 
             // Allocate,
@@ -529,7 +529,7 @@ pub fn create_tests() -> TestCaseGroup {
             ("ms_to_ms", true, true),
         ] {
             add_api_case(&mut resize_group, name, move |case: &mut ApiCase<'_>| {
-                renderbuffer_resize_case(case, ms1, ms2)
+                renderbuffer_resize_case(case, ms1, ms2);
             });
         }
         group.add_child(resize_group);

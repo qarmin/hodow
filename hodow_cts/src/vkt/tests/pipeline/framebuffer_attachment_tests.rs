@@ -61,31 +61,31 @@ impl ViewKind {
     /// `getImageType`
     fn image_type(self) -> vk::ImageType {
         match self {
-            ViewKind::OneD | ViewKind::OneDArray => vk::ImageType::_1D,
-            ViewKind::TwoD | ViewKind::TwoDArray | ViewKind::Cube | ViewKind::CubeArray => vk::ImageType::_2D,
+            Self::OneD | Self::OneDArray => vk::ImageType::_1D,
+            Self::TwoD | Self::TwoDArray | Self::Cube | Self::CubeArray => vk::ImageType::_2D,
         }
     }
 
     /// The view type of one layer: a cube is attached as a 2D view.
     fn attachment_view_type(self) -> vk::ImageViewType {
         match self {
-            ViewKind::OneD => vk::ImageViewType::_1D,
-            ViewKind::OneDArray => vk::ImageViewType::_1D_ARRAY,
-            ViewKind::TwoD => vk::ImageViewType::_2D,
-            ViewKind::TwoDArray => vk::ImageViewType::_2D_ARRAY,
-            ViewKind::Cube | ViewKind::CubeArray => vk::ImageViewType::_2D,
+            Self::OneD => vk::ImageViewType::_1D,
+            Self::OneDArray => vk::ImageViewType::_1D_ARRAY,
+            Self::TwoD => vk::ImageViewType::_2D,
+            Self::TwoDArray => vk::ImageViewType::_2D_ARRAY,
+            Self::Cube | Self::CubeArray => vk::ImageViewType::_2D,
         }
     }
 
     /// `getShortImageViewTypeName`
     fn short_name(self) -> &'static str {
         match self {
-            ViewKind::OneD => "1d",
-            ViewKind::OneDArray => "1d_array",
-            ViewKind::TwoD => "2d",
-            ViewKind::TwoDArray => "2d_array",
-            ViewKind::Cube => "cube",
-            ViewKind::CubeArray => "cube_array",
+            Self::OneD => "1d",
+            Self::OneDArray => "1d_array",
+            Self::TwoD => "2d",
+            Self::TwoDArray => "2d_array",
+            Self::Cube => "cube",
+            Self::CubeArray => "cube_array",
         }
     }
 }
@@ -316,7 +316,7 @@ fn image_barrier(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -432,9 +432,9 @@ fn make_render_pass_layers(
 }
 
 /// `preparePipelineWrapper`, for the monolithic construction type.
-#[allow(clippy::too_many_arguments)]
-fn prepare_pipeline<'a>(
-    device: &'a Device,
+#[expect(clippy::too_many_arguments)]
+fn prepare_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
     vertex_module: vk::ShaderModule,
@@ -444,7 +444,7 @@ fn prepare_pipeline<'a>(
     subpass: u32,
     num_attachments: u32,
     multisample: bool,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let mut state = DrawPipelineState::new(topology)
         .with_position_input()
         .with_full_viewport(render_size[0] as u32, render_size[1] as u32);
@@ -593,7 +593,7 @@ fn test<'a>(context: &'a Context<'a>, case_def: CaseDef) -> TestOutcome {
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &clear_color,
                 &[all_layers],
-            )
+            );
         };
 
         let clear_barrier = make_image_memory_barrier(
@@ -713,7 +713,7 @@ fn test<'a>(context: &'a Context<'a>, case_def: CaseDef) -> TestOutcome {
                     color_image.get(),
                     vk::ImageLayout::GENERAL,
                     &[region],
-                )
+                );
             };
         }
 
@@ -1217,7 +1217,7 @@ fn test_multi_attachments(context: &Context<'_>, case_def: CaseDef) -> TestOutco
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &clear_color,
                 &[range],
-            )
+            );
         };
 
         let clear_barrier = make_image_memory_barrier(
@@ -1299,7 +1299,7 @@ fn test_multi_attachments(context: &Context<'_>, case_def: CaseDef) -> TestOutco
                     color_images[render_target_idx].get(),
                     vk::ImageLayout::GENERAL,
                     &[region],
-                )
+                );
             };
         }
     }

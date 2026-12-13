@@ -54,7 +54,7 @@ fn get_result_block_aligned_size(gl: &glw::Functions) -> i32 {
     let base_size = RESULT_BLOCK_BASE_SIZE;
     let mut alignment = 0;
     // SAFETY: one integer of output for a one-value query.
-    unsafe { gl.get_integerv(glw::GL_SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT, &mut alignment) };
+    unsafe { gl.get_integerv(glw::GL_SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT, &raw mut alignment) };
 
     if alignment == 0 || (base_size % alignment == 0) {
         base_size

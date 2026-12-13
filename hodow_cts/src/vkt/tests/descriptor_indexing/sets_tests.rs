@@ -550,7 +550,7 @@ impl<'a> Env<'a> {
             for col in 0..width {
                 let inv_idx = (row * width + col) as usize;
                 let position = [x, y, 1.0f32, 1.0f32];
-                let normal_pos = [(x + 1.0) / 2.0, (y + 1.0) / 2.0];
+                let normal_pos = [f32::midpoint(x, 1.0), f32::midpoint(y, 1.0)];
                 let index = [primes[inv_idx % prime_count] as i32, index_y[inv_idx], 0i32, 0i32];
                 for value in position.iter().chain(normal_pos.iter()) {
                     data.extend_from_slice(&value.to_ne_bytes());
@@ -571,7 +571,7 @@ impl<'a> Env<'a> {
                 data.as_ptr(),
                 alloc.get_host_ptr(),
                 (device_size as usize).min(data.len()),
-            )
+            );
         };
         flush_alloc(self.device, alloc)?;
         Ok(buffer)
@@ -823,7 +823,7 @@ impl<'a> Env<'a> {
     }
 
     /// One `vkUpdateDescriptorSets` of a single descriptor
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn write_descriptor(
         &self,
         set: vk::DescriptorSet,
@@ -848,7 +848,7 @@ impl<'a> Env<'a> {
         };
         unsafe {
             self.device
-                .update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet])
+                .update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]);
         };
     }
 
@@ -978,7 +978,7 @@ impl<'a> Env<'a> {
                 stage: vk::ShaderStageFlags::COMPUTE,
                 module: *module,
                 name: entry_point.as_ptr().cast(),
-                specialization_info: &specialization,
+                specialization_info: &raw const specialization,
             };
             let create_info = vk::ComputePipelineCreateInfo {
                 s_type: vk::StructureType::COMPUTE_PIPELINE_CREATE_INFO,
@@ -1078,7 +1078,7 @@ impl<'a> Env<'a> {
     }
 
     /// `createImages`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn create_images(
         &self,
         images: &mut Vec<ImageAlloc<'a>>,
@@ -1179,7 +1179,7 @@ impl<'a> Env<'a> {
             .build()
     }
 
-    /// `vk::createSampler` of `vk::mapSampler`: CLAMP_TO_BORDER, a nearest filter (linear with mip maps for the unused descriptors)
+    /// `vk::createSampler` of `vk::mapSampler`: `CLAMP_TO_BORDER`, a nearest filter (linear with mip maps for the unused descriptors)
     fn create_sampler(&self, linear: bool) -> Result<Unique<'a, vk::Sampler>, TestError> {
         let filter = if linear {
             vk::Filter::LINEAR
@@ -1804,7 +1804,7 @@ impl<'a> Env<'a> {
     // ---------------------------------------------------------------------------------------------------------------
 
     /// `ut::recordCopyBufferToImage`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn record_copy_buffer_to_image(
         &self,
         cmd: vk::CommandBuffer,
@@ -1967,7 +1967,7 @@ impl<'a> Env<'a> {
         }
     }
 
-    /// The first pass of `iterateCommandBegin`: the colour attachment is cleared and moved to COLOR_ATTACHMENT_OPTIMAL
+    /// The first pass of `iterateCommandBegin`: the colour attachment is cleared and moved to `COLOR_ATTACHMENT_OPTIMAL`
     fn clear_color_attachment(&self, v: &Vars<'a>, cmd: vk::CommandBuffer) {
         let image = v.frame.as_ref().expect("a frame buffer").image.image.get();
         let range = vk::ImageSubresourceRange {
@@ -2055,7 +2055,7 @@ impl<'a> Env<'a> {
             push_constants.extend_from_slice(&(v.upper_bound as i32).to_ne_bytes());
             unsafe {
                 self.device
-                    .cmd_push_constants(cmd, bound.layout, self.stage_flags(), 0, &push_constants)
+                    .cmd_push_constants(cmd, bound.layout, self.stage_flags(), 0, &push_constants);
             };
         }
 
@@ -2073,7 +2073,7 @@ impl<'a> Env<'a> {
                     1,
                     &[enumerator_set],
                     &[] as &[u32],
-                )
+                );
             };
         }
 
@@ -2086,7 +2086,7 @@ impl<'a> Env<'a> {
                     0,
                     &[bound.set],
                     &[] as &[u32],
-                )
+                );
             };
         }
 
@@ -2218,27 +2218,25 @@ impl<'a> Env<'a> {
             let prime = primes[prime_idx];
             let component = self.component(prime % v.valid_descriptor_count);
             let reference = [component, component, component, 1.0f32];
-            let real = match self.p.descriptor_type {
-                vk::DescriptorType::STORAGE_TEXEL_BUFFER => self
-                    .pixel_access(
-                        buffer,
-                        &v.used.buffer_infos,
-                        prime_idx,
-                        SMALL_IMAGE_EXTENT,
-                        COLOR_FORMAT,
-                        0,
-                    )
-                    .get_vec4(1, 0),
-                _ => {
-                    let info = &v.used.buffer_infos[prime_idx];
-                    let pixels = Pixels {
-                        ptr: unsafe { v.used.host_ptr().add(info.offset as usize) },
-                        width: 1,
-                        height: 1,
-                        texel_size: 16,
-                    };
-                    pixels.get_vec4(0, 0)
-                }
+            let real = if self.p.descriptor_type == vk::DescriptorType::STORAGE_TEXEL_BUFFER {
+                self.pixel_access(
+                    buffer,
+                    &v.used.buffer_infos,
+                    prime_idx,
+                    SMALL_IMAGE_EXTENT,
+                    COLOR_FORMAT,
+                    0,
+                )
+                .get_vec4(1, 0)
+            } else {
+                let info = &v.used.buffer_infos[prime_idx];
+                let pixels = Pixels {
+                    ptr: unsafe { v.used.host_ptr().add(info.offset as usize) },
+                    width: 1,
+                    height: 1,
+                    texel_size: 16,
+                };
+                pixels.get_vec4(0, 0)
             };
             if reference
                 .iter()
@@ -2305,7 +2303,7 @@ impl<'a> Env<'a> {
         if !p.compute {
             v.vertex_attributes = Some(self.create_vertex_attribute_buffer(available)?);
             let extra_views: Vec<vk::ImageView> = if p.descriptor_type == vk::DescriptorType::INPUT_ATTACHMENT {
-                v.used.image_views.iter().map(|view| view.get()).collect()
+                v.used.image_views.iter().map(hodow_cts_base::vk::Unique::get).collect()
             } else {
                 Vec::new()
             };
@@ -2368,7 +2366,7 @@ impl<'a> Env<'a> {
                             0,
                             &[bound.set],
                             &dynamic_offsets,
-                        )
+                        );
                     };
                 }
                 if first_pass && p.copy_buffers_to_images {
@@ -2540,7 +2538,7 @@ fn check_case_support(context: &Context<'_>, case: &DescriptorSetsCase) -> Resul
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     let supported = |flag: vk::Bool32| flag != vk::FALSE;
@@ -2682,7 +2680,7 @@ impl TestInstance for DescriptorSetsTestInstance<'_> {
 /// `descriptorIndexingDescriptorSetsCreateTests` without the `non_uniform_atomics` and `misc_*` cases (see `misc_tests`); the manifest lists
 /// the cases in upstream's order: the matrix, the `*_minNonUniform` cases, the `*_no_runtime_array` ones
 pub fn create_descriptor_indexing_sets_tests(group: &mut TestCaseGroup) {
-    for &case in ALL_DESCRIPTOR_SETS_CASE.iter() {
+    for &case in &ALL_DESCRIPTOR_SETS_CASE {
         group.add_child(Box::new(DescriptorSetsTestCase { case }) as Box<dyn TestCase>);
     }
 }

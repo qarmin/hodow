@@ -481,7 +481,7 @@ impl ImplicitTestInstance<'_> {
     }
 }
 
-/// `makeCommonSemaphoreSubmitInfo`. Upstream names BOTTOM_OF_PIPE for both the signal
+/// `makeCommonSemaphoreSubmitInfo`. Upstream names `BOTTOM_OF_PIPE` for both the signal
 /// and the wait side here - its ternary picks the same value either way.
 fn semaphore_submit_info(semaphore: vk::Semaphore, value: u64) -> vk::SemaphoreSubmitInfo {
     vk::SemaphoreSubmitInfo {

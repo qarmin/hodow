@@ -128,14 +128,7 @@ def reuse_frag(color):
     )
 
 
-REBIND_VERT = (
-    "#version 460\n"
-    "layout (location=0) in vec4 inPos;\n"
-    "void main (void)\n"
-    "{\n"
-    "    gl_Position = inPos;\n"
-    "}\n"
-)
+REBIND_VERT = "#version 460\nlayout (location=0) in vec4 inPos;\nvoid main (void)\n{\n    gl_Position = inPos;\n}\n"
 
 REBIND_FRAG_NORMAL = (
     "#version 460\n"
@@ -216,9 +209,7 @@ MIX_MESH_POINTS = (
     "#extension GL_EXT_mesh_shader : enable\n"
     "layout (local_size_x=1) in;\n"
     "layout (points) out;\n"
-    "layout (max_vertices=1, max_primitives=1) out;\n"
-    + MIX_MESH_COMMON
-    + "uint getWorkGroupIndex (void) {\n"
+    "layout (max_vertices=1, max_primitives=1) out;\n" + MIX_MESH_COMMON + "uint getWorkGroupIndex (void) {\n"
     "    const uint workGroupIndex = gl_NumWorkGroups.x * gl_NumWorkGroups.y * gl_WorkGroupID.z +\n"
     "                                gl_NumWorkGroups.x * gl_WorkGroupID.y +\n"
     "                                gl_WorkGroupID.x;\n"
@@ -239,9 +230,7 @@ MIX_MESH_STRIP = (
     "#extension GL_EXT_mesh_shader : enable\n"
     "layout (local_size_x=4) in;\n"
     "layout (triangles) out;\n"
-    "layout (max_vertices=4, max_primitives=2) out;\n"
-    + MIX_MESH_COMMON
-    + "void main(void) {\n"
+    "layout (max_vertices=4, max_primitives=2) out;\n" + MIX_MESH_COMMON + "void main(void) {\n"
     "    SetMeshOutputsEXT(4, 2);\n"
     "    gl_MeshVerticesEXT[gl_LocalInvocationIndex].gl_Position = vb1.position[pc.firstVertex + gl_LocalInvocationIndex];\n"
     "    gl_MeshVerticesEXT[gl_LocalInvocationIndex].gl_PointSize = 1.0;\n"
@@ -302,7 +291,8 @@ DYN_CASE = (
 
 def rebind_case(key, count):
     frags = ", ".join(
-        f'{{ name = "fragDGC{i}", template = "dgc/misc_rebind_frag_dgc{i}.frag", stage = "frag" }}' for i in range(count)
+        f'{{ name = "fragDGC{i}", template = "dgc/misc_rebind_frag_dgc{i}.frag", stage = "frag" }}'
+        for i in range(count)
     )
     return (
         f'\n[[case]]\nname = "rebind_{key}"\nrust_const = "REBIND_{key.upper()}"\nrust_type = "SharedProgram"\n'
@@ -357,7 +347,9 @@ programs = [ { name = "vert", template = "dgc/misc_sequence_index_vert.vert", st
 
 def main():
     global MANIFEST_TEXT
-    MANIFEST_TEXT += MIX_CASE + DYN_CASE + reuse_case("es") + reuse_case("noes") + rebind_case("es", 2) + rebind_case("noes", 1)
+    MANIFEST_TEXT += (
+        MIX_CASE + DYN_CASE + reuse_case("es") + reuse_case("noes") + rebind_case("es", 2) + rebind_case("noes", 1)
+    )
     SRC_DIR.mkdir(parents=True, exist_ok=True)
     for name, text in FILES.items():
         (SRC_DIR / name).write_text(text)

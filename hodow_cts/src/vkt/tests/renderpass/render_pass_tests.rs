@@ -174,7 +174,6 @@ impl CommandBufferTypes {
 
     /// The "both" combination upstream's randomised configs pick from; unused until
     /// a group that registers it is ported.
-    #[allow(dead_code)]
     const fn or(self, other: Self) -> Self {
         Self(self.0 | other.0)
     }
@@ -193,7 +192,6 @@ impl ImageMemory {
     pub const LAZY: Self = Self(1 << 1);
 
     /// As `CommandBufferTypes::or`.
-    #[allow(dead_code)]
     const fn or(self, other: Self) -> Self {
         Self(self.0 | other.0)
     }
@@ -229,7 +227,6 @@ pub struct TestConfig {
     /// Read by the depth/stencil paths, which are not ported; the shuffle that picks
     /// them still has to run, because the clear values drawn after it depend on where
     /// it left the rng.
-    #[allow(dead_code)]
     depth_values: [u8; 2],
     /// `alloc/<group>/<case>` for the `attachment_allocation` cases, whose shaders `gen_renderpass_attachment_shaders.py` keys by the
     /// place in the random chain instead of by what the description says.
@@ -257,7 +254,7 @@ impl RenderPassType {
 }
 
 impl TestConfig {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn new(
         render_pass: RenderPassDesc,
         render_types: RenderTypes,
@@ -284,7 +281,7 @@ impl TestConfig {
         )
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn with_memory(
         render_pass: RenderPassDesc,
         render_types: RenderTypes,
@@ -647,7 +644,7 @@ impl ClearValue {
     /// `randomClearValue`.
     ///
     /// For a colour format upstream writes a per-format "unused" filler into the
-    /// channels the format does not have - INT_MIN, UINT_MAX or NaN - and the
+    /// channels the format does not have - `INT_MIN`, `UINT_MAX` or NaN - and the
     /// reference ignores them, so only which channels are used and what the rng said
     /// is kept. For depth/stencil the two channels are depth and stencil, in that
     /// order in the value but *stencil first* in the rng, which is the order upstream
@@ -1645,7 +1642,7 @@ impl TestInstance for RenderPassTestInstance<'_> {
                     buffer.get_allocation().get_host_ptr().cast_const(),
                     level.data_mut().as_mut_ptr(),
                     len,
-                )
+                );
             };
             Ok(level)
         };
@@ -1847,7 +1844,7 @@ impl RenderPassTestInstance<'_> {
                 {
                     std::ptr::null()
                 } else {
-                    &ds_references[ndx]
+                    &raw const ds_references[ndx]
                 },
                 preserve_attachment_count: render_pass_info.subpasses[ndx].preserve_attachments.len() as u32,
                 preserve_attachments: render_pass_info.subpasses[ndx].preserve_attachments.as_ptr(),
@@ -1965,7 +1962,7 @@ impl RenderPassTestInstance<'_> {
                 {
                     std::ptr::null()
                 } else {
-                    &ds_references2[ndx]
+                    &raw const ds_references2[ndx]
                 },
                 preserve_attachment_count: render_pass_info.subpasses[ndx].preserve_attachments.len() as u32,
                 preserve_attachments: render_pass_info.subpasses[ndx].preserve_attachments.as_ptr(),
@@ -2529,10 +2526,10 @@ impl RenderPassTestInstance<'_> {
             (Some(attachment), Some(format)) if format.order.has_stencil() => attachment.format,
             _ => vk::Format::UNDEFINED,
         };
-        let samples = if !subpass.color_attachments.is_empty() {
-            render_pass_info.attachments[get_attachment_ndx(&subpass.color_attachments, 0)].samples
-        } else {
+        let samples = if subpass.color_attachments.is_empty() {
             ds_attachment.map_or(vk::SampleCountFlags::_1, |attachment| attachment.samples)
+        } else {
+            render_pass_info.attachments[get_attachment_ndx(&subpass.color_attachments, 0)].samples
         };
 
         let mut inheritance_rendering_info = vk::CommandBufferInheritanceRenderingInfo::builder()
@@ -2671,7 +2668,7 @@ impl RenderPassTestInstance<'_> {
     /// `pushDynamicRenderingCommands` for the single subpass cases without input attachments: every attachment goes from its
     /// initial layout to the one it is rendered in, the rendering is begun, the render commands run and every attachment goes on
     /// to its final layout.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn push_dynamic_rendering_commands(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -2807,7 +2804,7 @@ impl RenderPassTestInstance<'_> {
     }
 
     /// `pushRenderPassCommands`, inline contents only.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn push_render_pass_commands(
         &self,
         command_buffer: vk::CommandBuffer,
@@ -3271,8 +3268,13 @@ impl RenderPassTestInstance<'_> {
                 resource
                     .buffer
                     .iter()
-                    .map(|b| b.get())
-                    .chain(resource.secondary_buffer.as_ref().map(|b| b.get()))
+                    .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get)
+                    .chain(
+                        resource
+                            .secondary_buffer
+                            .as_ref()
+                            .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get),
+                    )
                     .map(move |buffer| {
                         vk::BufferMemoryBarrier::builder()
                             .src_access_mask(vk::AccessFlags::TRANSFER_WRITE)
@@ -4051,7 +4053,7 @@ impl<'a> RenderPassTestInstance<'a> {
 
 /// The `self_dep_*` half of the `input` branch: one attachment, read and written by
 /// the same subpass through a self-dependency, in both sample counts.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn add_self_dep_cases(
     store_op_group: &mut TestCaseGroup,
     format: vk::Format,
@@ -4570,7 +4572,7 @@ fn attachment_programs_for(config: &TestConfig) -> Option<&'static AttachmentPro
 ///
 /// Subpass 0 writes the depth/stencil attachment; subpass 1 reads it back. Two shapes,
 /// each optionally restricted to one aspect: the two-subpass form writes what it found
-/// into a second R8G8B8A8_UNORM attachment, and the self-dependency form writes it
+/// into a second `R8G8B8A8_UNORM` attachment, and the self-dependency form writes it
 /// back into the depth aspect it just read.
 fn add_depth_stencil_input_tests(
     format_group: &mut TestCaseGroup,

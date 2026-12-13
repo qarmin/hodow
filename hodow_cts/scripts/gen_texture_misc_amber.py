@@ -6,6 +6,7 @@ second is Amber's PASSTHROUGH. Written: shaders/manifest/texture_misc_amber.toml
 
 Run from hodow_cts/:  python3 scripts/gen_texture_misc_amber.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,7 +14,9 @@ AMBER = ROOT / "upstream/external/vulkancts/data/vulkan/amber/texture"
 SRC = ROOT / "shaders" / "src" / "texture_misc_amber"
 MANIFEST = ROOT / "shaders" / "manifest" / "texture_misc_amber.toml"
 
-PASSTHROUGH_VERTEX = "#version 430\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+PASSTHROUGH_VERTEX = (
+    "#version 430\nlayout(location = 0) in vec4 position;\nvoid main() {\n  gl_Position = position;\n}\n"
+)
 
 
 def shader(text, kind, name):
@@ -33,8 +36,17 @@ def main():
     ufloat = (AMBER / "conversion/ufloat_negative_values/b10g11r11-ufloat-pack32.amber").read_text()
     shadow = (AMBER / "shadow/texel_replacement/d32_sfloat.amber").read_text()
     cases = [
-        ("ufloat_negative_values", [("comp", "comp", shader(ufloat, "compute", "compute_shader")), ("verify", "comp", shader(ufloat, "compute", "compute_shader_verify"))]),
-        ("texel_replacement", [("vert", "vert", PASSTHROUGH_VERTEX), ("frag", "frag", shader(shadow, "fragment", "frag_shader"))]),
+        (
+            "ufloat_negative_values",
+            [
+                ("comp", "comp", shader(ufloat, "compute", "compute_shader")),
+                ("verify", "comp", shader(ufloat, "compute", "compute_shader_verify")),
+            ],
+        ),
+        (
+            "texel_replacement",
+            [("vert", "vert", PASSTHROUGH_VERTEX), ("frag", "frag", shader(shadow, "fragment", "frag_shader"))],
+        ),
     ]
     out = [
         "# Shader manifest for dEQP-VK.texture.conversion.ufloat_negative_values and texture.shadow.texel_replacement.",
@@ -46,10 +58,18 @@ def main():
         "",
     ]
     for key, programs in cases:
-        out += ["[[case]]", f'name = "{key}"', f'rust_const = "{key.upper()}"', 'rust_type = "SharedProgram"', "programs = ["]
+        out += [
+            "[[case]]",
+            f'name = "{key}"',
+            f'rust_const = "{key.upper()}"',
+            'rust_type = "SharedProgram"',
+            "programs = [",
+        ]
         for name, stage, source in programs:
             (SRC / f"{key}_{name}.{stage}").write_text(source)
-            out.append(f'    {{ name = "{name}", template = "texture_misc_amber/{key}_{name}.{stage}", stage = "{stage}" }},')
+            out.append(
+                f'    {{ name = "{name}", template = "texture_misc_amber/{key}_{name}.{stage}", stage = "{stage}" }},'
+            )
         out += ["]", ""]
     MANIFEST.write_text("\n".join(out))
 

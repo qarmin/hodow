@@ -91,7 +91,7 @@ fn write_storage_image(
 /// `vk::copyImageToBuffer`, narrowed to the single-region, single-layer 2D colour case.
 ///
 /// Keeps the image in GENERAL for the transfer when it is already in GENERAL, which is
-/// what upstream does - the copy does not need TRANSFER_SRC_OPTIMAL and an extra
+/// what upstream does - the copy does not need `TRANSFER_SRC_OPTIMAL` and an extra
 /// transition would be a divergence.
 fn copy_image_to_buffer(
     vk: &Device,
@@ -610,7 +610,7 @@ impl TestInstance for ConcurrentComputeInstance<'_> {
 
 /// `BufferToBufferInvertTest::CopyInvertSSBOCase(..., doBoundsCheck = true)`.
 ///
-/// A separate type from the `BufferToBufferInvertCase` in basic_compute_shader_tests
+/// A separate type from the `BufferToBufferInvertCase` in `basic_compute_shader_tests`
 /// only because the bounds-checking branch is what needs a robustness2 device; the
 /// shader and the parameters are the SSBO-to-SSBO ones.
 #[derive(Clone, Copy)]
@@ -643,7 +643,7 @@ impl TestCase for CopySsboBoundsCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
 
         if robustness2_features.robust_buffer_access2 == vk::FALSE {
@@ -2048,7 +2048,7 @@ impl TestInstance for UndefinedValuesInstance<'_> {
 // ---------------------------------------------------------------------------------
 
 /// Adds the cases of `createBasicComputeShaderTests` that neither
-/// basic_compute_shader_tests nor basic_compute_image_tests registers.
+/// `basic_compute_shader_tests` nor `basic_compute_image_tests` registers.
 ///
 /// Registration order is the upstream relative order, so a diff of the two result
 /// files stays readable once the caller splices this block into the "basic" group.

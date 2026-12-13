@@ -66,7 +66,7 @@ fn image(
 
 fn texel_size(format: vk::Format) -> u64 {
     crate::tcu::map_vk_format(format)
-        .and_then(|f| f.pixel_size())
+        .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
         .unwrap_or(4) as u64
 }
 

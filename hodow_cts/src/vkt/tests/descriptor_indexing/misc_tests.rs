@@ -73,7 +73,7 @@ fn make_sampler(device: &Device) -> Result<Unique<'_, vk::Sampler>, TestError> {
     Ok(Unique::new(device, sampler))
 }
 
-/// `vk::copyBufferToImage`, narrowed to one region of the whole image: UNDEFINED -> TRANSFER_DST, copy, then TRANSFER_DST -> `final_layout`.
+/// `vk::copyBufferToImage`, narrowed to one region of the whole image: UNDEFINED -> `TRANSFER_DST`, copy, then `TRANSFER_DST` -> `final_layout`.
 fn copy_buffer_to_image(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -187,7 +187,7 @@ impl TestCase for CommonNonUniformDescriptorIndexTestCase {
                 vk::ImageCreateFlags::empty(),
             )
         };
-        if let Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) = result {
+        if result == Err(vk::ErrorCode::FORMAT_NOT_SUPPORTED) {
             return Err(TestError::NotSupported(
                 "Image format is not supported for required usage".to_string(),
             ));
@@ -365,7 +365,7 @@ impl TestInstance for CommonNonUniformDescriptorIndexTestInstance<'_> {
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
             image_info: std::ptr::null(),
-            buffer_info: &out_descriptor_info,
+            buffer_info: &raw const out_descriptor_info,
             texel_buffer_view: std::ptr::null(),
         });
         unsafe { device.update_descriptor_sets(&writes, &[] as &[vk::CopyDescriptorSet]) };
@@ -377,9 +377,12 @@ impl TestInstance for CommonNonUniformDescriptorIndexTestInstance<'_> {
 
         // Combine all descriptor set layouts and sets.
         let mut descriptor_set_layouts: Vec<vk::DescriptorSetLayout> =
-            input_layouts.iter().map(|layout| layout.get()).collect();
+            input_layouts.iter().map(hodow_cts_base::vk::Unique::get).collect();
         descriptor_set_layouts.push(other_layout.get());
-        let descriptor_sets: Vec<vk::DescriptorSet> = descriptor_set_ptrs.iter().map(|set| set.get()).collect();
+        let descriptor_sets: Vec<vk::DescriptorSet> = descriptor_set_ptrs
+            .iter()
+            .map(hodow_cts_base::vk::UniqueDescriptorSet::get)
+            .collect();
 
         let pipeline_layout = make_pipeline_layout(device, &descriptor_set_layouts)?;
 
@@ -504,7 +507,7 @@ impl TestCase for MiscVariableCountTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if indexing_features.descriptor_binding_partially_bound == vk::FALSE {
@@ -808,7 +811,7 @@ const NON_UNIFORM_ATOMICS_SET_COUNT: u32 = 2;
 const NON_UNIFORM_ATOMICS_TOTAL_BUFFERS: u32 = NON_UNIFORM_ATOMICS_BUFFERS_PER_SET * NON_UNIFORM_ATOMICS_SET_COUNT;
 
 impl TestCase for NonUniformAtomicsTestCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "non_uniform_atomics"
     }
 
@@ -821,7 +824,7 @@ impl TestCase for NonUniformAtomicsTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
         if indexing_features.runtime_descriptor_array == vk::FALSE {
@@ -947,7 +950,7 @@ impl TestInstance for NonUniformAtomicsTestInstance<'_> {
             device.update_descriptor_sets(
                 &[write(*indices_set, &index_infos), write(*counter_set, &counter_infos)],
                 &[] as &[vk::CopyDescriptorSet],
-            )
+            );
         };
 
         let pipeline_layout = make_pipeline_layout(device, &[*set_layout, *set_layout])?;

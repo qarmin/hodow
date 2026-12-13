@@ -5,6 +5,7 @@ Every `static const GLchar *name = "..." "...";` between the line ranges of SPEC
 `pub(super) const <PREFIX>_<NAME>: &str = concat!(...)` keeping upstream's literal split, so the Rust file can be read
 side by side with the C++. Usage: gen_khr_420pack_templates.py [--check] [--src PATH]
 """
+
 import argparse
 import re
 import sys
@@ -79,12 +80,12 @@ def parse_literals(text, pos):
             end = pos + 1
             while text[end] != '"':
                 end += 2 if text[end] == "\\" else 1
-            parts.append(text[pos + 1:end])
+            parts.append(text[pos + 1 : end])
             pos = end + 1
         elif text[pos] == ";":
             return parts
         else:
-            raise SystemExit(f"unexpected {text[pos:pos + 20]!r}")
+            raise SystemExit(f"unexpected {text[pos : pos + 20]!r}")
 
 
 def rust_literal(raw):
@@ -115,7 +116,7 @@ def generate(src):
         "",
     ]
     for prefix, first, last in SPECS:
-        body = "\n".join(lines[first - 1:last])
+        body = "\n".join(lines[first - 1 : last])
         for match in DECL.finditer(body):
             parts = parse_literals(body, match.end())
             name = f"{prefix}_{match.group(1).upper()}"

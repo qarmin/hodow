@@ -190,7 +190,7 @@ fn storage_image_set<'a>(
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::STORAGE_IMAGE,
-            image_info: &infos[0],
+            image_info: &raw const infos[0],
             ..Default::default()
         },
         vk::WriteDescriptorSet {
@@ -198,7 +198,7 @@ fn storage_image_set<'a>(
             dst_binding: 1,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::STORAGE_IMAGE,
-            image_info: &infos[1],
+            image_info: &raw const infos[1],
             ..Default::default()
         },
     ];
@@ -222,7 +222,7 @@ fn image_barriers(
             &[] as &[vk::MemoryBarrier],
             &[] as &[vk::BufferMemoryBarrier],
             barriers,
-        )
+        );
     };
 }
 
@@ -392,7 +392,7 @@ fn verify_compressed(
             vk::ImageLayout::TRANSFER_DST_OPTIMAL,
             &black,
             &[range],
-        )
+        );
     };
     image_barriers(
         device,
@@ -471,7 +471,7 @@ fn verify_compressed(
     Ok(TestStatus::pass("Pass"))
 }
 
-/// `copyImageToBuffer` of an image already in TRANSFER_SRC_OPTIMAL, followed by the host read barrier.
+/// `copyImageToBuffer` of an image already in `TRANSFER_SRC_OPTIMAL`, followed by the host read barrier.
 fn copy_to_buffer(device: &Device, cmd: vk::CommandBuffer, image: vk::Image, extent: vk::Extent3D, buffer: vk::Buffer) {
     let region = vk::BufferImageCopy {
         buffer_offset: 0,
@@ -727,7 +727,7 @@ impl TestInstance for ReinterpretInstance<'_> {
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-            image_info: &image_info,
+            image_info: &raw const image_info,
             ..Default::default()
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -847,7 +847,7 @@ impl TestInstance for ReinterpretInstance<'_> {
                 destination.get(),
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &[region],
-            )
+            );
         };
 
         // The barrier omits SHADER_READ on purpose, as upstream's.
@@ -912,7 +912,19 @@ impl TestInstance for ReinterpretInstance<'_> {
         submit_commands_and_wait(device, queue, cmd)?;
 
         // Check the copy.
-        if !compressed {
+        if compressed {
+            let status = verify_compressed(
+                context,
+                &p,
+                destination.get(),
+                vk::AccessFlags::TRANSFER_WRITE,
+                vk::ImageLayout::TRANSFER_DST_OPTIMAL,
+                vk::PipelineStageFlags::TRANSFER,
+            )?;
+            if status.is_fail() {
+                return Ok(TestStatus::fail("Copy test"));
+            }
+        } else {
             let mut result_level = TextureLevel::new(size_compatible, width, height, depth)?;
             read_image(
                 context,
@@ -931,22 +943,22 @@ impl TestInstance for ReinterpretInstance<'_> {
             {
                 return Ok(TestStatus::fail("Copy test"));
             }
-        } else {
-            let status = verify_compressed(
-                context,
-                &p,
-                destination.get(),
-                vk::AccessFlags::TRANSFER_WRITE,
-                vk::ImageLayout::TRANSFER_DST_OPTIMAL,
-                vk::PipelineStageFlags::TRANSFER,
-            )?;
-            if status.is_fail() {
-                return Ok(TestStatus::fail("Copy test"));
-            }
         }
 
         // Check the sampling: the source bytes read as the view format.
-        if !compressed {
+        if compressed {
+            let status = verify_compressed(
+                context,
+                &p,
+                output_image.get(),
+                vk::AccessFlags::SHADER_WRITE,
+                vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
+                vk::PipelineStageFlags::FRAGMENT_SHADER,
+            )?;
+            if status.is_fail() {
+                return Ok(TestStatus::fail("Sampling test"));
+            }
+        } else {
             invalidate_alloc(device, result_buffer.get_allocation())?;
             let result_bytes = unsafe {
                 std::slice::from_raw_parts(
@@ -959,18 +971,6 @@ impl TestInstance for ReinterpretInstance<'_> {
             let expected_pixels =
                 ConstPixelBufferAccess::new(output_tcu_format, [width, height, depth], source_level.data());
             if !float_threshold_compare(&expected_pixels, &result_pixels, [0.01; 4]).ok {
-                return Ok(TestStatus::fail("Sampling test"));
-            }
-        } else {
-            let status = verify_compressed(
-                context,
-                &p,
-                output_image.get(),
-                vk::AccessFlags::SHADER_WRITE,
-                vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
-                vk::PipelineStageFlags::FRAGMENT_SHADER,
-            )?;
-            if status.is_fail() {
                 return Ok(TestStatus::fail("Sampling test"));
             }
         }

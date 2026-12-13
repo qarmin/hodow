@@ -507,7 +507,7 @@ impl FboRender for BlitColorConversionCase {
         } else {
             let mut src_max_diff = get_format_threshold(src_format);
             if src_is_srgb {
-                for c in src_max_diff.iter_mut() {
+                for c in &mut src_max_diff {
                     *c = c.saturating_mul(2);
                 }
             }
@@ -901,9 +901,7 @@ impl FboRender for DefaultFramebufferBlitCase {
         let (screen_w, screen_h) = (ctx.get_width(), ctx.get_height());
 
         // `init`: set proper areas
-        let (src_rect, dst_rect, interesting_area): (IVec4, IVec4, IVec4) = if !self.out_of_bounds {
-            ([10, 20, 65, 100], [25, 30, 125, 94], [0, 0, 128, 128])
-        } else {
+        let (src_rect, dst_rect, interesting_area): (IVec4, IVec4, IVec4) = if self.out_of_bounds {
             let (ux, uy) = if self.to_default {
                 (screen_w, screen_h)
             } else {
@@ -914,6 +912,8 @@ impl FboRender for DefaultFramebufferBlitCase {
                 [ux - 75, uy - 99, ux + 8, uy + 16],
                 [ux - 128, uy - 128, ux, uy],
             )
+        } else {
+            ([10, 20, 65, 100], [25, 30, 125, 94], [0, 0, 128, 128])
         };
 
         let target_class = if self.to_default {

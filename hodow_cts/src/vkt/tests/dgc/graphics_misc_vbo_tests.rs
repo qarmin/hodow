@@ -170,7 +170,7 @@ fn vec4_bytes(value: &Vec4) -> Vec<u8> {
     value.iter().flat_map(|component| component.to_ne_bytes()).collect()
 }
 
-/// `vkCmdBindVertexBuffers2` for one binding, from core 1.3 or VK_EXT_extended_dynamic_state.
+/// `vkCmdBindVertexBuffers2` for one binding, from core 1.3 or `VK_EXT_extended_dynamic_state`.
 fn bind_vertex_buffers2(
     context: &Context<'_>,
     cmd_buffer: vk::CommandBuffer,
@@ -198,14 +198,14 @@ fn bind_vertex_buffers2(
     }
 }
 
-fn make_vbo_update_pipeline<'a>(
-    device: &'a Device,
+fn make_vbo_update_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
     vert: vk::ShaderModule,
     frag: vk::ShaderModule,
     extent: u32,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let entry = c"main";
     let stages = [
         vk::PipelineShaderStageCreateInfo::builder()
@@ -452,7 +452,7 @@ impl TestInstance for VboUpdateInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }

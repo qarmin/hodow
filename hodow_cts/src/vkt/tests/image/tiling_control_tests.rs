@@ -188,7 +188,7 @@ fn get_effective_mip_levels(params: &TestParams) -> u32 {
 }
 
 /// `getDrmFormatModifiers`
-#[allow(unused_assignments)]
+#[expect(unused_assignments)]
 fn get_drm_format_modifiers(context: &Context<'_>, format: vk::Format) -> Vec<u64> {
     let instance = context.get_instance();
     let physical_device = context.get_physical_device();
@@ -228,7 +228,7 @@ fn get_compatible_modifiers(
         let mut format_list_info = vk::ImageFormatListCreateInfo::default();
         format_list_info.next = std::ptr::addr_of!(modifier_info).cast();
         format_list_info.view_format_count = 1;
-        format_list_info.view_formats = &format;
+        format_list_info.view_formats = &raw const format;
 
         let mut image_format_info = vk::PhysicalDeviceImageFormatInfo2::default();
         image_format_info.next = std::ptr::addr_of!(format_list_info).cast();
@@ -402,7 +402,7 @@ fn get_creationless_image_subresource_layout(
 
     let mut info = vk::DeviceImageSubresourceInfo::default();
     info.create_info = create_info;
-    info.subresource = &subresource2;
+    info.subresource = &raw const subresource2;
 
     let mut layout2 = vk::SubresourceLayout2::default();
     unsafe { device.get_device_image_subresource_layout_khr(&info, &mut layout2) };
@@ -610,7 +610,7 @@ fn image_tiling_control_supported(context: &Context<'_>) -> bool {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     tiling_features.image_tiling_control != vk::FALSE
 }
@@ -644,7 +644,7 @@ impl TestCase for TilingControlCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if ycbcr_features.sampler_ycbcr_conversion == vk::FALSE {
@@ -1031,7 +1031,7 @@ impl TestCase for AlignmentControlCase {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if alignment_features.image_alignment_control == vk::FALSE {
             return Err(TestError::NotSupported(

@@ -61,7 +61,7 @@ mod tests {
     use super::*;
 
     fn args(list: &[&str]) -> Vec<String> {
-        forwarded(list.iter().map(|s| s.to_string()))
+        forwarded(list.iter().map(std::string::ToString::to_string))
     }
 
     #[test]

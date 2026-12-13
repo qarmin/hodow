@@ -15,7 +15,7 @@ pub struct Cli {
     #[arg(long = "no-log-file", global = true, conflicts_with = "log_file")]
     pub no_log_file: bool,
 
-    /// Where results and logs are kept (default: $HODOW_HOME, else the platform data directory)
+    /// Where results and logs are kept (default: $`HODOW_HOME`, else the platform data directory)
     #[arg(long = "data-dir", value_name = "DIR", global = true)]
     pub data_dir: Option<std::path::PathBuf>,
 
@@ -27,7 +27,7 @@ pub struct Cli {
     #[arg(long = "events", global = true)]
     pub events: bool,
 
-    /// Do not run this here: queue it on a `hodow serve` at this URL (e.g. http://192.168.1.50:7878)
+    /// Do not run this here: queue it on a `hodow serve` at this URL (e.g. <http://192.168.1.50:7878>)
     #[cfg(feature = "serve")]
     #[arg(long = "submit-to", value_name = "URL", global = true)]
     pub submit_to: Option<String>,
@@ -337,7 +337,7 @@ fn parse_duration(s: &str) -> Result<std::time::Duration, String> {
 
 #[derive(Args, Debug)]
 pub struct CoverageArgs {
-    /// Only this architecture (stdarch's own bucket name: x86, x86_64, arm_shared, aarch64, ...)
+    /// Only this architecture (stdarch's own bucket name: x86, `x86_64`, `arm_shared`, aarch64, ...)
     #[arg(short = 'a', long = "arch", value_name = "ARCH")]
     pub arch: Option<String>,
 
@@ -529,7 +529,7 @@ pub struct GpuArgs {
     #[arg(short = 'g', long = "gl-api", value_name = "API[:MAJOR.MINOR]")]
     pub gl_api: Option<String>,
 
-    /// Force Mesa software rendering (sets LIBGL_ALWAYS_SOFTWARE=1).
+    /// Force Mesa software rendering (sets `LIBGL_ALWAYS_SOFTWARE=1`).
     /// Use this when the hardware GL driver crashes (e.g. Mesa gallium SEGV in headless mode).
     #[arg(short = 's', long = "force-software")]
     pub force_software: bool,

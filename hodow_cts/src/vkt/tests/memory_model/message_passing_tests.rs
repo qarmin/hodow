@@ -119,7 +119,7 @@ fn vulkan12_features(context: &Context<'_>) -> vk::PhysicalDeviceVulkan12Feature
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     features12
 }
@@ -130,7 +130,7 @@ fn atomic_float_features(context: &Context<'_>) -> vk::PhysicalDeviceShaderAtomi
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut features2)
+            .get_physical_device_features2(context.get_physical_device(), &mut features2);
     };
     features
 }
@@ -192,7 +192,7 @@ impl TestCase for MemoryModelTestCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties);
             };
 
             let required =
@@ -552,19 +552,16 @@ impl MemoryModelTestInstance<'_> {
         let mut image_descriptors = [vk::DescriptorImageInfo::default(); 2];
 
         for i in 0..2usize {
-            let local = match i {
-                0 => {
-                    if data.payload_sc != StorageClass::Image {
-                        continue;
-                    }
-                    data.payload_mem_local
+            let local = if i == 0 {
+                if data.payload_sc != StorageClass::Image {
+                    continue;
                 }
-                _ => {
-                    if data.guard_sc != StorageClass::Image {
-                        continue;
-                    }
-                    data.guard_mem_local
+                data.payload_mem_local
+            } else {
+                if data.guard_sc != StorageClass::Image {
+                    continue;
                 }
+                data.guard_mem_local
             };
 
             let image = match ImageWithMemory::new(
@@ -656,12 +653,12 @@ impl MemoryModelTestInstance<'_> {
                 0,
                 vk::DescriptorType::STORAGE_BUFFER,
                 std::ptr::null(),
-                &buffer_descriptors[0],
+                &raw const buffer_descriptors[0],
             )),
             StorageClass::Image => writes.push(make_write(
                 0,
                 vk::DescriptorType::STORAGE_IMAGE,
-                &image_descriptors[0],
+                &raw const image_descriptors[0],
                 std::ptr::null(),
             )),
         }
@@ -671,12 +668,12 @@ impl MemoryModelTestInstance<'_> {
                 1,
                 vk::DescriptorType::STORAGE_BUFFER,
                 std::ptr::null(),
-                &buffer_descriptors[1],
+                &raw const buffer_descriptors[1],
             )),
             StorageClass::Image => writes.push(make_write(
                 1,
                 vk::DescriptorType::STORAGE_IMAGE,
-                &image_descriptors[1],
+                &raw const image_descriptors[1],
                 std::ptr::null(),
             )),
         }
@@ -684,7 +681,7 @@ impl MemoryModelTestInstance<'_> {
             2,
             vk::DescriptorType::STORAGE_BUFFER,
             std::ptr::null(),
-            &buffer_descriptors[2],
+            &raw const buffer_descriptors[2],
         ));
         unsafe { device.update_descriptor_sets(&writes, &[] as &[vk::CopyDescriptorSet]) };
 
@@ -737,7 +734,7 @@ impl MemoryModelTestInstance<'_> {
                 .module(module)
                 .name(b"main\0")
                 .build();
-            info.specialization_info = &spec_info;
+            info.specialization_info = &raw const spec_info;
             info
         };
 
@@ -928,7 +925,7 @@ impl MemoryModelTestInstance<'_> {
                         all_shader_stages(),
                         0,
                         &addr.to_ne_bytes(),
-                    )
+                    );
                 };
             }
             if data.guard_sc == StorageClass::PhysBuffer {
@@ -944,7 +941,7 @@ impl MemoryModelTestInstance<'_> {
                         all_shader_stages(),
                         8,
                         &addr.to_ne_bytes(),
-                    )
+                    );
                 };
             }
 
@@ -961,7 +958,7 @@ impl MemoryModelTestInstance<'_> {
                                 vk::ImageLayout::GENERAL,
                                 &clear_color,
                                 &[range],
-                            )
+                            );
                         };
                     }
                 }

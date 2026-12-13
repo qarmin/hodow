@@ -334,7 +334,7 @@ impl TestInstance for LoadStoreInstance<'_> {
                 reference_data.as_ptr(),
                 image_buffer.get_allocation().get_host_ptr(),
                 image_size_bytes as usize,
-            )
+            );
         };
         flush_alloc(device, image_buffer.get_allocation())?;
 
@@ -372,7 +372,10 @@ impl TestInstance for LoadStoreInstance<'_> {
                 .add_type(vk::DescriptorType::STORAGE_TEXEL_BUFFER, 1)
                 .build(device, vk::DescriptorPoolCreateFlags::FREE_DESCRIPTOR_SET, 1)?;
             descriptor_sets.push(make_descriptor_set(device, *descriptor_pool, *descriptor_set_layout)?);
-            let dst_handle = image_buffer_dst.as_ref().map(|buffer| buffer.get()).unwrap_or_default();
+            let dst_handle = image_buffer_dst
+                .as_ref()
+                .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get)
+                .unwrap_or_default();
             for buffer in [image_buffer.get(), dst_handle] {
                 let view_info = vk::BufferViewCreateInfo::builder()
                     .buffer(buffer)
@@ -432,8 +435,14 @@ impl TestInstance for LoadStoreInstance<'_> {
                     num_layers as u32,
                 )?;
 
-            let src_handle = image_src.as_ref().map(|image| image.get()).unwrap_or_default();
-            let dst_handle = image_dst.as_ref().map(|image| image.get()).unwrap_or_default();
+            let src_handle = image_src
+                .as_ref()
+                .map(hodow_cts_base::vk::ImageWithMemory::get)
+                .unwrap_or_default();
+            let dst_handle = image_dst
+                .as_ref()
+                .map(hodow_cts_base::vk::ImageWithMemory::get)
+                .unwrap_or_default();
             if single_layer_bind {
                 let single_layer_view_type = match image_type {
                     ImageType::OneD | ImageType::OneDArray => vk::ImageViewType::_1D,
@@ -489,8 +498,14 @@ impl TestInstance for LoadStoreInstance<'_> {
         unsafe { device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::COMPUTE, *pipeline) };
 
         let full_range = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, num_layers as u32);
-        let src_handle = image_src.as_ref().map(|image| image.get()).unwrap_or_default();
-        let dst_handle = image_dst.as_ref().map(|image| image.get()).unwrap_or_default();
+        let src_handle = image_src
+            .as_ref()
+            .map(hodow_cts_base::vk::ImageWithMemory::get)
+            .unwrap_or_default();
+        let dst_handle = image_dst
+            .as_ref()
+            .map(hodow_cts_base::vk::ImageWithMemory::get)
+            .unwrap_or_default();
         let layer_size = self.texture.layer_size(0);
         let copy_region = vk::BufferImageCopy {
             buffer_offset: 0,
@@ -636,7 +651,7 @@ impl TestInstance for LoadStoreInstance<'_> {
                     0,
                     &[descriptor_set],
                     &[] as &[u32],
-                )
+                );
             };
 
             if layer_ndx > 0 {
@@ -837,7 +852,8 @@ pub fn create_image_load_store_tests() -> TestCaseGroup {
 /// `formatsAreCompatible`
 fn formats_are_compatible(format0: vk::Format, format1: vk::Format) -> bool {
     let is_alpha_only = format0 == vk::Format::A8_UNORM || format1 == vk::Format::A8_UNORM;
-    let pixel_size = |format: vk::Format| map_vk_format(format).and_then(|f| f.pixel_size());
+    let pixel_size =
+        |format: vk::Format| map_vk_format(format).and_then(hodow_cts_base::tcu::TextureFormat::pixel_size);
     format0 == format1 || (pixel_size(format0) == pixel_size(format1) && !is_alpha_only)
 }
 

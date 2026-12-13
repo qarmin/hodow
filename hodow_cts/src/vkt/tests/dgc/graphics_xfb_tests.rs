@@ -108,7 +108,7 @@ impl TestCase for XfbCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if xfb_features.transform_feedback == vk::FALSE {
                 return Err(TestError::NotSupported("transformFeedback not supported".to_string()));
@@ -119,7 +119,7 @@ impl TestCase for XfbCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if xfb_properties.transform_feedback_draw == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -183,7 +183,7 @@ fn make_shader<'a>(
 }
 
 /// The render pass the `makeRenderPass` of the framework builds for a colour format, or one without attachments for an undefined format
-/// (load op LOAD, everything in COLOR_ATTACHMENT_OPTIMAL).
+/// (load op LOAD, everything in `COLOR_ATTACHMENT_OPTIMAL`).
 fn make_xfb_render_pass(device: &Device, color_format: vk::Format) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     if color_format != vk::Format::UNDEFINED {
         return crate::vkt::tests::draw::util::make_color_render_pass(
@@ -424,7 +424,7 @@ impl TestInstance for XfbInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     vertex_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -659,7 +659,7 @@ impl TestInstance for XfbInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_data_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -909,8 +909,8 @@ impl TestInstance for XfbInstance<'_> {
                 cmd_buffer,
                 0,
                 1,
-                &counter_handle,
-                &counter_buffer_offset,
+                &raw const counter_handle,
+                &raw const counter_buffer_offset,
             );
             // Draw once for each quad.
             device.cmd_execute_generated_commands_ext(cmd_buffer, false, cmds_info.get());
@@ -918,8 +918,8 @@ impl TestInstance for XfbInstance<'_> {
                 cmd_buffer,
                 0,
                 1,
-                &counter_handle,
-                &counter_buffer_offset,
+                &raw const counter_handle,
+                &raw const counter_buffer_offset,
             );
         }
 

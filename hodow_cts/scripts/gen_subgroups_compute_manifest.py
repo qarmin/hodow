@@ -130,7 +130,20 @@ class VecType:
 def all_formats() -> list[VecType]:
     """getAllFormats"""
     formats = []
-    for scalar in ("int8_t", "uint8_t", "int16_t", "uint16_t", "int", "uint", "int64_t", "uint64_t", "float16_t", "float", "double", "bool"):
+    for scalar in (
+        "int8_t",
+        "uint8_t",
+        "int16_t",
+        "uint16_t",
+        "int",
+        "uint",
+        "int64_t",
+        "uint64_t",
+        "float16_t",
+        "float",
+        "double",
+        "bool",
+    ):
         for components in (1, 2, 3, 4, 8):
             formats.append(VecType(scalar, components))
     return formats
@@ -185,7 +198,9 @@ def identity(op: str, vt: VecType) -> str:
         if vt.is_float:
             return f"{name}(intBitsToFloat(0x7f800000))"
         if vt.is_signed:
-            literal = {"int8_t": "0x7f", "int16_t": "0x7fff", "int64_t": "0x7fffffffffffffffUL"}.get(vt.scalar, "0x7fffffff")
+            literal = {"int8_t": "0x7f", "int16_t": "0x7fff", "int64_t": "0x7fffffffffffffffUL"}.get(
+                vt.scalar, "0x7fffffff"
+            )
             return f"{name}({literal})"
         if vt.is_unsigned:
             return f"{name}(-1)"
@@ -194,7 +209,9 @@ def identity(op: str, vt: VecType) -> str:
         if vt.is_float:
             return f"{name}(intBitsToFloat(0xff800000))"
         if vt.is_signed:
-            literal = {"int8_t": "0x80", "int16_t": "0x8000", "int64_t": "0x8000000000000000UL"}.get(vt.scalar, "0x80000000")
+            literal = {"int8_t": "0x80", "int16_t": "0x8000", "int64_t": "0x8000000000000000UL"}.get(
+                vt.scalar, "0x80000000"
+            )
             return f"{name}({literal})"
         if vt.is_unsigned:
             return f"{name}(0)"
@@ -233,13 +250,20 @@ def compare(op: str, vt: VecType, lhs: str, rhs: str) -> str:
 # ---------------------------------------------------------------------------------------------------------------------------
 
 
-def compute_shader(ext_header: str, vt: VecType, test_src: str, helper: str = "", temp_res: str = "  uint tempRes;\n", declarations: str | None = None) -> str:
+def compute_shader(
+    ext_header: str,
+    vt: VecType,
+    test_src: str,
+    helper: str = "",
+    temp_res: str = "  uint tempRes;\n",
+    declarations: str | None = None,
+) -> str:
     """initStdPrograms, the compute branch, with the buffer declarations `getBufferDeclarations` makes for stage 0 (one stage) unless
     the family passes its own (`declarations`, upstream's `declarations[0]`)."""
     if declarations is None:
         declarations = (
             "layout(set = 0, binding = 0, std430) buffer Buffer1\n{\n  uint result[];\n};\n"
-            + f"layout(set = 0, binding = 1, std430) buffer Buffer2\n{{\n  {vt.glsl} data[];\n}};\n"
+             f"layout(set = 0, binding = 1, std430) buffer Buffer2\n{{\n  {vt.glsl} data[];\n}};\n"
         )
     return (
         "#version 450\n"
@@ -258,23 +282,50 @@ def compute_shader(ext_header: str, vt: VecType, test_src: str, helper: str = ""
 
 
 class Case:
-    def __init__(self, path: str, shader: str, feature: str, vt: VecType, rss: bool | int, check: int, inputs: str, req: str = "", spirv: str | None = None, check_input: int | None = None):
+    def __init__(
+        self,
+        path: str,
+        shader: str,
+        feature: str,
+        vt: VecType,
+        rss: bool | int,
+        check: int,
+        inputs: str,
+        req: str = "",
+        spirv: str | None = None,
+        check_input: int | None = None,
+    ):
         """`rss` is False for no required subgroup size, True to run every size the device offers in turn, or an int for that one size."""
         self.path = path
         self.shader = shader
         self.spirv = spirv
         rss_token = f"f{rss}" if isinstance(rss, int) and not isinstance(rss, bool) else str(int(rss))
-        self.spec = f"feature={feature};type={vt.token};comps={vt.components};rss={rss_token};check={check:#x};req={req};inputs={inputs}" + (f";checkin={check_input}" if check_input is not None else "")
+        self.spec = (
+            f"feature={feature};type={vt.token};comps={vt.components};rss={rss_token};check={check:#x};req={req};inputs={inputs}"
+            + (f";checkin={check_input}" if check_input is not None else "")
+        )
 
 
 class GraphicsCase:
     """One `ALL_GRAPHICS` case: the shaders of every stage, and the spec the runner needs."""
 
-    def __init__(self, path: str, programs: dict[str, tuple[str, str]], feature: str, vt: VecType, check: int, inputs: str, req: str, spirv: str | None = None):
+    def __init__(
+        self,
+        path: str,
+        programs: dict[str, tuple[str, str]],
+        feature: str,
+        vt: VecType,
+        check: int,
+        inputs: str,
+        req: str,
+        spirv: str | None = None,
+    ):
         self.path = path
         self.programs = programs
         self.spirv = spirv
-        self.spec = f"feature={feature};type={vt.token};comps={vt.components};rss=0;check={check:#x};req={req};inputs={inputs}"
+        self.spec = (
+            f"feature={feature};type={vt.token};comps={vt.components};rss=0;check={check:#x};req={req};inputs={inputs}"
+        )
 
 
 GRAPHICS: list[GraphicsCase] = []
@@ -294,7 +345,9 @@ def std_declarations(vt: VecType, stage: int) -> str:
     return buffer1 + buffer2
 
 
-def graphics_programs(ext: str, vt: VecType, test_src: str, helper: str = "", decl=None, avoid_helper: bool = False) -> dict[str, tuple[str, str]]:
+def graphics_programs(
+    ext: str, vt: VecType, test_src: str, helper: str = "", decl=None, avoid_helper: bool = False
+) -> dict[str, tuple[str, str]]:
     """initStdPrograms, the graphics branch. The geometry point size is a device feature upstream reads in `supportedCheck`, so every
     stage that depends on it is written both ways (`_ps` is with gl_PointSize) and the runner picks."""
     decl = decl or (lambda stage: std_declarations(vt, stage))
@@ -303,7 +356,13 @@ def graphics_programs(ext: str, vt: VecType, test_src: str, helper: str = "", de
 
     programs["vert"] = (
         "vert",
-        "#version 450\n" + ext + decl(0) + "\n" + helper + "void main (void)\n{\n  uint tempRes;\n" + test_src
+        "#version 450\n"
+        + ext
+        + decl(0)
+        + "\n"
+        + helper
+        + "void main (void)\n{\n  uint tempRes;\n"
+        + test_src
         + "  result[gl_VertexIndex] = tempRes;\n"
         "  float pixelSize = 2.0f/1024.0f;\n"
         "  float pixelPosition = pixelSize/2.0f - 1.0f;\n"
@@ -314,7 +373,15 @@ def graphics_programs(ext: str, vt: VecType, test_src: str, helper: str = "", de
         suffix = "_ps" if point_size else ""
         programs["tesc" + suffix] = (
             "tesc",
-            "#version 450\n" + ext + "layout(vertices=1) out;\n" + decl(1) + "\n" + helper + "void main (void)\n{\n" + temp + test_src
+            "#version 450\n"
+            + ext
+            + "layout(vertices=1) out;\n"
+            + decl(1)
+            + "\n"
+            + helper
+            + "void main (void)\n{\n"
+            + temp
+            + test_src
             + "  result[gl_PrimitiveID] = tempRes;\n"
             "  if (gl_InvocationID == 0)\n  {\n    gl_TessLevelOuter[0] = 1.0f;\n    gl_TessLevelOuter[1] = 1.0f;\n  }\n"
             "  gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;\n"
@@ -323,7 +390,15 @@ def graphics_programs(ext: str, vt: VecType, test_src: str, helper: str = "", de
         )
         programs["tese" + suffix] = (
             "tese",
-            "#version 450\n" + ext + "layout(isolines) in;\n" + decl(2) + "\n" + helper + "void main (void)\n{\n" + temp + test_src
+            "#version 450\n"
+            + ext
+            + "layout(isolines) in;\n"
+            + decl(2)
+            + "\n"
+            + helper
+            + "void main (void)\n{\n"
+            + temp
+            + test_src
             + "  result[gl_PrimitiveID * 2 + uint(gl_TessCoord.x + 0.5)] = tempRes;\n"
             "  float pixelSize = 2.0f/1024.0f;\n"
             "  gl_Position = gl_in[0].gl_Position + gl_TessCoord.x * pixelSize / 2.0f;\n"
@@ -333,8 +408,15 @@ def graphics_programs(ext: str, vt: VecType, test_src: str, helper: str = "", de
         for topology in ("lines", "points"):
             programs[f"geometry_{topology}" + suffix] = (
                 "geom",
-                "#version 450\n" + ext + f"layout({topology}) in;\nlayout(points, max_vertices = 1) out;\n" + decl(3) + "\n" + helper
-                + "void main (void)\n{\n" + temp + test_src
+                "#version 450\n"
+                + ext
+                + f"layout({topology}) in;\nlayout(points, max_vertices = 1) out;\n"
+                + decl(3)
+                + "\n"
+                + helper
+                + "void main (void)\n{\n"
+                + temp
+                + test_src
                 + "  result[gl_PrimitiveIDIn] = tempRes;\n"
                 "  gl_Position = gl_in[0].gl_Position;\n"
                 + ("  gl_PointSize = gl_in[0].gl_PointSize;\n" if point_size else "")
@@ -342,21 +424,40 @@ def graphics_programs(ext: str, vt: VecType, test_src: str, helper: str = "", de
             )
     programs["fragment"] = (
         "frag",
-        "#version 450\n" + ext + decl(4) + helper + "void main (void)\n{\n"
+        "#version 450\n"
+        + ext
+        + decl(4)
+        + helper
+        + "void main (void)\n{\n"
         + ("  if (gl_HelperInvocation) return;\n" if avoid_helper else "")
-        + temp + test_src + "  result = tempRes;\n}\n",
+        + temp
+        + test_src
+        + "  result = tempRes;\n}\n",
     )
     return programs
 
 
 def add_graphics(path, ext, vt, test_src, feature, check, inputs, req="", helper="", decl=None, spirv=None) -> None:
-    GRAPHICS.append(GraphicsCase(path, graphics_programs(ext, vt, test_src, helper, decl), feature, vt, check, inputs, req, spirv))
+    GRAPHICS.append(
+        GraphicsCase(path, graphics_programs(ext, vt, test_src, helper, decl), feature, vt, check, inputs, req, spirv)
+    )
 
 
 class FramebufferCase:
     """One framebuffer case: the test source in one of the four stages of the vertex pipeline, whose verdict goes out as a float."""
 
-    def __init__(self, path: str, stage: str, programs: dict[str, tuple[str, str]], feature: str, vt: VecType, check: int, inputs: str, req: str, spirv: str | None):
+    def __init__(
+        self,
+        path: str,
+        stage: str,
+        programs: dict[str, tuple[str, str]],
+        feature: str,
+        vt: VecType,
+        check: int,
+        inputs: str,
+        req: str,
+        spirv: str | None,
+    ):
         self.path = path
         self.programs = programs
         self.spirv = spirv
@@ -382,21 +483,40 @@ def fb_std_declarations(vt: VecType, stage_index: int) -> str:
     )
 
 
-def fb_stage_program(stage: str, ext: str, vt: VecType, test_src: str, helper: str, decl, point_size: bool) -> tuple[str, str]:
+def fb_stage_program(
+    stage: str, ext: str, vt: VecType, test_src: str, helper: str, decl, point_size: bool
+) -> tuple[str, str]:
     """initStdFrameBufferPrograms, the branch of one stage."""
     ps = point_size
     if stage == "vert":
         return (
             "vert",
-            "#version 450\n" + ext + "layout(location = 0) in highp vec4 in_position;\n" + decl(0) + "\n" + helper + "void main (void)\n{\n"
-            "  uint tempRes;\n" + test_src + "  result = float(tempRes);\n  gl_Position = in_position;\n  gl_PointSize = 1.0f;\n}\n",
+            "#version 450\n"
+            + ext
+            + "layout(location = 0) in highp vec4 in_position;\n"
+            + decl(0)
+            + "\n"
+            + helper
+            + "void main (void)\n{\n"
+            "  uint tempRes;\n"
+            + test_src
+            + "  result = float(tempRes);\n  gl_Position = in_position;\n  gl_PointSize = 1.0f;\n}\n",
         )
     if stage == "geom":
         return (
             "geom",
-            "#version 450\n" + ext + "layout(points) in;\nlayout(points, max_vertices = 1) out;\n" + decl(1) + "\n" + helper + "void main (void)\n{\n"
-            "  uint tempRes;\n" + test_src + "  out_color = float(tempRes);\n  gl_Position = gl_in[0].gl_Position;\n"
-            + ("  gl_PointSize = gl_in[0].gl_PointSize;\n" if ps else "") + "  EmitVertex();\n  EndPrimitive();\n}\n",
+            "#version 450\n"
+            + ext
+            + "layout(points) in;\nlayout(points, max_vertices = 1) out;\n"
+            + decl(1)
+            + "\n"
+            + helper
+            + "void main (void)\n{\n"
+            "  uint tempRes;\n"
+            + test_src
+            + "  out_color = float(tempRes);\n  gl_Position = gl_in[0].gl_Position;\n"
+            + ("  gl_PointSize = gl_in[0].gl_PointSize;\n" if ps else "")
+            + "  EmitVertex();\n  EndPrimitive();\n}\n",
         )
     if stage == "tesc":
         return (
@@ -405,37 +525,79 @@ def fb_stage_program(stage: str, ext: str, vt: VecType, test_src: str, helper: s
             "  if (gl_InvocationID == 0)\n  {\n    gl_TessLevelOuter[0] = 1.0f;\n    gl_TessLevelOuter[1] = 1.0f;\n  }\n"
             "  uint tempRes;\n" + test_src + "  out_color[gl_InvocationID] = float(tempRes);\n"
             "  gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;\n"
-            + ("  gl_out[gl_InvocationID].gl_PointSize = gl_in[gl_InvocationID].gl_PointSize;\n" if ps else "") + "}\n",
+            + ("  gl_out[gl_InvocationID].gl_PointSize = gl_in[gl_InvocationID].gl_PointSize;\n" if ps else "")
+            + "}\n",
         )
     return (
         "tese",
-        "#version 450\n" + ext + "layout(isolines, equal_spacing, ccw ) in;\n" + decl(3) + "\n" + helper + "void main (void)\n{\n"
+        "#version 450\n"
+        + ext
+        + "layout(isolines, equal_spacing, ccw ) in;\n"
+        + decl(3)
+        + "\n"
+        + helper
+        + "void main (void)\n{\n"
         "  uint tempRes;\n" + test_src + "  out_color = float(tempRes);\n"
         "  gl_Position = mix(gl_in[0].gl_Position, gl_in[1].gl_Position, gl_TessCoord.x);\n"
-        + ("  gl_PointSize = gl_in[0].gl_PointSize;\n" if ps else "") + "}\n",
+        + ("  gl_PointSize = gl_in[0].gl_PointSize;\n" if ps else "")
+        + "}\n",
     )
 
 
-def add_framebuffer(prefix: str, name: str, ext: str, vt: VecType, test_src: str, feature: str, check: int, req: str = "", helper: str = "", decl=None, spirv: str | None = None, inputs: str | None = None, joiner: str = "_") -> None:
+def add_framebuffer(
+    prefix: str,
+    name: str,
+    ext: str,
+    vt: VecType,
+    test_src: str,
+    feature: str,
+    check: int,
+    req: str = "",
+    helper: str = "",
+    decl=None,
+    spirv: str | None = None,
+    inputs: str | None = None,
+    joiner: str = "_",
+) -> None:
     decl = decl or (lambda stage_index: fb_std_declarations(vt, stage_index))
     inputs = inputs if inputs is not None else f"nonzero:std140:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}:ubo"
     for stage_name, stage in FB_STAGES:
         programs = {}
-        for point_size in ((False, True) if stage != "vert" else (False,)):
+        for point_size in (False, True) if stage != "vert" else (False,):
             program, source = fb_stage_program(stage, ext, vt, test_src, helper, decl, point_size)
             programs[f"test_{stage}" + ("_ps" if point_size else "")] = (program, source)
-        FRAMEBUFFER.append(FramebufferCase(f"{prefix}{name}{joiner}{stage_name}", stage, programs, feature, vt, check, inputs, req, spirv))
+        FRAMEBUFFER.append(
+            FramebufferCase(
+                f"{prefix}{name}{joiner}{stage_name}", stage, programs, feature, vt, check, inputs, req, spirv
+            )
+        )
 
 
 class MeshCase:
     """A case that runs the test source in the mesh or in the task stage of a mesh pipeline."""
 
-    def __init__(self, path: str, stage: str, programs: dict[str, tuple[str, str]], feature: str, vt: VecType, rss: bool | int, check: int, inputs: str, req: str, spirv: str, check_input: int | None = None):
+    def __init__(
+        self,
+        path: str,
+        stage: str,
+        programs: dict[str, tuple[str, str]],
+        feature: str,
+        vt: VecType,
+        rss: bool | int,
+        check: int,
+        inputs: str,
+        req: str,
+        spirv: str,
+        check_input: int | None = None,
+    ):
         self.path = path
         self.programs = programs
         self.spirv = spirv
         rss_token = f"f{rss}" if isinstance(rss, int) and not isinstance(rss, bool) else str(int(rss))
-        self.spec = f"feature={feature};type={vt.token};comps={vt.components};rss={rss_token};check={check:#x};req={req};stage={stage};inputs={inputs}" + (f";checkin={check_input}" if check_input is not None else "")
+        self.spec = (
+            f"feature={feature};type={vt.token};comps={vt.components};rss={rss_token};check={check:#x};req={req};stage={stage};inputs={inputs}"
+            + (f";checkin={check_input}" if check_input is not None else "")
+        )
 
 
 MESH: list[MeshCase] = []
@@ -460,11 +622,19 @@ MESH_NO_SUBGROUPS = (
 def compute_declarations(vt: VecType) -> str:
     return (
         "layout(set = 0, binding = 0, std430) buffer Buffer1\n{\n  uint result[];\n};\n"
-        + f"layout(set = 0, binding = 1, std430) buffer Buffer2\n{{\n  {vt.glsl} data[];\n}};\n"
+         f"layout(set = 0, binding = 1, std430) buffer Buffer2\n{{\n  {vt.glsl} data[];\n}};\n"
     )
 
 
-def mesh_programs(stage: str, ext: str, vt: VecType, test_src: str, helper: str, declarations: str | None, temp_res: str = "  uint tempRes;\n") -> dict[str, tuple[str, str]]:
+def mesh_programs(
+    stage: str,
+    ext: str,
+    vt: VecType,
+    test_src: str,
+    helper: str,
+    declarations: str | None,
+    temp_res: str = "  uint tempRes;\n",
+) -> dict[str, tuple[str, str]]:
     """initStdPrograms, the mesh shading branch."""
     declarations = declarations if declarations is not None else compute_declarations(vt)
     body = (
@@ -488,14 +658,31 @@ def mesh_programs(stage: str, ext: str, vt: VecType, test_src: str, helper: str,
     return {"task": ("task", source), "mesh": ("mesh", MESH_NO_SUBGROUPS)}
 
 
-def add_mesh(prefix, name, ext, vt, test_src, feature, check, inputs, req="", spirv=None, helper="", declarations=None, rss_variants=None, stage_first=False) -> None:
+def add_mesh(
+    prefix,
+    name,
+    ext,
+    vt,
+    test_src,
+    feature,
+    check,
+    inputs,
+    req="",
+    spirv=None,
+    helper="",
+    declarations=None,
+    rss_variants=None,
+    stage_first=False,
+) -> None:
     """The mesh and task cases of a family: `rss_variants` is what a compute case has, as (required size, name suffix) pairs."""
     rss_variants = rss_variants or [(False, ""), (True, "_requiredsubgroupsize")]
     for stage in MESH_STAGES:
         programs = mesh_programs(stage, ext, vt, test_src, helper, declarations)
         for rss, suffix in rss_variants:
             case_name = f"{name}_{stage}{suffix}" if stage_first else f"{name}{suffix}_{stage}"
-            MESH.append(MeshCase(prefix + case_name, stage, programs, feature, vt, rss, check, inputs, req, spirv or "spirv1.4"))
+            MESH.append(
+                MeshCase(prefix + case_name, stage, programs, feature, vt, rss, check, inputs, req, spirv or "spirv1.4")
+            )
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -515,13 +702,7 @@ def arithmetic_test_src(op: str, scan: str, vt: VecType) -> str:
     cmp_ = compare(op, vt, "ref", f"{op_name}(data[gl_SubgroupInvocationID])")
     cmp2 = compare(op, vt, "ref", f"{op_name}(data[gl_SubgroupInvocationID])")
     shader = (
-        "  uvec4 mask = subgroupBallot(true);\n"
-        + index_vars
-        + "  "
-        + vt.glsl
-        + " ref = "
-        + identity(op, vt)
-        + ";\n"
+        "  uvec4 mask = subgroupBallot(true);\n" + index_vars + "  " + vt.glsl + " ref = " + identity(op, vt) + ";\n"
         "  tempRes = 0;\n"
         "  uint identityOnly = 0x3;\n"
         "  for (uint index = start; index < end; index++)\n"
@@ -574,11 +755,41 @@ def family_arithmetic() -> list[Case]:
             )
             shader = compute_shader(ext, vt, arithmetic_test_src(op, scan, vt))
             inputs = f"nonzero:std430:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}"
-            add_graphics(f"subgroups/arithmetic/graphics/{name}", ext, vt, arithmetic_test_src(op, scan, vt), "arithmetic", 0x3, inputs)
-            add_framebuffer("subgroups/arithmetic/framebuffer/", name, ext, vt, arithmetic_test_src(op, scan, vt), "arithmetic", 0x3)
-            add_mesh("subgroups/arithmetic/mesh/", name, ext, vt, arithmetic_test_src(op, scan, vt), "arithmetic", 0x3, inputs, stage_first=True)
+            add_graphics(
+                f"subgroups/arithmetic/graphics/{name}",
+                ext,
+                vt,
+                arithmetic_test_src(op, scan, vt),
+                "arithmetic",
+                0x3,
+                inputs,
+            )
+            add_framebuffer(
+                "subgroups/arithmetic/framebuffer/", name, ext, vt, arithmetic_test_src(op, scan, vt), "arithmetic", 0x3
+            )
+            add_mesh(
+                "subgroups/arithmetic/mesh/",
+                name,
+                ext,
+                vt,
+                arithmetic_test_src(op, scan, vt),
+                "arithmetic",
+                0x3,
+                inputs,
+                stage_first=True,
+            )
             for rss in (False, True):
-                cases.append(Case(f"subgroups/arithmetic/compute/{name}" + ("_requiredsubgroupsize" if rss else ""), shader, "arithmetic", vt, rss, 0x3, inputs))
+                cases.append(
+                    Case(
+                        f"subgroups/arithmetic/compute/{name}" + ("_requiredsubgroupsize" if rss else ""),
+                        shader,
+                        "arithmetic",
+                        vt,
+                        rss,
+                        0x3,
+                        inputs,
+                    )
+                )
     return cases
 
 
@@ -681,11 +892,27 @@ def scan_family(group: str, feature: str, ext_header, test_src, check: int) -> l
             name = scan_op_name("subgroup", "", op, scan).lower() + "_" + vt.test_name
             shader = compute_shader(ext_header(vt), vt, test_src(op, scan, vt))
             inputs = f"nonzero:std430:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}"
-            add_graphics(f"subgroups/{group}/graphics/{name}", ext_header(vt), vt, test_src(op, scan, vt), feature, check, inputs)
-            add_framebuffer(f"subgroups/{group}/framebuffer/", name, ext_header(vt), vt, test_src(op, scan, vt), feature, check)
-            add_mesh(f"subgroups/{group}/mesh/", name, ext_header(vt), vt, test_src(op, scan, vt), feature, check, inputs)
+            add_graphics(
+                f"subgroups/{group}/graphics/{name}", ext_header(vt), vt, test_src(op, scan, vt), feature, check, inputs
+            )
+            add_framebuffer(
+                f"subgroups/{group}/framebuffer/", name, ext_header(vt), vt, test_src(op, scan, vt), feature, check
+            )
+            add_mesh(
+                f"subgroups/{group}/mesh/", name, ext_header(vt), vt, test_src(op, scan, vt), feature, check, inputs
+            )
             for rss in (False, True):
-                cases.append(Case(f"subgroups/{group}/compute/{name}" + ("_requiredsubgroupsize" if rss else ""), shader, feature, vt, rss, check, inputs))
+                cases.append(
+                    Case(
+                        f"subgroups/{group}/compute/{name}" + ("_requiredsubgroupsize" if rss else ""),
+                        shader,
+                        feature,
+                        vt,
+                        rss,
+                        check,
+                        inputs,
+                    )
+                )
     return cases
 
 
@@ -756,14 +983,31 @@ def family_clustered() -> list[Case]:
             if vt.is_bool and not bitwise:
                 continue
             name = scan_op_name("subgroupClustered", "", op, "REDUCE").lower() + "_" + vt.test_name
-            ext = "#extension GL_KHR_shader_subgroup_clustered: enable\n#extension GL_KHR_shader_subgroup_ballot: enable\n" + vt.extension
+            ext = (
+                "#extension GL_KHR_shader_subgroup_clustered: enable\n#extension GL_KHR_shader_subgroup_ballot: enable\n"
+                + vt.extension
+            )
             shader = compute_shader(ext, vt, clustered_test_src(op, vt))
             inputs = f"nonzero:std430:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}"
-            add_graphics(f"subgroups/clustered/graphics/{name}", ext, vt, clustered_test_src(op, vt), "clustered", 1, inputs)
-            add_framebuffer("subgroups/clustered/framebuffer/", name, ext, vt, clustered_test_src(op, vt), "clustered", 1)
+            add_graphics(
+                f"subgroups/clustered/graphics/{name}", ext, vt, clustered_test_src(op, vt), "clustered", 1, inputs
+            )
+            add_framebuffer(
+                "subgroups/clustered/framebuffer/", name, ext, vt, clustered_test_src(op, vt), "clustered", 1
+            )
             add_mesh("subgroups/clustered/mesh/", name, ext, vt, clustered_test_src(op, vt), "clustered", 1, inputs)
             for rss in (False, True):
-                cases.append(Case(f"subgroups/clustered/compute/{name}" + ("_requiredsubgroupsize" if rss else ""), shader, "clustered", vt, rss, 1, inputs))
+                cases.append(
+                    Case(
+                        f"subgroups/clustered/compute/{name}" + ("_requiredsubgroupsize" if rss else ""),
+                        shader,
+                        "clustered",
+                        vt,
+                        rss,
+                        1,
+                        inputs,
+                    )
+                )
     return cases
 
 
@@ -832,13 +1076,47 @@ def family_quad() -> list[Case]:
     for vt in all_formats():
         for op_index, (_, case_name) in enumerate(QUAD_OPS):
             name = f"{case_name}_{vt.test_name}"
-            ext = "#extension GL_KHR_shader_subgroup_quad: enable\n#extension GL_KHR_shader_subgroup_ballot: enable\n" + vt.extension
+            ext = (
+                "#extension GL_KHR_shader_subgroup_quad: enable\n#extension GL_KHR_shader_subgroup_ballot: enable\n"
+                + vt.extension
+            )
             nonconst = op_index == 1
             shader = compute_shader(ext, vt, quad_test_src(op_index, vt))
             inputs = f"nonzero:std430:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}"
-            add_graphics(f"subgroups/quad/graphics/{name}", ext, vt, quad_test_src(op_index, vt), "quad", 1, inputs, req="dynid" if nonconst else "", spirv="spirv1.5" if nonconst else None)
-            add_framebuffer("subgroups/quad/framebuffer/", name, ext, vt, quad_test_src(op_index, vt), "quad", 1, req="dynid" if nonconst else "", spirv="spirv1.5" if nonconst else None)
-            add_mesh("subgroups/quad/mesh/", name, ext, vt, quad_test_src(op_index, vt), "quad", 1, inputs, req="dynid" if nonconst else "", spirv="spirv1.5" if nonconst else None)
+            add_graphics(
+                f"subgroups/quad/graphics/{name}",
+                ext,
+                vt,
+                quad_test_src(op_index, vt),
+                "quad",
+                1,
+                inputs,
+                req="dynid" if nonconst else "",
+                spirv="spirv1.5" if nonconst else None,
+            )
+            add_framebuffer(
+                "subgroups/quad/framebuffer/",
+                name,
+                ext,
+                vt,
+                quad_test_src(op_index, vt),
+                "quad",
+                1,
+                req="dynid" if nonconst else "",
+                spirv="spirv1.5" if nonconst else None,
+            )
+            add_mesh(
+                "subgroups/quad/mesh/",
+                name,
+                ext,
+                vt,
+                quad_test_src(op_index, vt),
+                "quad",
+                1,
+                inputs,
+                req="dynid" if nonconst else "",
+                spirv="spirv1.5" if nonconst else None,
+            )
             for rss in (False, True):
                 cases.append(
                     Case(
@@ -860,7 +1138,14 @@ def family_quad() -> list[Case]:
 # vktSubgroupsShuffleTests.cpp
 # ---------------------------------------------------------------------------------------------------------------------------
 
-SHUFFLE_OPS = ["subgroupShuffle", "subgroupShuffleXor", "subgroupShuffleUp", "subgroupShuffleDown", "subgroupRotate", "subgroupClusteredRotate"]
+SHUFFLE_OPS = [
+    "subgroupShuffle",
+    "subgroupShuffleXor",
+    "subgroupShuffleUp",
+    "subgroupShuffleDown",
+    "subgroupRotate",
+    "subgroupClusteredRotate",
+]
 SHUFFLE_EXT = [
     "GL_KHR_shader_subgroup_shuffle",
     "GL_KHR_shader_subgroup_shuffle",
@@ -912,7 +1197,12 @@ def shuffle_framebuffer_declarations(vt: VecType, arg: str, stage_index: int) ->
         f"  uint data2[{b2_len}];\n"
         "};\n"
     )
-    first = {0: "layout(location = 0) out float result;\n", 1: "layout(location = 0) out float out_color;\n", 2: "layout(location = 0) out float out_color[];\n", 3: "layout(location = 0) out float out_color;\n"}[stage_index]
+    first = {
+        0: "layout(location = 0) out float result;\n",
+        1: "layout(location = 0) out float out_color;\n",
+        2: "layout(location = 0) out float out_color[];\n",
+        3: "layout(location = 0) out float out_color;\n",
+    }[stage_index]
     return first + buffer2
 
 
@@ -949,9 +1239,13 @@ def shuffle_non_clustered_src(op_index: int, vt: VecType, arg: str) -> str:
 
 
 def shuffle_clustered_src(vt: VecType, arg: str) -> str:
-    id_in_source = "data2[0] & (gl_SubgroupSize * 2 - 1)" if arg == "DYNAMICALLY_UNIFORM" else "5" if arg == "CONSTANT" else ""
+    id_in_source = (
+        "data2[0] & (gl_SubgroupSize * 2 - 1)" if arg == "DYNAMICALLY_UNIFORM" else "5" if arg == "CONSTANT" else ""
+    )
     name = SHUFFLE_OPS[5]
-    cases = "".join(f"      case {n}: op = {name}(data1_val, id_in, {n}u); break;\n" for n in (1, 2, 4, 8, 16, 32, 64, 128))
+    cases = "".join(
+        f"      case {n}: op = {name}(data1_val, id_in, {n}u); break;\n" for n in (1, 2, 4, 8, 16, 32, 64, 128)
+    )
     return (
         "  uint temp_res = 1;\n"
         "  uvec4 mask = subgroupBallot(true);\n"
@@ -963,9 +1257,7 @@ def shuffle_clustered_src(vt: VecType, arg: str) -> str:
         "    " + vt.glsl + " data1_val = data1[gl_SubgroupInvocationID];\n"
         "    " + vt.glsl + " op;\n"
         "    switch (cluster_size)\n"
-        "    {\n"
-        + cases
-        + "    }\n"
+        "    {\n" + cases + "    }\n"
         "    uint id = ((gl_SubgroupInvocationID + id_in) & (cluster_size - 1)) | (gl_SubgroupInvocationID & ~(cluster_size - 1));\n"
         "    if ((id < gl_SubgroupSize) && subgroupBallotBitExtract(mask, id))\n"
         "    {\n"
@@ -991,14 +1283,21 @@ def family_shuffle() -> list[Case]:
                 if op_index in (4, 5) and arg == "DYNAMIC":
                     continue
                 name = op_name.lower() + "_" + vt.test_name + suffix
-                ext = f"#extension {SHUFFLE_EXT[op_index]}: enable\n#extension GL_KHR_shader_subgroup_ballot: enable\n" + vt.extension
+                ext = (
+                    f"#extension {SHUFFLE_EXT[op_index]}: enable\n#extension GL_KHR_shader_subgroup_ballot: enable\n"
+                    + vt.extension
+                )
                 src = shuffle_clustered_src(vt, arg) if op_index == 5 else shuffle_non_clustered_src(op_index, vt, arg)
                 shader = compute_shader(ext, vt, src, declarations=shuffle_declarations(vt, arg))
                 second = (
-                    f"nonzero:std430:u32:1:{MAX_SUBGROUP_SIZE}:ssbo" if arg == "DYNAMIC" else "nonzero:std140:u32:1:1:ubo"
+                    f"nonzero:std430:u32:1:{MAX_SUBGROUP_SIZE}:ssbo"
+                    if arg == "DYNAMIC"
+                    else "nonzero:std140:u32:1:1:ubo"
                 )
                 inputs = f"nonzero:std430:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}|{second}"
-                feature = {0: "shuffle", 1: "shuffle", 2: "shuffle_relative", 3: "shuffle_relative"}.get(op_index, "none")
+                feature = {0: "shuffle", 1: "shuffle", 2: "shuffle_relative", 3: "shuffle_relative"}.get(
+                    op_index, "none"
+                )
                 req = {4: "rotate", 5: "rotate_clustered"}.get(op_index, "")
                 fb_second = f"nonzero:std140:u32:1:{MAX_SUBGROUP_SIZE if arg == 'DYNAMIC' else 1}:ubo"
                 add_framebuffer(
@@ -1013,10 +1312,42 @@ def family_shuffle() -> list[Case]:
                     decl=lambda stage_index, vt=vt, arg=arg: shuffle_framebuffer_declarations(vt, arg, stage_index),
                     inputs=f"nonzero:std140:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}:ubo|{fb_second}",
                 )
-                add_mesh("subgroups/shuffle/mesh/", name, ext, vt, src, feature, 1, inputs, req=req, declarations=shuffle_declarations(vt, arg))
-                add_graphics(f"subgroups/shuffle/graphics/{name}", ext, vt, src, feature, 1, inputs, req=req, decl=lambda stage, vt=vt, arg=arg: shuffle_graphics_declarations(vt, arg, stage))
+                add_mesh(
+                    "subgroups/shuffle/mesh/",
+                    name,
+                    ext,
+                    vt,
+                    src,
+                    feature,
+                    1,
+                    inputs,
+                    req=req,
+                    declarations=shuffle_declarations(vt, arg),
+                )
+                add_graphics(
+                    f"subgroups/shuffle/graphics/{name}",
+                    ext,
+                    vt,
+                    src,
+                    feature,
+                    1,
+                    inputs,
+                    req=req,
+                    decl=lambda stage, vt=vt, arg=arg: shuffle_graphics_declarations(vt, arg, stage),
+                )
                 for rss in (False, True):
-                    cases.append(Case(f"subgroups/shuffle/compute/{name}" + ("_requiredsubgroupsize" if rss else ""), shader, feature, vt, rss, 1, inputs, req=req))
+                    cases.append(
+                        Case(
+                            f"subgroups/shuffle/compute/{name}" + ("_requiredsubgroupsize" if rss else ""),
+                            shader,
+                            feature,
+                            vt,
+                            rss,
+                            1,
+                            inputs,
+                            req=req,
+                        )
+                    )
     return cases
 
 
@@ -1033,7 +1364,11 @@ def ballot_broadcast_src(op_index: int, vt: VecType, ext_arb: bool, size_control
         broadcast, broadcast_first = "readInvocationARB", "readFirstInvocationARB"
         mask = "mask = ballotARB(true);\n"
         max_ = 64
-        bdy = "  uint64_t mask;\n" + mask + "  uint sgSize = gl_SubGroupSizeARB;\n  uint sgInvocation = gl_SubGroupInvocationARB;\n"
+        bdy = (
+            "  uint64_t mask;\n"
+            + mask
+            + "  uint sgSize = gl_SubGroupSizeARB;\n  uint sgInvocation = gl_SubGroupInvocationARB;\n"
+        )
     else:
         broadcast, broadcast_first = "subgroupBroadcast", "subgroupBroadcastFirst"
         mask = "mask = subgroupBallot(true);\n"
@@ -1081,9 +1416,7 @@ def ballot_broadcast_src(op_index: int, vt: VecType, ext_arb: bool, size_control
             f"  tempRes |= ({broadcast_first}(data[sgInvocation]) == data[firstActive]) ? 0x1 : 0;\n"
             "  // make the firstActive invocation inactive now\n"
             "  if (firstActive != sgInvocation)\n"
-            "  {\n"
-            + mask
-            + "    for (uint i = 0; i < sgSize; i++)\n"
+            "  {\n" + mask + "    for (uint i = 0; i < sgSize; i++)\n"
             "    {\n"
             "      if (subgroupBallotBitExtract(mask, i))\n"
             "      {\n"
@@ -1141,7 +1474,18 @@ def family_ballot_broadcast() -> list[Case]:
                 spirv = "spirv1.5" if op_index == 1 else None
                 shader = compute_shader(ext, vt, ballot_broadcast_src(op_index, vt, ext_arb, False, 0), helper=helper)
                 cases.append(Case(prefix + name, shader, "ballot", vt, False, 3, inputs, req=req, spirv=spirv))
-                add_graphics(prefix.replace("compute/", "graphics/") + name, ext, vt, ballot_broadcast_src(op_index, vt, ext_arb, False, 0), "ballot", 3, inputs, req=req, helper=helper, spirv=spirv)
+                add_graphics(
+                    prefix.replace("compute/", "graphics/") + name,
+                    ext,
+                    vt,
+                    ballot_broadcast_src(op_index, vt, ext_arb, False, 0),
+                    "ballot",
+                    3,
+                    inputs,
+                    req=req,
+                    helper=helper,
+                    spirv=spirv,
+                )
                 add_mesh(
                     prefix.replace("compute/", "mesh/"),
                     name,
@@ -1154,7 +1498,8 @@ def family_ballot_broadcast() -> list[Case]:
                     req=req,
                     spirv=spirv,
                     helper=helper,
-                    rss_variants=[(False, "")] + [(size, f"_requiredsubgroupsize{size}") for size in (1, 2, 4, 8, 16, 32, 64, 128)],
+                    rss_variants=[(False, "")]
+                    + [(size, f"_requiredsubgroupsize{size}") for size in (1, 2, 4, 8, 16, 32, 64, 128)],
                 )
                 add_framebuffer(
                     prefix.replace("compute/", "framebuffer/"),
@@ -1172,8 +1517,22 @@ def family_ballot_broadcast() -> list[Case]:
                 )
                 size = 1
                 while size <= MAX_SUBGROUP_SIZE:
-                    shader = compute_shader(ext, vt, ballot_broadcast_src(op_index, vt, ext_arb, True, size), helper=helper)
-                    cases.append(Case(prefix + f"{name}_requiredsubgroupsize{size}", shader, "ballot", vt, size, 3, inputs, req=req, spirv=spirv))
+                    shader = compute_shader(
+                        ext, vt, ballot_broadcast_src(op_index, vt, ext_arb, True, size), helper=helper
+                    )
+                    cases.append(
+                        Case(
+                            prefix + f"{name}_requiredsubgroupsize{size}",
+                            shader,
+                            "ballot",
+                            vt,
+                            size,
+                            3,
+                            inputs,
+                            req=req,
+                            spirv=spirv,
+                        )
+                    )
                     size *= 2
     return cases
 
@@ -1183,7 +1542,15 @@ def family_ballot_broadcast() -> list[Case]:
 # ---------------------------------------------------------------------------------------------------------------------------
 
 # OpType order of the file: all, any, allEqual, (the end of the non-ARB ones), then the ARB spellings
-VOTE_OPS = ["subgroupAll", "subgroupAny", "subgroupAllEqual", None, "allInvocationsARB", "anyInvocationARB", "allInvocationsEqualARB"]
+VOTE_OPS = [
+    "subgroupAll",
+    "subgroupAny",
+    "subgroupAllEqual",
+    None,
+    "allInvocationsARB",
+    "anyInvocationARB",
+    "allInvocationsEqualARB",
+]
 
 
 def vote_stage_src(op_type: int, vt: VecType, compute: bool = False) -> str:
@@ -1191,12 +1558,17 @@ def vote_stage_src(op_type: int, vt: VecType, compute: bool = False) -> str:
     fmt = vt.glsl
     compute_part = f"{op}(data[gl_SubgroupInvocationID] > 0) ? 0x4 : 0x0" if compute else "0x4"
     if op_type in (0, 4):
-        return f"  tempRes = {op}(true) ? 0x1 : 0;\n  tempRes |= {op}(false) ? 0 : 0x1A;\n  tempRes |= {compute_part};\n"
+        return (
+            f"  tempRes = {op}(true) ? 0x1 : 0;\n  tempRes |= {op}(false) ? 0 : 0x1A;\n  tempRes |= {compute_part};\n"
+        )
     if op_type in (1, 5):
-        return f"  tempRes = {op}(true) ? 0x1 : 0;\n  tempRes |= {op}(false) ? 0 : 0x1A;\n  tempRes |= {compute_part};\n"
+        return (
+            f"  tempRes = {op}(true) ? 0x1 : 0;\n  tempRes |= {op}(false) ? 0 : 0x1A;\n  tempRes |= {compute_part};\n"
+        )
     return (
         f"  {fmt} valueEqual = {fmt}(1.25 * float(data[gl_SubgroupInvocationID]) + 5.0);\n"
-        f"  {fmt} valueNoEqual = {fmt}" + ("(subgroupElect());\n" if vt.is_bool else "(gl_SubgroupInvocationID);\n")
+        f"  {fmt} valueNoEqual = {fmt}"
+        + ("(subgroupElect());\n" if vt.is_bool else "(gl_SubgroupInvocationID);\n")
         + f"  tempRes = {op}({fmt}(1)) ? 0x1 : 0;\n"
         "  tempRes |= " + ("0x2" if vt.is_bool else f"{op}({fmt}(gl_SubgroupInvocationID)) ? 0 : 0x2") + ";\n"
         f"  tempRes |= {op}(data[0]) ? 0x4 : 0;\n"
@@ -1227,7 +1599,8 @@ def vote_frag_helper_src(op_type: int, vt: VecType) -> str:
         return f"  tempRes |= {op}(gl_HelperInvocation) ? 0x1 : 0x0;\n  tempRes |= {op}(false) ? 0 : 0x1A;\n  tempRes |= 0x4;\n"
     return (
         f"  {fmt} valueEqual = {fmt}(1.25 * float(data[gl_SubgroupInvocationID]) + 5.0);\n"
-        f"  {fmt} valueNoEqual = {fmt}" + ("(subgroupElect());\n" if vt.is_bool else "(gl_SubgroupInvocationID);\n")
+        f"  {fmt} valueNoEqual = {fmt}"
+        + ("(subgroupElect());\n" if vt.is_bool else "(gl_SubgroupInvocationID);\n")
         + f"  tempRes |= {op}({fmt}(1)) ? 0x10 : 0;\n"
         "  tempRes |= " + ("0x2" if vt.is_bool else f"{op}({fmt}(gl_SubgroupInvocationID)) ? 0 : 0x2") + ";\n"
         f"  tempRes |= {op}(data[0]) ? 0x4 : 0;\n"
@@ -1241,9 +1614,7 @@ def add_vote_frag_helper(path: str, ext: str, vt: VecType, op_type: int, init: s
     """initFrameBufferProgramsFrag: a fragment shader that also reports whether a helper invocation was in its subgroup (0x40)."""
     arb = op_type > 3
     source = (
-        "#version 450\n"
-        + ext
-        + "layout(location = 0) out uint out_color;\n"
+        "#version 450\n" + ext + "layout(location = 0) out uint out_color;\n"
         "layout(set = 0, binding = 0) uniform Buffer1\n"
         "{\n"
         f"  {vt.glsl} data[{MAX_SUBGROUP_SIZE}];\n"
@@ -1255,17 +1626,31 @@ def add_vote_frag_helper(path: str, ext: str, vt: VecType, op_type: int, init: s
         "  {\n"
         "    tempRes |= 0x20;\n"
         "  }\n"
-        + ("  bool helper = anyInvocationARB(gl_HelperInvocation);\n" if arb else "  bool helper = subgroupAny(gl_HelperInvocation);\n")
+        + (
+            "  bool helper = anyInvocationARB(gl_HelperInvocation);\n"
+            if arb
+            else "  bool helper = subgroupAny(gl_HelperInvocation);\n"
+        )
         + "  if (helper)\n"
         "  {\n"
         "    tempRes |= 0x40;\n"
-        "  }\n"
-        + vote_frag_helper_src(op_type, vt)
-        + "  out_color = tempRes;\n"
+        "  }\n" + vote_frag_helper_src(op_type, vt) + "  out_color = tempRes;\n"
         "}\n"
     )
     programs = {"vert": ("vert", FRAG_HELPER_VERTEX), "fragment": ("frag", source)}
-    FRAMEBUFFER.append(FramebufferCase(path, "frag", programs, "vote", vt, 0, f"{init}:std140:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}:ubo", req, None))
+    FRAMEBUFFER.append(
+        FramebufferCase(
+            path,
+            "frag",
+            programs,
+            "vote",
+            vt,
+            0,
+            f"{init}:std140:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}:ubo",
+            req,
+            None,
+        )
+    )
 
 
 def family_vote() -> list[Case]:
@@ -1285,17 +1670,68 @@ def family_vote() -> list[Case]:
             if not (vt.scalar == "uint" and vt.components == 1) and op_type not in (2, 6):
                 continue
             name = VOTE_OPS[op_type].lower() + "_" + vt.test_name
-            ext = ("#extension GL_ARB_shader_group_vote: enable\n#extension GL_KHR_shader_subgroup_basic: enable\n" if arb else "#extension GL_KHR_shader_subgroup_vote: enable\n") + vt.extension
+            ext = (
+                "#extension GL_ARB_shader_group_vote: enable\n#extension GL_KHR_shader_subgroup_basic: enable\n"
+                if arb
+                else "#extension GL_KHR_shader_subgroup_vote: enable\n"
+            ) + vt.extension
             shader = compute_shader(ext, vt, vote_stage_src(op_type, vt, compute=True))
             init = "zero" if op_type in (2, 6) else "nonzero"
             inputs = f"{init}:std430:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}"
             prefix = "subgroups/vote/" + ("ext_shader_subgroup_vote/" if arb else "") + "compute/"
-            add_graphics(prefix.replace("compute/", "graphics/") + name, ext, vt, vote_stage_src(op_type, vt), "vote", 0x1F, inputs, req="arbvote" if arb else "")
-            add_mesh(prefix.replace("compute/", "mesh/"), name, ext, vt, vote_stage_src(op_type, vt), "vote", 0x1F, inputs, req="arbvote" if arb else "")
-            add_framebuffer(prefix.replace("compute/", "framebuffer/"), name, ext, vt, vote_stage_src(op_type, vt), "vote", 0x1F, req="arbvote" if arb else "", inputs=f"{init}:std140:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}:ubo")
-            add_vote_frag_helper(prefix.replace("compute/", "frag_helper/") + name + "_fragment", ext, vt, op_type, init, "arbvote" if arb else "")
+            add_graphics(
+                prefix.replace("compute/", "graphics/") + name,
+                ext,
+                vt,
+                vote_stage_src(op_type, vt),
+                "vote",
+                0x1F,
+                inputs,
+                req="arbvote" if arb else "",
+            )
+            add_mesh(
+                prefix.replace("compute/", "mesh/"),
+                name,
+                ext,
+                vt,
+                vote_stage_src(op_type, vt),
+                "vote",
+                0x1F,
+                inputs,
+                req="arbvote" if arb else "",
+            )
+            add_framebuffer(
+                prefix.replace("compute/", "framebuffer/"),
+                name,
+                ext,
+                vt,
+                vote_stage_src(op_type, vt),
+                "vote",
+                0x1F,
+                req="arbvote" if arb else "",
+                inputs=f"{init}:std140:{vt.token}:{vt.components}:{MAX_SUBGROUP_SIZE}:ubo",
+            )
+            add_vote_frag_helper(
+                prefix.replace("compute/", "frag_helper/") + name + "_fragment",
+                ext,
+                vt,
+                op_type,
+                init,
+                "arbvote" if arb else "",
+            )
             for rss in (False, True):
-                cases.append(Case(prefix + name + ("_requiredsubgroupsize" if rss else ""), shader, "vote", vt, rss, 0x1F, inputs, req="arbvote" if arb else ""))
+                cases.append(
+                    Case(
+                        prefix + name + ("_requiredsubgroupsize" if rss else ""),
+                        shader,
+                        "vote",
+                        vt,
+                        rss,
+                        0x1F,
+                        inputs,
+                        req="arbvote" if arb else "",
+                    )
+                )
     return cases
 
 
@@ -1448,7 +1884,12 @@ def ballot_other_graphics_declarations(stage: int) -> str:
 
 
 def ballot_other_framebuffer_declarations(stage_index: int) -> str:
-    return ["layout(location = 0) out float result;\n", "layout(location = 0) out float out_color;\n", "layout(location = 0) out float out_color[];\n", "layout(location = 0) out float out_color;\n"][stage_index]
+    return [
+        "layout(location = 0) out float result;\n",
+        "layout(location = 0) out float out_color;\n",
+        "layout(location = 0) out float out_color[];\n",
+        "layout(location = 0) out float out_color;\n",
+    ][stage_index]
 
 
 def family_ballot_other() -> list[Case]:
@@ -1461,9 +1902,38 @@ def family_ballot_other() -> list[Case]:
         src = ballot_other_src(op_index)
         shader = compute_shader(ext, vt, src, declarations=result_only)
         for rss in (False, True):
-            cases.append(Case(f"subgroups/ballot_other/compute/{name}" + ("_requiredsubgroupsize" if rss else ""), shader, "ballot", vt, rss, 0xF, ""))
-        add_graphics(f"subgroups/ballot_other/graphics/{name}", ext, vt, src, "ballot", 0xF, "", decl=ballot_other_graphics_declarations)
-        add_framebuffer("subgroups/ballot_other/framebuffer/", name, ext, vt, src, "ballot", 0xF, decl=ballot_other_framebuffer_declarations, inputs="")
+            cases.append(
+                Case(
+                    f"subgroups/ballot_other/compute/{name}" + ("_requiredsubgroupsize" if rss else ""),
+                    shader,
+                    "ballot",
+                    vt,
+                    rss,
+                    0xF,
+                    "",
+                )
+            )
+        add_graphics(
+            f"subgroups/ballot_other/graphics/{name}",
+            ext,
+            vt,
+            src,
+            "ballot",
+            0xF,
+            "",
+            decl=ballot_other_graphics_declarations,
+        )
+        add_framebuffer(
+            "subgroups/ballot_other/framebuffer/",
+            name,
+            ext,
+            vt,
+            src,
+            "ballot",
+            0xF,
+            decl=ballot_other_framebuffer_declarations,
+            inputs="",
+        )
         add_mesh("subgroups/ballot_other/mesh/", name, ext, vt, src, "ballot", 0xF, "", declarations=result_only)
     return cases
 
@@ -1531,13 +2001,39 @@ def family_shape() -> list[Case]:
     result_only = "layout(set = 0, binding = 0, std430) buffer Buffer1\n{\n  uint result[];\n};\n"
     for clustered in (True, False):
         name = "clustered" if clustered else "quad"
-        ext = ("#extension GL_KHR_shader_subgroup_clustered: enable\n" if clustered else "#extension GL_KHR_shader_subgroup_quad: enable\n") + "#extension GL_KHR_shader_subgroup_ballot: enable\n"
+        ext = (
+            "#extension GL_KHR_shader_subgroup_clustered: enable\n"
+            if clustered
+            else "#extension GL_KHR_shader_subgroup_quad: enable\n"
+        ) + "#extension GL_KHR_shader_subgroup_ballot: enable\n"
         src = shape_test_src(clustered)
         shader = compute_shader(ext, vt, src, declarations=result_only)
         for rss in (False, True):
-            cases.append(Case(f"subgroups/shape/compute/{name}" + ("_requiredsubgroupsize" if rss else ""), shader, name, vt, rss, 1, ""))
-        add_graphics(f"subgroups/shape/graphics/{name}", ext, vt, src, name, 1, "", decl=ballot_other_graphics_declarations)
-        add_framebuffer("subgroups/shape/framebuffer/", name, ext, vt, src, name, 1, decl=ballot_other_framebuffer_declarations, inputs="")
+            cases.append(
+                Case(
+                    f"subgroups/shape/compute/{name}" + ("_requiredsubgroupsize" if rss else ""),
+                    shader,
+                    name,
+                    vt,
+                    rss,
+                    1,
+                    "",
+                )
+            )
+        add_graphics(
+            f"subgroups/shape/graphics/{name}", ext, vt, src, name, 1, "", decl=ballot_other_graphics_declarations
+        )
+        add_framebuffer(
+            "subgroups/shape/framebuffer/",
+            name,
+            ext,
+            vt,
+            src,
+            name,
+            1,
+            decl=ballot_other_framebuffer_declarations,
+            inputs="",
+        )
         add_mesh("subgroups/shape/mesh/", name, ext, vt, src, name, 1, "", declarations=result_only)
     return cases
 
@@ -1547,7 +2043,13 @@ def family_shape() -> list[Case]:
 # ---------------------------------------------------------------------------------------------------------------------------
 
 # (SPIR-V builtin name, GLSL comparison) of TestTypeSpirvBuiltins and TestTypeMathOps
-BUILTIN_MASKS = [("SubgroupEqMask", "=="), ("SubgroupGeMask", ">="), ("SubgroupGtMask", ">"), ("SubgroupLeMask", "<="), ("SubgroupLtMask", "<")]
+BUILTIN_MASKS = [
+    ("SubgroupEqMask", "=="),
+    ("SubgroupGeMask", ">="),
+    ("SubgroupGtMask", ">"),
+    ("SubgroupLeMask", "<="),
+    ("SubgroupLtMask", "<"),
+]
 
 
 def builtin_mask_src(builtin: str, comp: str) -> str:
@@ -1587,9 +2089,38 @@ def family_builtin_mask_var() -> list[Case]:
         src = builtin_mask_src(builtin, comp)
         shader = compute_shader(ext, vt, src, declarations=result_only)
         for rss in (False, True):
-            cases.append(Case(f"subgroups/builtin_mask_var/compute/{name}" + ("_requiredsubgroupsize" if rss else ""), shader, "ballot", vt, rss, 1, ""))
-        add_graphics(f"subgroups/builtin_mask_var/graphics/{name}", ext, vt, src, "ballot", 1, "", decl=builtin_mask_graphics_declarations)
-        add_framebuffer("subgroups/builtin_mask_var/framebuffer/", name, ext, vt, src, "ballot", 1, decl=ballot_other_framebuffer_declarations, inputs="")
+            cases.append(
+                Case(
+                    f"subgroups/builtin_mask_var/compute/{name}" + ("_requiredsubgroupsize" if rss else ""),
+                    shader,
+                    "ballot",
+                    vt,
+                    rss,
+                    1,
+                    "",
+                )
+            )
+        add_graphics(
+            f"subgroups/builtin_mask_var/graphics/{name}",
+            ext,
+            vt,
+            src,
+            "ballot",
+            1,
+            "",
+            decl=builtin_mask_graphics_declarations,
+        )
+        add_framebuffer(
+            "subgroups/builtin_mask_var/framebuffer/",
+            name,
+            ext,
+            vt,
+            src,
+            "ballot",
+            1,
+            decl=ballot_other_framebuffer_declarations,
+            inputs="",
+        )
         add_mesh("subgroups/builtin_mask_var/mesh/", name, ext, vt, src, "ballot", 1, "", declarations=result_only)
     return cases
 
@@ -1627,9 +2158,41 @@ def family_ballot_mask_arb() -> list[Case]:
         src = ballot_mask_arb_src(index)
         shader = compute_shader(ext, vt, src, declarations=result_only)
         for rss in (False, True):
-            cases.append(Case(prefix + f"compute/{name}" + ("_requiredsubgroupsize" if rss else ""), shader, "ballot", vt, rss, 0xF, "", req="arb"))
-        add_graphics(prefix + f"graphics/{name}", ext, vt, src, "ballot", 0xF, "", req="arb", decl=ballot_other_graphics_declarations)
-        add_framebuffer(prefix + "framebuffer/", name, ext, vt, src, "ballot", 0xF, req="arb", decl=ballot_other_framebuffer_declarations, inputs="")
+            cases.append(
+                Case(
+                    prefix + f"compute/{name}" + ("_requiredsubgroupsize" if rss else ""),
+                    shader,
+                    "ballot",
+                    vt,
+                    rss,
+                    0xF,
+                    "",
+                    req="arb",
+                )
+            )
+        add_graphics(
+            prefix + f"graphics/{name}",
+            ext,
+            vt,
+            src,
+            "ballot",
+            0xF,
+            "",
+            req="arb",
+            decl=ballot_other_graphics_declarations,
+        )
+        add_framebuffer(
+            prefix + "framebuffer/",
+            name,
+            ext,
+            vt,
+            src,
+            "ballot",
+            0xF,
+            req="arb",
+            decl=ballot_other_framebuffer_declarations,
+            inputs="",
+        )
         add_mesh(prefix + "mesh/", name, ext, vt, src, "ballot", 0xF, "", req="arb", declarations=result_only)
     return cases
 
@@ -1666,7 +2229,11 @@ def shared_memory_ballot_helper(arb: bool) -> str:
         "    }\n"
         "  }\n"
         "  subgroupMemoryBarrierShared();\n"
-        + ("  return packUint2x32(superSecretComputeShaderHelper[groupOffset].xy);\n" if arb else "  return superSecretComputeShaderHelper[groupOffset];\n")
+        + (
+            "  return packUint2x32(superSecretComputeShaderHelper[groupOffset].xy);\n"
+            if arb
+            else "  return superSecretComputeShaderHelper[groupOffset];\n"
+        )
         + "}\n"
     )
 
@@ -1710,11 +2277,35 @@ def family_ballot() -> list[Case]:
         stage_src = ballot_src(arb, False)
         shader = compute_shader(ext, vt, compute_src, helper=shared_memory_ballot_helper(arb))
         for rss in (False, True):
-            cases.append(Case(prefix + "compute/compute" + ("_requiredsubgroupsize" if rss else ""), shader, "ballot", vt, rss, 0x7, inputs, req=req))
+            cases.append(
+                Case(
+                    prefix + "compute/compute" + ("_requiredsubgroupsize" if rss else ""),
+                    shader,
+                    "ballot",
+                    vt,
+                    rss,
+                    0x7,
+                    inputs,
+                    req=req,
+                )
+            )
         for stage in MESH_STAGES:
             programs = mesh_programs(stage, ext, vt, stage_src, "", None)
             for rss, suffix in ((False, ""), (True, "_requiredsubgroupsize")):
-                MESH.append(MeshCase(prefix + f"mesh/{stage}{suffix}_{stage}", stage, programs, "ballot", vt, rss, 0x7, inputs, req, "spirv1.4"))
+                MESH.append(
+                    MeshCase(
+                        prefix + f"mesh/{stage}{suffix}_{stage}",
+                        stage,
+                        programs,
+                        "ballot",
+                        vt,
+                        rss,
+                        0x7,
+                        inputs,
+                        req,
+                        "spirv1.4",
+                    )
+                )
         add_graphics(prefix + "graphics/graphic", ext, vt, stage_src, "ballot", 0x7, inputs, req=req)
         add_framebuffer(prefix + "framebuffer/", "", ext, vt, stage_src, "ballot", 0x7, req=req, joiner="")
     return cases
@@ -1745,8 +2336,20 @@ def family_basic_elect() -> list[Case]:
     helper = shared_memory_ballot_helper(False)
     shader = compute_shader(ext, vt, src, helper=helper, declarations=result_only)
     for rss in (False, True):
-        cases.append(Case("subgroups/basic/compute/subgroupelect" + ("_requiredsubgroupsize" if rss else ""), shader, "basic", vt, rss, 1, ""))
-    add_mesh("subgroups/basic/mesh/", "subgroupelect", ext, vt, src, "basic", 1, "", helper=helper, declarations=result_only)
+        cases.append(
+            Case(
+                "subgroups/basic/compute/subgroupelect" + ("_requiredsubgroupsize" if rss else ""),
+                shader,
+                "basic",
+                vt,
+                rss,
+                1,
+                "",
+            )
+        )
+    add_mesh(
+        "subgroups/basic/mesh/", "subgroupelect", ext, vt, src, "basic", 1, "", helper=helper, declarations=result_only
+    )
     return cases
 
 
@@ -1782,12 +2385,7 @@ def basic_barrier_test_src(op: str) -> str:
             "  tempResult = imageLoad(tempImage, ivec2(id, 0)).x;\n"
         )
     return (
-        "  if (subgroupElect())\n"
-        "  {\n"
-        "    tempBuffer[id] = value;\n"
-        "  }\n"
-        f"  {op}();\n"
-        "  tempResult = tempBuffer[id];\n"
+        f"  if (subgroupElect())\n  {{\n    tempBuffer[id] = value;\n  }}\n  {op}();\n  tempResult = tempBuffer[id];\n"
     )
 
 
@@ -1826,12 +2424,31 @@ def family_basic_barriers() -> list[Case]:
         name = op.lower()
         shader = basic_barrier_shader(op)
         for rss in (False, True):
-            cases.append(Case("subgroups/basic/compute/" + name + ("_requiredsubgroupsize" if rss else ""), shader, "basic", vt, rss, 0, BASIC_BARRIER_INPUTS, check_input=1))
+            cases.append(
+                Case(
+                    "subgroups/basic/compute/" + name + ("_requiredsubgroupsize" if rss else ""),
+                    shader,
+                    "basic",
+                    vt,
+                    rss,
+                    0,
+                    BASIC_BARRIER_INPUTS,
+                    check_input=1,
+                )
+            )
         for stage in MESH_STAGES:
             ext = "#extension GL_EXT_mesh_shader : enable\n"
             if stage == "mesh":
                 programs = {
-                    "mesh": ("mesh", basic_barrier_shader(op, ext, "layout (points) out;\nlayout (max_vertices=1, max_primitives=1) out;\n", "  SetMeshOutputsEXT(0u, 0u);\n"))
+                    "mesh": (
+                        "mesh",
+                        basic_barrier_shader(
+                            op,
+                            ext,
+                            "layout (points) out;\nlayout (max_vertices=1, max_primitives=1) out;\n",
+                            "  SetMeshOutputsEXT(0u, 0u);\n",
+                        ),
+                    )
                 }
             else:
                 programs = {
@@ -1840,7 +2457,21 @@ def family_basic_barriers() -> list[Case]:
                 }
             for rss in (False, True):
                 suffix = "_requiredsubgroupsize" if rss else ""
-                MESH.append(MeshCase(f"subgroups/basic/mesh/{name}{suffix}_{stage}", stage, programs, "basic", vt, rss, 0, BASIC_BARRIER_INPUTS, "", "spirv1.4", check_input=1))
+                MESH.append(
+                    MeshCase(
+                        f"subgroups/basic/mesh/{name}{suffix}_{stage}",
+                        stage,
+                        programs,
+                        "basic",
+                        vt,
+                        rss,
+                        0,
+                        BASIC_BARRIER_INPUTS,
+                        "",
+                        "spirv1.4",
+                        check_input=1,
+                    )
+                )
     return cases
 
 
@@ -1848,7 +2479,12 @@ def family_basic_barriers() -> list[Case]:
 # vktSubgroupsBuiltinVarTests.cpp: compute and mesh/task (the result is a uvec4 per invocation, checked by the builtin variable)
 # ---------------------------------------------------------------------------------------------------------------------------
 
-BUILTIN_VAR_TESTS = [("SubgroupSize", "size", True), ("SubgroupInvocationID", "invocation", True), ("NumSubgroups", "num", False), ("SubgroupID", "id", False)]
+BUILTIN_VAR_TESTS = [
+    ("SubgroupSize", "size", True),
+    ("SubgroupInvocationID", "invocation", True),
+    ("NumSubgroups", "num", False),
+    ("SubgroupID", "id", False),
+]
 BUILTIN_VAR_VALUE = "uvec4(gl_SubgroupSize, gl_SubgroupInvocationID, gl_NumSubgroups, gl_SubgroupID)"
 
 
@@ -1881,9 +2517,13 @@ def family_builtin_var() -> list[Case]:
         for rss in (False, True):
             suffix = "_requiredsubgroupsize" if rss else ""
             for stage in MESH_STAGES:
-                programs = mesh_programs(stage, mesh_ext, vt, f"  tempRes = {BUILTIN_VAR_VALUE};\n", "", declarations, "  uvec4 tempRes;\n")
+                programs = mesh_programs(
+                    stage, mesh_ext, vt, f"  tempRes = {BUILTIN_VAR_VALUE};\n", "", declarations, "  uvec4 tempRes;\n"
+                )
                 name = f"{lower}_{stage}{suffix}" if all_stages else f"{lower}{suffix}_{stage}"
-                mesh_case = MeshCase(f"subgroups/builtin_var/mesh/{name}", stage, programs, "none", vt, rss, 0, "", "", "spirv1.4")
+                mesh_case = MeshCase(
+                    f"subgroups/builtin_var/mesh/{name}", stage, programs, "none", vt, rss, 0, "", "", "spirv1.4"
+                )
                 mesh_case.spec += f";{spec_extra}"
                 MESH.append(mesh_case)
     return cases
@@ -1918,9 +2558,11 @@ def builtin_var_fb_programs(stage: str) -> dict[str, tuple[str, str]]:
     if stage == "vert":
         programs["vert"] = (
             "vert",
-            "#version 450\n" + basic + "layout(location = 0) out vec4 out_color;\nlayout(location = 0) in highp vec4 in_position;\n\n"
+            "#version 450\n"
+            + basic
+            + "layout(location = 0) out vec4 out_color;\nlayout(location = 0) in highp vec4 in_position;\n\n"
             "void main (void)\n{\n"
-            f"  out_color = vec4(gl_SubgroupSize, gl_SubgroupInvocationID + 1024, 1.0f, 1.0f);\n"
+            "  out_color = vec4(gl_SubgroupSize, gl_SubgroupInvocationID + 1024, 1.0f, 1.0f);\n"
             "  gl_Position = in_position;\n  gl_PointSize = 1.0f;\n}\n",
         )
         return programs
@@ -1934,7 +2576,10 @@ def builtin_var_fb_programs(stage: str) -> dict[str, tuple[str, str]]:
         )
         programs["tese"] = (
             "tese",
-            "#version 450\n" + basic + tess + "layout(isolines, equal_spacing, ccw ) in;\nlayout(location = 0) in vec4 in_color[];\nlayout(location = 0) out vec4 out_color;\n\n"
+            "#version 450\n"
+            + basic
+            + tess
+            + "layout(isolines, equal_spacing, ccw ) in;\nlayout(location = 0) in vec4 in_color[];\nlayout(location = 0) out vec4 out_color;\n\n"
             "void main (void)\n{\n  gl_Position = mix(gl_in[0].gl_Position, gl_in[1].gl_Position, gl_TessCoord.x);\n"
             f"  out_color = {BUILTIN_VAR_FB_VALUE};\n}}\n",
         )
@@ -1947,13 +2592,18 @@ def builtin_var_fb_programs(stage: str) -> dict[str, tuple[str, str]]:
         )
         programs["tese"] = (
             "tese",
-            "#version 450\n" + basic + tess + "layout(isolines, equal_spacing, ccw ) in;\nlayout(location = 0) in vec4 in_color[];\nlayout(location = 0) out vec4 out_color;\n\n"
+            "#version 450\n"
+            + basic
+            + tess
+            + "layout(isolines, equal_spacing, ccw ) in;\nlayout(location = 0) in vec4 in_color[];\nlayout(location = 0) out vec4 out_color;\n\n"
             "void main (void)\n{\n  gl_Position = mix(gl_in[0].gl_Position, gl_in[1].gl_Position, gl_TessCoord.x);\n  out_color = in_color[0];\n}\n",
         )
     else:
         programs["geom"] = (
             "geom",
-            "#version 450\n" + basic + "layout(points) in;\nlayout(points, max_vertices = 1) out;\nlayout(location = 0) out vec4 out_color;\n"
+            "#version 450\n"
+            + basic
+            + "layout(points) in;\nlayout(points, max_vertices = 1) out;\nlayout(location = 0) out vec4 out_color;\n"
             f"void main (void)\n{{\n  out_color = {BUILTIN_VAR_FB_VALUE};\n  gl_Position = gl_in[0].gl_Position;\n  gl_PointSize = gl_in[0].gl_PointSize;\n"
             "  EmitVertex();\n  EndPrimitive();\n}\n",
         )
@@ -1964,7 +2614,17 @@ def family_builtin_var_framebuffer() -> list[Case]:
     vt = VecType("uint", 1)
     for upstream_name, token in (("SubgroupSize", "size"), ("SubgroupInvocationID", "invocation")):
         for stage_name, stage in FB_STAGES:
-            case = FramebufferCase(f"subgroups/builtin_var/framebuffer/{upstream_name.lower()}_{stage_name}", stage, builtin_var_fb_programs(stage), "none", vt, 0, "", "", None)
+            case = FramebufferCase(
+                f"subgroups/builtin_var/framebuffer/{upstream_name.lower()}_{stage_name}",
+                stage,
+                builtin_var_fb_programs(stage),
+                "none",
+                vt,
+                0,
+                "",
+                "",
+                None,
+            )
             case.spec += f";own=1;rescomps=4;builtin={token}"
             FRAMEBUFFER.append(case)
     return []
@@ -2008,16 +2668,52 @@ def family_size_control() -> list[Case]:
     vary, full = 1, 2
 
     def add(name, flags, mode, kind, ballot, spirv16):
-        case = Case("subgroups/size_control/compute/" + name, plain_shader if kind == "plain" else SIZE_CONTROL_REQUIRE_FULL_SHADER, "none", vt, False, 0, "", spirv="spirv1.6" if spirv16 else "spirv1.3")
-        case.spec += f";sc={flags}:{mode}:{kind}:{int(ballot)}:{int(spirv16)}" + (";rescomps=4" if kind == "full" else "")
+        case = Case(
+            "subgroups/size_control/compute/" + name,
+            plain_shader if kind == "plain" else SIZE_CONTROL_REQUIRE_FULL_SHADER,
+            "none",
+            vt,
+            False,
+            0,
+            "",
+            spirv="spirv1.6" if spirv16 else "spirv1.3",
+        )
+        case.spec += f";sc={flags}:{mode}:{kind}:{int(ballot)}:{int(spirv16)}" + (
+            ";rescomps=4" if kind == "full" else ""
+        )
         cases.append(case)
 
-    for postfix, flags_enabled, spirv16 in (("", True, False), ("_spirv16", False, True), ("_flags_spirv16", True, True)):
+    for postfix, flags_enabled, spirv16 in (
+        ("", True, False),
+        ("_spirv16", False, True),
+        ("_flags_spirv16", True, True),
+    ):
         add("allow_varying_subgroup_size" + postfix, vary if flags_enabled else 0, "none", "plain", False, spirv16)
-        add("require_full_subgroups_allow_varying_subgroup_size" + postfix, (full | vary) if flags_enabled else 0, "none", "full", True, spirv16)
+        add(
+            "require_full_subgroups_allow_varying_subgroup_size" + postfix,
+            (full | vary) if flags_enabled else 0,
+            "none",
+            "full",
+            True,
+            spirv16,
+        )
         add("require_full_subgroups" + postfix, full if flags_enabled else 0, "none", "full", True, spirv16)
-        add("required_subgroup_size_max_require_full_subgroups" + postfix, full if flags_enabled else 0, "max", "full", True, spirv16)
-        add("required_subgroup_size_min_require_full_subgroups" + postfix, full if flags_enabled else 0, "min", "full", True, spirv16)
+        add(
+            "required_subgroup_size_max_require_full_subgroups" + postfix,
+            full if flags_enabled else 0,
+            "max",
+            "full",
+            True,
+            spirv16,
+        )
+        add(
+            "required_subgroup_size_min_require_full_subgroups" + postfix,
+            full if flags_enabled else 0,
+            "min",
+            "full",
+            True,
+            spirv16,
+        )
     add("required_subgroup_size_max", 0, "max", "plain", False, False)
     add("required_subgroup_size_min", 0, "min", "plain", False, False)
 
@@ -2028,13 +2724,30 @@ def family_size_control() -> list[Case]:
 
     def add_mesh_case(name, stage, flags, mode, spirv16):
         programs = mesh_programs(stage, ext, vt, test_src, "", declarations)
-        mesh_case = MeshCase("subgroups/size_control/mesh/" + name, stage, programs, "none", vt, False, 0, "", "", "spirv1.6" if spirv16 else "spirv1.4")
+        mesh_case = MeshCase(
+            "subgroups/size_control/mesh/" + name,
+            stage,
+            programs,
+            "none",
+            vt,
+            False,
+            0,
+            "",
+            "",
+            "spirv1.6" if spirv16 else "spirv1.4",
+        )
         mesh_case.spec += f";sc={flags}:{mode}:plain:0:{int(spirv16)}"
         MESH.append(mesh_case)
 
-    for postfix, flags_enabled, spirv16 in (("", True, False), ("_spirv16", False, True), ("_flags_spirv16", True, True)):
+    for postfix, flags_enabled, spirv16 in (
+        ("", True, False),
+        ("_spirv16", False, True),
+        ("_flags_spirv16", True, True),
+    ):
         for stage in MESH_STAGES:
-            add_mesh_case(f"{stage}_allow_varying_subgroup_size{postfix}", stage, vary if flags_enabled else 0, "none", spirv16)
+            add_mesh_case(
+                f"{stage}_allow_varying_subgroup_size{postfix}", stage, vary if flags_enabled else 0, "none", spirv16
+            )
     for mode in ("max", "min"):
         for stage in MESH_STAGES:
             add_mesh_case(f"required_subgroup_size_{mode}_{stage}", stage, 0, mode, False)
@@ -2062,37 +2775,88 @@ def family_size_control() -> list[Case]:
             programs = {"vert": ("vert", FRAG_HELPER_VERTEX), "fragment": ("frag", fragment_source)}
         else:
             programs = {}
-            for point_size in ((False, True) if stage != "vert" else (False,)):
-                program, source = fb_stage_program(stage, ext, vt, "  tempRes = gl_SubgroupSize;\n", "", size_decl, point_size)
+            for point_size in (False, True) if stage != "vert" else (False,):
+                program, source = fb_stage_program(
+                    stage, ext, vt, "  tempRes = gl_SubgroupSize;\n", "", size_decl, point_size
+                )
                 programs[f"test_{stage}" + ("_ps" if point_size else "")] = (program, source)
-        fb_case = FramebufferCase(f"subgroups/size_control/framebuffer/{name}", stage, programs, "none", vt, 0, "", "", spirv)
+        fb_case = FramebufferCase(
+            f"subgroups/size_control/framebuffer/{name}", stage, programs, "none", vt, 0, "", "", spirv
+        )
         fb_case.spec += f";sc={flags}:{mode}:plain:0:{int(spirv16)}"
         FRAMEBUFFER.append(fb_case)
 
     # all the graphics stages together
     def graphics_decl(stage):
-        return "layout(location = 0) out uint result;\n" if stage == GRAPHICS_STAGE_COUNT else f"layout(set = 0, binding = {stage}, std430) buffer Buffer1\n{{\n  uint result[];\n}};\n"
+        return (
+            "layout(location = 0) out uint result;\n"
+            if stage == GRAPHICS_STAGE_COUNT
+            else f"layout(set = 0, binding = {stage}, std430) buffer Buffer1\n{{\n  uint result[];\n}};\n"
+        )
 
     def add_graphics_case(name, flags, mode, spirv16):
-        add_graphics("subgroups/size_control/graphics/" + name, ext, vt, "  uint tempResult = gl_SubgroupSize;\n  tempRes = tempResult;\n", "none", 0, "", decl=graphics_decl, spirv="spirv1.6" if spirv16 else "spirv1.3")
+        add_graphics(
+            "subgroups/size_control/graphics/" + name,
+            ext,
+            vt,
+            "  uint tempResult = gl_SubgroupSize;\n  tempRes = tempResult;\n",
+            "none",
+            0,
+            "",
+            decl=graphics_decl,
+            spirv="spirv1.6" if spirv16 else "spirv1.3",
+        )
         GRAPHICS[-1].spec += f";sc={flags}:{mode}:plain:0:{int(spirv16)}"
 
-    for postfix, flags_enabled, spirv16 in (("", True, False), ("_spirv16", False, True), ("_flags_spirv16", True, True)):
+    for postfix, flags_enabled, spirv16 in (
+        ("", True, False),
+        ("_spirv16", False, True),
+        ("_flags_spirv16", True, True),
+    ):
         add_graphics_case("allow_varying_subgroup_size" + postfix, vary if flags_enabled else 0, "none", spirv16)
     add_graphics_case("required_subgroup_size_max", 0, "max", False)
     add_graphics_case("required_subgroup_size_min", 0, "min", False)
 
     fb_stages = FB_STAGES + [("fragment", "frag")]
-    for postfix, flags_enabled, spirv16 in (("", True, False), ("_spirv16", False, True), ("_flags_spirv16", True, True)):
+    for postfix, flags_enabled, spirv16 in (
+        ("", True, False),
+        ("_spirv16", False, True),
+        ("_flags_spirv16", True, True),
+    ):
         for stage_name, stage in fb_stages:
-            add_framebuffer_case(f"{stage_name}_allow_varying_subgroup_size{postfix}", stage_name, stage, vary if flags_enabled else 0, "none", spirv16)
+            add_framebuffer_case(
+                f"{stage_name}_allow_varying_subgroup_size{postfix}",
+                stage_name,
+                stage,
+                vary if flags_enabled else 0,
+                "none",
+                spirv16,
+            )
     for stage_name, stage in fb_stages:
         for mode in ("max", "min"):
             add_framebuffer_case(f"{stage_name}_required_subgroup_size_{mode}", stage_name, stage, 0, mode, False)
     return cases
 
 
-FAMILIES = [family_arithmetic, family_partitioned, family_clustered, family_quad, family_shuffle, family_ballot_broadcast, family_vote, family_ballot_other, family_shape, family_builtin_mask_var, family_ballot_mask_arb, family_ballot, family_basic_elect, family_basic_barriers, family_builtin_var, family_builtin_var_framebuffer, family_size_control]
+FAMILIES = [
+    family_arithmetic,
+    family_partitioned,
+    family_clustered,
+    family_quad,
+    family_shuffle,
+    family_ballot_broadcast,
+    family_vote,
+    family_ballot_other,
+    family_shape,
+    family_builtin_mask_var,
+    family_ballot_mask_arb,
+    family_ballot,
+    family_basic_elect,
+    family_basic_barriers,
+    family_builtin_var,
+    family_builtin_var_framebuffer,
+    family_size_control,
+]
 
 
 GRAPHICS_MANIFEST = CRATE_DIR / "shaders" / "manifest" / "subgroups_graphics.toml"
@@ -2214,7 +2978,9 @@ FRAMEBUFFER_COMMON_SHADERS = {
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="compare the case names with tmp/missing_vk.txt and write nothing")
+    parser.add_argument(
+        "--check", action="store_true", help="compare the case names with tmp/missing_vk.txt and write nothing"
+    )
     args = parser.parse_args()
 
     cases: list[Case] = []
@@ -2222,16 +2988,31 @@ def main() -> int:
         cases += family()
 
     if args.check or MISSING.exists():
-        known = {line.strip().removeprefix("dEQP-VK.").replace(".", "/") for line in MISSING.read_text().splitlines()} if MISSING.exists() else set()
+        known = (
+            {line.strip().removeprefix("dEQP-VK.").replace(".", "/") for line in MISSING.read_text().splitlines()}
+            if MISSING.exists()
+            else set()
+        )
         unknown = [c.path for c in cases + GRAPHICS + FRAMEBUFFER + MESH if known and c.path not in known]
-        print(f"{len(cases)} compute, {len(GRAPHICS)} graphics, {len(FRAMEBUFFER)} framebuffer and {len(MESH)} mesh cases, {len(unknown)} not in the missing list")
+        print(
+            f"{len(cases)} compute, {len(GRAPHICS)} graphics, {len(FRAMEBUFFER)} framebuffer and {len(MESH)} mesh cases, {len(unknown)} not in the missing list"
+        )
         for path in unknown[:20]:
             print("  ", path)
     if args.check:
         return 0
 
     SRC_DIR.mkdir(parents=True, exist_ok=True)
-    for stale in list(SRC_DIR.glob("*.comp")) + list(SRC_DIR.glob("*.vert")) + list(SRC_DIR.glob("*.tesc")) + list(SRC_DIR.glob("*.tese")) + list(SRC_DIR.glob("*.geom")) + list(SRC_DIR.glob("*.frag")) + list(SRC_DIR.glob("*.mesh")) + list(SRC_DIR.glob("*.task")):
+    for stale in (
+        list(SRC_DIR.glob("*.comp"))
+        + list(SRC_DIR.glob("*.vert"))
+        + list(SRC_DIR.glob("*.tesc"))
+        + list(SRC_DIR.glob("*.tese"))
+        + list(SRC_DIR.glob("*.geom"))
+        + list(SRC_DIR.glob("*.frag"))
+        + list(SRC_DIR.glob("*.mesh"))
+        + list(SRC_DIR.glob("*.task"))
+    ):
         stale.unlink()
 
     shader_files: dict[str, str] = {}
@@ -2252,7 +3033,9 @@ def main() -> int:
             f'name = "{case.path}"',
             f'rust_const = "{const}"',
             'rust_type = "SubgroupCase"',
-            f'programs = [ {{ name = "comp", template = "{template}", stage = "comp"' + (f', spirv_version = "{case.spirv}"' if case.spirv else "") + " } ]",
+            f'programs = [ {{ name = "comp", template = "{template}", stage = "comp"'
+            + (f', spirv_version = "{case.spirv}"' if case.spirv else "")
+            + " } ]",
             f'params = {{ spec = {{ type = "str", value = "{case.spec}" }} }}',
             "",
         ]
@@ -2274,7 +3057,11 @@ def main() -> int:
         entries = []
         for program, (stage, source) in case.programs.items():
             template = write_shader(source, stage, case.spirv, shader_files)
-            entries.append(f'{{ name = "{program}", template = "{template}", stage = "{stage}"' + (f', spirv_version = "{case.spirv}"' if case.spirv else "") + " }")
+            entries.append(
+                f'{{ name = "{program}", template = "{template}", stage = "{stage}"'
+                + (f', spirv_version = "{case.spirv}"' if case.spirv else "")
+                + " }"
+            )
         const = "SG_" + case.path.removeprefix("subgroups/").replace("/", "_").upper()
         lines += [
             "[[case]]",
@@ -2303,7 +3090,11 @@ def main() -> int:
         entries = []
         for program, (stage, source) in case.programs.items():
             template = write_shader(source, stage, case.spirv, shader_files)
-            entries.append(f'{{ name = "{program}", template = "{template}", stage = "{stage}"' + (f', spirv_version = "{case.spirv}"' if case.spirv else "") + " }")
+            entries.append(
+                f'{{ name = "{program}", template = "{template}", stage = "{stage}"'
+                + (f', spirv_version = "{case.spirv}"' if case.spirv else "")
+                + " }"
+            )
         const = "SG_" + case.path.removeprefix("subgroups/").replace("/", "_").upper()
         lines += [
             "[[case]]",
@@ -2331,7 +3122,9 @@ def main() -> int:
         entries = []
         for program, (stage, source) in case.programs.items():
             template = write_shader(source, stage, case.spirv, shader_files)
-            entries.append(f'{{ name = "{program}", template = "{template}", stage = "{stage}", spirv_version = "{case.spirv}" }}')
+            entries.append(
+                f'{{ name = "{program}", template = "{template}", stage = "{stage}", spirv_version = "{case.spirv}" }}'
+            )
         const = "SG_" + case.path.removeprefix("subgroups/").replace("/", "_").upper()
         lines += [
             "[[case]]",

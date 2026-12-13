@@ -3,14 +3,14 @@
 
 Usage: python3 hodow_cts/scripts/missing_cases.py [--features vulkan]   (builds the binary; several minutes)
 """
+
 import argparse
 import collections
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import coverage  # noqa: E402
+import coverage
 
 
 def main() -> int:
@@ -22,7 +22,9 @@ def main() -> int:
     os.environ["HODOW_CTS_FEATURES"] = args.features
     registered = set(coverage.list_cases(["--list"]))
     stubs = set(coverage.list_cases(["--list-stubs"]))
-    upstream = coverage.upstream_cases([coverage.CTS_DIR / "external" / "vulkancts" / "mustpass" / "main" / "vk-default"], "dEQP-VK")
+    upstream = coverage.upstream_cases(
+        [coverage.CTS_DIR / "external" / "vulkancts" / "mustpass" / "main" / "vk-default"], "dEQP-VK"
+    )
     missing = sorted(name for name in upstream if name not in registered or name in stubs)
     out = coverage.REPO_DIR / "tmp" / "missing_vk.txt"
     out.write_text("\n".join(missing) + "\n")

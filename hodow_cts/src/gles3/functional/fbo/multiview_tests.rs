@@ -130,7 +130,7 @@ impl TestCase for MultiviewCase {
         // SAFETY: both objects are created here; every path below deletes them again
         // before this function returns.
         let setup_result: Result<(), TestError> = unsafe {
-            gl.gen_textures(1, &mut array_texture);
+            gl.gen_textures(1, &raw mut array_texture);
             gl.bind_texture(glw::GL_TEXTURE_2D_ARRAY, array_texture);
             gl.tex_storage_3d(glw::GL_TEXTURE_2D_ARRAY, 1, glw::GL_RGBA8, WIDTH / 2, HEIGHT, 2);
             gl.tex_parameteri(
@@ -144,7 +144,7 @@ impl TestCase for MultiviewCase {
                 glw::GL_NEAREST as GLint,
             );
 
-            gl.gen_framebuffers(1, &mut multiview_fbo);
+            gl.gen_framebuffers(1, &raw mut multiview_fbo);
             gl.bind_framebuffer(glw::GL_FRAMEBUFFER, multiview_fbo);
             if self.num_samples == 1 {
                 gl.framebuffer_texture_multiview_ovr(
@@ -180,8 +180,8 @@ impl TestCase for MultiviewCase {
         if let Err(err) = setup_result {
             // SAFETY: deleting exactly the two objects created just above.
             unsafe {
-                gl.delete_textures(1, &array_texture);
-                gl.delete_framebuffers(1, &multiview_fbo);
+                gl.delete_textures(1, &raw const array_texture);
+                gl.delete_framebuffers(1, &raw const multiview_fbo);
             }
             return Err(err);
         }
@@ -228,8 +228,8 @@ impl TestCase for MultiviewCase {
 
         // SAFETY: deleting exactly the two objects created above.
         unsafe {
-            gl.delete_textures(1, &array_texture);
-            gl.delete_framebuffers(1, &multiview_fbo);
+            gl.delete_textures(1, &raw const array_texture);
+            gl.delete_framebuffers(1, &raw const multiview_fbo);
         }
 
         // Left half of the screen must be red (view 0), right half green (view 1); the

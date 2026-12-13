@@ -14,9 +14,7 @@ XFB_PREFIX = "layout(xfb_buffer = 0, xfb_offset = 0) "
 
 def vert(xfb):
     return (
-        "#version 460\n"
-        + (XFB_PREFIX if xfb else "")
-        + "out gl_PerVertex {\n"
+        "#version 460\n" + (XFB_PREFIX if xfb else "") + "out gl_PerVertex {\n"
         "    vec4 gl_Position;\n"
         "};\n"
         "layout (location=0) in vec4 inPos;\n"
@@ -65,9 +63,7 @@ def tese(xfb):
         "layout(triangles) in;\n"
         "in gl_PerVertex {\n"
         "    vec4 gl_Position;\n"
-        "} gl_in[gl_MaxPatchVertices];\n"
-        + (XFB_PREFIX if xfb else "")
-        + "out gl_PerVertex {\n"
+        "} gl_in[gl_MaxPatchVertices];\n" + (XFB_PREFIX if xfb else "") + "out gl_PerVertex {\n"
         "    vec4 gl_Position;\n"
         "};\n"
         "void main() {\n"
@@ -85,9 +81,7 @@ def geom(xfb):
         "layout (triangle_strip, max_vertices=3) out;\n"
         "in gl_PerVertex {\n"
         "    vec4 gl_Position;\n"
-        "} gl_in[3];\n"
-        + (XFB_PREFIX if xfb else "")
-        + "out gl_PerVertex {\n"
+        "} gl_in[3];\n" + (XFB_PREFIX if xfb else "") + "out gl_PerVertex {\n"
         "    vec4 gl_Position;\n"
         "};\n"
         "void main() {\n"

@@ -92,7 +92,7 @@ impl TestCase for ExpectAssumeGfxCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
                 if storage16.storage_buffer_16bit_access == vk::FALSE {
                     return Err(TestError::NotSupported(
@@ -117,7 +117,7 @@ impl TestCase for ExpectAssumeGfxCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
                 if float16_int8.shader_int8 == vk::FALSE {
                     return Err(TestError::NotSupported("8-bit integers not supported".to_string()));
@@ -437,7 +437,7 @@ pub fn create_vertex_and_fragment_groups() -> Vec<TestCaseGroup> {
     for (stage_name, stage) in [("vertex", Stage::Vertex), ("fragment", Stage::Fragment)] {
         let mut expect = TestCaseGroup::new("expect");
         let mut assume = TestCaseGroup::new("assume");
-        for &(case_stage, op, name, spec, key) in GFX_CASES.iter() {
+        for &(case_stage, op, name, spec, key) in &GFX_CASES {
             if case_stage != stage_name {
                 continue;
             }

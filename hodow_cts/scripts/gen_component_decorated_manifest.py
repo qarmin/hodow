@@ -83,7 +83,15 @@ def gen_layout(layout, in_or_out, in_var="i", out_var="o", between=False):
         out += "layout(location = %d) %s %s\n" % (layout.location, direction, "In" if in_or_out else "Out")
         out += "{\n"
     for i, component in layout.components_present():
-        out += "%slayout(location = %d, component = %d) %s flat %s %s%d" % (indent, layout.location, i, direction if layout.mode == "loose" else "", layout.type_name(component), var_name, i)
+        out += "%slayout(location = %d, component = %d) %s flat %s %s%d" % (
+            indent,
+            layout.location,
+            i,
+            direction if layout.mode == "loose" else "",
+            layout.type_name(component),
+            var_name,
+            i,
+        )
         if layout.mode == "loose":
             out += bs_extent
         out += loc_extent + ";\n"
@@ -126,7 +134,11 @@ def gen_vert(layout, flow):
 
 def gen_tesc(layout):
     input_var, output_var = "i", "o"
-    out = "#version 450\n" + gen_exts(layout) + "#extension GL_EXT_tessellation_shader : require\nlayout(vertices = 3) out;\n"
+    out = (
+        "#version 450\n"
+        + gen_exts(layout)
+        + "#extension GL_EXT_tessellation_shader : require\nlayout(vertices = 3) out;\n"
+    )
     out += gen_layout(layout, True, input_var, output_var, -1)
     out += gen_layout(layout, False, input_var, output_var, 3)
     out += "void main()\n{\n"
@@ -151,7 +163,11 @@ def gen_tesc(layout):
 
 def gen_tese(layout):
     input_var, output_var = "i", "o"
-    out = "#version 450\n" + gen_exts(layout) + "#extension GL_EXT_tessellation_shader : require\nlayout(triangles, cw) in;\n"
+    out = (
+        "#version 450\n"
+        + gen_exts(layout)
+        + "#extension GL_EXT_tessellation_shader : require\nlayout(triangles, cw) in;\n"
+    )
     out += gen_layout(layout, True, input_var, output_var, -1)
     out += gen_layout(layout, False, input_var, output_var)
     out += "void main()\n{\n"
@@ -227,7 +243,12 @@ def toml_str(s):
     return json.dumps(s)
 
 
-FLOWS = [("vert_frag", ("vert", "frag")), ("vert_geom_frag", ("vert", "geom", "frag")), ("vert_tesc_tese_frag", ("vert", "tesc", "tese", "frag")), ("vert_tesc_tese_geom_frag", ("vert", "tesc", "tese", "geom", "frag"))]
+FLOWS = [
+    ("vert_frag", ("vert", "frag")),
+    ("vert_geom_frag", ("vert", "geom", "frag")),
+    ("vert_tesc_tese_frag", ("vert", "tesc", "tese", "frag")),
+    ("vert_tesc_tese_geom_frag", ("vert", "tesc", "tese", "geom", "frag")),
+]
 MODES = [("loose", "loose_var"), ("block", "in_block")]
 WIDTHS = [(64, "float64"), (32, "float32"), (16, "float16")]
 LOCATION_COUNTS = [(0, "single_location"), (3, "multiple_locations")]
@@ -276,10 +297,20 @@ def main():
                             sources["tese"] = gen_tese(layout)
                         if "geom" in flow:
                             sources["geom"] = gen_geom(layout)
-                        lines += ["", "[[case]]", 'name = "%s"' % name, 'rust_const = "COMPONENT_DECORATED_%s"' % name.upper(), 'rust_type = "SharedProgram"', "programs = ["]
+                        lines += [
+                            "",
+                            "[[case]]",
+                            'name = "%s"' % name,
+                            'rust_const = "COMPONENT_DECORATED_%s"' % name.upper(),
+                            'rust_type = "SharedProgram"',
+                            "programs = [",
+                        ]
                         for stage in ("vert", "tesc", "tese", "geom", "frag"):
                             if stage in sources:
-                                lines.append('    { name = "%s", template = "pipeline/component_decorated/component_decorated.%s", stage = "%s" },' % (stage, stage, stage))
+                                lines.append(
+                                    '    { name = "%s", template = "pipeline/component_decorated/component_decorated.%s", stage = "%s" },'
+                                    % (stage, stage, stage)
+                                )
                         lines.append("]")
                         lines.append("[case.derived]")
                         for stage in ("vert", "tesc", "tese", "geom", "frag"):

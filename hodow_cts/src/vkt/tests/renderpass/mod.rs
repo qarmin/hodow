@@ -192,13 +192,13 @@ fn create_dynamic_rendering_tests() -> TestCaseGroup {
         rendering_tests.add_child(suballocation_test_group);
         if !use_secondary_cmd_buffer || completely_contains {
             let mut dedicated_allocation_test_group = TestCaseGroup::new("dedicated_allocation");
-            if !use_secondary_cmd_buffer {
-                render_pass_tests::add_dynamic_rendering_core_groups(
+            if use_secondary_cmd_buffer {
+                render_pass_tests::add_dynamic_rendering_complete_secondary_groups(
                     &mut dedicated_allocation_test_group,
                     AllocationKind::Dedicated,
                 );
             } else {
-                render_pass_tests::add_dynamic_rendering_complete_secondary_groups(
+                render_pass_tests::add_dynamic_rendering_core_groups(
                     &mut dedicated_allocation_test_group,
                     AllocationKind::Dedicated,
                 );

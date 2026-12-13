@@ -79,7 +79,7 @@ fn to_floats(bytes: &[u8]) -> Vec<f32> {
         .collect()
 }
 
-/// `compareFRem` - the relative error is fairly high because FRem may be implemented as (roughly) frac(a/b)*b.
+/// `compareFRem` - the relative error is fairly high because `FRem` may be implemented as (roughly) frac(a/b)*b.
 fn compare_frem(_inputs: &[Vec<u8>], outputs: &[Vec<u8>], expected: &[Vec<u8>]) -> bool {
     if outputs.len() != 1 {
         return false;
@@ -1014,7 +1014,7 @@ const COMPARE64_UINT64_OPERANDS: [(u64, u64); 12] = [
     (u64::MAX, u64::MAX),
 ];
 
-/// The comparison named by the lower-cased SPIR-V opcode of a 64bit_compare case, `opfordlessthan` and `opsgreaterthanequal` among them.
+/// The comparison named by the lower-cased SPIR-V opcode of a `64bit_compare` case, `opfordlessthan` and `opsgreaterthanequal` among them.
 fn compare64_run<T: PartialOrd>(op: &str, left: T, right: T) -> bool {
     if op.ends_with("lessthanequal") {
         left <= right
@@ -1684,7 +1684,7 @@ fn make_case(case: &SpvAsmCase, leaf: &str) -> Box<dyn TestCase> {
 }
 
 pub(super) enum Node {
-    Group(String, Vec<Node>),
+    Group(String, Vec<Self>),
     Case(Box<dyn TestCase>),
 }
 
@@ -1726,7 +1726,7 @@ pub(super) fn build_group(name: &str, nodes: Vec<Node>) -> TestCaseGroup {
 pub fn create_instruction_tests() -> TestCaseGroup {
     let mut compute = Vec::new();
 
-    for case in ALL_SPV_ASM_CASE.iter() {
+    for case in &ALL_SPV_ASM_CASE {
         let segments: Vec<&str> = case.name.split('/').collect();
         let (leaf, groups) = segments.split_last().expect("a case name has a leaf");
         insert(&mut compute, groups, make_case(case, leaf));

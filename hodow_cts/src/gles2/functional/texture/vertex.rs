@@ -371,7 +371,7 @@ const FRAGMENT_SHADER: &str = "varying mediump vec4 v_color;\n\
     }\n";
 
 /// The common head of both `init`s: MSAA check, then build the program, telling "no vertex
-/// texture units" (NotSupported) apart from a real compile failure.
+/// texture units" (`NotSupported`) apart from a real compile failure.
 pub(crate) fn build_program<'gl>(
     context: &'gl Context,
     vertex_shader: &str,
@@ -389,7 +389,7 @@ pub(crate) fn build_program<'gl>(
     if !program.is_ok() {
         let mut max_vertex_textures: glw::GLint = 0;
         // SAFETY: one query, one GLint of output.
-        unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, &mut max_vertex_textures) };
+        unsafe { gl.get_integerv(glw::GL_MAX_VERTEX_TEXTURE_IMAGE_UNITS, &raw mut max_vertex_textures) };
 
         if max_vertex_textures < 1 {
             return Err(TestError::NotSupported(
@@ -403,7 +403,7 @@ pub(crate) fn build_program<'gl>(
 }
 
 /// `setupShaderInputs` (minus the texture binding, which differs by target) + `renderCell`'s draw.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub(crate) fn render_cell(
     gl: &glw::Functions,
     program: &ShaderProgram<'_>,
@@ -539,7 +539,7 @@ fn make_2d_textures(render_ctx: &RenderContext) -> Result<Vec<Texture2D<'_>>, Te
 
     let mipmaps = (tex_width as u32).is_power_of_two() && (tex_height as u32).is_power_of_two();
     let num_levels = if mipmaps {
-        (31 - (tex_width.max(tex_height) as u32).leading_zeros()) as usize + 1
+        (tex_width.max(tex_height) as u32).ilog2() as usize + 1
     } else {
         1
     };
@@ -599,7 +599,7 @@ fn make_cube_textures(render_ctx: &RenderContext) -> Result<Vec<TextureCube<'_>>
 
     let mipmaps = (tex_width as u32).is_power_of_two();
     let num_levels = if mipmaps {
-        (31 - (tex_width as u32).leading_zeros()) as usize + 1
+        (tex_width as u32).ilog2() as usize + 1
     } else {
         1
     };
@@ -787,7 +787,7 @@ impl TestCase for Vertex2DTextureCase {
                     viewport.y + rend.region.y,
                     rend.region.w,
                     rend.region.h,
-                )
+                );
             };
             render_cell(
                 gl,
@@ -1004,7 +1004,7 @@ impl TestCase for VertexCubeTextureCase {
                         viewport.y + rend.region.y,
                         rend.region.w,
                         rend.region.h,
-                    )
+                    );
                 };
                 render_cell(
                     gl,

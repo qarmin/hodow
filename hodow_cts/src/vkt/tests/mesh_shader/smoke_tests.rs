@@ -270,10 +270,10 @@ impl TestInstance for MeshTriangleRenderer<'_> {
         } else {
             None
         };
-        let frag_module = if !params.rasterization_disabled {
-            Some(create_shader_module(device, binaries.get("frag")?)?)
-        } else {
+        let frag_module = if params.rasterization_disabled {
             None
+        } else {
+            Some(create_shader_module(device, binaries.get("frag")?)?)
         };
         let mesh_module = create_shader_module(device, binaries.get("mesh")?)?;
 
@@ -492,7 +492,7 @@ impl TestInstance for GradientInstance<'_> {
         let block_height = rate_size.height;
 
         let mut global_fail = false;
-        let diagonal_edge = (size + size) / 2 - 1;
+        let diagonal_edge = u32::midpoint(size, size) - 1;
 
         for y in 0..size / block_height {
             for x in 0..size / block_width {

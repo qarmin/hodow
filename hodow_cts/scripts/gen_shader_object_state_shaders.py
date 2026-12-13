@@ -31,9 +31,7 @@ OUTPUT_BLOCK = "layout(binding = 0) buffer Output {\n    uint values[8];\n} buff
 
 def vertex(depth_clip: bool) -> str:
     return (
-        "#version 450\n"
-        + OUTPUT_BLOCK
-        + "void main() {\n"
+        "#version 450\n" + OUTPUT_BLOCK + "void main() {\n"
         "    vec2 pos = vec2(float(gl_VertexIndex & 1), float((gl_VertexIndex >> 1) & 1)) - vec2(0.0001f);\n"
         + ("    float z = 0.9f;\n" if depth_clip else "    float z = 0.7f;\n")
         + "    if ((gl_VertexIndex & 1) > 0)\n"
@@ -49,9 +47,7 @@ def vertex(depth_clip: bool) -> str:
 
 TESC = (
     "#version 450\n"
-    "layout(vertices = 4) out;\n"
-    + OUTPUT_BLOCK
-    + "void main (void)\n"
+    "layout(vertices = 4) out;\n" + OUTPUT_BLOCK + "void main (void)\n"
     "{\n"
     "    if (gl_InvocationID == 0) {\n"
     "        gl_TessLevelInner[0] = 1.0;\n"
@@ -103,13 +99,7 @@ def geometry(lines: bool, streams: bool) -> str:
     return src
 
 
-FRAG = (
-    "#version 450\n"
-    "layout (location=0) out vec4 outColor;\n"
-    "void main() {\n"
-    "    outColor = vec4(0.75f);\n"
-    "}\n"
-)
+FRAG = "#version 450\nlayout (location=0) out vec4 outColor;\nvoid main() {\n    outColor = vec4(0.75f);\n}\n"
 
 
 def mesh(lines: bool, depth_clip: bool) -> str:
@@ -131,7 +121,9 @@ def mesh(lines: bool, depth_clip: bool) -> str:
         "    gl_MeshVerticesEXT[3].gl_Position = vec4(0.5f, 0.5f, z + 0.2f, 1.0f);\n"
     )
     if lines:
-        src += "    gl_PrimitiveLineIndicesEXT[0] = uvec2(0u, 2u);\n    gl_PrimitiveLineIndicesEXT[1] = uvec2(1u, 3u);\n"
+        src += (
+            "    gl_PrimitiveLineIndicesEXT[0] = uvec2(0u, 2u);\n    gl_PrimitiveLineIndicesEXT[1] = uvec2(1u, 3u);\n"
+        )
     else:
         src += "    gl_PrimitiveTriangleIndicesEXT[0] = uvec3(0u, 1u, 2u);\n    gl_PrimitiveTriangleIndicesEXT[1] = uvec3(1u, 3u, 2u);\n"
     src += "    buffer_out.values[4] = 5u;\n}\n"

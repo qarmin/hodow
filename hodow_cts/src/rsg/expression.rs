@@ -101,22 +101,22 @@ impl Expression {
     /// applied blindly - the simpler kinds still don't need it.
     pub fn evaluate(&mut self, var_manager: &VariableManager<'_>, ctx: &mut ExecutionContext<'_>) {
         match self {
-            Expression::Float(_) | Expression::Int(_) | Expression::Bool(_) => {}
-            Expression::VariableRead(v) => v.evaluate(),
-            Expression::VariableWrite(v) => v.evaluate(),
-            Expression::Paren(p) => p.evaluate(var_manager, ctx),
-            Expression::Assign(a) => a.evaluate(var_manager, ctx),
-            Expression::Constructor(c) => c.evaluate(var_manager, ctx),
-            Expression::Binary(b) => b.evaluate(var_manager, ctx),
-            Expression::Relational(r) => r.evaluate(var_manager, ctx),
-            Expression::Builtin(f) => f.evaluate(var_manager, ctx),
-            Expression::EpsilonAdd(e) => e.evaluate(var_manager, ctx),
-            Expression::CustomAbs(a) => a.evaluate(var_manager, ctx),
-            Expression::CustomSub(s) => s.evaluate(var_manager, ctx),
-            Expression::CustomLessThan(l) => l.evaluate(var_manager, ctx),
-            Expression::Swizzle(s) => s.evaluate(var_manager, ctx),
-            Expression::Equality(e) => e.evaluate(var_manager, ctx),
-            Expression::TexLookup(t) => t.evaluate(var_manager, ctx),
+            Self::Float(_) | Self::Int(_) | Self::Bool(_) => {}
+            Self::VariableRead(v) => v.evaluate(),
+            Self::VariableWrite(v) => v.evaluate(),
+            Self::Paren(p) => p.evaluate(var_manager, ctx),
+            Self::Assign(a) => a.evaluate(var_manager, ctx),
+            Self::Constructor(c) => c.evaluate(var_manager, ctx),
+            Self::Binary(b) => b.evaluate(var_manager, ctx),
+            Self::Relational(r) => r.evaluate(var_manager, ctx),
+            Self::Builtin(f) => f.evaluate(var_manager, ctx),
+            Self::EpsilonAdd(e) => e.evaluate(var_manager, ctx),
+            Self::CustomAbs(a) => a.evaluate(var_manager, ctx),
+            Self::CustomSub(s) => s.evaluate(var_manager, ctx),
+            Self::CustomLessThan(l) => l.evaluate(var_manager, ctx),
+            Self::Swizzle(s) => s.evaluate(var_manager, ctx),
+            Self::Equality(e) => e.evaluate(var_manager, ctx),
+            Self::TexLookup(t) => t.evaluate(var_manager, ctx),
         }
     }
 
@@ -126,24 +126,24 @@ impl Expression {
         ctx: &'s mut ExecutionContext<'_>,
     ) -> ExecConstValueAccess<'s> {
         match self {
-            Expression::Float(l) => l.get_value(),
-            Expression::Int(l) => l.get_value(),
-            Expression::Bool(l) => l.get_value(),
-            Expression::VariableRead(v) => v.get_value(var_manager, ctx),
-            Expression::VariableWrite(v) => v.get_value(var_manager, ctx),
-            Expression::Paren(p) => p.get_value(var_manager, ctx),
-            Expression::Assign(a) => a.get_value(),
-            Expression::Constructor(c) => c.get_value(),
-            Expression::Binary(b) => b.get_value(),
-            Expression::Relational(r) => r.get_value(),
-            Expression::Builtin(f) => f.get_value(),
-            Expression::EpsilonAdd(e) => e.get_value(),
-            Expression::CustomAbs(a) => a.get_value(),
-            Expression::CustomSub(s) => s.get_value(),
-            Expression::CustomLessThan(l) => l.get_value(),
-            Expression::Swizzle(s) => s.get_value(),
-            Expression::Equality(e) => e.get_value(),
-            Expression::TexLookup(t) => t.get_value(),
+            Self::Float(l) => l.get_value(),
+            Self::Int(l) => l.get_value(),
+            Self::Bool(l) => l.get_value(),
+            Self::VariableRead(v) => v.get_value(var_manager, ctx),
+            Self::VariableWrite(v) => v.get_value(var_manager, ctx),
+            Self::Paren(p) => p.get_value(var_manager, ctx),
+            Self::Assign(a) => a.get_value(),
+            Self::Constructor(c) => c.get_value(),
+            Self::Binary(b) => b.get_value(),
+            Self::Relational(r) => r.get_value(),
+            Self::Builtin(f) => f.get_value(),
+            Self::EpsilonAdd(e) => e.get_value(),
+            Self::CustomAbs(a) => a.get_value(),
+            Self::CustomSub(s) => s.get_value(),
+            Self::CustomLessThan(l) => l.get_value(),
+            Self::Swizzle(s) => s.get_value(),
+            Self::Equality(e) => e.get_value(),
+            Self::TexLookup(t) => t.get_value(),
         }
     }
 
@@ -157,8 +157,8 @@ impl Expression {
         ctx: &'s mut ExecutionContext<'_>,
     ) -> ExecValueAccess<'s> {
         match self {
-            Expression::VariableRead(v) => v.get_lvalue(var_manager, ctx),
-            Expression::VariableWrite(v) => v.get_lvalue(var_manager, ctx),
+            Self::VariableRead(v) => v.get_lvalue(var_manager, ctx),
+            Self::VariableWrite(v) => v.get_lvalue(var_manager, ctx),
             _ => panic!("Expression::get_lvalue: not an L-value node"),
         }
     }
@@ -175,24 +175,24 @@ impl Expression {
         stream: &mut TokenStream,
     ) {
         match self {
-            Expression::Float(l) => l.tokenize(stream),
-            Expression::Int(l) => l.tokenize(stream),
-            Expression::Bool(l) => l.tokenize(stream),
-            Expression::VariableRead(v) => v.tokenize(var_manager, stream),
-            Expression::VariableWrite(v) => v.tokenize(var_manager, stream),
-            Expression::Paren(p) => p.tokenize(var_manager, version, shader_type, stream),
-            Expression::Assign(a) => a.tokenize(var_manager, version, shader_type, stream),
-            Expression::Constructor(c) => c.tokenize(var_manager, version, shader_type, stream),
-            Expression::Binary(b) => b.tokenize(var_manager, version, shader_type, stream),
-            Expression::Relational(r) => r.tokenize(var_manager, version, shader_type, stream),
-            Expression::Builtin(f) => f.tokenize(var_manager, version, shader_type, stream),
-            Expression::EpsilonAdd(e) => e.tokenize(var_manager, version, shader_type, stream),
-            Expression::CustomAbs(a) => a.tokenize(var_manager, version, shader_type, stream),
-            Expression::CustomSub(s) => s.tokenize(var_manager, version, shader_type, stream),
-            Expression::CustomLessThan(l) => l.tokenize(var_manager, version, shader_type, stream),
-            Expression::Swizzle(s) => s.tokenize(var_manager, version, shader_type, stream),
-            Expression::Equality(e) => e.tokenize(var_manager, version, shader_type, stream),
-            Expression::TexLookup(t) => t.tokenize(var_manager, version, shader_type, stream),
+            Self::Float(l) => l.tokenize(stream),
+            Self::Int(l) => l.tokenize(stream),
+            Self::Bool(l) => l.tokenize(stream),
+            Self::VariableRead(v) => v.tokenize(var_manager, stream),
+            Self::VariableWrite(v) => v.tokenize(var_manager, stream),
+            Self::Paren(p) => p.tokenize(var_manager, version, shader_type, stream),
+            Self::Assign(a) => a.tokenize(var_manager, version, shader_type, stream),
+            Self::Constructor(c) => c.tokenize(var_manager, version, shader_type, stream),
+            Self::Binary(b) => b.tokenize(var_manager, version, shader_type, stream),
+            Self::Relational(r) => r.tokenize(var_manager, version, shader_type, stream),
+            Self::Builtin(f) => f.tokenize(var_manager, version, shader_type, stream),
+            Self::EpsilonAdd(e) => e.tokenize(var_manager, version, shader_type, stream),
+            Self::CustomAbs(a) => a.tokenize(var_manager, version, shader_type, stream),
+            Self::CustomSub(s) => s.tokenize(var_manager, version, shader_type, stream),
+            Self::CustomLessThan(l) => l.tokenize(var_manager, version, shader_type, stream),
+            Self::Swizzle(s) => s.tokenize(var_manager, version, shader_type, stream),
+            Self::Equality(e) => e.tokenize(var_manager, version, shader_type, stream),
+            Self::TexLookup(t) => t.tokenize(var_manager, version, shader_type, stream),
         }
     }
 
@@ -203,23 +203,23 @@ impl Expression {
         &mut self,
         state: &mut GeneratorState<'_>,
         var_manager: &mut VariableManager<'_>,
-    ) -> Option<&mut Expression> {
+    ) -> Option<&mut Self> {
         match self {
-            Expression::Float(_) | Expression::Int(_) | Expression::Bool(_) => None,
-            Expression::VariableRead(_) | Expression::VariableWrite(_) => None,
-            Expression::Paren(p) => p.create_next_child(state, var_manager),
-            Expression::Assign(a) => a.create_next_child(state, var_manager),
-            Expression::Constructor(c) => c.create_next_child(state, var_manager),
-            Expression::Binary(b) => b.create_next_child(state, var_manager),
-            Expression::Relational(r) => r.create_next_child(state, var_manager),
-            Expression::Builtin(f) => f.create_next_child(state, var_manager),
-            Expression::EpsilonAdd(e) => e.create_next_child(state, var_manager),
-            Expression::CustomAbs(a) => a.create_next_child(state, var_manager),
-            Expression::CustomSub(s) => s.create_next_child(state, var_manager),
-            Expression::CustomLessThan(l) => l.create_next_child(state, var_manager),
-            Expression::Swizzle(s) => s.create_next_child(state, var_manager),
-            Expression::Equality(e) => e.create_next_child(state, var_manager),
-            Expression::TexLookup(t) => t.create_next_child(state, var_manager),
+            Self::Float(_) | Self::Int(_) | Self::Bool(_) => None,
+            Self::VariableRead(_) | Self::VariableWrite(_) => None,
+            Self::Paren(p) => p.create_next_child(state, var_manager),
+            Self::Assign(a) => a.create_next_child(state, var_manager),
+            Self::Constructor(c) => c.create_next_child(state, var_manager),
+            Self::Binary(b) => b.create_next_child(state, var_manager),
+            Self::Relational(r) => r.create_next_child(state, var_manager),
+            Self::Builtin(f) => f.create_next_child(state, var_manager),
+            Self::EpsilonAdd(e) => e.create_next_child(state, var_manager),
+            Self::CustomAbs(a) => a.create_next_child(state, var_manager),
+            Self::CustomSub(s) => s.create_next_child(state, var_manager),
+            Self::CustomLessThan(l) => l.create_next_child(state, var_manager),
+            Self::Swizzle(s) => s.create_next_child(state, var_manager),
+            Self::Equality(e) => e.create_next_child(state, var_manager),
+            Self::TexLookup(t) => t.create_next_child(state, var_manager),
         }
     }
 }
@@ -458,7 +458,7 @@ fn get_weighted_bool(rnd: &mut Random, true_weight: f32) -> bool {
 }
 
 /// `rsg::IsReadableEntry`
-#[allow(clippy::needless_bool)]
+#[expect(clippy::needless_bool)]
 fn is_readable_entry(mgr: &VariableManager, id: ValueEntryId, expr_flags: u32) -> bool {
     if (expr_flags & CONST_EXPR) != 0
         && mgr.get_variable(mgr.get_entry(id).get_variable()).get_storage() != Storage::Const
@@ -586,7 +586,7 @@ fn compute_entry_read_weight(
     read_value_range: &ConstValueRangeAccess<'_>,
 ) -> f32 {
     let type_ = entry_value_range.get_type();
-    debug_assert!(*type_ == *read_value_range.get_type());
+    debug_assert_eq!(*type_, *read_value_range.get_type());
 
     let mut weight = 1.0f32;
 
@@ -1798,16 +1798,16 @@ impl BinaryOpKind {
     /// binds tighter than `Add`/`Sub`, matching ordinary arithmetic precedence).
     fn precedence(self) -> i32 {
         match self {
-            BinaryOpKind::Add | BinaryOpKind::Sub => 5,
-            BinaryOpKind::Mul => 4,
+            Self::Add | Self::Sub => 5,
+            Self::Mul => 4,
         }
     }
 
     fn token(self) -> Token {
         match self {
-            BinaryOpKind::Add => Token::Plus,
-            BinaryOpKind::Sub => Token::Minus,
-            BinaryOpKind::Mul => Token::Mul,
+            Self::Add => Token::Plus,
+            Self::Sub => Token::Minus,
+            Self::Mul => Token::Mul,
         }
     }
 
@@ -1830,7 +1830,7 @@ impl BinaryOpKind {
     /// `compute_mul_range_float` for `Mul` (a genuinely different algorithm, not a
     /// variant of this shared formula).
     fn compute_value_range_float(self, rnd: &mut Random, dst_min: f32, dst_max: f32) -> (f32, f32, f32, f32) {
-        if self == BinaryOpKind::Mul {
+        if self == Self::Mul {
             return compute_mul_range_float(rnd, dst_min, dst_max);
         }
 
@@ -1842,9 +1842,9 @@ impl BinaryOpKind {
         let a_max = a_min + sub_range_len;
 
         let (b_min, b_max) = match self {
-            BinaryOpKind::Add => (-a_offset, -a_offset + (range_len - sub_range_len)),
-            BinaryOpKind::Sub => (a_offset - (range_len - sub_range_len), a_offset),
-            BinaryOpKind::Mul => unreachable!("handled by the early return above"),
+            Self::Add => (-a_offset, -a_offset + (range_len - sub_range_len)),
+            Self::Sub => (a_offset - (range_len - sub_range_len), a_offset),
+            Self::Mul => unreachable!("handled by the early return above"),
         };
 
         (a_min, a_max, b_min, b_max)
@@ -1854,7 +1854,7 @@ impl BinaryOpKind {
     /// shape as the `float` overload, with `GetRandom` resolving to a plain
     /// `rnd.getInt(min, max)` instead; `Mul` delegates to `compute_mul_range_int`.
     fn compute_value_range_int(self, rnd: &mut Random, dst_min: i32, dst_max: i32) -> (i32, i32, i32, i32) {
-        if self == BinaryOpKind::Mul {
+        if self == Self::Mul {
             return compute_mul_range_int(rnd, dst_min, dst_max);
         }
 
@@ -1866,9 +1866,9 @@ impl BinaryOpKind {
         let a_max = a_min + sub_range_len;
 
         let (b_min, b_max) = match self {
-            BinaryOpKind::Add => (-a_offset, -a_offset + (range_len - sub_range_len)),
-            BinaryOpKind::Sub => (a_offset - (range_len - sub_range_len), a_offset),
-            BinaryOpKind::Mul => unreachable!("handled by the early return above"),
+            Self::Add => (-a_offset, -a_offset + (range_len - sub_range_len)),
+            Self::Sub => (a_offset - (range_len - sub_range_len), a_offset),
+            Self::Mul => unreachable!("handled by the early return above"),
         };
 
         (a_min, a_max, b_min, b_max)
@@ -1877,18 +1877,18 @@ impl BinaryOpKind {
     /// `EvaluateAdd`/`EvaluateSub`/`EvaluateMul::operator()`.
     fn evaluate_float(self, a: f32, b: f32) -> f32 {
         match self {
-            BinaryOpKind::Add => a + b,
-            BinaryOpKind::Sub => a - b,
-            BinaryOpKind::Mul => a * b,
+            Self::Add => a + b,
+            Self::Sub => a - b,
+            Self::Mul => a * b,
         }
     }
     /// Wrapping, as upstream's plain `int` arithmetic does in practice: a generated
     /// expression may overflow on lanes whose result never reaches the output.
     fn evaluate_int(self, a: i32, b: i32) -> i32 {
         match self {
-            BinaryOpKind::Add => a.wrapping_add(b),
-            BinaryOpKind::Sub => a.wrapping_sub(b),
-            BinaryOpKind::Mul => a.wrapping_mul(b),
+            Self::Add => a.wrapping_add(b),
+            Self::Sub => a.wrapping_sub(b),
+            Self::Mul => a.wrapping_mul(b),
         }
     }
 }
@@ -2259,10 +2259,10 @@ impl RelationalOpKind {
 
     fn token(self) -> Token {
         match self {
-            RelationalOpKind::LessThan => Token::CmpLt,
-            RelationalOpKind::GreaterThan => Token::CmpGt,
-            RelationalOpKind::LessOrEqual => Token::CmpLe,
-            RelationalOpKind::GreaterOrEqual => Token::CmpGe,
+            Self::LessThan => Token::CmpLt,
+            Self::GreaterThan => Token::CmpGt,
+            Self::LessOrEqual => Token::CmpLe,
+            Self::GreaterOrEqual => Token::CmpGe,
         }
     }
 
@@ -2273,13 +2273,13 @@ impl RelationalOpKind {
     /// from the names).
     fn compute_value_range_float(self, rnd: &mut Random, dst_min: bool, dst_max: bool) -> (f32, f32, f32, f32) {
         match self {
-            RelationalOpKind::LessThan => compute_less_than_range_float(rnd, dst_min, dst_max),
-            RelationalOpKind::GreaterThan => {
+            Self::LessThan => compute_less_than_range_float(rnd, dst_min, dst_max),
+            Self::GreaterThan => {
                 let (a_min, a_max, b_min, b_max) = compute_less_than_range_float(rnd, dst_min, dst_max);
                 (b_min, b_max, a_min, a_max)
             }
-            RelationalOpKind::LessOrEqual => compute_less_or_equal_range_float(rnd, dst_min, dst_max),
-            RelationalOpKind::GreaterOrEqual => {
+            Self::LessOrEqual => compute_less_or_equal_range_float(rnd, dst_min, dst_max),
+            Self::GreaterOrEqual => {
                 let (a_min, a_max, b_min, b_max) = compute_less_or_equal_range_float(rnd, dst_min, dst_max);
                 (b_min, b_max, a_min, a_max)
             }
@@ -2290,13 +2290,13 @@ impl RelationalOpKind {
     /// `ComputeGreaterOrEqualRange::operator()<int>`
     fn compute_value_range_int(self, rnd: &mut Random, dst_min: bool, dst_max: bool) -> (i32, i32, i32, i32) {
         match self {
-            RelationalOpKind::LessThan => compute_less_than_range_int(rnd, dst_min, dst_max),
-            RelationalOpKind::GreaterThan => {
+            Self::LessThan => compute_less_than_range_int(rnd, dst_min, dst_max),
+            Self::GreaterThan => {
                 let (a_min, a_max, b_min, b_max) = compute_less_than_range_int(rnd, dst_min, dst_max);
                 (b_min, b_max, a_min, a_max)
             }
-            RelationalOpKind::LessOrEqual => compute_less_or_equal_range_int(rnd, dst_min, dst_max),
-            RelationalOpKind::GreaterOrEqual => {
+            Self::LessOrEqual => compute_less_or_equal_range_int(rnd, dst_min, dst_max),
+            Self::GreaterOrEqual => {
                 let (a_min, a_max, b_min, b_max) = compute_less_or_equal_range_int(rnd, dst_min, dst_max);
                 (b_min, b_max, a_min, a_max)
             }
@@ -2307,18 +2307,18 @@ impl RelationalOpKind {
     /// `EvaluateGreaterOrEqual::operator()`.
     fn evaluate_float(self, a: f32, b: f32) -> bool {
         match self {
-            RelationalOpKind::LessThan => a < b,
-            RelationalOpKind::GreaterThan => a > b,
-            RelationalOpKind::LessOrEqual => a <= b,
-            RelationalOpKind::GreaterOrEqual => a >= b,
+            Self::LessThan => a < b,
+            Self::GreaterThan => a > b,
+            Self::LessOrEqual => a <= b,
+            Self::GreaterOrEqual => a >= b,
         }
     }
     fn evaluate_int(self, a: i32, b: i32) -> bool {
         match self {
-            RelationalOpKind::LessThan => a < b,
-            RelationalOpKind::GreaterThan => a > b,
-            RelationalOpKind::LessOrEqual => a <= b,
-            RelationalOpKind::GreaterOrEqual => a >= b,
+            Self::LessThan => a < b,
+            Self::GreaterThan => a > b,
+            Self::LessOrEqual => a <= b,
+            Self::GreaterOrEqual => a >= b,
         }
     }
 }
@@ -3001,13 +3001,13 @@ pub enum EqualityOpKind {
 
 impl EqualityOpKind {
     fn is_equal(self) -> bool {
-        matches!(self, EqualityOpKind::Equal)
+        matches!(self, Self::Equal)
     }
 
     fn token(self) -> Token {
         match self {
-            EqualityOpKind::Equal => Token::CmpEq,
-            EqualityOpKind::NotEqual => Token::CmpNe,
+            Self::Equal => Token::CmpEq,
+            Self::NotEqual => Token::CmpNe,
         }
     }
 }
@@ -3384,7 +3384,7 @@ pub fn with_tokenize_random<R>(random: &mut Random, f: impl FnOnce() -> R) -> R 
 
 impl SwizzleOp {
     /// `SwizzleOp::SwizzleOp(GeneratorState&, ConstValueRangeAccess)` - upstream asserts
-    /// the range is never void ("`\todo` Void support"); this port debug_asserts the
+    /// the range is never void ("`\todo` Void support"); this port `debug_asserts` the
     /// same, relying on `get_weight` (`is_float_or_vec`/`is_int_or_vec`/`is_bool_or_vec`
     /// are all false for `Void`) to have already filtered it out before any caller
     /// reaches this constructor.
@@ -3598,42 +3598,36 @@ pub enum TexLookupKind {
 impl TexLookupKind {
     fn sampler_base_type(self) -> Type {
         match self {
-            TexLookupKind::Texture2D
-            | TexLookupKind::Texture2DLod
-            | TexLookupKind::Texture2DProj
-            | TexLookupKind::Texture2DProjLod => Type::Sampler2D,
-            TexLookupKind::TextureCube | TexLookupKind::TextureCubeLod => Type::SamplerCube,
+            Self::Texture2D | Self::Texture2DLod | Self::Texture2DProj | Self::Texture2DProjLod => Type::Sampler2D,
+            Self::TextureCube | Self::TextureCubeLod => Type::SamplerCube,
         }
     }
 
     fn has_lod_bias(self) -> bool {
-        matches!(
-            self,
-            TexLookupKind::Texture2DLod | TexLookupKind::Texture2DProjLod | TexLookupKind::TextureCubeLod
-        )
+        matches!(self, Self::Texture2DLod | Self::Texture2DProjLod | Self::TextureCubeLod)
     }
 
     fn is_cube(self) -> bool {
-        matches!(self, TexLookupKind::TextureCube | TexLookupKind::TextureCubeLod)
+        matches!(self, Self::TextureCube | Self::TextureCubeLod)
     }
 
     fn is_proj(self) -> bool {
-        matches!(self, TexLookupKind::Texture2DProj | TexLookupKind::Texture2DProjLod)
+        matches!(self, Self::Texture2DProj | Self::Texture2DProjLod)
     }
 
     /// `TexLookup::tokenize`'s own `VERSION_300`-branch name table.
     fn function_name_es3(self, is_vertex: bool) -> &'static str {
         match self {
-            TexLookupKind::Texture2D | TexLookupKind::TextureCube => "texture",
-            TexLookupKind::Texture2DLod | TexLookupKind::TextureCubeLod => {
+            Self::Texture2D | Self::TextureCube => "texture",
+            Self::Texture2DLod | Self::TextureCubeLod => {
                 if is_vertex {
                     "textureLod"
                 } else {
                     "texture"
                 }
             }
-            TexLookupKind::Texture2DProj => "textureProj",
-            TexLookupKind::Texture2DProjLod => {
+            Self::Texture2DProj => "textureProj",
+            Self::Texture2DProjLod => {
                 if is_vertex {
                     "textureProjLod"
                 } else {
@@ -3646,24 +3640,24 @@ impl TexLookupKind {
     /// `TexLookup::tokenize`'s own pre-ES3 (`texture2D`/`textureCube` family) name table.
     fn function_name_es2(self, is_vertex: bool) -> &'static str {
         match self {
-            TexLookupKind::Texture2D => "texture2D",
-            TexLookupKind::Texture2DLod => {
+            Self::Texture2D => "texture2D",
+            Self::Texture2DLod => {
                 if is_vertex {
                     "texture2DLod"
                 } else {
                     "texture2D"
                 }
             }
-            TexLookupKind::Texture2DProj => "texture2DProj",
-            TexLookupKind::Texture2DProjLod => {
+            Self::Texture2DProj => "texture2DProj",
+            Self::Texture2DProjLod => {
                 if is_vertex {
                     "texture2DProjLod"
                 } else {
                     "texture2DProj"
                 }
             }
-            TexLookupKind::TextureCube => "textureCube",
-            TexLookupKind::TextureCubeLod => {
+            Self::TextureCube => "textureCube",
+            Self::TextureCubeLod => {
                 if is_vertex {
                     "textureCubeLod"
                 } else {
@@ -3707,7 +3701,7 @@ impl TexLookup {
         var_manager: &mut VariableManager<'_>,
         value_range: &ConstValueRangeAccess<'_>,
     ) -> Self {
-        debug_assert!(*value_range.get_type() == VariableType::new_basic(Type::Float, 4));
+        debug_assert_eq!(*value_range.get_type(), VariableType::new_basic(Type::Float, 4));
 
         let mut type_candidates = Vec::new();
         if state.get_shader_parameters().use_texture_2d {
@@ -3933,18 +3927,18 @@ impl TexLookup {
                 let s = coords.component(0).as_float_at(lane);
                 let t = coords.component(1).as_float_at(lane);
                 let r = coords.component(2).as_float_at(lane);
-                let l = lod_storage.as_ref().map(|ls| lod_at(ls, lane)).unwrap_or(0.0);
+                let l = lod_storage.as_ref().map_or(0.0, |ls| lod_at(ls, lane));
                 ctx.get_sampler_cube(self.sampler, &sampler_type).sample(s, t, r, l)
             } else if self.kind.is_proj() {
                 let s = coords.component(0).as_float_at(lane);
                 let t = coords.component(1).as_float_at(lane);
                 let w = coords.component(2).as_float_at(lane);
-                let l = lod_storage.as_ref().map(|ls| lod_at(ls, lane)).unwrap_or(0.0);
+                let l = lod_storage.as_ref().map_or(0.0, |ls| lod_at(ls, lane));
                 ctx.get_sampler_2d(self.sampler, &sampler_type).sample(s / w, t / w, l)
             } else {
                 let s = coords.component(0).as_float_at(lane);
                 let t = coords.component(1).as_float_at(lane);
-                let l = lod_storage.as_ref().map(|ls| lod_at(ls, lane)).unwrap_or(0.0);
+                let l = lod_storage.as_ref().map_or(0.0, |ls| lod_at(ls, lane));
                 ctx.get_sampler_2d(self.sampler, &sampler_type).sample(s, t, l)
             };
 
@@ -4175,7 +4169,7 @@ mod tests {
     use crate::rsg::samplers::{Sampler2DMap, SamplerCubeMap};
     use crate::rsg::variable_manager::{ValueScope, VariableScope};
 
-    fn new_var_manager<'a>(alloc: &'a mut NameAllocator) -> VariableManager<'a> {
+    fn new_var_manager(alloc: &mut NameAllocator) -> VariableManager<'_> {
         let mut mgr = VariableManager::new(alloc);
         mgr.push_variable_scope(VariableScope::new());
         mgr.push_value_scope(ValueScope::new());
@@ -4236,7 +4230,7 @@ mod tests {
 
         // An unbounded entry component never lowers the weight at all (stays 1.0, then
         // the final max(0.01) floor is irrelevant).
-        let mut unbounded_entry = ValueRange::new(type_.clone());
+        let mut unbounded_entry = ValueRange::new(type_);
         unbounded_entry.get_min().set_scalar(Scalar::min_float());
         unbounded_entry.get_max().set_scalar(Scalar::max_float());
         let weight_unbounded = compute_entry_read_weight(&unbounded_entry.as_const_access(), &read.as_const_access());
@@ -5578,7 +5572,7 @@ mod tests {
         let mut state = new_state_with_budget(&program_params, &shader_params, &mut random);
 
         let type_ = VariableType::new_basic(Type::Int, 1);
-        let range = ValueRange::new(type_.clone());
+        let range = ValueRange::new(type_);
 
         // getConservativeValueExprDepth(Int scalar) == 2 (one node for ctor, one for
         // value), so requiredDepth = 1 + 2 = 3; at depth 0, 0 + 3 <= 3 holds.
@@ -5890,7 +5884,7 @@ mod tests {
             in_type: in_type.clone(),
             value: ValueStorage::new(EXEC_VEC_WIDTH),
             left_value_range: ValueRange::new(in_type.clone()),
-            right_value_range: ValueRange::new(in_type.clone()),
+            right_value_range: ValueRange::new(in_type),
             left_expr: Some(Box::new(int_vec2_literal_child(&mut state, 3, 5))),
             right_expr: Some(Box::new(int_vec2_literal_child(&mut state, 3, 9))),
         };
@@ -6365,7 +6359,7 @@ mod tests {
         let disabled_params = ProgramParameters::default();
         let disabled_shader_params = ShaderParameters {
             tex_lookup_base_weight: 0.0,
-            ..shader_params.clone()
+            ..shader_params
         };
         let mut random = Random::new(1);
         let state = new_state_with_budget(&disabled_params, &disabled_shader_params, &mut random);

@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::cli::{ProbeArgs, ProbeKind};
 
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct Availability {
     /// `ok`, `unavailable` (no driver: not a failure), `failed` (the probe itself died or hung), `not_built`.
     pub state: String,

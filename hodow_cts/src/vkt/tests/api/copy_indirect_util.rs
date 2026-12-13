@@ -141,7 +141,7 @@ pub fn copy_buffer_to_image_indirect(
             commands.as_ptr().cast::<u8>(),
             indirect_buffer.get_allocation().get_host_ptr(),
             indirect_size as usize,
-        )
+        );
     };
     flush_alloc(device, indirect_buffer.get_allocation())?;
     let indirect_address = buffer_address(indirect_buffer.get());

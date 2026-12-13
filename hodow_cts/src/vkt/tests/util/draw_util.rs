@@ -203,7 +203,7 @@ impl<'a> VulkanDrawContext<'a> {
 
         // Buffer to copy attachment data after rendering
         let pixel_size = map_vk_format(framebuffer_state.color_format)
-            .and_then(|format| format.pixel_size())
+            .and_then(hodow_cts_base::tcu::TextureFormat::pixel_size)
             .ok_or_else(|| TestError::NotPorted("colour format without a texture format".to_string()))?
             as usize;
         let bitmap_size = pixel_size * width as usize * height as usize;
@@ -364,7 +364,7 @@ impl<'a> VulkanDrawContext<'a> {
                 draw_call_data.vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 buffer_size,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?;
 
@@ -687,7 +687,9 @@ impl<'a> VulkanDrawContext<'a> {
         }
 
         // Resolve multisample image
-        let copy_source = if self.framebuffer_state.num_samples != vk::SampleCountFlags::_1 {
+        let copy_source = if self.framebuffer_state.num_samples == vk::SampleCountFlags::_1 {
+            self.color_image.get()
+        } else {
             let image_resolve = vk::ImageResolve {
                 src_subresource: make_image_subresource_layers(vk::ImageAspectFlags::COLOR, 0, 0, 1),
                 src_offset: vk::Offset3D { x: 0, y: 0, z: 0 },
@@ -757,8 +759,6 @@ impl<'a> VulkanDrawContext<'a> {
             let source = resolve_image.get();
             self._resolve_image = Some(resolve_image);
             source
-        } else {
-            self.color_image.get()
         };
 
         let copy_region = make_buffer_image_copy(
@@ -772,7 +772,7 @@ impl<'a> VulkanDrawContext<'a> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 self.color_attachment_buffer.get(),
                 &[copy_region],
-            )
+            );
         };
 
         // Barrier: copy to buffer -> host read

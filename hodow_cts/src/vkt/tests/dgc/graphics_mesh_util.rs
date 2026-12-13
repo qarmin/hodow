@@ -203,7 +203,7 @@ pub(super) fn build_mesh_pipeline<'a>(
                     ..Default::default()
                 };
                 let mut flags2 = flags2_info;
-                flags2.next = (&library_info as *const vk::GraphicsPipelineLibraryCreateInfoEXT).cast();
+                flags2.next = (&raw const library_info).cast();
 
                 let mut info = vk::GraphicsPipelineCreateInfo::builder()
                     .flags(library_flags)
@@ -232,9 +232,9 @@ pub(super) fn build_mesh_pipeline<'a>(
                 }
                 let mut info = info.build();
                 info.next = if options.indirect_bindable {
-                    (&flags2 as *const vk::PipelineCreateFlags2CreateInfo).cast()
+                    (&raw const flags2).cast()
                 } else {
-                    (&library_info as *const vk::GraphicsPipelineLibraryCreateInfoEXT).cast()
+                    (&raw const library_info).cast()
                 };
                 let pipelines = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[info], None) }
                     .vk_check("vkCreateGraphicsPipelines")?;
@@ -249,7 +249,7 @@ pub(super) fn build_mesh_pipeline<'a>(
         let handles: Vec<vk::Pipeline> = libraries.iter().map(|library| **library).collect();
         let link_info = vk::PipelineLibraryCreateInfoKHR::builder().libraries(&handles).build();
         let mut flags2_link = flags2_info;
-        flags2_link.next = (&link_info as *const vk::PipelineLibraryCreateInfoKHR).cast();
+        flags2_link.next = (&raw const link_info).cast();
 
         let link_flags = if options.link_time_optimized {
             vk::PipelineCreateFlags::LINK_TIME_OPTIMIZATION_EXT
@@ -262,9 +262,9 @@ pub(super) fn build_mesh_pipeline<'a>(
             .base_pipeline_index(0)
             .build();
         info.next = if options.indirect_bindable {
-            (&flags2_link as *const vk::PipelineCreateFlags2CreateInfo).cast()
+            (&raw const flags2_link).cast()
         } else {
-            (&link_info as *const vk::PipelineLibraryCreateInfoKHR).cast()
+            (&raw const link_info).cast()
         };
         let pipelines = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[info], None) }
             .vk_check("vkCreateGraphicsPipelines")?;
@@ -286,7 +286,7 @@ pub(super) fn build_mesh_pipeline<'a>(
         .subpass(0)
         .build();
     if options.indirect_bindable {
-        info.next = (&flags2_info as *const vk::PipelineCreateFlags2CreateInfo).cast();
+        info.next = (&raw const flags2_info).cast();
     }
     let pipelines = unsafe { device.create_graphics_pipelines(vk::PipelineCache::null(), &[info], None) }
         .vk_check("vkCreateGraphicsPipelines")?;

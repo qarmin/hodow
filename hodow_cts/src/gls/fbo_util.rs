@@ -460,49 +460,47 @@ impl<'gl> FboBuilder<'gl> {
         // SAFETY: one object is asked for and one GLuint of output is given; every
         // subsequent call names that object.
         unsafe {
-            match cfg {
-                Image::Renderbuffer {
-                    internal_format,
-                    width,
-                    height,
-                    num_samples,
-                } => {
-                    self.gl.gen_renderbuffers(1, &mut name);
-                    self.gl.bind_renderbuffer(glw::GL_RENDERBUFFER, name);
+            if let Image::Renderbuffer {
+                internal_format,
+                width,
+                height,
+                num_samples,
+            } = cfg
+            {
+                self.gl.gen_renderbuffers(1, &raw mut name);
+                self.gl.bind_renderbuffer(glw::GL_RENDERBUFFER, name);
 
-                    if *num_samples == 0 {
-                        self.gl
-                            .renderbuffer_storage(glw::GL_RENDERBUFFER, internal_format.format, *width, *height);
-                    } else {
-                        self.gl.renderbuffer_storage_multisample(
-                            glw::GL_RENDERBUFFER,
-                            *num_samples,
-                            internal_format.format,
-                            *width,
-                            *height,
-                        );
-                    }
-
-                    self.gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
+                if *num_samples == 0 {
+                    self.gl
+                        .renderbuffer_storage(glw::GL_RENDERBUFFER, internal_format.format, *width, *height);
+                } else {
+                    self.gl.renderbuffer_storage_multisample(
+                        glw::GL_RENDERBUFFER,
+                        *num_samples,
+                        internal_format.format,
+                        *width,
+                        *height,
+                    );
                 }
-                _ => {
-                    self.gl.gen_textures(1, &mut name);
-                    self.gl.bind_texture(cfg.gl_target(), name);
 
-                    // `config::glInit`
-                    match cfg {
-                        Image::Texture2D { .. } => self.gl_init_flat(cfg, cfg.gl_target()),
-                        Image::TextureCubeMap { .. } => {
-                            for face in CUBE_MAP_FACES {
-                                self.gl_init_flat(cfg, face);
-                            }
+                self.gl.bind_renderbuffer(glw::GL_RENDERBUFFER, 0);
+            } else {
+                self.gl.gen_textures(1, &raw mut name);
+                self.gl.bind_texture(cfg.gl_target(), name);
+
+                // `config::glInit`
+                match cfg {
+                    Image::Texture2D { .. } => self.gl_init_flat(cfg, cfg.gl_target()),
+                    Image::TextureCubeMap { .. } => {
+                        for face in CUBE_MAP_FACES {
+                            self.gl_init_flat(cfg, face);
                         }
-                        Image::Texture3D { .. } => self.gl_init_layered(cfg, 2),
-                        _ => self.gl_init_layered(cfg, 1),
                     }
-
-                    self.gl.bind_texture(cfg.gl_target(), 0);
+                    Image::Texture3D { .. } => self.gl_init_layered(cfg, 2),
+                    _ => self.gl_init_layered(cfg, 1),
                 }
+
+                self.gl.bind_texture(cfg.gl_target(), 0);
             }
         }
 

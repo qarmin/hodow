@@ -147,8 +147,7 @@ fn tex_desc(format: vk::Format) -> TexDesc {
     TEX_DESCS
         .iter()
         .find(|(f, _)| *f == format)
-        .map(|(_, d)| *d)
-        .unwrap_or_else(|| panic!("no texel description for {format:?}"))
+        .map_or_else(|| panic!("no texel description for {format:?}"), |(_, d)| *d)
 }
 
 fn channel_mask(bits: u32) -> u64 {
@@ -345,12 +344,12 @@ fn check_image_feature_support(
 }
 
 /// `createTestImage`
-fn create_test_image<'a>(
-    device: &'a Device,
+fn create_test_image(
+    device: &Device,
     format: vk::Format,
     size: (u32, u32),
     create_flags: vk::ImageCreateFlags,
-) -> Result<Unique<'a, vk::Image>, TestError> {
+) -> Result<Unique<'_, vk::Image>, TestError> {
     let create_info = vk::ImageCreateInfo::builder()
         .flags(create_flags)
         .image_type(vk::ImageType::_2D)
@@ -479,7 +478,7 @@ impl TestCase for PlaneViewCase {
 
         match params.descriptor_type {
             ExecutorDescriptorMode::DescriptorBuffer => {
-                context.require_device_functionality("VK_EXT_descriptor_buffer")?
+                context.require_device_functionality("VK_EXT_descriptor_buffer")?;
             }
             ExecutorDescriptorMode::DescriptorHeap => context.require_device_functionality("VK_EXT_descriptor_heap")?,
             ExecutorDescriptorMode::DescriptorSet => {}
@@ -610,8 +609,12 @@ impl TestInstance for PlaneViewInstance<'_> {
             conversion: conversion.handle,
         };
 
-        let whole_view_create_info =
-            make_image_view_create_info(*image, format, vk::ImageAspectFlags::COLOR, &sampler_conversion_info);
+        let whole_view_create_info = make_image_view_create_info(
+            *image,
+            format,
+            vk::ImageAspectFlags::COLOR,
+            &raw const sampler_conversion_info,
+        );
         let plane_view_create_info = match &image_alias {
             None => make_image_view_create_info(
                 *image,
@@ -635,7 +638,7 @@ impl TestInstance for PlaneViewInstance<'_> {
             unsafe { device.create_image_view(&plane_view_create_info, None) }.vk_check("vkCreateImageView")?,
         );
 
-        let whole_sampler_info = sampler_create_info(&sampler_conversion_info);
+        let whole_sampler_info = sampler_create_info(&raw const sampler_conversion_info);
         let plane_sampler_info = sampler_create_info(std::ptr::null());
 
         let image_format_info = vk::PhysicalDeviceImageFormatInfo2::builder()
@@ -728,7 +731,7 @@ impl TestInstance for PlaneViewInstance<'_> {
                     dst_array_element: 0,
                     descriptor_count: 1,
                     descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                    image_info: &image_info0,
+                    image_info: &raw const image_info0,
                     buffer_info: std::ptr::null(),
                     texel_buffer_view: std::ptr::null(),
                 },
@@ -740,7 +743,7 @@ impl TestInstance for PlaneViewInstance<'_> {
                     dst_array_element: 0,
                     descriptor_count: 1,
                     descriptor_type: vk::DescriptorType::COMBINED_IMAGE_SAMPLER,
-                    image_info: &image_info1,
+                    image_info: &raw const image_info1,
                     buffer_info: std::ptr::null(),
                     texel_buffer_view: std::ptr::null(),
                 },
@@ -888,7 +891,7 @@ impl TestInstance for PlaneViewInstance<'_> {
             for ndx in 0..num_values {
                 // The executor's raw words are re-packed into the compatible format, then read back as the comparison format.
                 let repacked = encode_texel(&compatible_desc, words_of(&result_plane_bytes, ndx));
-                let mut padded = repacked.clone();
+                let mut padded = repacked;
                 padded.resize(8, 0);
                 let result_value = decode_texel(&comparison_desc, &padded);
 
@@ -902,10 +905,7 @@ impl TestInstance for PlaneViewInstance<'_> {
 
                 if (0..4).any(|c| (result_value[c] - reference_value[c]).abs() >= threshold) {
                     log::error!(
-                        "ERROR: When sampling plane view at {:?}: got {:?}, expected {:?}",
-                        coord,
-                        result_value,
-                        reference_value
+                        "ERROR: When sampling plane view at {coord:?}: got {result_value:?}, expected {reference_value:?}"
                     );
                     all_ok = false;
                 }

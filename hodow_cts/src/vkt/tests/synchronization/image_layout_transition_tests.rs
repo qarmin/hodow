@@ -151,7 +151,7 @@ fn gen_full_quad_vertices() -> Vec<[f32; 4]> {
 }
 
 /// `makeRenderPass(vk, device, FORMAT, VK_FORMAT_UNDEFINED, VK_ATTACHMENT_LOAD_OP_LOAD)`:
-/// upstream starts a LOAD attachment in COLOR_ATTACHMENT_OPTIMAL, not UNDEFINED.
+/// upstream starts a LOAD attachment in `COLOR_ATTACHMENT_OPTIMAL`, not UNDEFINED.
 pub(super) fn make_load_render_pass(device: &Device) -> Result<Unique<'_, vk::RenderPass>, TestError> {
     let attachments = [vk::AttachmentDescription::builder()
         .format(FORMAT)
@@ -298,7 +298,7 @@ fn make_blend_pipeline(
 }
 
 /// `clearColorImage(vk, device, queue, queueFamilyIndex, image, Vec4, oldLayout, newLayout, dstStageFlags, ...)`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn clear_color_image(
     vk: &Device,
     queue: vk::Queue,
@@ -667,12 +667,12 @@ fn write_image_descriptor(
     unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
 }
 
-/// The `recordImageBarrier` lambda - one image barrier, BY_REGION.
+/// The `recordImageBarrier` lambda - one image barrier, `BY_REGION`.
 fn record_image_barrier(device: &Device, cmd_buffer: vk::CommandBuffer, barrier: vk::ImageMemoryBarrier2) {
     cmd_pipeline_barrier(device, SyncType::Synchronization2, cmd_buffer, &[], &[barrier]);
 }
 
-/// The `recordMemBarrier` lambda - one global memory barrier, BY_REGION.
+/// The `recordMemBarrier` lambda - one global memory barrier, `BY_REGION`.
 fn record_mem_barrier(device: &Device, cmd_buffer: vk::CommandBuffer, barrier: vk::MemoryBarrier2) {
     use vulkanalia::vk::KhrSynchronization2ExtensionDeviceCommands;
     let barriers = [barrier];
@@ -876,7 +876,7 @@ impl ComputeTransitionCase {
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &clear_color_vk,
                     &[srr],
-                )
+                );
             };
             {
                 // After the clear, copy the image out.

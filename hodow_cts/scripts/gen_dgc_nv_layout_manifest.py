@@ -20,9 +20,7 @@ def shader(kind):
             "layout (push_constant, std430) uniform PushConstantBlock {\n"
             "    uint dispatchOffset;\n"
             "    uint skipIndex;\n"
-            "    uint valueOffset;\n"
-            + ("    uint valueOffset2;\n" if complementary_push else "")
-            + "} pc;\n"
+            "    uint valueOffset;\n" + ("    uint valueOffset2;\n" if complementary_push else "") + "} pc;\n"
         )
         dispatch_offset_prefix = skip_index_prefix = value_offset_prefix = value_offset2_prefix = "pc."
     elif kind == "spec":

@@ -186,7 +186,7 @@ fn blend_equationi(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut max_draw_buffers = -1;
     // SAFETY: one integer of output.
-    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers) };
+    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers) };
     if !check_draw_buffers_indexed_support(case.context()) {
         case.not_supported("GL_EXT_draw_buffers_indexed is not supported");
         return;
@@ -212,7 +212,7 @@ fn blend_equation_separatei(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut max_draw_buffers = -1;
     // SAFETY: one integer of output.
-    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers) };
+    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers) };
     if !check_draw_buffers_indexed_support(case.context()) {
         case.not_supported("GL_EXT_draw_buffers_indexed is not supported");
         return;
@@ -243,7 +243,7 @@ fn blend_funci(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut max_draw_buffers = -1;
     // SAFETY: one integer of output.
-    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers) };
+    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers) };
     if !check_draw_buffers_indexed_support(case.context()) {
         case.not_supported("GL_EXT_draw_buffers_indexed is not supported");
         return;
@@ -273,7 +273,7 @@ fn blend_func_separatei(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut max_draw_buffers = -1;
     // SAFETY: one integer of output.
-    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &mut max_draw_buffers) };
+    unsafe { gl.get_integerv(glw::GL_MAX_DRAW_BUFFERS, &raw mut max_draw_buffers) };
     if !check_draw_buffers_indexed_support(case.context()) {
         case.not_supported("GL_EXT_draw_buffers_indexed is not supported");
         return;
@@ -359,7 +359,7 @@ fn gen_queries(case: &mut ApiCase<'_>) {
     let mut ids: GLuint = 0;
     // SAFETY: the negative count is the error being provoked; the destination is a
     // single GLuint and GL writes nothing when it rejects the call.
-    unsafe { gl.gen_queries(-1, &mut ids) };
+    unsafe { gl.gen_queries(-1, &raw mut ids) };
     case.expect_error(glw::GL_INVALID_VALUE);
 }
 
@@ -405,7 +405,7 @@ fn begin_query(case: &mut ApiCase<'_>) {
     unsafe {
         gl.begin_query(glw::GL_ANY_SAMPLES_PASSED, BAD_BUF);
         case.expect_error(glw::GL_INVALID_OPERATION);
-        gl.delete_queries(1, &ids[2]);
+        gl.delete_queries(1, &raw const ids[2]);
         case.expect_error(glw::GL_NO_ERROR);
         gl.begin_query(glw::GL_ANY_SAMPLES_PASSED, ids[2]);
         case.expect_error(glw::GL_INVALID_OPERATION);
@@ -438,7 +438,7 @@ fn end_query(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut id: GLuint = 0;
     // SAFETY: one name asked for, one GLuint of room.
-    unsafe { gl.gen_queries(1, &mut id) };
+    unsafe { gl.gen_queries(1, &raw mut id) };
 
     case.section("GL_INVALID_ENUM is generated if target is not one of the accepted tokens.");
     // SAFETY: a current context; the id is this case's own.
@@ -459,7 +459,7 @@ fn end_query(case: &mut ApiCase<'_>) {
     }
 
     // SAFETY: as above.
-    unsafe { gl.delete_queries(1, &id) };
+    unsafe { gl.delete_queries(1, &raw const id) };
     case.expect_error(glw::GL_NO_ERROR);
 }
 
@@ -467,15 +467,15 @@ fn delete_queries(case: &mut ApiCase<'_>) {
     let gl = case.gl();
     let mut id: GLuint = 0;
     // SAFETY: one name asked for, one GLuint of room.
-    unsafe { gl.gen_queries(1, &mut id) };
+    unsafe { gl.gen_queries(1, &raw mut id) };
 
     case.section("GL_INVALID_VALUE is generated if n is negative.");
     // SAFETY: the negative count is the error being provoked.
-    unsafe { gl.delete_queries(-1, &id) };
+    unsafe { gl.delete_queries(-1, &raw const id) };
     case.expect_error(glw::GL_INVALID_VALUE);
 
     // SAFETY: the name is this case's own.
-    unsafe { gl.delete_queries(1, &id) };
+    unsafe { gl.delete_queries(1, &raw const id) };
 }
 
 // Sync objects

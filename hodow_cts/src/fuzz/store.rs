@@ -287,9 +287,7 @@ impl Store {
     /// bound. A lower bound still cuts a thousand-case replay down by an order of
     /// magnitude, which is worth more than the certainty costs.
     pub fn read_progress(&self) -> usize {
-        std::fs::read_to_string(self.progress_path())
-            .map(|s| s.lines().filter(|l| !l.is_empty()).count())
-            .unwrap_or(0)
+        std::fs::read_to_string(self.progress_path()).map_or(0, |s| s.lines().filter(|l| !l.is_empty()).count())
     }
 
     pub fn append_iteration(&self, record: &IterationRecord) -> std::io::Result<()> {
@@ -395,8 +393,7 @@ impl JournalEntry {
 pub fn now_epoch() -> u64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0)
+        .map_or(0, |d| d.as_secs())
 }
 
 /// How long ago, in the coarsest unit that still says something.

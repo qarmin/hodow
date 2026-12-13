@@ -88,7 +88,7 @@ enum RenderType {
     DepthStencilOnly,
     /// Render using color attachment at location 1 and location 0 set as unused.
     UnusedAttachment,
-    /// Render using color attachment with single sample, required by alpha_to_one tests.
+    /// Render using color attachment with single sample, required by `alpha_to_one` tests.
     SingleSample,
 }
 
@@ -261,12 +261,12 @@ fn generate_vertices(geometry_type: GeometryType) -> Vec<Vertex4Rgba> {
 
             match geometry_type {
                 GeometryType::TranslucentQuad => {
-                    for vertex in vertices.iter_mut() {
+                    for vertex in &mut vertices {
                         vertex.color[3] = 0.25;
                     }
                 }
                 GeometryType::InvisibleQuad => {
-                    for vertex in vertices.iter_mut() {
+                    for vertex in &mut vertices {
                         vertex.color[3] = 0.0;
                     }
                 }
@@ -275,7 +275,7 @@ fn generate_vertices(geometry_type: GeometryType) -> Vec<Vertex4Rgba> {
                     vertices[2].color[3] = 0.0;
                 }
                 GeometryType::OpaqueQuadNonzeroDepth => {
-                    for vertex in vertices.iter_mut() {
+                    for vertex in &mut vertices {
                         vertex.position[2] = 0.5;
                     }
                 }
@@ -429,7 +429,7 @@ impl RendererConfig {
 /// `vkCmdBeginRendering` for what a render of the `MultisampleRenderer` had in its render pass: the multisampled colour image
 /// (resolved into `resolve_view` when given, preceded by an unused attachment when `unused_first_attachment`) and the depth
 /// and stencil image, whose used aspects are loaded as `depth_stencil_load_op` and kept.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn begin_rendering_ms(
     device: &Device,
     cmd: vk::CommandBuffer,
@@ -519,7 +519,7 @@ fn begin_rendering_ms(
 }
 
 /// `MultisampleRenderer` - the images, the render pass, the pipelines and the recorded command buffer of one render.
-#[allow(dead_code)]
+#[expect(dead_code)]
 struct MultisampleRenderer<'a> {
     context: &'a Context<'a>,
     render_size: (u32, u32),
@@ -1074,11 +1074,11 @@ impl<'a> MultisampleRenderer<'a> {
             let mut vertex_data: Vec<u8> = Vec::new();
 
             if render_type == RenderType::DepthStencilOnly {
-                debug_assert!(num_topologies == 1);
+                debug_assert_eq!(num_topologies, 1);
 
                 // Set alpha to zero for the first draw. This should prevent depth writes because of zero coverage.
                 let mut vertices = config.vertices[0].clone();
-                for vertex in vertices.iter_mut() {
+                for vertex in &mut vertices {
                     vertex.color[3] = 0.0;
                 }
                 vertex_data.extend_from_slice(as_bytes(&vertices));
@@ -1093,7 +1093,7 @@ impl<'a> MultisampleRenderer<'a> {
 
             let allocation = vertex_buffer.get_allocation();
             unsafe {
-                std::ptr::copy_nonoverlapping(vertex_data.as_ptr(), allocation.get_host_ptr(), vertex_data.len())
+                std::ptr::copy_nonoverlapping(vertex_data.as_ptr(), allocation.get_host_ptr(), vertex_data.len());
             };
             flush_alloc(device, allocation)?;
         }
@@ -1710,7 +1710,7 @@ struct MultisampleCase {
 }
 
 impl MultisampleCase {
-    #[allow(clippy::new_ret_no_self)]
+    #[expect(clippy::new_ret_no_self)]
     fn new(
         name: &str,
         kind: Kind,
@@ -1825,7 +1825,7 @@ struct MultisampleInstance<'a> {
     blend_state: vk::PipelineColorBlendAttachmentState,
 }
 
-impl<'a> MultisampleInstance<'a> {
+impl MultisampleInstance<'_> {
     /// A resolved render of the test's geometry with the given multisample state.
     fn render_resolved(
         &self,
@@ -2050,7 +2050,7 @@ impl<'a> MultisampleInstance<'a> {
         let zero_pixel = [0u32; 4];
         let mut any_pixel_covered = false;
 
-        debug_assert!(depth == 1);
+        debug_assert_eq!(depth, 1);
 
         for y in 0..height {
             for x in 0..width {
@@ -2072,7 +2072,7 @@ impl<'a> MultisampleInstance<'a> {
                     }
                 }
 
-                for value in sample_shading_value.iter_mut() {
+                for value in &mut sample_shading_value {
                     *value /= samples_count;
                 }
 
@@ -2122,7 +2122,7 @@ impl<'a> MultisampleInstance<'a> {
     /// `AlphaToOneInstance::iterate`
     fn iterate_alpha_to_one(&self) -> TestOutcome {
         debug_assert!(self.multisample.alpha_to_one_enable);
-        debug_assert!(self.blend_state.blend_enable == vk::TRUE);
+        debug_assert_eq!(self.blend_state.blend_enable, vk::TRUE);
 
         let render_type = if self.multisample.samples == vk::SampleCountFlags::_1 {
             RenderType::SingleSample
@@ -2337,7 +2337,7 @@ impl TestInstance for MultisampleInstance<'_> {
 struct RasterSamplesConsistencyCase;
 
 impl TestCase for RasterSamplesConsistencyCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "unique_colors_check"
     }
 
@@ -2850,7 +2850,11 @@ pub fn add_multisample_tests_for(multisample_tests: &mut TestCaseGroup, shader_o
 use vulkanalia::vk::InstanceV1_1;
 
 use crate::generated::shaders::pipeline_multisample_conservative as conservative_shaders;
-use crate::generated::shaders::pipeline_multisample_depth_mask::*;
+use crate::generated::shaders::pipeline_multisample_depth_mask::{
+    DEPTH_MASK_PDC0_SPF2, DEPTH_MASK_PDC0_SPF4, DEPTH_MASK_PDC0_SPF7, DEPTH_MASK_PDC0_SPF8, DEPTH_MASK_PDC0_SPF14,
+    DEPTH_MASK_PDC0_SPF16, DEPTH_MASK_PDC0_SPF28, DEPTH_MASK_PDC0_SPF56, DEPTH_MASK_PDC1_SPF2, DEPTH_MASK_PDC1_SPF4,
+    DEPTH_MASK_PDC1_SPF8, DEPTH_MASK_PDC1_SPF16, DEPTH_MASK_PDC1_SPF32, DEPTH_MASK_PDC1_SPF64,
+};
 
 /// `SampleMaskWithDepthTestTest::initPrograms` for one case: the fragment shader depends on post depth coverage and on the number of
 /// samples one invocation covers.
@@ -2916,7 +2920,7 @@ impl TestCase for SampleMaskWithDepthTestCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             if properties.fragment_shading_rate_with_shader_sample_mask == vk::FALSE {
@@ -3152,7 +3156,7 @@ fn conservative_properties(context: &Context<'_>) -> vk::PhysicalDeviceConservat
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
         };
     }
     properties
@@ -3177,7 +3181,7 @@ impl TestCase for SampleMaskWithConservativeCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             if properties.fragment_shading_rate_with_conservative_rasterization == vk::FALSE {

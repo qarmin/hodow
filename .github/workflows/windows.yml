@@ -1,7 +1,7 @@
 # On every push to master: cross-build the Windows (x86_64) release binaries with mingw (`just binaries-windows`) and add them to the release
 # tagged `Nightly`. Two builds are published: windows_hodow.zip with Vulkan (~1.6 GB of SPIR-V) and windows_hodow_no_vulkan.zip: a zip with hodow.exe and ANGLE's DLLs (libEGL, libGLESv2, d3dcompiler_47) beside it.
 #
-# Secret: PAT_REPOSITORY, a personal access token that may write contents of this repository. Without it the zips are only kept as workflow artifacts.
+# Secret PAT_REPOSITORY (a personal access token that may write contents) and variable HAVE_PAT_REPOSITORY_TOKEN=1. Without them the zips are only kept as workflow artifacts.
 
 name: 🏁 Windows
 
@@ -16,7 +16,7 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
-  HAVE_PAT: ${{ secrets.PAT_REPOSITORY != '' }}
+  HAVE_PAT: ${{ vars.HAVE_PAT_REPOSITORY_TOKEN == '1' }}
   # The runner has 16 GB; with two rustc at a time the Vulkan crates need about 18 GB, with one about 11 GB.
   HODOW_VULKAN_JOBS: "1"
 
@@ -59,10 +59,6 @@ jobs:
       - name: The Windows cross-compiler
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 zip
 
-      - uses: Swatinem/rust-cache@v2
-        with:
-          cache-targets: false
-          key: vulkan-${{ matrix.vulkan }}
 
       - name: Build
         run: just binaries-windows ${{ matrix.vulkan }} no

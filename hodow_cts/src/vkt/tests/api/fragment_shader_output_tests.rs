@@ -58,9 +58,9 @@ impl ShaderOutputCases {
     /// The `kind` the manifest names the case by.
     fn kind(self) -> u32 {
         match self {
-            ShaderOutputCases::LocationNoAttachment => 0,
-            ShaderOutputCases::AttachmentNoLocation => 1,
-            ShaderOutputCases::DifferentSignedness => 2,
+            Self::LocationNoAttachment => 0,
+            Self::AttachmentNoLocation => 1,
+            Self::DifferentSignedness => 2,
         }
     }
 }
@@ -84,37 +84,37 @@ const ALL_FORMATS: [OutputFormat; 4] = [
 impl OutputFormat {
     fn vk_format(self) -> vk::Format {
         match self {
-            OutputFormat::Unorm => vk::Format::R8_UNORM,
-            OutputFormat::Snorm => vk::Format::R8_SNORM,
-            OutputFormat::Uint => vk::Format::R8_UINT,
-            OutputFormat::Sint => vk::Format::R8_SINT,
+            Self::Unorm => vk::Format::R8_UNORM,
+            Self::Snorm => vk::Format::R8_SNORM,
+            Self::Uint => vk::Format::R8_UINT,
+            Self::Sint => vk::Format::R8_SINT,
         }
     }
 
     fn name(self) -> &'static str {
         match self {
-            OutputFormat::Unorm => "unorm",
-            OutputFormat::Snorm => "snorm",
-            OutputFormat::Uint => "uint",
-            OutputFormat::Sint => "sint",
+            Self::Unorm => "unorm",
+            Self::Snorm => "snorm",
+            Self::Uint => "uint",
+            Self::Sint => "sint",
         }
     }
 
     /// The third member of upstream's `FormatWithName` tuple.
     fn is_integer(self) -> bool {
-        matches!(self, OutputFormat::Uint | OutputFormat::Sint)
+        matches!(self, Self::Uint | Self::Sint)
     }
 
     fn is_uint(self) -> bool {
-        self == OutputFormat::Uint
+        self == Self::Uint
     }
 
     fn is_int(self) -> bool {
-        self == OutputFormat::Sint
+        self == Self::Sint
     }
 
     fn is_unorm(self) -> bool {
-        self == OutputFormat::Unorm
+        self == Self::Unorm
     }
 
     /// The letter the manifest uses for the GLSL type of the shader output.
@@ -427,10 +427,10 @@ impl TestInstance for FragmentShaderOutputInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vertex_size as usize,
-            )
+            );
         };
 
         let attachments = self.config.formats.len();

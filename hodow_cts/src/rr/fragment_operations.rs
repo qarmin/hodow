@@ -255,14 +255,14 @@ mod advblend {
         let max_c = max_comp(color);
 
         if min_c < 0.0 {
-            let denom = if llum != min_c { llum - min_c } else { 1.0 };
+            let denom = if llum == min_c { 1.0 } else { llum - min_c };
             [
                 llum + (color[0] - llum) * llum / denom,
                 llum + (color[1] - llum) * llum / denom,
                 llum + (color[2] - llum) * llum / denom,
             ]
         } else if max_c > 1.0 {
-            let denom = if llum != max_c { max_c - llum } else { 1.0 };
+            let denom = if llum == max_c { 1.0 } else { max_c - llum };
             [
                 llum + (color[0] - llum) * (1.0 - llum) / denom,
                 llum + (color[1] - llum) * (1.0 - llum) / denom,
@@ -661,7 +661,7 @@ impl FragmentProcessor {
     /// `FragmentProcessor::executeBlendFactorComputeRGB`
     fn execute_blend_factor_compute_rgb(&mut self, blend_color: [f32; 4], blend_rgb_state: &BlendState) {
         for (func, is_src) in [(blend_rgb_state.src_func, true), (blend_rgb_state.dst_func, false)] {
-            for sample in self.sample_register.iter_mut() {
+            for sample in &mut self.sample_register {
                 if !sample.is_alive {
                     continue;
                 }
@@ -707,7 +707,7 @@ impl FragmentProcessor {
     /// `FragmentProcessor::executeBlendFactorComputeA`
     fn execute_blend_factor_compute_a(&mut self, blend_color: [f32; 4], blend_a_state: &BlendState) {
         for (func, is_src) in [(blend_a_state.src_func, true), (blend_a_state.dst_func, false)] {
-            for sample in self.sample_register.iter_mut() {
+            for sample in &mut self.sample_register {
                 if !sample.is_alive {
                     continue;
                 }
@@ -740,7 +740,7 @@ impl FragmentProcessor {
 
     /// `FragmentProcessor::executeBlend`
     fn execute_blend(&mut self, blend_rgb_state: &BlendState, blend_a_state: &BlendState) {
-        for sample in self.sample_register.iter_mut() {
+        for sample in &mut self.sample_register {
             if !sample.is_alive {
                 continue;
             }
@@ -804,7 +804,7 @@ impl FragmentProcessor {
     fn execute_advanced_blend(&mut self, equation: BlendEquationAdvanced) {
         // Pre-compute factors & compute alpha.
         // \note clampedBlend*Color contains clamped & unpremultiplied colors.
-        for sample in self.sample_register.iter_mut() {
+        for sample in &mut self.sample_register {
             if !sample.is_alive {
                 continue;
             }
@@ -870,7 +870,7 @@ impl FragmentProcessor {
                 BlendEquationAdvanced::Exclusion => per_channel(sample, advblend::exclusion),
                 BlendEquationAdvanced::HslHue => hsl(sample, advblend::set_lum_sat(src_color, dst_color, dst_color)),
                 BlendEquationAdvanced::HslSaturation => {
-                    hsl(sample, advblend::set_lum_sat(dst_color, src_color, dst_color))
+                    hsl(sample, advblend::set_lum_sat(dst_color, src_color, dst_color));
                 }
                 BlendEquationAdvanced::HslColor => hsl(sample, advblend::set_lum(src_color, dst_color)),
                 BlendEquationAdvanced::HslLuminosity => hsl(sample, advblend::set_lum(dst_color, src_color)),
@@ -947,7 +947,7 @@ impl FragmentProcessor {
     /// `FragmentProcessor::executeMaskedColorWrite`
     // The C++ takes these eight too; splitting them into a struct would make the
     // one call site read less like `executeMaskedColorWrite(...)` does upstream.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn execute_masked_color_write(
         &self,
         frag_ndx_offset: usize,
@@ -1209,7 +1209,7 @@ impl FragmentProcessor {
             // Kill the samples that failed depth test.
 
             if do_depth_test {
-                for sample in self.sample_register.iter_mut() {
+                for sample in &mut self.sample_register {
                     sample.is_alive = sample.is_alive && sample.depth_passed;
                 }
             }
@@ -1359,7 +1359,7 @@ impl FragmentProcessor {
 
                     // Clamp result values in sample register
                     if colorbuffer_class != TextureChannelClass::FloatingPoint {
-                        for sample in self.sample_register.iter_mut() {
+                        for sample in &mut self.sample_register {
                             if !sample.is_alive {
                                 continue;
                             }

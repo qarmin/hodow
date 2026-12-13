@@ -17,7 +17,12 @@ CRATE = Path(__file__).resolve().parent.parent
 OUT = CRATE / "shaders" / "manifest" / "shader_clock.toml"
 
 # (clock name, 64 bit, device clock)
-OPERATIONS = [("clockARB", True, False), ("clock2x32ARB", False, False), ("clockRealtimeEXT", True, True), ("clockRealtime2x32EXT", False, True)]
+OPERATIONS = [
+    ("clockARB", True, False),
+    ("clock2x32ARB", False, False),
+    ("clockRealtimeEXT", True, True),
+    ("clockRealtime2x32EXT", False, True),
+]
 
 
 def shader(name, is_64bit, is_device):
@@ -41,8 +46,18 @@ def shader(name, is_64bit, is_device):
             "    out0.x = 1;",
             "}",
         ]
-    extensions.append("#extension GL_EXT_shader_realtime_clock : require" if is_device else "#extension GL_ARB_shader_clock : enable")
-    lines = ["#version 450", *extensions, "layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;", "layout(set = 0, binding = 0, std430) buffer Output { uvec2 values[]; } outputBuffer;", "void main()", "{", "    uvec2 out0;"]
+    extensions.append(
+        "#extension GL_EXT_shader_realtime_clock : require" if is_device else "#extension GL_ARB_shader_clock : enable"
+    )
+    lines = [
+        "#version 450",
+        *extensions,
+        "layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;",
+        "layout(set = 0, binding = 0, std430) buffer Output { uvec2 values[]; } outputBuffer;",
+        "void main()",
+        "{",
+        "    uvec2 out0;",
+    ]
     lines += ["    " + line for line in body]
     lines += ["    outputBuffer.values[gl_GlobalInvocationID.x] = out0;", "}"]
     return "\n".join(lines) + "\n"

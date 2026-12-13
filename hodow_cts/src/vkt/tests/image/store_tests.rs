@@ -685,7 +685,10 @@ impl TestInstance for StoreInstance<'_> {
                     num_layers as u32,
                 )?;
 
-            let image_handle = image.as_ref().map(|image| image.get()).unwrap_or_default();
+            let image_handle = image
+                .as_ref()
+                .map(hodow_cts_base::vk::ImageWithMemory::get)
+                .unwrap_or_default();
             if single_layer_bind {
                 let single_layer_view_type = match image_type {
                     ImageType::OneD | ImageType::OneDArray => vk::ImageViewType::_1D,
@@ -737,7 +740,10 @@ impl TestInstance for StoreInstance<'_> {
         unsafe { device.cmd_bind_pipeline(cmd, vk::PipelineBindPoint::COMPUTE, *pipeline) };
 
         let full_range = make_image_subresource_range(vk::ImageAspectFlags::COLOR, 0, 1, 0, num_layers as u32);
-        let image_handle = image.as_ref().map(|image| image.get()).unwrap_or_default();
+        let image_handle = image
+            .as_ref()
+            .map(hodow_cts_base::vk::ImageWithMemory::get)
+            .unwrap_or_default();
 
         // commandBeforeCompute
         if let (false, Some(constants)) = (is_buffer, constants_buffer.as_ref()) {
@@ -794,7 +800,10 @@ impl TestInstance for StoreInstance<'_> {
                     image_view: *image_views[layer_ndx],
                     image_layout: vk::ImageLayout::GENERAL,
                 }];
-                let constants = constants_buffer.as_ref().map(|buffer| buffer.get()).unwrap_or_default();
+                let constants = constants_buffer
+                    .as_ref()
+                    .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get)
+                    .unwrap_or_default();
                 let descriptor_constants_buffer_info = [make_descriptor_buffer_info(
                     constants,
                     layer_ndx as vk::DeviceSize * chunk_size,
@@ -826,7 +835,7 @@ impl TestInstance for StoreInstance<'_> {
                     0,
                     &[descriptor_set],
                     &[] as &[u32],
-                )
+                );
             };
 
             if layer_ndx > 0 {

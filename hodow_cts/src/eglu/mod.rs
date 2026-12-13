@@ -158,7 +158,7 @@ impl Drop for WaylandConnection {
     }
 }
 
-/// An initialised EGLDisplay, with the platform it came from and what it supports.
+/// An initialised `EGLDisplay`, with the platform it came from and what it supports.
 pub struct Display {
     handle: EGLDisplay,
     pub platform: Platform,
@@ -212,12 +212,11 @@ pub fn open_display(library: &Library, device_index: usize) -> Result<Display, L
                     failures.push("device: EGL_EXT_platform_device is not advertised".to_string());
                     continue;
                 }
-                match nth_device(library, device_index) {
-                    Some(device) => platform_display(egl, EGL_PLATFORM_DEVICE_EXT, device),
-                    None => {
-                        failures.push(format!("device: no EGL device number {device_index} was enumerated"));
-                        continue;
-                    }
+                if let Some(device) = nth_device(library, device_index) {
+                    platform_display(egl, EGL_PLATFORM_DEVICE_EXT, device)
+                } else {
+                    failures.push(format!("device: no EGL device number {device_index} was enumerated"));
+                    continue;
                 }
             }
             Platform::Surfaceless => {
@@ -227,8 +226,8 @@ pub fn open_display(library: &Library, device_index: usize) -> Result<Display, L
                 }
                 platform_display(egl, EGL_PLATFORM_SURFACELESS_MESA, std::ptr::null_mut())
             }
-            Platform::Wayland => match WaylandConnection::open() {
-                Some(connection) => {
+            Platform::Wayland => {
+                if let Some(connection) = WaylandConnection::open() {
                     let wl = connection.display;
                     native = Some(connection);
                     if client_extensions.contains("EGL_EXT_platform_wayland")
@@ -241,8 +240,7 @@ pub fn open_display(library: &Library, device_index: usize) -> Result<Display, L
                         // SAFETY: the handle is this library's own entry point.
                         unsafe { egl.get_display(wl) }
                     }
-                }
-                None => {
+                } else {
                     failures.push(format!(
                         "wayland: no compositor connection (WAYLAND_DISPLAY={:?}, XDG_RUNTIME_DIR={:?})",
                         std::env::var("WAYLAND_DISPLAY").unwrap_or_default(),
@@ -250,7 +248,7 @@ pub fn open_display(library: &Library, device_index: usize) -> Result<Display, L
                     ));
                     continue;
                 }
-            },
+            }
             // SAFETY: as above.
             Platform::Default => unsafe { egl.get_display(eglw::EGL_DEFAULT_DISPLAY) },
         };
@@ -273,7 +271,7 @@ pub fn open_display(library: &Library, device_index: usize) -> Result<Display, L
         let mut minor = 0;
         step("eglInitialize");
         // SAFETY: `handle` is a display this library just returned.
-        let initialised = unsafe { egl.initialize(handle, &mut major, &mut minor) };
+        let initialised = unsafe { egl.initialize(handle, &raw mut major, &raw mut minor) };
         if initialised != eglw::EGL_TRUE {
             failures.push(format!(
                 "{}: eglInitialize failed ({})",
@@ -341,12 +339,12 @@ fn nth_device(library: &Library, index: usize) -> Option<*mut c_void> {
 
     let mut count = 0;
     // SAFETY: the documented two-call form - ask for the count, then fill the array.
-    if unsafe { query_devices(0, std::ptr::null_mut(), &mut count) } != eglw::EGL_TRUE || count <= 0 {
+    if unsafe { query_devices(0, std::ptr::null_mut(), &raw mut count) } != eglw::EGL_TRUE || count <= 0 {
         return None;
     }
     let mut devices = vec![std::ptr::null_mut(); count as usize];
     // SAFETY: `devices` has room for `count` entries, which is what is passed.
-    if unsafe { query_devices(count, devices.as_mut_ptr(), &mut count) } != eglw::EGL_TRUE || count <= 0 {
+    if unsafe { query_devices(count, devices.as_mut_ptr(), &raw mut count) } != eglw::EGL_TRUE || count <= 0 {
         return None;
     }
     log::debug!("{count} EGL device(s) enumerated");
@@ -368,7 +366,7 @@ pub fn last_error(egl: &Functions) -> String {
 /// Depth and stencil are asked for first, and only dropped if the driver has no such
 /// config: EGL sorts configs with *fewer* depth/stencil bits first, so asking for a
 /// colour buffer alone reliably yields a target with no depth and no stencil at all,
-/// and every ported group that clears or tests them would report NotSupported. This is
+/// and every ported group that clears or tests them would report `NotSupported`. This is
 /// the equivalent of upstream's `--deqp-gl-config-name=rgba8888d24s8`, which
 /// `diff_vs_deqp.py` passes for the same reason.
 ///
@@ -416,7 +414,7 @@ unsafe fn choose_config_with_depth_stencil(
     let mut config: EGLConfig = std::ptr::null_mut();
     let mut count = 0;
     // SAFETY: the attribute list is EGL_NONE-terminated and the output has room for one.
-    let ok = unsafe { egl.choose_config(display, attributes.as_ptr(), &mut config, 1, &mut count) };
+    let ok = unsafe { egl.choose_config(display, attributes.as_ptr(), &raw mut config, 1, &raw mut count) };
     (ok == eglw::EGL_TRUE && count == 1).then_some(config)
 }
 

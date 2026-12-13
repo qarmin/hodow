@@ -6,15 +6,14 @@ Four shader sets, one per (primitive ID, extra input): `vert`, `vert_1_2` (the s
 
 Run from hodow_cts/:  python3 scripts/gen_mesh_smoke_shared_frag.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "shaders" / "src" / "mesh_shader" / "smoke_shared_frag"
 MANIFEST = ROOT / "shaders" / "manifest" / "mesh_shader_smoke_shared_frag.toml"
 
-VTX_POSITIONS = (
-    "vec2 positions[4] = vec2[](\n    vec2(-1.0, -1.0),\n    vec2(-1.0,  1.0),\n    vec2( 1.0, -1.0),\n    vec2( 1.0,  1.0)\n);\n"
-)
+VTX_POSITIONS = "vec2 positions[4] = vec2[](\n    vec2(-1.0, -1.0),\n    vec2(-1.0,  1.0),\n    vec2( 1.0, -1.0),\n    vec2( 1.0,  1.0)\n);\n"
 LAYER_COLORS = ["vec4(0, 0, 0, 1)", "vec4(1, 0, 1, 1)", "vec4(1, 1, 0, 1)"]
 
 
@@ -42,8 +41,16 @@ def shaders(primitive_id, extra_input):
         "        gl_MeshVerticesEXT[i].gl_Position = vec4(positions[i], 0.0, 1.0);\n"
         + ("        multiplier[i] = (gl_NumWorkGroups[0] < 1024 ? 1.0 : 0.0);\n" if extra_input else "")
         + "    }\n    gl_PrimitiveTriangleIndicesEXT[0] = uvec3(0, 1, 2);\n    gl_PrimitiveTriangleIndicesEXT[1] = uvec3(2, 1, 3);\n"
-        + ("    gl_MeshPrimitivesEXT[0].gl_Layer = 2;\n" if use_layer else "    gl_MeshPrimitivesEXT[0].gl_PrimitiveID = 0;\n")
-        + ("    gl_MeshPrimitivesEXT[1].gl_Layer = 2;\n" if use_layer else "    gl_MeshPrimitivesEXT[1].gl_PrimitiveID = 1;\n")
+        + (
+            "    gl_MeshPrimitivesEXT[0].gl_Layer = 2;\n"
+            if use_layer
+            else "    gl_MeshPrimitivesEXT[0].gl_PrimitiveID = 0;\n"
+        )
+        + (
+            "    gl_MeshPrimitivesEXT[1].gl_Layer = 2;\n"
+            if use_layer
+            else "    gl_MeshPrimitivesEXT[1].gl_PrimitiveID = 1;\n"
+        )
         + "}\n"
     )
     frag = (

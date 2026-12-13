@@ -352,7 +352,7 @@ enum LineOrientation {
 #[derive(Clone, Copy)]
 struct CaseDefinition {
     topology: vk::PrimitiveTopology,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     dynamic_indexing: bool,
     enable_tessellation: bool,
     enable_geometry: bool,
@@ -381,7 +381,7 @@ fn check_topology_support(context: &Context<'_>, topology: vk::PrimitiveTopology
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if portability.triangle_fans == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -633,7 +633,7 @@ fn primitives_depth_clip_check_support(context: &Context<'_>, param: Param) -> R
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
     }
     if depth_clip.depth_clip_enable == vk::FALSE {
@@ -720,7 +720,7 @@ fn get_clipping_behavior(context: &Context<'_>) -> vk::PointClippingBehavior {
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
     behavior_properties.point_clipping_behavior
 }
@@ -998,7 +998,7 @@ fn test_wide_lines<'a>(context: &'a Context<'a>, param: Param) -> TestOutcome {
     let reference = reference_draw(
         &framebuffer_state,
         &[ReferenceDrawObject {
-            pipeline_state: pipeline_state.clone(),
+            pipeline_state,
             vertex_shader: &vertex_shader,
             fragment_shader: &fragment_shader,
             draw_call_data: DrawCallData {
@@ -1179,7 +1179,7 @@ fn test_complementarity<'a>(context: &'a Context<'a>, param: Param) -> TestOutco
         let num_sections = 16;
         let num_vertices_per_section = 4; // logical verticies, due to triangle list topology we actually use 6 per section
 
-        debug_assert!(RENDER_SIZE_LARGE % num_sections == 0);
+        debug_assert_eq!(RENDER_SIZE_LARGE % num_sections, 0);
 
         let clip_distances: Vec<f32> = (0..num_vertices_per_section * num_sections)
             .map(|_| rnd.get_float_range(-1.0, 1.0))

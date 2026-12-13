@@ -128,7 +128,9 @@ def test_value_code(feature, var, t):
         quad += "%test_value = OpCompositeConstruct %vec3_float32 %scalar_value %scalar_value %scalar_value\n"
     else:
         lin += "%test_value  = OpCompositeConstruct %vec4_float32 %scalar_value %scalar_value %scalar_value %scalar_value\n"
-        quad += "%test_value = OpCompositeConstruct %vec4_float32 %scalar_value %scalar_value %scalar_value %scalar_value\n"
+        quad += (
+            "%test_value = OpCompositeConstruct %vec4_float32 %scalar_value %scalar_value %scalar_value %scalar_value\n"
+        )
 
     return lin if feature == LINEAR else quad
 
@@ -261,9 +263,7 @@ MESH_ONLY = (
     "%gl_MeshVerticesEXT             = OpVariable %array_gl_MeshPerVertexEXT_3_output_ptr Output\n"
     "%gl_PrimitiveTriangleIndicesEXT = OpVariable %array_vec3_uint32_output_ptr           Output\n"
     "%main               = OpFunction %void None %void_func\n"
-    "%label_main         = OpLabel\n"
-    + MESH_OUTPUT_STORE
-    + "                      OpReturn\n"
+    "%label_main         = OpLabel\n" + MESH_OUTPUT_STORE + "                      OpReturn\n"
     "                      OpFunctionEnd\n"
 )
 
@@ -363,9 +363,7 @@ def test_shader_template(shader, local_inv_var, local_inv_builtin, local_inv_typ
     )
     main = (
         "%main               = OpFunction %void None %void_func\n"
-        "%label_main         = OpLabel\n"
-        + ndx_ndy_calc
-        + "${linearNdxMul}\n"
+        "%label_main         = OpLabel\n" + ndx_ndy_calc + "${linearNdxMul}\n"
         "%linear_ndx             = OpIAdd        %uint32           %ndx_uint32 %multi_ndy_uint32\n"
         "${testValueCode:opt}\n"
         "${testLogicCode}\n"
@@ -374,9 +372,7 @@ def test_shader_template(shader, local_inv_var, local_inv_builtin, local_inv_typ
 
     if shader == COMPUTE:
         return (
-            "OpCapability Shader\n"
-            + header_caps
-            + 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n'
+            "OpCapability Shader\n" + header_caps + 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n'
             'OpExtension "SPV_KHR_compute_shader_derivatives"\n'
             "OpMemoryModel Logical GLSL450\n"
             f'OpEntryPoint GLCompute %main "main" {local_inv_var} %gl_SubgroupID %gl_SubgroupInvocationID\n'
@@ -398,9 +394,7 @@ def test_shader_template(shader, local_inv_var, local_inv_builtin, local_inv_typ
         )
     if shader == MESH:
         return (
-            "OpCapability MeshShadingEXT\n"
-            + header_caps
-            + 'OpExtension "SPV_EXT_mesh_shader"\n'
+            "OpCapability MeshShadingEXT\n" + header_caps + 'OpExtension "SPV_EXT_mesh_shader"\n'
             'OpExtension "SPV_KHR_storage_buffer_storage_class"\n'
             'OpExtension "SPV_KHR_compute_shader_derivatives"\n'
             "OpMemoryModel Logical GLSL450\n"
@@ -432,16 +426,11 @@ def test_shader_template(shader, local_inv_var, local_inv_builtin, local_inv_typ
             + variables
             + "%gl_MeshVerticesEXT             = OpVariable %array_gl_MeshPerVertexEXT_3_output_ptr Output\n"
             "%gl_PrimitiveTriangleIndicesEXT = OpVariable %array_vec3_uint32_output_ptr           Output\n"
-            "${images:opt}\n"
-            + main
-            + MESH_OUTPUT_STORE
-            + "                      OpReturn\n"
+            "${images:opt}\n" + main + MESH_OUTPUT_STORE + "                      OpReturn\n"
             "                      OpFunctionEnd\n"
         )
     return (
-        "OpCapability MeshShadingEXT\n"
-        + header_caps
-        + 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n'
+        "OpCapability MeshShadingEXT\n" + header_caps + 'OpExtension "SPV_KHR_storage_buffer_storage_class"\n'
         'OpExtension "SPV_KHR_compute_shader_derivatives"\n'
         'OpExtension "SPV_EXT_mesh_shader"\n'
         "OpMemoryModel Logical GLSL450\n"
@@ -474,8 +463,7 @@ IMAGES = (
 )
 
 SAMPLED_DECORATIONS = (
-    "OpDecorate       %sampled_image_var DescriptorSet 0\n"
-    "OpDecorate       %sampled_image_var Binding       4\n"
+    "OpDecorate       %sampled_image_var DescriptorSet 0\nOpDecorate       %sampled_image_var Binding       4\n"
 )
 
 
@@ -531,7 +519,9 @@ def build_programs(p):
         env["testValueCode"] = test_value_code(feature, p["variant"], dt)
         env["dataType"] = data_type_name(dt)
         env["linearNdxMul"] = (
-            f"%multi_ndy_uint32 = OpIMul %uint32 %ndy_uint32 {wg_x_const}\n" if need_extra else linear_ndx_mul_by_type(test_type)
+            f"%multi_ndy_uint32 = OpIMul %uint32 %ndy_uint32 {wg_x_const}\n"
+            if need_extra
+            else linear_ndx_mul_by_type(test_type)
         )
         env["testLogicCode"] = (
             "%dx                 = ${dxFunc}     ${dataType}       %test_value\n"
@@ -626,7 +616,7 @@ def build_programs(p):
     first_pass = specialize(template, env)
     text = specialize(first_pass, second, allow_missing=True)
     if re.search(r"\$\{", text):
-        raise SystemExit(f"unresolved key in {p['name']}: {re.search(r'.{40}[$][{].{30}', text, re.S)}")
+        raise SystemExit(f"unresolved key in {p['name']}: {re.search(r'.{40}[$][{].{30}', text, re.DOTALL)}")
 
     if shader == COMPUTE:
         return [("compute", text, "spirv1.3")]
@@ -667,7 +657,15 @@ def build_cases():
                 for x, y in ((4, 4), (4, 8), (8, 4), (8, 8)):
                     cases.append(case(shader, f"{prefix}/quads/{x}_{y}_1", wg_x=x, wg_y=y, feature=QUADS, **common))
                 cases.append(
-                    case(shader, f"{prefix}/quads/4_4_1_local_inv_index", wg_x=4, wg_y=4, feature=QUADS, local_inv=True, **common)
+                    case(
+                        shader,
+                        f"{prefix}/quads/4_4_1_local_inv_index",
+                        wg_x=4,
+                        wg_y=4,
+                        feature=QUADS,
+                        local_inv=True,
+                        **common,
+                    )
                 )
 
         cases.append(case(shader, "verify_ndx/linear/128_1_1", wg_x=128, test_type=VERIFY_NDX, feature=LINEAR))
@@ -680,20 +678,46 @@ def build_cases():
                 common = dict(test_type=QUAD_OPERATIONS, quad_op=op, data_type=dt)
                 for ndz in range(count):
                     leaf = f"ndx_{ndz}" if op == BROADCAST else SWAP_NAMES[ndz]
-                    cases.append(case(shader, f"{prefix}/linear/16_1_1/{leaf}", wg_x=16, quad_ndx=ndz, feature=LINEAR, **common))
-                    cases.append(case(shader, f"{prefix}/linear/4_4_1/{leaf}", wg_x=4, wg_y=4, quad_ndx=ndz, feature=LINEAR, **common))
+                    cases.append(
+                        case(shader, f"{prefix}/linear/16_1_1/{leaf}", wg_x=16, quad_ndx=ndz, feature=LINEAR, **common)
+                    )
+                    cases.append(
+                        case(
+                            shader,
+                            f"{prefix}/linear/4_4_1/{leaf}",
+                            wg_x=4,
+                            wg_y=4,
+                            quad_ndx=ndz,
+                            feature=LINEAR,
+                            **common,
+                        )
+                    )
                 for ndz in range(count):
                     leaf = f"ndx_{ndz}" if op == BROADCAST else SWAP_NAMES[ndz]
-                    cases.append(case(shader, f"{prefix}/quads/4_4_1/{leaf}", wg_x=4, wg_y=4, quad_ndx=ndz, feature=QUADS, **common))
+                    cases.append(
+                        case(
+                            shader,
+                            f"{prefix}/quads/4_4_1/{leaf}",
+                            wg_x=4,
+                            wg_y=4,
+                            quad_ndx=ndz,
+                            feature=QUADS,
+                            **common,
+                        )
+                    )
 
         for test_type, group, dt in ((LOD_SAMPLE, "sample", VEC4_FLOAT32), (LOD_QUERY, "query", VEC2_FLOAT32)):
             for mip in range(2):
                 common = dict(test_type=test_type, data_type=dt, mip_lvl=mip)
                 cases.append(case(shader, f"lod_op/{group}/linear/16_1_1/mip_{mip}", wg_x=16, feature=LINEAR, **common))
-                cases.append(case(shader, f"lod_op/{group}/linear/4_4_1/mip_{mip}", wg_x=4, wg_y=4, feature=LINEAR, **common))
+                cases.append(
+                    case(shader, f"lod_op/{group}/linear/4_4_1/mip_{mip}", wg_x=4, wg_y=4, feature=LINEAR, **common)
+                )
             for mip in range(2):
                 common = dict(test_type=test_type, data_type=dt, mip_lvl=mip)
-                cases.append(case(shader, f"lod_op/{group}/quads/4_4_1/mip_{mip}", wg_x=4, wg_y=4, feature=QUADS, **common))
+                cases.append(
+                    case(shader, f"lod_op/{group}/quads/4_4_1/mip_{mip}", wg_x=4, wg_y=4, feature=QUADS, **common)
+                )
     return cases
 
 
@@ -723,7 +747,9 @@ def write_manifest():
         for pname, text, version in programs:
             template = f"spirv_assembly/csd_{pname}.asm"
             templates[template] = "${csd_" + pname + "}"
-            prog_toml.append(f'{{ name = "{pname}", template = "{template}", stage = "asm", spirv_version = "{version}" }}')
+            prog_toml.append(
+                f'{{ name = "{pname}", template = "{template}", stage = "asm", spirv_version = "{version}" }}'
+            )
             derived.append(f"csd_{pname} = {py(text)}")
         params = (
             f'wg_x = {{ type = "u32", value = {c["wg_x"]} }}, wg_y = {{ type = "u32", value = {c["wg_y"]} }}, '
@@ -747,17 +773,26 @@ def write_manifest():
 def verify_tables():
     src = CPP.read_text()
     funcs = {}
-    for name, op in (("getHorizontallySwappedValues", 0), ("getVerticallySwappedValues", 1), ("getDiagonallySwappedValues", 2)):
+    for name, op in (
+        ("getHorizontallySwappedValues", 0),
+        ("getVerticallySwappedValues", 1),
+        ("getDiagonallySwappedValues", 2),
+    ):
         start = src.index(f"std::vector<float> {name}(")
         end = src.index("\n}\n", start)
         body = src[start:end]
-        blocks = re.findall(r"case DataType::(\w+):\s*\{(.*?)break;\s*\}", body, re.S)
+        blocks = re.findall(r"case DataType::(\w+):\s*\{(.*?)break;\s*\}", body, re.DOTALL)
         assert len(blocks) == 8, (name, len(blocks))
         for i, (dtname, block) in enumerate(blocks):
             feature = LINEAR if i < 4 else QUADS
             dt = ["FLOAT32", "VEC2_FLOAT32", "VEC3_FLOAT32", "VEC4_FLOAT32"].index(dtname)
-            assigned = {int(m.group(1)): float(m.group(2)) for m in re.finditer(r"swapped\[(\d+)\]\s*=\s*([\d.]+)f;", block)}
-            period_m = re.search(r"for \(uint32_t ndx = (\d+); ndx < elemCnt; \+\+ndx\)\s*\{\s*swapped\[ndx\] = swapped\[ndx - (\d+)\];", block)
+            assigned = {
+                int(m.group(1)): float(m.group(2)) for m in re.finditer(r"swapped\[(\d+)\]\s*=\s*([\d.]+)f;", block)
+            }
+            period_m = re.search(
+                r"for \(uint32_t ndx = (\d+); ndx < elemCnt; \+\+ndx\)\s*\{\s*swapped\[ndx\] = swapped\[ndx - (\d+)\];",
+                block,
+            )
             period = int(period_m.group(2))
             zero_pad = "% 4 == 0" in block
             funcs[(op, feature, dt)] = (assigned, period, zero_pad)

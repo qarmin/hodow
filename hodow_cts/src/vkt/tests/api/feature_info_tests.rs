@@ -125,7 +125,7 @@ struct FormatInfo {
     channel_class: ChannelClass,
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 const fn f(
     value: i32,
     name: &'static str,
@@ -2831,7 +2831,7 @@ fn core_formats() -> &'static [FormatInfo] {
 /// The YCbCr and YCbCr-extended ranges, which only the 2D image-format groups walk.
 /// Ported from upstream but not yet wired to a caller: the YCbCr-specific format
 /// checks it feeds are part of `image_format_properties`, which is not ported.
-#[allow(dead_code)]
+#[expect(dead_code)]
 fn ycbcr_formats() -> &'static [FormatInfo] {
     &FORMAT_INFO[VK_CORE_FORMAT_LAST..]
 }
@@ -2887,7 +2887,7 @@ fn get_plane_count(format: vk::Format) -> u32 {
 /// `Context::getUsedApiVersion`.
 ///
 /// Upstream builds its instance at the highest version the loader reports, so its used
-/// version is effectively the physical device's. hodow_cts asks for 1.1 at instance
+/// version is effectively the physical device's. `hodow_cts` asks for 1.1 at instance
 /// level, so the device property is the closest equivalent and is what the queries in
 /// this file are gated on.
 fn get_used_api_version(context: &Context<'_>) -> u32 {
@@ -2905,7 +2905,7 @@ fn is_api_version_equal(a: u32, b: u32) -> bool {
 }
 
 /// `vk::isCoreDeviceExtension`, for the extensions this file asks about. A wrong entry
-/// turns a real verdict into NotSupported, so the table is explicit rather than derived.
+/// turns a real verdict into `NotSupported`, so the table is explicit rather than derived.
 fn core_device_extension_version(extension: &str) -> Option<u32> {
     Some(match extension {
         "VK_KHR_maintenance1" | "VK_KHR_sampler_ycbcr_conversion" | "VK_KHR_get_physical_device_properties2" => {
@@ -2953,7 +2953,7 @@ fn get_physical_device_sampler_ycbcr_conversion_features(
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut core_features)
+            .get_physical_device_features2(context.get_physical_device(), &mut core_features);
     };
 
     ycbcr_features
@@ -2967,7 +2967,7 @@ fn get_device_vulkan12_properties(context: &Context<'_>) -> vk::PhysicalDeviceVu
     unsafe {
         context
             .get_instance()
-            .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+            .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
     };
 
     vulkan12_properties
@@ -2984,7 +2984,7 @@ fn get_linear_color_attachment_features(context: &Context<'_>) -> vk::PhysicalDe
     unsafe {
         context
             .get_instance()
-            .get_physical_device_features2(context.get_physical_device(), &mut core_features)
+            .get_physical_device_features2(context.get_physical_device(), &mut core_features);
     };
 
     linear_color_attachment_features
@@ -3007,7 +3007,7 @@ fn get_format_properties3(context: &Context<'_>, format: vk::Format) -> vk::Form
                 context.get_physical_device(),
                 format,
                 &mut properties,
-            )
+            );
         };
 
         return p;
@@ -3330,7 +3330,7 @@ fn get_required_optimal_extended_tiling_features(
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut physical_device_properties)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut physical_device_properties);
             };
         }
 
@@ -3538,8 +3538,8 @@ fn get_required_buffer_features(format: vk::Format) -> vk::FormatFeatureFlags {
 
 /// `checkYcbcrApiSupport`.
 ///
-/// Upstream also `TCU_CHECK`s that VK_KHR_get_physical_device_properties2 is present as
-/// a hard dependency; hodow_cts always builds a >= 1.1 instance, where that is core, so
+/// Upstream also `TCU_CHECK`s that `VK_KHR_get_physical_device_properties2` is present as
+/// a hard dependency; `hodow_cts` always builds a >= 1.1 instance, where that is core, so
 /// the check can never trip and there is nothing here to port it onto.
 fn check_ycbcr_api_support(context: &Context<'_>) -> Result<(), TestError> {
     // check if YCbcr API and are supported by implementation
@@ -3621,7 +3621,7 @@ fn requires_ycbcr_conversion(context: &Context<'_>, format: vk::Format) -> bool 
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut core_features)
+                .get_physical_device_features2(context.get_physical_device(), &mut core_features);
         };
 
         return rgba10x6features.format_rgba10x6_without_y_cb_cr_sampler != vk::TRUE;
@@ -3859,8 +3859,8 @@ fn test_depth_stencil_supported(context: &Context<'_>) -> TestOutcome {
 
 /// `testCompressedFormatsSupported`.
 ///
-/// The `ASTC 3D` arm upstream added for VK_EXT_texture_compression_astc_3d is left out:
-/// the bindings have no VK_FORMAT_ASTC_*x*x*_BLOCK_EXT enumerants to query, and the arm
+/// The `ASTC 3D` arm upstream added for `VK_EXT_texture_compression_astc_3d` is left out:
+/// the bindings have no `VK_FORMAT_ASTC`_*x*x*_`BLOCK_EXT` enumerants to query, and the arm
 /// is entered only when that extension is advertised.
 fn test_compressed_formats_supported(context: &Context<'_>) -> TestOutcome {
     static S_ALL_BC_FORMATS: &[vk::Format] = &[
@@ -4291,7 +4291,7 @@ fn get_required_optimal_tiling_sample_counts(
 
 /// `deLog2Floor32`
 fn de_log2_floor32(a: u32) -> u32 {
-    31 - a.max(1).leading_zeros()
+    a.max(1).ilog2()
 }
 
 /// Which of the three query functions an `ImageFormatPropertyCase` dispatches to.
@@ -4399,23 +4399,11 @@ fn image_format_properties(
                     (&raw mut properties).cast::<u8>(),
                     0xcd,
                     size_of::<vk::ImageFormatProperties>(),
-                )
+                );
             };
             let query_result;
 
-            if !extended_flags {
-                query_result = unsafe {
-                    (instance.commands().get_physical_device_image_format_properties)(
-                        physical_device,
-                        format,
-                        image_type,
-                        tiling,
-                        cur_usage_flags,
-                        cur_create_flags,
-                        &raw mut properties,
-                    )
-                };
-            } else {
+            if extended_flags {
                 let image_create_flags2_info = ImageCreateFlags2CreateInfoKHR {
                     s_type: STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR,
                     next: std::ptr::null(),
@@ -4447,6 +4435,18 @@ fn image_format_properties(
                     )
                 };
                 properties = image_format_properties2.image_format_properties;
+            } else {
+                query_result = unsafe {
+                    (instance.commands().get_physical_device_image_format_properties)(
+                        physical_device,
+                        format,
+                        image_type,
+                        tiling,
+                        cur_usage_flags,
+                        cur_create_flags,
+                        &raw mut properties,
+                    )
+                };
             }
 
             if query_result == vk::Result::SUCCESS {
@@ -5320,7 +5320,7 @@ struct BasicQueryCase {
 }
 
 impl TestCase for BasicQueryCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "basic"
     }
 
@@ -5355,10 +5355,10 @@ impl TestInstance for FunctionInstance<'_> {
 // get_physical_device_properties2.features
 // ---------------------------------------------------------------------------------
 
-/// `testPhysicalDeviceFeature*` - one case per VkPhysicalDevice*Features struct.
+/// `testPhysicalDeviceFeature*` - one case per `VkPhysicalDevice`*Features struct.
 ///
 /// The struct is never declared, only described: `feature_struct_list.rs` carries its
-/// sType, its size and its VkBool32 members, and the query works on raw bytes. That
+/// sType, its size and its `VkBool32` members, and the query works on raw bytes. That
 /// keeps the case list tied to the registry rather than to whatever subset of these
 /// structs vulkanalia happens to define.
 struct PhysicalDeviceFeatureCase {
@@ -5433,7 +5433,7 @@ impl TestInstance for PhysicalDeviceFeatureInstance<'_> {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
         }
 
@@ -5542,7 +5542,7 @@ impl TestInstance for FormatPropsTest<'_> {
                 physical_device,
                 self.params.format,
                 &raw mut basic_props,
-            )
+            );
         };
 
         let mut drm_mod_props = vk::DrmFormatModifierPropertiesListEXT::default();
@@ -5589,7 +5589,7 @@ impl TestInstance for FormatPropsTest<'_> {
                 physical_device,
                 self.params.format,
                 &raw mut retry_props,
-            )
+            );
         };
 
         if basic_props.format_properties.buffer_features != retry_props.format_properties.buffer_features {
@@ -6051,7 +6051,7 @@ fn device_features2(context: &Context<'_>) -> TestOutcome {
     let bytes = |features: &vk::PhysicalDeviceFeatures| {
         unsafe {
             std::slice::from_raw_parts(
-                (features as *const vk::PhysicalDeviceFeatures).cast::<u8>(),
+                std::ptr::from_ref::<vk::PhysicalDeviceFeatures>(features).cast::<u8>(),
                 std::mem::size_of::<vk::PhysicalDeviceFeatures>(),
             )
         }

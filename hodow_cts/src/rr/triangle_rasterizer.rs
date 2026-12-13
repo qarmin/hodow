@@ -192,7 +192,7 @@ mod tests {
 
         let collinear = Vertex::new(6.0, 4.0, WHITE);
         rasterize_triangle(8, 8, p, collinear, Vertex::new(2.0, 4.0, WHITE), &mut |_, _, _| {
-            count += 1
+            count += 1;
         });
         assert_eq!(count, 0, "a collinear (zero-area) triangle must not draw");
     }

@@ -3,6 +3,7 @@
 
 A pure text generator: no glslang and no cargo.   Run from hodow_cts/:  python3 scripts/gen_tensor_manifests.py   (then `just cts-shaders`)
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,7 +59,11 @@ def coords_code(rank, indent="\t"):
     src += f"{indent}const uint tensor_element_count = " + " * ".join(f"size_d{i}" for i in range(rank)) + ";\n"
     src += f"{indent}if (gl_GlobalInvocationID.x >= tensor_element_count) return;\n"
     for i in range(rank):
-        src += f"{indent}const uint coord_{i} = gl_GlobalInvocationID.x / (1" + "".join(f" * size_d{j}" for j in range(i + 1, rank)) + f") % size_d{i};\n"
+        src += (
+            f"{indent}const uint coord_{i} = gl_GlobalInvocationID.x / (1"
+            + "".join(f" * size_d{j}" for j in range(i + 1, rank))
+            + f") % size_d{i};\n"
+        )
     return src
 
 
@@ -78,13 +83,28 @@ def gen_boolean_op(rank, op, test_value):
     src += "void main()\n{\n" + coords_code(rank)
     src += "\tbool tens_val;\n"
     src += f"\ttensorReadARM(tens, uint[]({coord_list(rank)}), tens_val);\n"
-    expr = {"not": "!tens_val", "and": f"tens_val && {value}", "or": f"tens_val || {value}", "xor": f"tens_val ^^ {value}"}[op]
+    expr = {
+        "not": "!tens_val",
+        "and": f"tens_val && {value}",
+        "or": f"tens_val || {value}",
+        "xor": f"tens_val ^^ {value}",
+    }[op]
     src += f"\tbool res = {expr};\n"
     src += f"\ttensorWriteARM(tens_out, uint[]({coord_list(rank)}), res);\n}}\n"
     return src
 
 
-REGULAR_FORMATS = [f for f in FORMATS if f[0] not in ("R8_BOOL", "R8_SFLOAT_FPENCODING_FLOAT8E5M2", "R8_SFLOAT_FPENCODING_FLOAT8E4M3", "R16_SFLOAT_FPENCODING_BFLOAT16")]
+REGULAR_FORMATS = [
+    f
+    for f in FORMATS
+    if f[0]
+    not in (
+        "R8_BOOL",
+        "R8_SFLOAT_FPENCODING_FLOAT8E5M2",
+        "R8_SFLOAT_FPENCODING_FLOAT8E4M3",
+        "R16_SFLOAT_FPENCODING_BFLOAT16",
+    )
+]
 
 # The access array sizes of the cases, and the sizes the `max` cases pick from at run time (the largest one the device allows)
 ARRAY_SIZES = [2, 3, 4]
@@ -103,7 +123,11 @@ def gen_array_access(rank, variant, glsl_type, array_size):
     src += f"\tconst uint offset_x = {array_size} * gl_GlobalInvocationID.x;\n"
     src += "\tconst uint offset_y = gl_GlobalInvocationID.y;\n"
     for i in range(rank - 1):
-        src += f"\tconst uint coord_{i} = offset_y / (1" + "".join(f" * size_d{j}" for j in range(i + 1, rank - 1)) + f") % size_d{i};\n"
+        src += (
+            f"\tconst uint coord_{i} = offset_y / (1"
+            + "".join(f" * size_d{j}" for j in range(i + 1, rank - 1))
+            + f") % size_d{i};\n"
+        )
     src += f"\tconst uint coord_{last} = offset_x;\n"
     src += f"\tconst uint buffer_index = size_d{last} * gl_GlobalInvocationID.y + {array_size} * gl_GlobalInvocationID.x;\n"
     src += f"\t{glsl_type} tmp[{array_size}];\n"
@@ -124,7 +148,13 @@ BASIC_ACCESS_MAX_RANK = 8
 
 def gen_tensor_access(rank, short, glsl_type, variant):
     """variant: "read" (WRITE_TO_BUFFER, the shader reads the tensor) or "write" (READ_FROM_BUFFER)"""
-    is_float = short in ("R32_SFLOAT", "R16_SFLOAT", "R16_SFLOAT_FPENCODING_BFLOAT16", "R8_SFLOAT_FPENCODING_FLOAT8E5M2", "R8_SFLOAT_FPENCODING_FLOAT8E4M3")
+    is_float = short in (
+        "R32_SFLOAT",
+        "R16_SFLOAT",
+        "R16_SFLOAT_FPENCODING_BFLOAT16",
+        "R8_SFLOAT_FPENCODING_FLOAT8E5M2",
+        "R8_SFLOAT_FPENCODING_FLOAT8E4M3",
+    )
     src = "#version 450\n#extension GL_ARM_tensors : require\n#extension GL_EXT_shader_explicit_arithmetic_types : require\n"
     src += format_extensions(short)
     src += "layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;\n"
@@ -166,7 +196,11 @@ def gen_oob_access(rank, short, glsl_type, variant):
     src += "\tconst uint line_count = 1" + "".join(f" * size_d{i}" for i in range(rank - 1)) + ";\n"
     src += "\tif (line >= line_count) return;\n"
     for i in range(rank - 1):
-        src += f"\tconst uint coord_{i} = line / (1" + "".join(f" * size_d{j}" for j in range(i + 1, rank - 1)) + f") % size_d{i};\n"
+        src += (
+            f"\tconst uint coord_{i} = line / (1"
+            + "".join(f" * size_d{j}" for j in range(i + 1, rank - 1))
+            + f") % size_d{i};\n"
+        )
     src += "\tconst uint buffer_base_index = gl_GlobalInvocationID.x * 4;\n"
     for index, (offset, oob_value) in enumerate(OOB_LINE_ACCESSES):
         call = "tensorReadARM" if variant == "read" else "tensorWriteARM"
@@ -226,7 +260,11 @@ def gen_image_access_head(image_rank, image_format, variant):
         src += "\tconst uint texel_count = " + " * ".join(f"image_dims[{i}]" for i in range(image_rank)) + ";\n"
         src += "\tif (gl_GlobalInvocationID.x >= texel_count) return;\n"
         for i in range(image_rank):
-            src += f"\tconst uint image_coord_{i} = gl_GlobalInvocationID.x / (1" + "".join(f" * image_dims[{j}]" for j in range(i)) + f") % image_dims[{i}];\n"
+            src += (
+                f"\tconst uint image_coord_{i} = gl_GlobalInvocationID.x / (1"
+                + "".join(f" * image_dims[{j}]" for j in range(i))
+                + f") % image_dims[{i}];\n"
+            )
         if sampled:
             for i in range(image_rank):
                 src += f"\tconst float sampled_coord_{i} = (float(image_coord_{i}) + 0.5) / float(image_dims[{i}]);\n"
@@ -246,7 +284,11 @@ def gen_image_access(image_rank, image_format, variant):
     image_coord_type = "int" if image_rank == 1 else f"ivec{image_rank}"
     sampled_coord_type = "float" if image_rank == 1 else f"vec{image_rank}"
     if not sampled:
-        src += f"\tconst {image_coord_type} image_coord = {image_coord_type}(" + ", ".join(f"image_coord_{i}" for i in range(image_rank)) + ");\n"
+        src += (
+            f"\tconst {image_coord_type} image_coord = {image_coord_type}("
+            + ", ".join(f"image_coord_{i}" for i in range(image_rank))
+            + ");\n"
+        )
         if variant == "tensor_to_image":
             # TENSOR_PRODUCER_IMAGE_CONSUMER: the image is read into the buffer
             src += f"\tconst {prefix}vec4 pixel_data = imageLoad(image, image_coord);\n"
@@ -257,7 +299,11 @@ def gen_image_access(image_rank, image_format, variant):
             src += f"\tconst {prefix}vec4 pixel_data = {prefix}vec4(data[buffer_idx + 0], data[buffer_idx + 1], data[buffer_idx + 2], data[buffer_idx + 3]);\n"
             src += "\timageStore(image, image_coord, pixel_data);\n"
     else:
-        src += f"\tconst {sampled_coord_type} sampled_coord = {sampled_coord_type}(" + ", ".join(f"sampled_coord_{i}" for i in range(image_rank)) + ");\n"
+        src += (
+            f"\tconst {sampled_coord_type} sampled_coord = {sampled_coord_type}("
+            + ", ".join(f"sampled_coord_{i}" for i in range(image_rank))
+            + ");\n"
+        )
         src += f"\tconst {prefix}vec4 pixel_data = texture(samplr, sampled_coord);\n"
         for i in range(components):
             src += f"\tdata[buffer_idx+{i}] = {glsl_type}(pixel_data[{i}]);\n"
@@ -280,7 +326,11 @@ def gen_descriptors_array_access(rank, glsl_type, descriptor_count):
     src += "\tconst uint tens_element_count = " + " * ".join(f"size_d{i}" for i in range(rank)) + ";\n\n"
     src += "\tif (gl_GlobalInvocationID.x >= tens_element_count) return;\n\n"
     for j in range(rank):
-        src += f"\tconst uint coord_{j} = element_idx / (1" + "".join(f" * size_d{k}" for k in range(j + 1, rank)) + f") % size_d{j};\n"
+        src += (
+            f"\tconst uint coord_{j} = element_idx / (1"
+            + "".join(f" * size_d{k}" for k in range(j + 1, rank))
+            + f") % size_d{j};\n"
+        )
     src += "\n\tconst uint out_idx = tens_idx * tens_element_count + element_idx;\n"
     src += f"\ttensorReadARM(tens[desc_idx], uint[]({coord_list(rank)}), data[out_idx]);\n"
     return src + "}\n"
@@ -347,15 +397,29 @@ class Manifest:
             (SRC / self.stem).mkdir(parents=True, exist_ok=True)
             file_stem = name if len(files) == 1 else f"{name}_{program_name}"
             (SRC / self.stem / f"{file_stem}.{ext}").write_text(source)
-            programs.append(f'{{ name = "{program_name}", template = "tensor/{self.stem}/{file_stem}.{ext}", stage = "{ext}" }}')
-        self.lines += ["[[case]]", f'name = "{name}"', f'rust_const = "{name.upper()}"', 'rust_type = "SharedProgram"', f"programs = [{', '.join(programs)}]", ""]
+            programs.append(
+                f'{{ name = "{program_name}", template = "tensor/{self.stem}/{file_stem}.{ext}", stage = "{ext}" }}'
+            )
+        self.lines += [
+            "[[case]]",
+            f'name = "{name}"',
+            f'rust_const = "{name.upper()}"',
+            'rust_type = "SharedProgram"',
+            f"programs = [{', '.join(programs)}]",
+            "",
+        ]
 
     def write(self):
         (MANIFESTS / f"{self.stem}.toml").write_text("\n".join(self.lines))
 
 
 def main():
-    manifest = Manifest("tensor_dimension_query", "dEQP-VK.tensor.dimension_query.*", "vktTensorDimensionQuery.cpp", "tensor/dimension_query_tests")
+    manifest = Manifest(
+        "tensor_dimension_query",
+        "dEQP-VK.tensor.dimension_query.*",
+        "vktTensorDimensionQuery.cpp",
+        "tensor/dimension_query_tests",
+    )
     for rank in range(1, 7):
         for short, glsl_type in FORMATS:
             manifest.add(f"q{rank}_{short}", [("comp", "comp", gen_query_dimensions(rank, short, glsl_type))])
@@ -365,17 +429,29 @@ def main():
     for rank in (1, 2, 3, 4, 6):
         for op in BOOLEAN_OPS:
             for test_value in (False, True):
-                manifest.add(f"b{rank}_{op}_{int(test_value)}", [("comp", "comp", gen_boolean_op(rank, op, test_value))])
+                manifest.add(
+                    f"b{rank}_{op}_{int(test_value)}", [("comp", "comp", gen_boolean_op(rank, op, test_value))]
+                )
     manifest.write()
 
-    manifest = Manifest("tensor_array_access", "dEQP-VK.tensor.array_access.*", "vktTensorArrayAccess.cpp", "tensor/array_access_tests")
+    manifest = Manifest(
+        "tensor_array_access", "dEQP-VK.tensor.array_access.*", "vktTensorArrayAccess.cpp", "tensor/array_access_tests"
+    )
     for short, glsl_type in REGULAR_FORMATS:
         for variant in ("read", "write"):
-            files = [(f"comp{size}", "comp", gen_array_access(4, variant, glsl_type, size)) for size in sorted(ARRAY_SIZES + ARRAY_MAX_SIZES)]
+            files = [
+                (f"comp{size}", "comp", gen_array_access(4, variant, glsl_type, size))
+                for size in sorted(ARRAY_SIZES + ARRAY_MAX_SIZES)
+            ]
             manifest.add(f"ar_{short}_{variant}", files)
     manifest.write()
 
-    manifest = Manifest("tensor_basic_access", "dEQP-VK.tensor.basic_access.*", "vktTensorBasicShaderAccess.cpp", "tensor/basic_access_tests")
+    manifest = Manifest(
+        "tensor_basic_access",
+        "dEQP-VK.tensor.basic_access.*",
+        "vktTensorBasicShaderAccess.cpp",
+        "tensor/basic_access_tests",
+    )
     for short, glsl_type in BASIC_ACCESS_FORMATS:
         files = []
         for rank in range(1, BASIC_ACCESS_MAX_RANK + 1):
@@ -384,7 +460,9 @@ def main():
         manifest.add(f"ba_{short}", files)
     manifest.write()
 
-    manifest = Manifest("tensor_robustness", "dEQP-VK.tensor.robustness.*", "vktTensorRobustness.cpp", "tensor/robustness_tests")
+    manifest = Manifest(
+        "tensor_robustness", "dEQP-VK.tensor.robustness.*", "vktTensorRobustness.cpp", "tensor/robustness_tests"
+    )
     for short, glsl_type in BASIC_ACCESS_FORMATS:
         files = []
         for rank in (1, 2, 3, 4, 6):
@@ -393,7 +471,12 @@ def main():
         manifest.add(f"rb_{short}", files)
     manifest.write()
 
-    manifest = Manifest("tensor_image_aliasing", "dEQP-VK.tensor.image_aliasing.*", "vktTensorImageAliasing.cpp", "tensor/image_aliasing_tests")
+    manifest = Manifest(
+        "tensor_image_aliasing",
+        "dEQP-VK.tensor.image_aliasing.*",
+        "vktTensorImageAliasing.cpp",
+        "tensor/image_aliasing_tests",
+    )
     for image_format, (tensor_short, _components, _qualifier, _prefix) in IMAGE_ALIASING_FORMATS.items():
         glsl_type = dict(FORMATS)[tensor_short]
         files = []
@@ -401,22 +484,46 @@ def main():
             for variant in IMAGE_ALIASING_VARIANTS:
                 if variant == "tensor_to_sampled_image" and _prefix in ("i64", "u64"):
                     continue
-                files.append((f"image_r{image_rank}_{variant}", "comp", gen_image_access(image_rank, image_format, variant)))
+                files.append(
+                    (f"image_r{image_rank}_{variant}", "comp", gen_image_access(image_rank, image_format, variant))
+                )
             for tensor_variant in ("read", "write"):
-                files.append((f"tensor_r{image_rank + 1}_{tensor_variant}", "comp", gen_tensor_access(image_rank + 1, tensor_short, glsl_type, tensor_variant)))
+                files.append(
+                    (
+                        f"tensor_r{image_rank + 1}_{tensor_variant}",
+                        "comp",
+                        gen_tensor_access(image_rank + 1, tensor_short, glsl_type, tensor_variant),
+                    )
+                )
         manifest.add(f"ia_{image_format}", files)
     manifest.write()
 
-    manifest = Manifest("tensor_descriptors_array", "dEQP-VK.tensor.descriptors_array_update.*", "vktTensorDescriptorsArray.cpp", "tensor/descriptors_array_tests")
+    manifest = Manifest(
+        "tensor_descriptors_array",
+        "dEQP-VK.tensor.descriptors_array_update.*",
+        "vktTensorDescriptorsArray.cpp",
+        "tensor/descriptors_array_tests",
+    )
     for short, glsl_type in FORMATS:
         if not short.startswith(("R8_", "R16_", "R32_", "R64_")) or "SFLOAT" in short or "BOOL" in short:
             continue
-        files = [(f"comp{count}", "comp", gen_descriptors_array_access(4, glsl_type, count)) for count in DESCRIPTORS_ARRAY_COUNTS]
+        files = [
+            (f"comp{count}", "comp", gen_descriptors_array_access(4, glsl_type, count))
+            for count in DESCRIPTORS_ARRAY_COUNTS
+        ]
         manifest.add(f"da_{short}", files)
     manifest.write()
 
-    manifest = Manifest("tensor_graphics_pipeline", "dEQP-VK.tensor.graphics_pipeline.*", "vktTensorGraphicsPipeline.cpp", "tensor/graphics_pipeline_tests")
-    manifest.add("graphics_pipeline", [("vertex", "vert", GRAPHICS_PIPELINE_VERTEX), ("fragment", "frag", GRAPHICS_PIPELINE_FRAGMENT)])
+    manifest = Manifest(
+        "tensor_graphics_pipeline",
+        "dEQP-VK.tensor.graphics_pipeline.*",
+        "vktTensorGraphicsPipeline.cpp",
+        "tensor/graphics_pipeline_tests",
+    )
+    manifest.add(
+        "graphics_pipeline",
+        [("vertex", "vert", GRAPHICS_PIPELINE_VERTEX), ("fragment", "frag", GRAPHICS_PIPELINE_FRAGMENT)],
+    )
     manifest.write()
 
 

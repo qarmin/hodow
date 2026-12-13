@@ -26,7 +26,10 @@ def case(text, dim):
     begin = text.index(f"void Texture{dim}DImageViewMinLodIntTexCoordTest::initPrograms")
     end = text.index(f"void Texture{dim}DImageViewMinLodIntTexCoordTest::checkSupport", begin)
     body = text[begin:end]
-    sources = {key: cpp_string(body, name) for key, name in (("vert", "vertShader"), ("frag", "fragShader"), ("comp", "compShader"))}
+    sources = {
+        key: cpp_string(body, name)
+        for key, name in (("vert", "vertShader"), ("frag", "fragShader"), ("comp", "compShader"))
+    }
     program = f"{dim}D_FETCH_LOD"
     return (
         f'[[case]]\nname = "fetch_lod_{dim.lower()}d"\nrust_const = "FETCH_LOD_{dim}D"\nrust_type = "SharedProgram"\n'

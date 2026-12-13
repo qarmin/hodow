@@ -40,7 +40,7 @@ pub fn tcp_test(options: &Options) -> io::Result<Outcome> {
                     tcp::verify_stream(&mut stream, u64::from_le_bytes(seed))
                 })),
                 Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
-                    if senders.iter().all(|sender| sender.is_finished()) {
+                    if senders.iter().all(std::thread::ScopedJoinHandle::is_finished) {
                         break;
                     }
                     std::thread::sleep(Duration::from_millis(5));

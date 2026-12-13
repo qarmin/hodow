@@ -315,16 +315,15 @@ fn fma(fmt: Fmt, a: u64, b: u64, c: u64, mode: Round) -> u64 {
     };
     let addend = unpack(fmt, c);
     let both_zero = product.is_none() && addend.is_none();
-    match add_exact(product, addend) {
-        Some((neg, r, e)) => round_pack(fmt, neg, r, e, mode),
-        None => {
-            let negative = if both_zero && product_negative == addend_negative {
-                product_negative
-            } else {
-                mode == Round::TowardNegative
-            };
-            if negative { fmt.sign_bit() } else { 0 }
-        }
+    if let Some((neg, r, e)) = add_exact(product, addend) {
+        round_pack(fmt, neg, r, e, mode)
+    } else {
+        let negative = if both_zero && product_negative == addend_negative {
+            product_negative
+        } else {
+            mode == Round::TowardNegative
+        };
+        if negative { fmt.sign_bit() } else { 0 }
     }
 }
 

@@ -23,7 +23,16 @@ OUT_GFX = CRATE / "shaders" / "manifest" / "spirv_assembly_float_controls2_graph
 SOURCE = "external/vulkancts/modules/vulkan/spirv_assembly/vktSpvAsmFloatControls2Tests.cpp"
 TEMPLATE = "spirv_assembly/source.asm"
 
-FP = {"MaskNone": 0, "NotNaN": 0x1, "NotInf": 0x2, "NSZ": 0x4, "AllowRecip": 0x8, "AllowContract": 0x10000, "AllowReassoc": 0x20000, "AllowTransform": 0x40000}
+FP = {
+    "MaskNone": 0,
+    "NotNaN": 0x1,
+    "NotInf": 0x2,
+    "NSZ": 0x4,
+    "AllowRecip": 0x8,
+    "AllowContract": 0x10000,
+    "AllowReassoc": 0x20000,
+    "AllowTransform": 0x40000,
+}
 BEHAVIOR_ORDER = ["NotNaN", "NotInf", "NSZ", "AllowRecip", "AllowContract", "AllowReassoc", "AllowTransform"]
 ALL_BITS = sum(FP[n] for n in BEHAVIOR_ORDER)
 ALL_BITS_EXCEPT_TRANSFORM = ALL_BITS & ~FP["AllowTransform"]
@@ -135,7 +144,7 @@ def read_source():
 
 
 def enum_values(src, name):
-    m = re.search(r"enum\s+" + name + r"\s*\{(.*?)\};", src, re.S)
+    m = re.search(r"enum\s+" + name + r"\s*\{(.*?)\};", src, re.DOTALL)
     names = []
     for entry in split_top(m.group(1)):
         names.append(entry.split("=")[0].strip())
@@ -147,7 +156,7 @@ def value_names(src):
 
 
 def usage_bits(src):
-    m = re.search(r"enum FloatStatementUsageBits\s*\{(.*?)\};", src, re.S)
+    m = re.search(r"enum FloatStatementUsageBits\s*\{(.*?)\};", src, re.DOTALL)
     bits = {}
     for name, shift in re.findall(r"(B_STATEMENT_USAGE_[A-Z0-9_]+)\s*=\s*\(1 << (\d+)\)", m.group(1)):
         bits[name] = 1 << int(shift)
@@ -290,6 +299,7 @@ def invert(bfb):
 # TypeSnippets
 # ----------------------------------------------------------------------------------------------------------------------
 
+
 def replace_all(s, a, b):
     return s.replace(a, b)
 
@@ -365,7 +375,9 @@ def make_snippets(bits):
         "%up_SSBO_out          = OpTypePointer Uniform %SSBO_out\n"
         "%ssbo_out             = OpVariable %up_SSBO_out Uniform\n"
     )
-    store_results = "%outloc               = OpAccessChain %type_float_uptr %ssbo_out %c_i32_0 %c_i32_0\nOpStore %outloc %result\n"
+    store_results = (
+        "%outloc               = OpAccessChain %type_float_uptr %ssbo_out %c_i32_0 %c_i32_0\nOpStore %outloc %result\n"
+    )
 
     token, name = "_float", f"_f{s.bit_width}"
     s.type_annotations = replace_all(type_annotations, token, name)
@@ -380,7 +392,9 @@ def make_snippets(bits):
         s.varyings_types = "%type_u32_vec2_iptr   = OpTypePointer Input %type_u32_vec2\n%type_u32_vec2_optr   = OpTypePointer Output %type_u32_vec2\n"
         s.input_varyings = "%BP_vertex_result     = OpVariable %type_u32_vec2_iptr Input\n"
         s.output_varyings = "%BP_vertex_result     = OpVariable %type_u32_vec2_optr Output\n"
-        s.store_vertex_result = "%packed_result        = OpBitcast %type_u32_vec2 %result\nOpStore %BP_vertex_result %packed_result\n"
+        s.store_vertex_result = (
+            "%packed_result        = OpBitcast %type_u32_vec2 %result\nOpStore %BP_vertex_result %packed_result\n"
+        )
         s.load_vertex_result = "%packed_result        = OpLoad %type_u32_vec2 %BP_vertex_result\n%result               = OpBitcast %type_f64 %packed_result\n"
     else:
         s.varyings_types = "%type_u32_iptr        = OpTypePointer Input %type_u32\n%type_u32_optr        = OpTypePointer Output %type_u32\n"
@@ -398,7 +412,9 @@ def make_snippets(bits):
                 "%result              = OpCompositeExtract %type_f16 %tmp_vec2 0\n"
             )
         else:
-            s.store_vertex_result = "%packed_result       = OpBitcast %type_u32 %result\nOpStore %BP_vertex_result %packed_result\n"
+            s.store_vertex_result = (
+                "%packed_result       = OpBitcast %type_u32 %result\nOpStore %BP_vertex_result %packed_result\n"
+            )
             s.load_vertex_result = "%packed_result       = OpLoad %type_u32 %BP_vertex_result\n%result              = OpBitcast %type_f32 %packed_result\n"
 
     s.type_definitions_fp16 = ""
@@ -483,16 +499,36 @@ def build_cases(inputs, is_fp16):
     for it in inputs:
         base = f"op_testedWithout_{behaviour_name(it.flags, '_OR_')}_arg1_{VALUE_NAMES[it.first]}_arg2_{VALUE_NAMES[it.second]}_res_{VALUE_NAMES[it.result]}"
         for suffix, deco in (("_exec", False), ("_deco", True)):
-            cases.append(make_case(base + suffix, invert(it.flags), deco, it.op, it.first, it.second, it.result, is_fp16, it.rte))
+            cases.append(
+                make_case(base + suffix, invert(it.flags), deco, it.op, it.first, it.second, it.result, is_fp16, it.rte)
+            )
     cases.append(make_case("op_None_exec_grammar_test", 0, False, "OID_ADD", "V_MAX", "V_HUGE", "V_INF", is_fp16, True))
     cases.append(
         make_case(
             "op_AllowTransform_OR_AllowReassoc_OR_AllowContract_exec_grammar_test",
             FP["AllowTransform"] | FP["AllowReassoc"] | FP["AllowContract"],
-            False, "OID_ADD", "V_MAX", "V_HUGE", "V_INF", is_fp16, True,
+            False,
+            "OID_ADD",
+            "V_MAX",
+            "V_HUGE",
+            "V_INF",
+            is_fp16,
+            True,
         )
     )
-    cases.append(make_case("op_AllowRecip_exec_grammar_test", FP["AllowRecip"], False, "OID_DIV", "V_ONE", "V_TWO", "V_HALF", is_fp16, False))
+    cases.append(
+        make_case(
+            "op_AllowRecip_exec_grammar_test",
+            FP["AllowRecip"],
+            False,
+            "OID_DIV",
+            "V_ONE",
+            "V_TWO",
+            "V_HALF",
+            is_fp16,
+            False,
+        )
+    )
     return cases
 
 
@@ -529,7 +565,9 @@ def fill_shader(out_bits, op, case, snippets):
 
     behaviour_capability = "OpCapability FloatControls2\n"
     behaviour_constants = f"%bc_u32_fp_exec_mode = OpConstant %type_u32 {case.exec_mode}\n"
-    behaviour_exec_mode = f"OpExecutionModeId %main FPFastMathDefault %type_f{in_snippets.bit_width} %bc_u32_fp_exec_mode\n"
+    behaviour_exec_mode = (
+        f"OpExecutionModeId %main FPFastMathDefault %type_f{in_snippets.bit_width} %bc_u32_fp_exec_mode\n"
+    )
     behaviour_decorations = ""
     if case.use_decoration:
         for ident in op.ids:
@@ -568,7 +606,12 @@ def fill_shader(out_bits, op, case, snippets):
             extensions += in_snippets.extensions
         in_fp16_type_usage = in_snippets.load_store_requires_shader_float16
 
-    commands_any_const = USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FLOAT"] | USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FP16"] | USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FP32"] | USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FP64"]
+    commands_any_const = (
+        USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FLOAT"]
+        | USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FP16"]
+        | USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FP32"]
+        | USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FP64"]
+    )
     need_constants = (op.flags & commands_any_const) != 0
     consts_fp16_mask = USAGE["B_STATEMENT_USAGE_CONSTS_TYPE_FLOAT"] | USAGE["B_STATEMENT_USAGE_CONSTS_TYPE_FP16"]
     consts_uses_fp16_type = (op.flags & consts_fp16_mask) != 0
@@ -622,7 +665,11 @@ def fill_shader(out_bits, op, case, snippets):
         "rte": int(case.require_rte),
         "f64": int(float64_feature_required),
         "st16": int(float16_feature_required and not case.fp16_without_storage),
-        "sf16": int(float16_capability_already_added or uses_fp16_constants or (float16_feature_required and not case.fp16_without_storage and arithmetic)),
+        "sf16": int(
+            float16_capability_already_added
+            or uses_fp16_constants
+            or (float16_feature_required and not case.fp16_without_storage and arithmetic)
+        ),
     }
     return assembly, ";".join(f"{k}={v}" for k, v in spec.items())
 
@@ -773,7 +820,9 @@ def fill_graphics(out_bits, op, case, snippets, tested_stage, arguments_from_inp
 
     behaviour_capability = "OpCapability FloatControls2\n"
     behaviour_constants = f"%bc_u32_fp_exec_mode = OpConstant %type_u32 {case.exec_mode}\n"
-    behaviour_exec_mode = f"OpExecutionModeId %main FPFastMathDefault %type_f{in_snippets.bit_width} %bc_u32_fp_exec_mode\n"
+    behaviour_exec_mode = (
+        f"OpExecutionModeId %main FPFastMathDefault %type_f{in_snippets.bit_width} %bc_u32_fp_exec_mode\n"
+    )
     behaviour_decorations = ""
     if case.use_decoration:
         for ident in op.ids:
@@ -839,13 +888,24 @@ def fill_graphics(out_bits, op, case, snippets, tested_stage, arguments_from_inp
         frag_functions = functions
         vert_functions = ""
         if op.restricted:
-            frag_annotations = in_snippets.input_annotations + in_snippets.type_annotations + out_snippets.output_annotations + out_snippets.type_annotations
-            frag_caps = (in_snippets.caps_fp16_without if in_without else in_snippets.capabilities) + (out_snippets.caps_fp16_without if out_without else out_snippets.capabilities)
-            frag_exts = (in_snippets.exts_fp16_without if in_without else in_snippets.extensions) + (out_snippets.exts_fp16_without if out_without else out_snippets.extensions)
+            frag_annotations = (
+                in_snippets.input_annotations
+                + in_snippets.type_annotations
+                + out_snippets.output_annotations
+                + out_snippets.type_annotations
+            )
+            frag_caps = (in_snippets.caps_fp16_without if in_without else in_snippets.capabilities) + (
+                out_snippets.caps_fp16_without if out_without else out_snippets.capabilities
+            )
+            frag_exts = (in_snippets.exts_fp16_without if in_without else in_snippets.extensions) + (
+                out_snippets.exts_fp16_without if out_without else out_snippets.extensions
+            )
             frag_types = in_snippets.type_definitions + out_snippets.type_definitions
             frag_constants = in_snippets.constants + out_snippets.constants
         else:
-            frag_annotations = in_snippets.input_annotations + in_snippets.type_annotations + out_snippets.output_annotations
+            frag_annotations = (
+                in_snippets.input_annotations + in_snippets.type_annotations + out_snippets.output_annotations
+            )
             frag_caps = out_snippets.caps_fp16_without if out_without else out_snippets.capabilities
             frag_exts = out_snippets.exts_fp16_without if out_without else out_snippets.extensions
             frag_types = out_snippets.type_definitions
@@ -897,7 +957,9 @@ def fill_graphics(out_bits, op, case, snippets, tested_stage, arguments_from_inp
 
     needs_fp16_constants = needs_shader_float16 or needs_special_constants or out_without
     if not needs_fp16_constants and float16_feature_required:
-        commands_const_mask = USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FLOAT"] | USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FP16"]
+        commands_const_mask = (
+            USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FLOAT"] | USAGE["B_STATEMENT_USAGE_COMMANDS_CONST_FP16"]
+        )
         needs_fp16_constants |= (op.flags & commands_const_mask) != 0
         if not needs_fp16_constants:
             vert_constants = ""
@@ -924,13 +986,33 @@ def fill_graphics(out_bits, op, case, snippets, tested_stage, arguments_from_inp
         vert_decorations, frag_decorations = "", behaviour_decorations
 
     values = {
-        "vert_decorations": vert_decorations, "frag_decorations": frag_decorations, "behaviorConstants": behaviour_constants,
-        "vert_capabilities": vert_caps, "vert_extensions": vert_exts, "vert_execution_mode": vert_exec, "vert_annotations": vert_annotations,
-        "vert_types": vert_types, "vert_constants": vert_constants, "vert_io_definitions": vert_io, "vert_arguments": vert_arguments,
-        "vert_variables": vert_variables, "vert_functions": vert_functions, "vert_commands": vert_commands, "vert_process_result": vert_process,
-        "frag_capabilities": frag_caps, "frag_extensions": frag_exts, "frag_execution_mode": frag_exec, "frag_annotations": frag_annotations,
-        "frag_types": frag_types, "frag_constants": frag_constants, "frag_functions": frag_functions, "frag_io_definitions": frag_io,
-        "frag_arguments": frag_arguments, "frag_variables": frag_variables, "frag_commands": frag_commands, "frag_process_result": frag_process,
+        "vert_decorations": vert_decorations,
+        "frag_decorations": frag_decorations,
+        "behaviorConstants": behaviour_constants,
+        "vert_capabilities": vert_caps,
+        "vert_extensions": vert_exts,
+        "vert_execution_mode": vert_exec,
+        "vert_annotations": vert_annotations,
+        "vert_types": vert_types,
+        "vert_constants": vert_constants,
+        "vert_io_definitions": vert_io,
+        "vert_arguments": vert_arguments,
+        "vert_variables": vert_variables,
+        "vert_functions": vert_functions,
+        "vert_commands": vert_commands,
+        "vert_process_result": vert_process,
+        "frag_capabilities": frag_caps,
+        "frag_extensions": frag_exts,
+        "frag_execution_mode": frag_exec,
+        "frag_annotations": frag_annotations,
+        "frag_types": frag_types,
+        "frag_constants": frag_constants,
+        "frag_functions": frag_functions,
+        "frag_io_definitions": frag_io,
+        "frag_arguments": frag_arguments,
+        "frag_variables": frag_variables,
+        "frag_commands": frag_commands,
+        "frag_process_result": frag_process,
     }
     vert = specialize(VERTEX_TEMPLATE, values)
     frag = specialize(FRAGMENT_TEMPLATE, values)

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from de_random import DeRandom  # noqa: E402
+from de_random import DeRandom
 
 CRATE = Path(__file__).resolve().parent.parent
 OUT = CRATE / "shaders" / "manifest" / "ssbo_corner_case.toml"

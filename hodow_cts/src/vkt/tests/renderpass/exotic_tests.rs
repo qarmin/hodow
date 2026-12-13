@@ -104,7 +104,7 @@ pub fn create_exotic_groups(parent: &str) -> Vec<TestCaseGroup> {
 }
 
 /// The `local_read` group of the `graphics_pipeline_library` variant, from the mustpass names: `create_graphics_pipeline` of this port does not carry
-/// the attachment location and input index infos a library needs, so the cases need the two extensions and then report NotPorted.
+/// the attachment location and input index infos a library needs, so the cases need the two extensions and then report `NotPorted`.
 pub fn create_gpl_local_read_groups() -> Vec<TestCaseGroup> {
     build_gated_groups(
         GPL_LOCAL_READ,

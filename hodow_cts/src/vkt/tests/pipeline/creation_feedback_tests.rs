@@ -232,7 +232,7 @@ struct GraphicsModules {
 }
 
 /// `GraphicsTestInstance::preparePipelineWrapper` for a monolithic pipeline.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn prepare_pipeline<'a>(
     device: &'a Device,
     layout: vk::PipelineLayout,
@@ -562,16 +562,7 @@ fn verify_graphics_result(
 
         // According to the spec: "An implementation should write pipeline creation feedback to pPipelineCreationFeedback and
         // may write pipeline stage creation feedback to pPipelineStageCreationFeedbacks."
-        if !creation_feedback_flags.contains(vk::PipelineCreationFeedbackFlags::VALID) {
-            // "If the VK_PIPELINE_CREATION_FEEDBACK_VALID_BIT_EXT is not set in flags, an implementation must not set any
-            // other bits in flags, and all other VkPipelineCreationFeedbackEXT data members are undefined."
-            if !creation_feedback_flags.is_empty() {
-                return Ok(TestStatus::fail(
-                    ": Creation feedback is not valid but there are other flags written",
-                ));
-            }
-            message += "\t\t Pipeline Creation Feedback data is not valid\n";
-        } else {
+        if creation_feedback_flags.contains(vk::PipelineCreationFeedbackFlags::VALID) {
             if param.no_cache
                 && creation_feedback_flags.contains(vk::PipelineCreationFeedbackFlags::APPLICATION_PIPELINE_CACHE_HIT)
             {
@@ -619,6 +610,15 @@ fn verify_graphics_result(
                 yes_no(creation_feedback_flags.contains(vk::PipelineCreationFeedbackFlags::BASE_PIPELINE_ACCELERATION))
             );
             message += &format!("\t\t Duration (ns): \t\t{}\n", creation_feedback.duration);
+        } else {
+            // "If the VK_PIPELINE_CREATION_FEEDBACK_VALID_BIT_EXT is not set in flags, an implementation must not set any
+            // other bits in flags, and all other VkPipelineCreationFeedbackEXT data members are undefined."
+            if !creation_feedback_flags.is_empty() {
+                return Ok(TestStatus::fail(
+                    ": Creation feedback is not valid but there are other flags written",
+                ));
+            }
+            message += "\t\t Pipeline Creation Feedback data is not valid\n";
         }
 
         // Check all shaders when checking the final pipelines.
@@ -775,7 +775,7 @@ fn iterate_compute<'a>(context: &'a Context<'a>, param: &TestParam) -> TestOutco
             s_type: vk::StructureType::PIPELINE_CREATION_FEEDBACK_CREATE_INFO,
             next: std::ptr::null(),
             pipeline_creation_feedback: std::ptr::addr_of_mut!(pipeline_creation_feedback[ndx]),
-            pipeline_stage_creation_feedback_count: if zero_out_feedback_count { 0 } else { 1 },
+            pipeline_stage_creation_feedback_count: u32::from(!zero_out_feedback_count),
             pipeline_stage_creation_feedbacks: std::ptr::addr_of_mut!(pipeline_stage_creation_feedback[ndx]),
         };
 
@@ -876,17 +876,10 @@ fn iterate_compute<'a>(context: &'a Context<'a>, param: &TestParam) -> TestOutco
         // No per-stage check is needed for the single stage of a compute pipeline; the spec mentions that "One common
         // scenario for an implementation to skip per-stage feedback is when
         // VK_PIPELINE_CREATION_FEEDBACK_APPLICATION_PIPELINE_CACHE_HIT_BIT_EXT is set in pPipelineCreationFeedback."
-        if !creation_feedback
+        if creation_feedback
             .flags
             .contains(vk::PipelineCreationFeedbackFlags::VALID)
         {
-            if !creation_feedback.flags.is_empty() {
-                return Ok(TestStatus::fail(
-                    ": Creation feedback is not valid but there are other flags written",
-                ));
-            }
-            message += "\t\t Pipeline Creation Feedback data is not valid\n";
-        } else {
             if param.no_cache && creation_feedback.flags.contains(cache_hit) {
                 message += ": feedback indicates pipeline hit cache when it shouldn't";
                 return Ok(TestStatus::fail(message));
@@ -927,17 +920,16 @@ fn iterate_compute<'a>(context: &'a Context<'a>, param: &TestParam) -> TestOutco
             message += &format!("\t\t Duration (ns): \t\t{}\n", creation_feedback.duration);
 
             message += "\t Compute Stage\n";
-        }
-
-        if !stage_feedback.flags.contains(vk::PipelineCreationFeedbackFlags::VALID) {
-            if !stage_feedback.flags.is_empty() {
-                return Ok(TestStatus::fail(format!(
-                    "{}: Creation feedback is not valid for compute stage but there are other flags written",
-                    case_str(ndx)
-                )));
+        } else {
+            if !creation_feedback.flags.is_empty() {
+                return Ok(TestStatus::fail(
+                    ": Creation feedback is not valid but there are other flags written",
+                ));
             }
             message += "\t\t Pipeline Creation Feedback data is not valid\n";
-        } else {
+        }
+
+        if stage_feedback.flags.contains(vk::PipelineCreationFeedbackFlags::VALID) {
             if param.no_cache && stage_feedback.flags.contains(cache_hit) {
                 return Ok(TestStatus::fail(format!(
                     "{}: feedback indicates pipeline compute stage hit cache when it shouldn't",
@@ -963,6 +955,14 @@ fn iterate_compute<'a>(context: &'a Context<'a>, param: &TestParam) -> TestOutco
                 yes_no(stage_feedback.flags.contains(base_acceleration))
             );
             message += &format!("\t\t Duration (ns): \t\t{}\n", stage_feedback.duration);
+        } else {
+            if !stage_feedback.flags.is_empty() {
+                return Ok(TestStatus::fail(format!(
+                    "{}: Creation feedback is not valid for compute stage but there are other flags written",
+                    case_str(ndx)
+                )));
+            }
+            message += "\t\t Pipeline Creation Feedback data is not valid\n";
         }
 
         log::info!("{message}");

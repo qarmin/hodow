@@ -72,10 +72,10 @@ fn compute_quad_tex_coord_cube_array(
     let cube = compute_quad_tex_coord_cube_region(face, bottom_left, top_right);
     let l0 = layer_range.x();
     let l1 = layer_range.y();
-    let q: [f32; 4] = if l0 != l1 {
-        [l0, l0 * 0.5 + l1 * 0.5, l0 * 0.5 + l1 * 0.5, l1]
-    } else {
+    let q: [f32; 4] = if l0 == l1 {
         [l0; 4]
+    } else {
+        [l0, l0 * 0.5 + l1 * 0.5, l0 * 0.5 + l1 * 0.5, l1]
     };
     std::array::from_fn(|i| {
         if i % 4 == 3 {
@@ -95,7 +95,7 @@ enum Quality {
 }
 
 /// `verifyTextureResult` for a cube array.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn verify_texture_result_cube_array(
     result: &Surface,
     levels: &[ConstPixelBufferAccess<'_>],
@@ -213,7 +213,7 @@ impl TestCase for TextureCubeArrayFilteringCase {
         let fmt_info = get_texture_format_info(tex_format);
         let c_scale: [f32; 4] = std::array::from_fn(|c| fmt_info.value_max[c] - fmt_info.value_min[c]);
         let c_bias = fmt_info.value_min;
-        let num_levels = (31 - (self.size as u32).leading_zeros()) as usize + 1;
+        let num_levels = (self.size as u32).ilog2() as usize + 1;
         let num_layers = self.depth / 6;
 
         let new_levels = || -> Result<Vec<TextureLevel>, TestError> {
@@ -233,7 +233,7 @@ impl TestCase for TextureCubeArrayFilteringCase {
         let swizzle = |v: [f32; 4], s: [usize; 4]| [v[s[0]], v[s[1]], v[s[2]], v[s[3]]];
 
         // Fill first gradient texture (gradient direction varies between layers).
-        for level in gradient_levels.iter_mut() {
+        for level in &mut gradient_levels {
             let [w, h, _] = level.get_const_access().size();
             let mut access = level.get_access();
             for layer_face_ndx in 0..self.depth {

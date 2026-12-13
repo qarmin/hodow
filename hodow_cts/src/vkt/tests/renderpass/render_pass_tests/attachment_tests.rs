@@ -12,7 +12,11 @@
 // `scripts/gen_renderpass_attachment_shaders.py`, which replays the random draws of `addAttachmentTests` - any change to the
 // order of the draws below has to be made there as well.
 
-use super::*;
+use super::{
+    ATTACHMENT_UNUSED, AllocationKind, Attachment, AttachmentReference, CORE_COLOR_FORMATS, CommandBufferTypes,
+    ImageMemory, Random, RenderPassDesc, RenderPassTestCase, RenderPassType, RenderTypes, Subpass, TestCase,
+    TestCaseGroup, TestConfig, vk,
+};
 
 /// `s_coreDepthStencilFormats`
 pub(super) const CORE_DEPTH_STENCIL_FORMATS: [vk::Format; 5] = [

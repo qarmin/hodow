@@ -22,7 +22,52 @@
 use vulkanalia::prelude::v1_0::*;
 use vulkanalia::vk::{ExtDescriptorHeapExtensionDeviceCommands, InstanceV1_1};
 
-use crate::generated::shaders::robustness_buffer_access::*;
+use crate::generated::shaders::robustness_buffer_access::{
+    BA_COMPUTE_MAT4_R32_SFLOAT_SSBO, BA_COMPUTE_MAT4_R32_SFLOAT_UBO, BA_COMPUTE_MEMBER_R32_SFLOAT_SSBO,
+    BA_COMPUTE_MEMBER_R32_SFLOAT_UBO, BA_COMPUTE_MEMBER_R32_SINT_SSBO, BA_COMPUTE_MEMBER_R32_SINT_UBO,
+    BA_COMPUTE_MEMBER_R32_UINT_SSBO, BA_COMPUTE_MEMBER_R32_UINT_UBO, BA_COMPUTE_MEMBER_R64_SINT_SSBO,
+    BA_COMPUTE_MEMBER_R64_SINT_UBO, BA_COMPUTE_MEMBER_R64_UINT_SSBO, BA_COMPUTE_MEMBER_R64_UINT_UBO,
+    BA_COMPUTE_SCALAR_R32_SFLOAT_SSBO, BA_COMPUTE_SCALAR_R32_SFLOAT_UBO, BA_COMPUTE_SCALAR_R32_SINT_SSBO,
+    BA_COMPUTE_SCALAR_R32_SINT_UBO, BA_COMPUTE_SCALAR_R32_UINT_SSBO, BA_COMPUTE_SCALAR_R32_UINT_UBO,
+    BA_COMPUTE_SCALAR_R64_SINT_SSBO, BA_COMPUTE_SCALAR_R64_SINT_UBO, BA_COMPUTE_SCALAR_R64_UINT_SSBO,
+    BA_COMPUTE_SCALAR_R64_UINT_UBO, BA_COMPUTE_TEXEL_A2B10G10R10_UNORM_PACK32_SSBO,
+    BA_COMPUTE_TEXEL_A2B10G10R10_UNORM_PACK32_UBO, BA_COMPUTE_TEXEL_R32G32B32A32_SFLOAT_SSBO,
+    BA_COMPUTE_TEXEL_R32G32B32A32_SFLOAT_UBO, BA_COMPUTE_TEXEL_R32G32B32A32_SINT_SSBO,
+    BA_COMPUTE_TEXEL_R32G32B32A32_SINT_UBO, BA_COMPUTE_TEXEL_R32G32B32A32_UINT_SSBO,
+    BA_COMPUTE_TEXEL_R32G32B32A32_UINT_UBO, BA_COMPUTE_VEC4_R32_SFLOAT_SSBO, BA_COMPUTE_VEC4_R32_SFLOAT_UBO,
+    BA_COMPUTE_VEC4_R32_SINT_SSBO, BA_COMPUTE_VEC4_R32_SINT_UBO, BA_COMPUTE_VEC4_R32_UINT_SSBO,
+    BA_COMPUTE_VEC4_R32_UINT_UBO, BA_COMPUTE_VEC4_R64_SINT_SSBO, BA_COMPUTE_VEC4_R64_SINT_UBO,
+    BA_COMPUTE_VEC4_R64_UINT_SSBO, BA_COMPUTE_VEC4_R64_UINT_UBO, BA_FRAGMENT_MAT4_R32_SFLOAT_SSBO,
+    BA_FRAGMENT_MAT4_R32_SFLOAT_UBO, BA_FRAGMENT_MEMBER_R32_SFLOAT_SSBO, BA_FRAGMENT_MEMBER_R32_SFLOAT_UBO,
+    BA_FRAGMENT_MEMBER_R32_SINT_SSBO, BA_FRAGMENT_MEMBER_R32_SINT_UBO, BA_FRAGMENT_MEMBER_R32_UINT_SSBO,
+    BA_FRAGMENT_MEMBER_R32_UINT_UBO, BA_FRAGMENT_MEMBER_R64_SINT_SSBO, BA_FRAGMENT_MEMBER_R64_SINT_UBO,
+    BA_FRAGMENT_MEMBER_R64_UINT_SSBO, BA_FRAGMENT_MEMBER_R64_UINT_UBO, BA_FRAGMENT_SCALAR_R32_SFLOAT_SSBO,
+    BA_FRAGMENT_SCALAR_R32_SFLOAT_UBO, BA_FRAGMENT_SCALAR_R32_SINT_SSBO, BA_FRAGMENT_SCALAR_R32_SINT_UBO,
+    BA_FRAGMENT_SCALAR_R32_UINT_SSBO, BA_FRAGMENT_SCALAR_R32_UINT_UBO, BA_FRAGMENT_SCALAR_R64_SINT_SSBO,
+    BA_FRAGMENT_SCALAR_R64_SINT_UBO, BA_FRAGMENT_SCALAR_R64_UINT_SSBO, BA_FRAGMENT_SCALAR_R64_UINT_UBO,
+    BA_FRAGMENT_TEXEL_A2B10G10R10_UNORM_PACK32_SSBO, BA_FRAGMENT_TEXEL_A2B10G10R10_UNORM_PACK32_UBO,
+    BA_FRAGMENT_TEXEL_R32G32B32A32_SFLOAT_SSBO, BA_FRAGMENT_TEXEL_R32G32B32A32_SFLOAT_UBO,
+    BA_FRAGMENT_TEXEL_R32G32B32A32_SINT_SSBO, BA_FRAGMENT_TEXEL_R32G32B32A32_SINT_UBO,
+    BA_FRAGMENT_TEXEL_R32G32B32A32_UINT_SSBO, BA_FRAGMENT_TEXEL_R32G32B32A32_UINT_UBO,
+    BA_FRAGMENT_VEC4_R32_SFLOAT_SSBO, BA_FRAGMENT_VEC4_R32_SFLOAT_UBO, BA_FRAGMENT_VEC4_R32_SINT_SSBO,
+    BA_FRAGMENT_VEC4_R32_SINT_UBO, BA_FRAGMENT_VEC4_R32_UINT_SSBO, BA_FRAGMENT_VEC4_R32_UINT_UBO,
+    BA_FRAGMENT_VEC4_R64_SINT_SSBO, BA_FRAGMENT_VEC4_R64_SINT_UBO, BA_FRAGMENT_VEC4_R64_UINT_SSBO,
+    BA_FRAGMENT_VEC4_R64_UINT_UBO, BA_VERTEX_MAT4_R32_SFLOAT_SSBO, BA_VERTEX_MAT4_R32_SFLOAT_UBO,
+    BA_VERTEX_MEMBER_R32_SFLOAT_SSBO, BA_VERTEX_MEMBER_R32_SFLOAT_UBO, BA_VERTEX_MEMBER_R32_SINT_SSBO,
+    BA_VERTEX_MEMBER_R32_SINT_UBO, BA_VERTEX_MEMBER_R32_UINT_SSBO, BA_VERTEX_MEMBER_R32_UINT_UBO,
+    BA_VERTEX_MEMBER_R64_SINT_SSBO, BA_VERTEX_MEMBER_R64_SINT_UBO, BA_VERTEX_MEMBER_R64_UINT_SSBO,
+    BA_VERTEX_MEMBER_R64_UINT_UBO, BA_VERTEX_SCALAR_R32_SFLOAT_SSBO, BA_VERTEX_SCALAR_R32_SFLOAT_UBO,
+    BA_VERTEX_SCALAR_R32_SINT_SSBO, BA_VERTEX_SCALAR_R32_SINT_UBO, BA_VERTEX_SCALAR_R32_UINT_SSBO,
+    BA_VERTEX_SCALAR_R32_UINT_UBO, BA_VERTEX_SCALAR_R64_SINT_SSBO, BA_VERTEX_SCALAR_R64_SINT_UBO,
+    BA_VERTEX_SCALAR_R64_UINT_SSBO, BA_VERTEX_SCALAR_R64_UINT_UBO, BA_VERTEX_TEXEL_A2B10G10R10_UNORM_PACK32_SSBO,
+    BA_VERTEX_TEXEL_A2B10G10R10_UNORM_PACK32_UBO, BA_VERTEX_TEXEL_R32G32B32A32_SFLOAT_SSBO,
+    BA_VERTEX_TEXEL_R32G32B32A32_SFLOAT_UBO, BA_VERTEX_TEXEL_R32G32B32A32_SINT_SSBO,
+    BA_VERTEX_TEXEL_R32G32B32A32_SINT_UBO, BA_VERTEX_TEXEL_R32G32B32A32_UINT_SSBO,
+    BA_VERTEX_TEXEL_R32G32B32A32_UINT_UBO, BA_VERTEX_VEC4_R32_SFLOAT_SSBO, BA_VERTEX_VEC4_R32_SFLOAT_UBO,
+    BA_VERTEX_VEC4_R32_SINT_SSBO, BA_VERTEX_VEC4_R32_SINT_UBO, BA_VERTEX_VEC4_R32_UINT_SSBO,
+    BA_VERTEX_VEC4_R32_UINT_UBO, BA_VERTEX_VEC4_R64_SINT_SSBO, BA_VERTEX_VEC4_R64_SINT_UBO,
+    BA_VERTEX_VEC4_R64_UINT_SSBO, BA_VERTEX_VEC4_R64_UINT_UBO,
+};
 use crate::tcu::{TestError, TestOutcome, TestStatus};
 use crate::vk::VkResultExt;
 use crate::vk::builder_util::{DescriptorPoolBuilder, DescriptorSetLayoutBuilder};
@@ -64,9 +109,9 @@ enum Stage {
 impl Stage {
     fn name(self) -> &'static str {
         match self {
-            Stage::Vertex => "vertex",
-            Stage::Fragment => "fragment",
-            Stage::Compute => "compute",
+            Self::Vertex => "vertex",
+            Self::Fragment => "fragment",
+            Self::Compute => "compute",
         }
     }
 }
@@ -452,7 +497,7 @@ impl TestCase for RobustBufferAccessTest {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if pipeline_robustness_features.pipeline_robustness == vk::FALSE {
@@ -474,7 +519,7 @@ impl TestCase for RobustBufferAccessTest {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                        .get_physical_device_features2(context.get_physical_device(), &mut features2);
                 };
             }
             if descriptor_heap_features.descriptor_heap == vk::FALSE {
@@ -571,9 +616,10 @@ impl TestInstance for BufferAccessInstance<'_> {
         let device = robust_device
             .as_ref()
             .map_or_else(|| context.get_device(), |d| d.device());
-        let queue = robust_device
-            .as_ref()
-            .map_or_else(|| context.get_universal_queue(), |d| d.queue());
+        let queue = robust_device.as_ref().map_or_else(
+            || context.get_universal_queue(),
+            hodow_cts_base::vkt::context::RobustnessDevice::queue,
+        );
         let is_texel_access = params.shader_type == ShaderType::TexelCopy;
         let read_from_storage = params.buffer_access_type == BufferAccessType::ReadFromStorage;
         let number_of_bytes_accessed = get_number_of_bytes_accessed(params.shader_type);
@@ -838,7 +884,7 @@ impl TestInstance for BufferAccessInstance<'_> {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
 
@@ -890,19 +936,19 @@ impl TestInstance for BufferAccessInstance<'_> {
             let (in_data, out_data) = if is_texel_access {
                 (
                     vk::ResourceDescriptorDataEXT {
-                        texel_buffer: &in_texel_info,
+                        texel_buffer: &raw const in_texel_info,
                     },
                     vk::ResourceDescriptorDataEXT {
-                        texel_buffer: &out_texel_info,
+                        texel_buffer: &raw const out_texel_info,
                     },
                 )
             } else {
                 (
                     vk::ResourceDescriptorDataEXT {
-                        address_range: &in_address_range,
+                        address_range: &raw const in_address_range,
                     },
                     vk::ResourceDescriptorDataEXT {
-                        address_range: &out_address_range,
+                        address_range: &raw const out_address_range,
                     },
                 )
             };
@@ -920,7 +966,7 @@ impl TestInstance for BufferAccessInstance<'_> {
                 vk::ResourceDescriptorInfoEXT {
                     type_: vk::DescriptorType::UNIFORM_BUFFER,
                     data: vk::ResourceDescriptorDataEXT {
-                        address_range: &indices_address_range,
+                        address_range: &raw const indices_address_range,
                     },
                     ..Default::default()
                 },
@@ -1015,7 +1061,7 @@ impl TestInstance for BufferAccessInstance<'_> {
                     vertices.as_ptr().cast::<u8>(),
                     vertex_buffer.buffer.get_allocation().get_host_ptr(),
                     std::mem::size_of_val(&vertices),
-                )
+                );
             };
             vertex_buffer.flush(device)?;
 
@@ -1308,7 +1354,7 @@ fn buffer_format_name(format: vk::Format) -> &'static str {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn make_test(
     name: &str,
     stage: Stage,

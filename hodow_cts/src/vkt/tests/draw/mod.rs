@@ -56,7 +56,7 @@ use crate::vk::image_util::{make_image_memory_barrier, make_image_subresource_ra
 use crate::vkt::TestCaseGroup;
 
 /// `Draw::transition2DImage`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn transition_2d_image(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,

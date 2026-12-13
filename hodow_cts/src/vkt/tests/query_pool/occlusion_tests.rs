@@ -551,10 +551,10 @@ impl<'a> StateObjects<'a> {
     fn set_vertices(&self, device: &Device, vertices: &[[f32; 4]]) -> Result<(), TestError> {
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 self.vertex_buffer.get_allocation().get_host_ptr(),
                 std::mem::size_of_val(vertices),
-            )
+            );
         };
         flush_alloc(device, self.vertex_buffer.get_allocation())
     }
@@ -669,7 +669,7 @@ impl TestCase for QueryPoolOcclusionTest {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
 
         if self.kind == InstanceKind::Basic {
@@ -710,7 +710,7 @@ impl TestCase for QueryPoolOcclusionTest {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if maintenance9.maintenance9 == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -913,7 +913,7 @@ impl TestInstance for BasicOcclusionQueryInstance<'_> {
                         vk::ImageLayout::GENERAL,
                         &[region],
                         vk::Filter::NEAREST,
-                    )
+                    );
                 };
             }
             AdditionalOp::Resolve => {
@@ -940,7 +940,7 @@ impl TestInstance for BasicOcclusionQueryInstance<'_> {
                         dst.get(),
                         vk::ImageLayout::GENERAL,
                         &[region],
-                    )
+                    );
                 };
             }
             AdditionalOp::None => {}
@@ -958,7 +958,7 @@ impl TestInstance for BasicOcclusionQueryInstance<'_> {
                 *query_pool,
                 BASIC_QUERY_INDEX_CAPTURE_DRAWCALL,
                 vector.query_control_flags,
-            )
+            );
         };
 
         if vector.clear_attachments != ClearAttachments::None {
@@ -1135,7 +1135,7 @@ impl<'a> OcclusionQueryInstance<'a> {
         let mut query_pool_results_buffer = None;
         let mut query_pool_results_buffer_device_address = 0;
         if vector.is_copy_mode() {
-            let num_queries_in_pool = NUM_QUERIES_IN_POOL as u64 + if vector.query_results_dst_offset { 1 } else { 0 };
+            let num_queries_in_pool = NUM_QUERIES_IN_POOL as u64 + u64::from(vector.query_results_dst_offset);
             let element_size = vector.element_size();
             query_pool_results_buffer_size = if vector.query_results_stride == 0 {
                 (element_size + element_size * u64::from(vector.query_results_availability)) * num_queries_in_pool
@@ -1205,7 +1205,7 @@ impl<'a> OcclusionQueryInstance<'a> {
             } else {
                 vk::ImageAspectFlags::DEPTH
             },
-            color_attachment: if clear_color { 0 } else { 1 },
+            color_attachment: u32::from(!clear_color),
             clear_value: if clear_color {
                 vk::ClearValue {
                     color: vk::ClearColorValue { float32: [0.0; 4] },
@@ -1225,7 +1225,7 @@ impl<'a> OcclusionQueryInstance<'a> {
     }
 
     /// `cmdCopyQueryPoolResults`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn cmd_copy_query_pool_results(
         &self,
         res: &FullResources<'a>,
@@ -1250,10 +1250,10 @@ impl<'a> OcclusionQueryInstance<'a> {
                     query_pool,
                     first_query,
                     query_count,
-                    &range,
+                    &raw const range,
                     0,
                     self.test_vector.query_result_flags(),
-                )
+                );
             };
             return;
         }
@@ -1267,7 +1267,7 @@ impl<'a> OcclusionQueryInstance<'a> {
                 dst_offset,
                 stride,
                 self.test_vector.query_result_flags(),
-            )
+            );
         };
     }
 
@@ -1848,10 +1848,10 @@ impl TestInstance for NoAttachmentsInstance<'_> {
         )?;
         unsafe {
             std::ptr::copy_nonoverlapping(
-                vertices.as_ptr() as *const u8,
+                vertices.as_ptr().cast::<u8>(),
                 vertex_buffer.get_allocation().get_host_ptr(),
                 vb_size as usize,
-            )
+            );
         };
         flush_alloc(device, vertex_buffer.get_allocation())?; // strictly speaking, not needed.
 

@@ -17,11 +17,34 @@ INPUT_ATTACHMENT = "input_attachment"
 ACCEL = "acceleration_structure_khr"
 MUTABLE = "mutable"
 
-BASIC_TYPES = [SAMPLER, COMBINED, SAMPLED_IMAGE, STORAGE_IMAGE, UNIFORM_TEXEL, STORAGE_TEXEL, UNIFORM_BUFFER, STORAGE_BUFFER, INPUT_ATTACHMENT, ACCEL]
+BASIC_TYPES = [
+    SAMPLER,
+    COMBINED,
+    SAMPLED_IMAGE,
+    STORAGE_IMAGE,
+    UNIFORM_TEXEL,
+    STORAGE_TEXEL,
+    UNIFORM_BUFFER,
+    STORAGE_BUFFER,
+    INPUT_ATTACHMENT,
+    ACCEL,
+]
 MANDATORY_TYPES = [SAMPLED_IMAGE, STORAGE_IMAGE, UNIFORM_TEXEL, STORAGE_TEXEL, UNIFORM_BUFFER, STORAGE_BUFFER]
 
 # DescriptorTypeFlagBits order, which toDescriptorTypeVector walks
-FLAG_ORDER = [SAMPLER, COMBINED, SAMPLED_IMAGE, STORAGE_IMAGE, UNIFORM_TEXEL, STORAGE_TEXEL, UNIFORM_BUFFER, STORAGE_BUFFER, INPUT_ATTACHMENT, ACCEL, MUTABLE]
+FLAG_ORDER = [
+    SAMPLER,
+    COMBINED,
+    SAMPLED_IMAGE,
+    STORAGE_IMAGE,
+    UNIFORM_TEXEL,
+    STORAGE_TEXEL,
+    UNIFORM_BUFFER,
+    STORAGE_BUFFER,
+    INPUT_ATTACHMENT,
+    ACCEL,
+    MUTABLE,
+]
 
 EXTERNAL_IMAGE_VALUE = 0x41322314
 STORED_VALUE_MASK = 0xFF000000
@@ -119,7 +142,12 @@ class Single:
             c += "      uint readValue = texture(combinedSampler" + ns + ", vec2(0, 0)).r;\n" + printf
             c += "      anyError |= ((readValue == " + base + ") ? 0u : 1u);\n"
         elif t == SAMPLED_IMAGE:
-            c += "      uint readValue = texture(usampler2D(sampledImage" + ns + ", externalSampler), vec2(0, 0)).r;\n" + printf
+            c += (
+                "      uint readValue = texture(usampler2D(sampledImage"
+                + ns
+                + ", externalSampler), vec2(0, 0)).r;\n"
+                + printf
+            )
             c += "      anyError |= ((readValue == " + base + ") ? 0u : 1u);\n"
         elif t == UNIFORM_BUFFER:
             c += "      uint readValue = ubo" + ns + ".val;\n" + printf
@@ -152,7 +180,11 @@ class Single:
             c += "      const float tmax = 10.0;\n"
             c += "      uint candidateFound = 0u;\n"
             c += "      rayQueryEXT rq;\n"
-            c += "      rayQueryInitializeEXT(rq, accelerationStructure" + ns + ", gl_RayFlagsNoneEXT, cullMask, origin, tmin, direction, tmax);\n"
+            c += (
+                "      rayQueryInitializeEXT(rq, accelerationStructure"
+                + ns
+                + ", gl_RayFlagsNoneEXT, cullMask, origin, tmin, direction, tmax);\n"
+            )
             c += "      while (rayQueryProceedEXT(rq)) {\n"
             c += "        const uint candidateType = rayQueryGetIntersectionTypeEXT(rq, false);\n"
             c += "        if (candidateType == gl_RayQueryCandidateIntersectionTriangleEXT || candidateType == gl_RayQueryCandidateIntersectionAABBEXT) {\n"
@@ -227,8 +259,20 @@ class DescriptorSet:
         return any(any(b.needs_aliasing(i) for b in self.bindings) for i in range(self.max_types()))
 
 
-STAGE_NAMES = {"comp": "comp", "vert": "vert", "tesc": "tesc", "tese": "tese", "geom": "geom", "frag": "frag",
-               "rgen": "rgen", "isec": "isec", "ahit": "ahit", "chit": "chit", "miss": "miss", "call": "call"}
+STAGE_NAMES = {
+    "comp": "comp",
+    "vert": "vert",
+    "tesc": "tesc",
+    "tese": "tese",
+    "geom": "geom",
+    "frag": "frag",
+    "rgen": "rgen",
+    "isec": "isec",
+    "ahit": "ahit",
+    "chit": "chit",
+    "miss": "miss",
+    "call": "call",
+}
 ALL_STAGES = ["comp", "vert", "tesc", "tese", "geom", "frag", "rgen", "isec", "ahit", "chit", "miss", "call"]
 REDUCED_STAGES = ["comp", "vert", "frag", "rgen"]
 COMPUTE_ONLY = ["comp"]
@@ -236,14 +280,22 @@ RAY_STAGES = {"rgen", "isec", "ahit", "chit", "miss", "call"}
 
 VERTEX_PREAMBLE = "vec2 vertexPositions[3] = vec2[](\n  vec2(0.0, -0.5),\n  vec2(0.5, 0.5),\n  vec2(-0.5, 0.5)\n);\n"
 VERTEX_BODY = "  gl_Position = vec4(vertexPositions[gl_VertexIndex], 0.0, 1.0);\n"
-TESC_PREAMBLE = ("layout (vertices=3) out;\nin gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_in[gl_MaxPatchVertices];\n"
-                 "out gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_out[];\n")
-TESC_BODY = ("  gl_TessLevelInner[0] = 1.0;\n  gl_TessLevelInner[1] = 1.0;\n  gl_TessLevelOuter[0] = 1.0;\n  gl_TessLevelOuter[1] = 1.0;\n"
-             "  gl_TessLevelOuter[2] = 1.0;\n  gl_TessLevelOuter[3] = 1.0;\n  gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;\n")
-TESE_PREAMBLE = ("layout (triangles, fractional_odd_spacing, cw) in;\nin gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_in[gl_MaxPatchVertices];\n"
-                 "out gl_PerVertex\n{\n  vec4 gl_Position;\n};\n")
-TESE_BODY = ("  gl_Position = (gl_TessCoord.x * gl_in[0].gl_Position) +\n                (gl_TessCoord.y * gl_in[1].gl_Position) +\n"
-             "                (gl_TessCoord.z * gl_in[2].gl_Position);\n")
+TESC_PREAMBLE = (
+    "layout (vertices=3) out;\nin gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_in[gl_MaxPatchVertices];\n"
+    "out gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_out[];\n"
+)
+TESC_BODY = (
+    "  gl_TessLevelInner[0] = 1.0;\n  gl_TessLevelInner[1] = 1.0;\n  gl_TessLevelOuter[0] = 1.0;\n  gl_TessLevelOuter[1] = 1.0;\n"
+    "  gl_TessLevelOuter[2] = 1.0;\n  gl_TessLevelOuter[3] = 1.0;\n  gl_out[gl_InvocationID].gl_Position = gl_in[gl_InvocationID].gl_Position;\n"
+)
+TESE_PREAMBLE = (
+    "layout (triangles, fractional_odd_spacing, cw) in;\nin gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_in[gl_MaxPatchVertices];\n"
+    "out gl_PerVertex\n{\n  vec4 gl_Position;\n};\n"
+)
+TESE_BODY = (
+    "  gl_Position = (gl_TessCoord.x * gl_in[0].gl_Position) +\n                (gl_TessCoord.y * gl_in[1].gl_Position) +\n"
+    "                (gl_TessCoord.z * gl_in[2].gl_Position);\n"
+)
 
 
 def uses_ray_queries(ds):
@@ -263,7 +315,10 @@ def init_programs(ds, stage, use_pc):
 
     extra_set = ""
     extra_bindings = 0
-    extra_set += "layout (set=1, binding=%d) buffer OutputBufferBlock { uint value[%d]; } outputBuffer;\n" % (extra_bindings, num_iterations)
+    extra_set += "layout (set=1, binding=%d) buffer OutputBufferBlock { uint value[%d]; } outputBuffer;\n" % (
+        extra_bindings,
+        num_iterations,
+    )
     extra_bindings += 1
     if use_external_image:
         extra_set += "layout (set=1, binding=%d) uniform utexture2D externalSampledImage;\n" % extra_bindings
@@ -272,7 +327,9 @@ def init_programs(ds, stage, use_pc):
         extra_set += "layout (set=1, binding=%d) uniform sampler externalSampler;\n" % extra_bindings
         extra_bindings += 1
 
-    preamble = "#version 460\n#extension GL_EXT_nonuniform_qualifier : enable\n#extension GL_EXT_debug_printf : enable\n"
+    preamble = (
+        "#version 460\n#extension GL_EXT_nonuniform_qualifier : enable\n#extension GL_EXT_debug_printf : enable\n"
+    )
     ray_tracing = stage in RAY_STAGES
     if ray_tracing:
         preamble += "#extension GL_EXT_ray_tracing : enable\n"
@@ -284,8 +341,10 @@ def init_programs(ds, stage, use_pc):
     elif stage == "comp":
         preamble += "layout (local_size_x=1, local_size_y=1, local_size_z=1) in;\n\n"
     elif stage == "geom":
-        preamble += ("layout (triangles) in;\nlayout (triangle_strip, max_vertices=3) out;\nin gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_in[3];\n"
-                     "out gl_PerVertex\n{\n  vec4 gl_Position;\n};\n")
+        preamble += (
+            "layout (triangles) in;\nlayout (triangle_strip, max_vertices=3) out;\nin gl_PerVertex\n{\n  vec4 gl_Position;\n} gl_in[3];\n"
+            "out gl_PerVertex\n{\n  vec4 gl_Position;\n};\n"
+        )
     elif stage == "tesc":
         preamble += TESC_PREAMBLE
     elif stage == "tese":
@@ -324,8 +383,10 @@ def init_programs(ds, stage, use_pc):
         if stage == "vert":
             shader += VERTEX_BODY
         elif stage == "geom":
-            shader += ("  gl_Position = gl_in[0].gl_Position; EmitVertex();\n  gl_Position = gl_in[1].gl_Position; EmitVertex();\n"
-                       "  gl_Position = gl_in[2].gl_Position; EmitVertex();\n")
+            shader += (
+                "  gl_Position = gl_in[0].gl_Position; EmitVertex();\n  gl_Position = gl_in[1].gl_Position; EmitVertex();\n"
+                "  gl_Position = gl_in[2].gl_Position; EmitVertex();\n"
+            )
         elif stage == "tesc":
             shader += TESC_BODY
         elif stage == "tese":
@@ -334,7 +395,14 @@ def init_programs(ds, stage, use_pc):
         programs["iteration-%d" % it] = (stage, shader)
 
     if stage in ("frag", "geom", "tesc", "tese"):
-        programs["vert"] = ("vert", "#version 460\nout gl_PerVertex\n{\n  vec4 gl_Position;\n};\n" + VERTEX_PREAMBLE + "void main() {\n" + VERTEX_BODY + "}\n")
+        programs["vert"] = (
+            "vert",
+            "#version 460\nout gl_PerVertex\n{\n  vec4 gl_Position;\n};\n"
+            + VERTEX_PREAMBLE
+            + "void main() {\n"
+            + VERTEX_BODY
+            + "}\n",
+        )
     if stage == "tesc":
         programs["tese"] = ("tese", "#version 460\n" + TESE_PREAMBLE + "void main (void)\n{\n" + TESE_BODY + "}\n")
     if stage == "tese":
@@ -352,15 +420,20 @@ def init_programs(ds, stage, use_pc):
             z_dir = "-1.0" if stage == "miss" else "1.0"
             rgen += "  const uint cullMask = 0xFF;\n  const float tMin = 1.0;\n  const float tMax = 10.0;\n"
             rgen += "  const vec3 origin = vec3(0.0, 0.0, 0.0);\n  const vec3 direction = vec3(0.0, 0.0, %s);\n" % z_dir
-            rgen += "  traceRayEXT(externalAS, gl_RayFlagsNoneEXT, cullMask, 0, 0, 0, origin, tMin, direction, tMax, 0);\n"
+            rgen += (
+                "  traceRayEXT(externalAS, gl_RayFlagsNoneEXT, cullMask, 0, 0, 0, origin, tMin, direction, tMax, 0);\n"
+            )
         elif stage == "call":
             rgen += "  executeCallableEXT(0, 0);\n"
         rgen += "}\n"
         programs["rgen"] = ("rgen", rgen)
         if stage == "isec":
             # Intersection shaders ignore the intersection, so a passthrough miss shader is needed
-            programs["miss"] = ("miss", "#version 460 core\n#extension GL_EXT_ray_tracing : require\n"
-                                "layout (location=0) rayPayloadEXT float unusedRayPayload;\n\nvoid main()\n{\n}\n")
+            programs["miss"] = (
+                "miss",
+                "#version 460 core\n#extension GL_EXT_ray_tracing : require\n"
+                "layout (location=0) rayPayloadEXT float unusedRayPayload;\n\nvoid main()\n{\n}\n",
+            )
     return programs
 
 
@@ -425,7 +498,9 @@ def set_cases():
 
     for non_mut in range(3):
         for mut in range(1, 3):
-            bindings = [Single(UNIFORM_BUFFER) for _ in range(non_mut)] + [Single(MUTABLE, [STORAGE_BUFFER]) for _ in range(mut)]
+            bindings = [Single(UNIFORM_BUFFER) for _ in range(non_mut)] + [
+                Single(MUTABLE, [STORAGE_BUFFER]) for _ in range(mut)
+            ]
             yield "misc.out_of_range_%d%d" % (non_mut, mut), DescriptorSet(bindings), COMPUTE_ONLY
 
 

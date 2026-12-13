@@ -94,7 +94,7 @@ impl TestCase for DrawCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if features.shader_draw_parameters == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -174,7 +174,7 @@ impl DrawTest<'_> {
         let white = [1.0f32; 4];
         let mut data = Vec::new();
         let junk = |data: &mut Vec<VertexElementData>, x: f32, y: f32| {
-            data.push(VertexElementData::new([x, y, 1.0, 1.0], white, -1i32 as u32))
+            data.push(VertexElementData::new([x, y, 1.0, 1.0], white, -1i32 as u32));
         };
 
         let mut ref_index = (NDX_FIRST_VERTEX - OFFSET_FIRST_INDEX) as i32;
@@ -207,7 +207,7 @@ impl DrawTest<'_> {
         junk(&mut data, 1.0, -1.0);
 
         // Make sure constants are up to date
-        debug_assert!(data.len() as u32 == NDX_SECOND_VERTEX + NUM_VERTICES + 2);
+        debug_assert_eq!(data.len() as u32, NDX_SECOND_VERTEX + NUM_VERTICES + 2);
         const { assert!(NDX_SECOND_VERTEX - NDX_FIRST_VERTEX - NUM_VERTICES == 3) };
         data
     }
@@ -266,7 +266,7 @@ impl DrawTest<'_> {
                     index_buffer.expect("index buffer").get(),
                     0,
                     vk::IndexType::UINT32,
-                )
+                );
             };
         }
 
@@ -393,7 +393,7 @@ impl DrawTest<'_> {
                 commands.as_ptr().cast::<u8>(),
                 indirect_buffer.get_allocation().get_host_ptr(),
                 data_size,
-            )
+            );
         };
         flush_alloc(self.context.get_device(), indirect_buffer.get_allocation())
     }
@@ -456,7 +456,7 @@ impl TestInstance for DrawTest<'_> {
                     indices.as_ptr().cast::<u8>(),
                     buffer.get_allocation().get_host_ptr(),
                     index_buffer_size,
-                )
+                );
             };
             flush_alloc(device, buffer.get_allocation())?;
             Some(buffer)

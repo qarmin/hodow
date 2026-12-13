@@ -427,7 +427,6 @@ fn find_num_position_deviation_failing_pixels(
 /// must match within `threshold`, allowing only a small position deviation
 /// (`max_position_deviation`, a 3x3 search kernel in `DrawTest::compare`'s own call)
 /// rather than the coverage-relaxation the line/triangle comparisons use.
-#[allow(clippy::too_many_arguments)]
 pub fn int_threshold_position_deviation_error_threshold_compare(
     reference: &Surface,
     result: &Surface,

@@ -50,7 +50,7 @@ pub struct FragmentShadingContext {
 }
 
 impl FragmentShadingContext {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn new(
         varying0: *const GenericVec4,
         varying1: *const GenericVec4,
@@ -286,9 +286,9 @@ mod tests {
         ];
         let mut outputs = vec![GenericVec4::zero(); 1];
         let context = FragmentShadingContext::new(
-            &varyings[0],
-            &varyings[1],
-            &varyings[2],
+            &raw const varyings[0],
+            &raw const varyings[1],
+            &raw const varyings[2],
             outputs.as_mut_ptr(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),

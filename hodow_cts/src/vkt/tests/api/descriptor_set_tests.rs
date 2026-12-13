@@ -176,7 +176,7 @@ fn descriptor_set_layout_lifetime_compute_test(context: &Context<'_>) -> TestOut
             result.get_allocation().get_host_ptr(),
             0,
             RESULT_BUFFER_DATA_SIZE as usize,
-        )
+        );
     };
     flush_alloc(vk, result.get_allocation())?;
 

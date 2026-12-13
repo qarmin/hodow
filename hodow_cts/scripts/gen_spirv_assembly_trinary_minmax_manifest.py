@@ -106,11 +106,10 @@ def assembly(operation, base, size, components):
             capabilities += "OpCapability Int16\n"
         elif size == 64:
             capabilities += "OpCapability Int64\n"
-    else:
-        if size == 16:
-            capabilities += "OpCapability Float16\n"
-        elif size == 64:
-            capabilities += "OpCapability Float64\n"
+    elif size == 16:
+        capabilities += "OpCapability Float16\n"
+    elif size == 64:
+        capabilities += "OpCapability Float64\n"
     if size == 8:
         capabilities += "OpCapability StorageBuffer8BitAccess\n"
         extensions += 'OpExtension "SPV_KHR_8bit_storage"\n'

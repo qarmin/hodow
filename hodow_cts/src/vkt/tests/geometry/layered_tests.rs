@@ -51,7 +51,7 @@ enum TestType {
     AllLayers,
     /// draw different content to different layers
     DifferentContent,
-    /// draw to all layers, verify gl_Layer fragment input
+    /// draw to all layers, verify `gl_Layer` fragment input
     LayerId,
     /// draw to all layers, one invocation per layer
     InvocationPerLayer,
@@ -195,7 +195,7 @@ fn layered_buffer_size(image: &ImageParams, pixel_size: u64, alignment: u64) -> 
 }
 
 /// `checkImageFormatProperties`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn check_image_format_properties(
     context: &Context<'_>,
     image_type: vk::ImageType,
@@ -314,7 +314,7 @@ fn make_render_pass(
         layout: vk::ImageLayout::COLOR_ATTACHMENT_OPTIMAL,
     };
     let depth_stencil_attachment_ref = vk::AttachmentReference {
-        attachment: if has_color { 1 } else { 0 },
+        attachment: u32::from(has_color),
         layout: vk::ImageLayout::DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
     };
 
@@ -325,13 +325,13 @@ fn make_render_pass(
         input_attachments: std::ptr::null(),
         color_attachment_count: u32::from(has_color),
         color_attachments: if has_color {
-            &color_attachment_ref
+            &raw const color_attachment_ref
         } else {
             std::ptr::null()
         },
         resolve_attachments: std::ptr::null(),
         depth_stencil_attachment: if has_depth_stencil {
-            &depth_stencil_attachment_ref
+            &raw const depth_stencil_attachment_ref
         } else {
             std::ptr::null()
         },
@@ -392,9 +392,9 @@ fn make_render_pass_with_self_dependency(
 
 /// `makeGraphicsPipeline` of this file: points, no vertex input, a geometry shader, and a depth/stencil state that counts
 /// stencil increments when `use_depth_stencil` is set.
-#[allow(clippy::too_many_arguments)]
-fn make_graphics_pipeline<'a>(
-    device: &'a Device,
+#[expect(clippy::too_many_arguments)]
+fn make_graphics_pipeline(
+    device: &Device,
     pipeline_layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
     vertex_module: vk::ShaderModule,
@@ -402,7 +402,7 @@ fn make_graphics_pipeline<'a>(
     fragment_module: vk::ShaderModule,
     render_size: (u32, u32),
     use_depth_stencil: bool,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let stencil_op_state = vk::StencilOpState::builder()
         .fail_op(vk::StencilOp::KEEP)
         .pass_op(vk::StencilOp::INCREMENT_AND_CLAMP)
@@ -511,7 +511,7 @@ fn copy_layered_image_to_buffer(
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 buffer,
                 &[region],
-            )
+            );
         };
     }
     // Buffer write barrier
@@ -844,9 +844,9 @@ fn verify_layer_content(
             let clear_color = SECONDARY_CMD_BUF_CLEAR_COLORS[layer_ndx as usize % SECONDARY_CMD_BUF_CLEAR_COLORS.len()];
             let quad_color = S_COLORS[layer_ndx as usize % S_COLORS.len()];
             // The first draw: blend clearColor and quadColor
-            let first_draw: [f32; 4] = std::array::from_fn(|c| (clear_color[c] + quad_color[c]) * 0.5);
+            let first_draw: [f32; 4] = std::array::from_fn(|c| f32::midpoint(clear_color[c], quad_color[c]));
             // The second draw: blend previous result and quadColor
-            let second_draw: [f32; 4] = std::array::from_fn(|c| (first_draw[c] + quad_color[c]) * 0.5);
+            let second_draw: [f32; 4] = std::array::from_fn(|c| f32::midpoint(first_draw[c], quad_color[c]));
 
             verify_image_single_colored_row(
                 image,
@@ -1374,7 +1374,7 @@ fn test_layered_read_back(context: &Context<'_>, params: TestParams) -> TestOutc
                         color.image.get(),
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &[buffer_image_copy_region],
-                    )
+                    );
                 };
             }
 
@@ -1411,7 +1411,7 @@ fn test_layered_read_back(context: &Context<'_>, params: TestParams) -> TestOutc
                         ds_image.get(),
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &[buffer_image_copy_region],
-                    )
+                    );
                 };
             }
 
@@ -1441,7 +1441,7 @@ fn test_layered_read_back(context: &Context<'_>, params: TestParams) -> TestOutc
                             .add(buffer_offset as usize),
                         stencil_value,
                         buffer_slice_size as usize,
-                    )
+                    );
                 };
                 flush_alloc(vk, stencil_buffer.get_allocation())?;
                 unsafe {
@@ -1451,7 +1451,7 @@ fn test_layered_read_back(context: &Context<'_>, params: TestParams) -> TestOutc
                         ds_image.get(),
                         vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                         &[buffer_image_copy_region],
-                    )
+                    );
                 };
             }
         }
@@ -1526,7 +1526,7 @@ fn test_layered_read_back(context: &Context<'_>, params: TestParams) -> TestOutc
                     pass_value.to_ne_bytes().as_ptr(),
                     uniform_bufs[pass].get_allocation().get_host_ptr(),
                     std::mem::size_of::<u32>(),
-                )
+                );
             };
             flush_alloc(vk, uniform_bufs[pass].get_allocation())?;
 
@@ -1548,7 +1548,7 @@ fn test_layered_read_back(context: &Context<'_>, params: TestParams) -> TestOutc
                     0,
                     &[descriptor_sets[pass].get()],
                     &[],
-                )
+                );
             };
             begin_render_pass(
                 vk,
@@ -1990,7 +1990,7 @@ fn test_secondary_cmd_buffer(context: &Context<'_>, params: TestParams) -> TestO
                     offscreen_image.get(),
                     vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                     &[buffer_image_copy_region],
-                )
+                );
             };
         }
 
@@ -2032,7 +2032,7 @@ fn test_secondary_cmd_buffer(context: &Context<'_>, params: TestParams) -> TestO
             0,
             &[*descriptor_set],
             &[],
-        )
+        );
     };
 
     // Clear framebuffer: upper right corner for half of the layers and bottom right for the others

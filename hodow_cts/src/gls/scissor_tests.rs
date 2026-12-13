@@ -126,7 +126,7 @@ fn draw_primitives(gl: &glw::Functions, program: GLuint, gl_type: GLenum, positi
 /// `drawQuad` - two triangles over `p0`..`p1`, sharing `a_position`'s hard-wired
 /// location-free lookup (upstream looks the attribute up by name every call too).
 fn draw_quad(gl: &glw::Functions, program: GLuint, p0: [f32; 3], p1: [f32; 3]) {
-    let hz = (p0[2] + p1[2]) * 0.5;
+    let hz = f32::midpoint(p0[2], p1[2]);
     #[rustfmt::skip]
     let position: [f32; 16] = [
         p0[0], p0[1], p0[2], 1.0,
@@ -569,8 +569,8 @@ unsafe fn clear_framebuffer_buffers(gl: &glw::Functions, color: Color, depth: f3
             Color::Int(i) => gl.clear_bufferiv(glw::GL_COLOR, 0, i.as_ptr()),
             Color::Uint(u) => gl.clear_bufferuiv(glw::GL_COLOR, 0, u.as_ptr()),
         }
-        gl.clear_bufferfv(glw::GL_DEPTH, 0, &depth);
-        gl.clear_bufferiv(glw::GL_STENCIL, 0, &stencil);
+        gl.clear_bufferfv(glw::GL_DEPTH, 0, &raw const depth);
+        gl.clear_bufferiv(glw::GL_STENCIL, 0, &raw const stencil);
     }
 }
 

@@ -76,17 +76,5 @@ env_logger = "0.11"
 # The `board` subcommand's progress log, in the same format hodow prints.
 handsome_logger = "0.10.0"
 
-# The ported Khronos CTS keeps the C++ shape of its source (so it can be diffed against upstream), which the workspace's strict
-# lint set of the hand-written crates would flag everywhere; only the allows the whole project shares apply here.
-[lints.clippy]
-upper_case_acronyms = "allow"
-approx_constant = "allow"
-needless_range_loop = "allow"
-chunks_exact_to_as_chunks = "allow"
-too_many_arguments = "allow"
-type_complexity = "allow"
-enum_variant_names = "allow"
-field_reassign_with_default = "allow"
-
-[lints.cargo]
-non_kebab_case_bins = "allow"
+[lints]
+workspace = true

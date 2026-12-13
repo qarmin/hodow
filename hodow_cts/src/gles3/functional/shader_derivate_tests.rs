@@ -135,7 +135,7 @@ fn get_single_ulp_for_exponent(exp: i32, num_mantissa_bits: i32) -> f32 {
         Float32::construct(1, exp, (1 << 23) | (1 << ulp_bit_ndx)).as_float()
             - Float32::construct(1, exp, 1 << 23).as_float()
     } else {
-        debug_assert!(num_mantissa_bits == 0);
+        debug_assert_eq!(num_mantissa_bits, 0);
         Float32::construct(1, exp, 1 << 23).as_float()
     }
 }
@@ -312,7 +312,10 @@ fn verify_constant_derivate(
 
 /// `LogVecComps` - the first `num_comps` components, as upstream prints them.
 fn log_vec_comps(v: [f32; 4], num_comps: i32) -> String {
-    let comps: Vec<String> = v[..num_comps as usize].iter().map(|c| c.to_string()).collect();
+    let comps: Vec<String> = v[..num_comps as usize]
+        .iter()
+        .map(std::string::ToString::to_string)
+        .collect();
     if num_comps == 1 {
         comps[0].clone()
     } else {
@@ -342,7 +345,7 @@ impl Linear2DFunctionEvaluator {
 }
 
 /// `reverifyConstantDerivateWithFlushRelaxations`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn reverify_constant_derivate_with_flush_relaxations(
     result: &ConstPixelBufferAccess<'_>,
     data_type: DataType,
@@ -470,7 +473,7 @@ fn reverify_constant_derivate_with_flush_relaxations(
                     if num_failed_pixels < MAX_FAILED_MESSAGES {
                         log::debug!(
                             "Error in pixel at {x}, {y} with component {c} (channel {}): dFd{} ~= {}, valid range [{}, {}]",
-                            "rgba".as_bytes()[c] as char,
+                            b"rgba"[c] as char,
                             if derivate_func == DerivateFunc::Dfdx { 'x' } else { 'y' },
                             result_derivative[c],
                             final_result_range.lo(),
@@ -635,7 +638,7 @@ impl TriangleDerivateCase {
     }
 
     /// `LinearDerivateCase::LinearDerivateCase`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn linear(
         name: String,
         func: DerivateFunc,
@@ -868,7 +871,12 @@ fn init_texture(case: &TriangleDerivateCase, context: &Context) -> Result<InitDa
                 let xf = (x as f32 + 0.5) / level_w as f32;
                 let yf = (y as f32 + 0.5) / level_h as f32;
                 // Make x and y data to have dependency to both axes so that dfdx(tex).y and dfdy(tex).x are nonzero.
-                let s = [xf + yf / 2.0, yf + xf / 2.0, (xf + yf) / 2.0, 1.0 - (xf + yf) / 2.0];
+                let s = [
+                    xf + yf / 2.0,
+                    yf + xf / 2.0,
+                    f32::midpoint(xf, yf),
+                    1.0 - f32::midpoint(xf, yf),
+                ];
                 let color: [f32; 4] =
                     std::array::from_fn(|c| tex_value_min[c] + (tex_value_max[c] - tex_value_min[c]) * s[c]);
                 level0.set_pixel(color, x, y, 0);
@@ -1026,7 +1034,7 @@ impl TestCase for TriangleDerivateCase {
 impl TriangleDerivateCase {
     /// The draw, the readback and the verification - the body of
     /// `TriangleDerivateCase::iterate` after the framebuffer is up.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn render_and_verify(
         &self,
         context: &Context,
@@ -1081,12 +1089,12 @@ impl TriangleDerivateCase {
                 max[3],
                 min[0],
                 max[1],
-                (min[2] + max[2]) * 0.5,
-                (min[3] + max[3]) * 0.5,
+                f32::midpoint(min[2], max[2]),
+                f32::midpoint(min[3], max[3]),
                 max[0],
                 min[1],
-                (min[2] + max[2]) * 0.5,
-                (min[3] + max[3]) * 0.5,
+                f32::midpoint(min[2], max[2]),
+                f32::midpoint(min[3], max[3]),
                 max[0],
                 max[1],
                 max[2],
@@ -1099,9 +1107,9 @@ impl TriangleDerivateCase {
             // This way the values go from min -> (max+min) / 2 or (max+min) / 2 -> max
             // depending on the triangle, but the derivative is the same for both.
             if self.use_asymmetric_coords {
-                coords[4] = (min[0] + max[0]) * 0.5;
+                coords[4] = f32::midpoint(min[0], max[0]);
                 coords[8] = coords[4];
-                coords[5] = (min[1] + max[1]) * 0.5;
+                coords[5] = f32::midpoint(min[1], max[1]);
                 coords[9] = coords[5];
             }
 
@@ -1339,12 +1347,12 @@ impl TriangleDerivateCase {
                     [
                         value_ramp[2] / w / 2.0,
                         value_ramp[2] / h / 2.0,
-                        (init.coord_min[2] + init.coord_min[2]) / 2.0,
+                        f32::midpoint(init.coord_min[2], init.coord_min[2]),
                     ],
                     [
                         -value_ramp[3] / w / 2.0,
                         -value_ramp[3] / h / 2.0,
-                        (init.coord_max[3] + init.coord_max[3]) / 2.0,
+                        f32::midpoint(init.coord_max[3], init.coord_max[3]),
                     ],
                 ],
             };
@@ -1490,12 +1498,12 @@ impl TriangleDerivateCase {
                     [
                         value_ramp[2] / w / 2.0,
                         value_ramp[2] / h / 2.0,
-                        (tex.value_min[2] + tex.value_min[2]) / 2.0,
+                        f32::midpoint(tex.value_min[2], tex.value_min[2]),
                     ],
                     [
                         -value_ramp[3] / w / 2.0,
                         -value_ramp[3] / h / 2.0,
-                        (tex.value_max[3] + tex.value_max[3]) / 2.0,
+                        f32::midpoint(tex.value_max[3], tex.value_max[3]),
                     ],
                 ],
             };

@@ -312,7 +312,7 @@ impl TestInstance for NegativeViewportHeightTestInstance<'_> {
                     target.buffer.get(),
                     WIDTH as u32,
                     HEIGHT as u32,
-                )
+                );
             },
         )?;
 
@@ -539,7 +539,7 @@ impl TestInstance for OffScreenViewportInstance<'_> {
                     color_res.buffer.get(),
                     fb_size,
                     fb_size,
-                )
+                );
             },
         )?;
         crate::vk::cmd_util::submit_commands_and_wait(device, queue, *cmd_buffer)?;
@@ -590,14 +590,14 @@ fn populate_test_group(group: &mut TestCaseGroup, zero_viewport_height: bool, gr
     }
 }
 
-/// `createNegativeViewportHeightTests` - negative viewport height (VK_KHR_maintenance1)
+/// `createNegativeViewportHeightTests` - negative viewport height (`VK_KHR_maintenance1`)
 pub fn create_negative_viewport_height_tests(group_params: GroupParams) -> TestCaseGroup {
     let mut group = TestCaseGroup::new("negative_viewport_height");
     populate_test_group(&mut group, false, group_params);
     group
 }
 
-/// `createZeroViewportHeightTests` - zero viewport height (VK_KHR_maintenance1)
+/// `createZeroViewportHeightTests` - zero viewport height (`VK_KHR_maintenance1`)
 pub fn create_zero_viewport_height_tests(group_params: GroupParams) -> TestCaseGroup {
     let mut group = TestCaseGroup::new("zero_viewport_height");
     populate_test_group(&mut group, false, group_params);

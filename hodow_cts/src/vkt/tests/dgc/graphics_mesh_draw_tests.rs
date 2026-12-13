@@ -77,38 +77,38 @@ enum PipelineType {
 
 impl PipelineType {
     fn is_shader_objects(self) -> bool {
-        self == PipelineType::ShaderObjects
+        self == Self::ShaderObjects
     }
 
     fn is_gpl_mix(self) -> bool {
-        matches!(self, PipelineType::GplMixBaseFast | PipelineType::GplMixBaseOpt)
+        matches!(self, Self::GplMixBaseFast | Self::GplMixBaseOpt)
     }
 
     fn numeric(self) -> u32 {
         match self {
-            PipelineType::Monolithic => 0,
-            PipelineType::ShaderObjects => 1,
-            PipelineType::GplFast => 2,
-            PipelineType::GplOptimized => 3,
-            PipelineType::GplMixBaseFast => 4,
-            PipelineType::GplMixBaseOpt => 5,
+            Self::Monolithic => 0,
+            Self::ShaderObjects => 1,
+            Self::GplFast => 2,
+            Self::GplOptimized => 3,
+            Self::GplMixBaseFast => 4,
+            Self::GplMixBaseOpt => 5,
         }
     }
 
     fn name(self) -> &'static str {
         match self {
-            PipelineType::Monolithic => "monolithic",
-            PipelineType::ShaderObjects => "shader_objects",
-            PipelineType::GplFast => "gpl_fast",
-            PipelineType::GplOptimized => "gpl_optimized",
-            PipelineType::GplMixBaseFast => "gpl_mix_base_fast",
-            PipelineType::GplMixBaseOpt => "gpl_mix_base_opt",
+            Self::Monolithic => "monolithic",
+            Self::ShaderObjects => "shader_objects",
+            Self::GplFast => "gpl_fast",
+            Self::GplOptimized => "gpl_optimized",
+            Self::GplMixBaseFast => "gpl_mix_base_fast",
+            Self::GplMixBaseOpt => "gpl_mix_base_opt",
         }
     }
 
     /// `getGeneralConstructionType` for the library types.
     fn base_is_fast(self) -> bool {
-        matches!(self, PipelineType::GplFast | PipelineType::GplMixBaseFast)
+        matches!(self, Self::GplFast | Self::GplMixBaseFast)
     }
 }
 
@@ -338,7 +338,7 @@ fn write_dgc_buffer<T: Copy>(device: &Device, buffer: &DgcBuffer<'_>, data: &[T]
             data.as_ptr().cast::<u8>(),
             alloc.get_host_ptr(),
             std::mem::size_of_val(data),
-        )
+        );
     };
     flush_alloc(device, alloc)
 }
@@ -452,7 +452,7 @@ impl TestInstance for MeshDrawInstance<'_> {
         // Coverage block data for the task shader.
         let mut coverage: Vec<u32> = vec![WIDTH; HEIGHT as usize];
         if params.task_shader {
-            for cols_per_row in coverage.iter_mut() {
+            for cols_per_row in &mut coverage {
                 *cols_per_row = rnd.get_int(0, WIDTH as i32 - 1) as u32;
             }
         }
@@ -988,7 +988,7 @@ impl TestInstance for MeshDrawInstance<'_> {
                         rec_cmd_buffer,
                         cmds_info.get(),
                         *preprocess_state_cmd_buffer,
-                    )
+                    );
                 };
                 // Delete the state cmd buffer immediately as allowed by the spec.
                 separate_state_cmd_buffer = None;

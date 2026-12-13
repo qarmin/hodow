@@ -83,7 +83,7 @@ impl RGBA {
         self.value
     }
 
-    pub fn is_below_threshold(self, thr: RGBA) -> bool {
+    pub fn is_below_threshold(self, thr: Self) -> bool {
         self.get_red() <= thr.get_red()
             && self.get_green() <= thr.get_green()
             && self.get_blue() <= thr.get_blue()
@@ -137,10 +137,10 @@ impl RGBA {
 
 /// `operator+` - saturating, as upstream documents.
 impl std::ops::Add for RGBA {
-    type Output = RGBA;
+    type Output = Self;
 
-    fn add(self, b: RGBA) -> RGBA {
-        RGBA::new(
+    fn add(self, b: Self) -> Self {
+        Self::new(
             (self.get_red() + b.get_red()).clamp(0, 255),
             (self.get_green() + b.get_green()).clamp(0, 255),
             (self.get_blue() + b.get_blue()).clamp(0, 255),

@@ -121,7 +121,7 @@ fn create_render_pass<'a>(
             color_attachment_count: colors[i].len() as u32,
             color_attachments: colors[i].as_ptr(),
             resolve_attachments: std::ptr::null(),
-            depth_stencil_attachment: depth_stencils[i].as_ref().map_or(std::ptr::null(), |d| d as *const _),
+            depth_stencil_attachment: depth_stencils[i].as_ref().map_or(std::ptr::null(), std::ptr::from_ref),
             preserve_attachment_count: 0,
             preserve_attachments: std::ptr::null(),
         })
@@ -329,10 +329,10 @@ fn vertex_buffer<'a>(context: &'a Context<'a>, vertices: &[[f32; 4]]) -> Result<
     )?;
     unsafe {
         std::ptr::copy_nonoverlapping(
-            vertices.as_ptr() as *const u8,
+            vertices.as_ptr().cast::<u8>(),
             buffer.get_allocation().get_host_ptr(),
             size as usize,
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
     Ok(buffer)
@@ -360,7 +360,7 @@ struct SelfBackwardsCase {
 }
 
 impl TestCase for SelfBackwardsCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "geometry_to_indirectdraw"
     }
 
@@ -433,9 +433,12 @@ impl TestInstance for SelfBackwardsInstance<'_> {
         };
         unsafe {
             std::ptr::write_unaligned(
-                indirect_buffer.get_allocation().get_host_ptr() as *mut vk::DrawIndirectCommand,
+                indirect_buffer
+                    .get_allocation()
+                    .get_host_ptr()
+                    .cast::<vk::DrawIndirectCommand>(),
                 draw_indirect_command,
-            )
+            );
         };
         flush_alloc(device, indirect_buffer.get_allocation())?;
 
@@ -452,7 +455,7 @@ impl TestInstance for SelfBackwardsInstance<'_> {
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::STORAGE_BUFFER,
-            buffer_info: &buffer_info,
+            buffer_info: &raw const buffer_info,
             ..Default::default()
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };
@@ -640,7 +643,7 @@ struct CoherencyCase {
 }
 
 impl TestCase for CoherencyCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "test"
     }
 
@@ -789,7 +792,7 @@ impl TestInstance for CoherencyInstance<'_> {
             dst_binding: 0,
             descriptor_count: 1,
             descriptor_type: vk::DescriptorType::INPUT_ATTACHMENT,
-            image_info: &image_info,
+            image_info: &raw const image_info,
             ..Default::default()
         };
         unsafe { device.update_descriptor_sets(&[write], &[] as &[vk::CopyDescriptorSet]) };

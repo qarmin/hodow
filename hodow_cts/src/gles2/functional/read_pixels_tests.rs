@@ -260,7 +260,7 @@ pub fn create_tests() -> TestCaseGroup {
             // `m_seed(deStringHash(name))` - the case's own name is its rng seed.
             let seed = de_string_hash(&name);
             add_api_case(&mut group, name, move |case: &mut ApiCase<'_>| {
-                read_pixels_test(case, choose_format, alignment, seed)
+                read_pixels_test(case, choose_format, alignment, seed);
             });
         }
     }

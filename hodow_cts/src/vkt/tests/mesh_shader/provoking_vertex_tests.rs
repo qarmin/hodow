@@ -96,7 +96,7 @@ impl TestCase for ProvokingVertexCase {
                 unsafe {
                     context
                         .get_instance()
-                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                        .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
                 };
             }
             if pv_properties.provoking_vertex_mode_per_pipeline == vk::FALSE {

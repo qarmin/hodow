@@ -28,7 +28,7 @@ EXTENSIONS = {
 
 
 def strip_comments(text: str) -> str:
-    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
     return re.sub(r"//[^\n]*", "", text)
 
 
@@ -87,7 +87,9 @@ def generate(cts_dir: Path) -> str:
     out.append(f"pub const COPY_TEX_IMAGE_FORMATS: [CopyTexImageFormat; {len(copies)}] = [")
     for args in copies:
         ext = args[1] if len(args) > 1 else None
-        out.append(f'    CopyTexImageFormat {{ name: "{lower_name(args[0])}", internal_format: glw::{args[0]}, required_extension: {extension(ext)} }},')
+        out.append(
+            f'    CopyTexImageFormat {{ name: "{lower_name(args[0])}", internal_format: glw::{args[0]}, required_extension: {extension(ext)} }},'
+        )
     out.append("];")
     out.append("")
 
@@ -96,7 +98,9 @@ def generate(cts_dir: Path) -> str:
     for args in renderbuffers:
         kind = "".join(part.capitalize() for part in args[1].removeprefix("RENDERBUFFER_").lower().split("_"))
         ext = args[2] if len(args) > 2 else None
-        out.append(f'    RenderbufferFormat {{ name: "{lower_name(args[0])}", format: glw::{args[0]}, type_: RenderbufferType::{kind}, required_extension: {extension(ext)} }},')
+        out.append(
+            f'    RenderbufferFormat {{ name: "{lower_name(args[0])}", format: glw::{args[0]}, type_: RenderbufferType::{kind}, required_extension: {extension(ext)} }},'
+        )
     out.append("];")
     out.append("")
     return "\n".join(out)

@@ -74,41 +74,41 @@ enum Fs {
 
 impl Fs {
     /// The values `FS::BASIC` .. `FS::IMAGE_STORE`, i.e. everything below `FS::LAST`.
-    const ALL: [Fs; 11] = [
-        Fs::Basic,
-        Fs::DepthGreater,
-        Fs::DepthLess,
-        Fs::DepthUnchanged,
-        Fs::DepthGreaterOverride,
-        Fs::DepthLessOverride,
-        Fs::WriteDepthOverride,
-        Fs::EarlyFragTests,
-        Fs::Discard,
-        Fs::Atomic,
-        Fs::ImageStore,
+    const ALL: [Self; 11] = [
+        Self::Basic,
+        Self::DepthGreater,
+        Self::DepthLess,
+        Self::DepthUnchanged,
+        Self::DepthGreaterOverride,
+        Self::DepthLessOverride,
+        Self::WriteDepthOverride,
+        Self::EarlyFragTests,
+        Self::Discard,
+        Self::Atomic,
+        Self::ImageStore,
     ];
 
     /// `fragShaderToName`
     fn shader_name(self) -> &'static str {
         match self {
-            Fs::Basic => "basic-frag",
-            Fs::DepthGreater => "depth-greater-frag",
-            Fs::DepthLess => "depth-less-frag",
-            Fs::DepthUnchanged => "depth-unchanged-frag",
-            Fs::DepthGreaterOverride => "depth-greater-override-frag",
-            Fs::DepthLessOverride => "depth-less-override-frag",
-            Fs::WriteDepthOverride => "write-depth-override-frag",
-            Fs::EarlyFragTests => "early-frag-tests-frag",
-            Fs::Discard => "discard-frag",
-            Fs::Atomic => "atomic-frag",
-            Fs::ImageStore => "image-store-frag",
+            Self::Basic => "basic-frag",
+            Self::DepthGreater => "depth-greater-frag",
+            Self::DepthLess => "depth-less-frag",
+            Self::DepthUnchanged => "depth-unchanged-frag",
+            Self::DepthGreaterOverride => "depth-greater-override-frag",
+            Self::DepthLessOverride => "depth-less-override-frag",
+            Self::WriteDepthOverride => "write-depth-override-frag",
+            Self::EarlyFragTests => "early-frag-tests-frag",
+            Self::Discard => "discard-frag",
+            Self::Atomic => "atomic-frag",
+            Self::ImageStore => "image-store-frag",
         }
     }
 
     fn is_depth_override(self) -> bool {
         matches!(
             self,
-            Fs::DepthGreaterOverride | Fs::DepthLessOverride | Fs::WriteDepthOverride
+            Self::DepthGreaterOverride | Self::DepthLessOverride | Self::WriteDepthOverride
         )
     }
 }
@@ -168,7 +168,7 @@ struct BindPipelineData {
 #[derive(Clone, Copy)]
 struct BeginRenderPassData {
     depth_load_op: vk::AttachmentLoadOp,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     depth_store_op: vk::AttachmentStoreOp,
     depth_clear_value: f32,
     stencil_clear_value: u32,
@@ -241,7 +241,10 @@ struct TestParams {
 
 /// `StepHelpers`
 mod step_helpers {
-    use super::*;
+    use super::{
+        BeginRenderPassData, BindPipelineData, ClearBlitCopyData, DrawData, DrawMode, Fs, StepData, TestStep,
+        TestStepType, vk,
+    };
 
     fn default_bind_pipeline_data(depth_compare_op: vk::CompareOp) -> BindPipelineData {
         BindPipelineData {
@@ -291,7 +294,7 @@ mod step_helpers {
     }
 
     /// `bindPipeline(depthCompareOp, FS::BASIC, ENABLE, ENABLE, StencilTest::ENABLE, stencilCompareOp, ...)`
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     pub fn bind_stencil_pipeline(
         depth_compare_op: vk::CompareOp,
         stencil_compare_op: vk::CompareOp,
@@ -440,7 +443,11 @@ mod step_helpers {
     }
 }
 
-use step_helpers::*;
+use step_helpers::{
+    begin_render_pass, begin_render_pass_default, begin_render_pass_full, begin_secondary, bind_blend_pipeline,
+    bind_pipeline, bind_pipeline_with, bind_stencil_pipeline, blit_depth, clear_depth_attachment, clear_depth_image,
+    copy_buffer, copy_image, draw, draw_mode, end_render_pass, end_secondary, suspend_resume_rendering,
+};
 
 /// `FramebufferState`
 struct FramebufferState {
@@ -725,7 +732,7 @@ impl LrzTestInstance<'_> {
             depth: [[0.0; DEPTH_LAYER_COUNT]; DEPTH_IMAGE_COUNT],
             stencil: 0,
         };
-        let is_row_odd = y % 2 != 0;
+        let is_row_odd = !y.is_multiple_of(2);
         let mut depth_image_index = 0usize;
         let mut depth_image_layer = 0usize;
         let mut bound_pipeline: Option<BindPipelineData> = None;
@@ -1086,9 +1093,9 @@ impl LrzTestInstance<'_> {
                 input_attachment_count: 0,
                 input_attachments: std::ptr::null(),
                 color_attachment_count: 1,
-                color_attachments: &color_reference2,
+                color_attachments: &raw const color_reference2,
                 resolve_attachments: std::ptr::null(),
-                depth_stencil_attachment: &depth_reference2,
+                depth_stencil_attachment: &raw const depth_reference2,
                 preserve_attachment_count: 0,
                 preserve_attachments: std::ptr::null(),
             };
@@ -1099,7 +1106,7 @@ impl LrzTestInstance<'_> {
                 attachment_count: attachments2.len() as u32,
                 attachments: attachments2.as_ptr(),
                 subpass_count: 1,
-                subpasses: &subpass,
+                subpasses: &raw const subpass,
                 dependency_count: 0,
                 dependencies: std::ptr::null(),
                 correlated_view_mask_count: 0,
@@ -1828,7 +1835,7 @@ impl TestInstance for LrzTestInstance<'_> {
                             cmd_buffer,
                             vk::PipelineBindPoint::GRAPHICS,
                             *pipelines[pipeline_index],
-                        )
+                        );
                     };
                     pipeline_index += 1;
                 }
@@ -1934,7 +1941,7 @@ impl TestInstance for LrzTestInstance<'_> {
                     unsafe { device.cmd_clear_attachments(cmd_buffer, &[clear_attachment], &[clear_rect]) };
                 }
                 (TestStepType::ClearImage, StepData::ClearBlitCopy(cd)) => {
-                    debug_assert!(cmd_buffer == *primary_command_buffer);
+                    debug_assert_eq!(cmd_buffer, *primary_command_buffer);
                     let clear_value = vk::ClearDepthStencilValue {
                         depth: cd.depth,
                         stencil: 0,
@@ -1948,11 +1955,11 @@ impl TestInstance for LrzTestInstance<'_> {
                             general,
                             &clear_value,
                             &[range],
-                        )
+                        );
                     };
                 }
                 (TestStepType::Blit, StepData::ClearBlitCopy(cd)) => {
-                    debug_assert!(cmd_buffer == *primary_command_buffer);
+                    debug_assert_eq!(cmd_buffer, *primary_command_buffer);
                     let depth_stencil_image = depth_stencil_images[cd.depth_image_index as usize].get();
 
                     let mut dst_subresource = isl;

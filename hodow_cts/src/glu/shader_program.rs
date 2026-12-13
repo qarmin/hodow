@@ -170,11 +170,11 @@ impl<'gl> ShaderProgram<'gl> {
                 let pointer = bytes.as_ptr().cast::<glw::GLchar>();
                 let length = bytes.len() as GLint;
                 // The length is passed explicitly, so the source needs no trailing nul.
-                gl.shader_source(shader, 1, &pointer, &length);
+                gl.shader_source(shader, 1, &raw const pointer, &raw const length);
                 gl.compile_shader(shader);
 
                 let mut status = 0;
-                gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &mut status);
+                gl.get_shaderiv(shader, glw::GL_COMPILE_STATUS, &raw mut status);
                 let info_log = shader_info_log(gl, shader);
                 shader_info.push((
                     *shader_type,
@@ -219,7 +219,7 @@ impl<'gl> ShaderProgram<'gl> {
 
                 gl.link_program(program);
                 let mut status = 0;
-                gl.get_programiv(program, glw::GL_LINK_STATUS, &mut status);
+                gl.get_programiv(program, glw::GL_LINK_STATUS, &raw mut status);
                 program_info = BuildInfo {
                     ok: status == glw::GL_TRUE as GLint,
                     info_log: program_info_log(gl, program),
@@ -363,13 +363,18 @@ fn shader_info_log(gl: &glw::Functions, shader: GLuint) -> String {
     // SAFETY: GL_INFO_LOG_LENGTH is a single integer, and the buffer below is sized
     // from what the driver reports.
     unsafe {
-        gl.get_shaderiv(shader, glw::GL_INFO_LOG_LENGTH, &mut length);
+        gl.get_shaderiv(shader, glw::GL_INFO_LOG_LENGTH, &raw mut length);
         if length <= 0 {
             return String::new();
         }
         let mut buffer = vec![0u8; length as usize];
         let mut written = 0;
-        gl.get_shader_info_log(shader, length, &mut written, buffer.as_mut_ptr().cast::<glw::GLchar>());
+        gl.get_shader_info_log(
+            shader,
+            length,
+            &raw mut written,
+            buffer.as_mut_ptr().cast::<glw::GLchar>(),
+        );
         buffer.truncate(written.max(0) as usize);
         String::from_utf8_lossy(&buffer).into_owned()
     }
@@ -379,13 +384,18 @@ fn program_info_log(gl: &glw::Functions, program: GLuint) -> String {
     let mut length = 0;
     // SAFETY: as above.
     unsafe {
-        gl.get_programiv(program, glw::GL_INFO_LOG_LENGTH, &mut length);
+        gl.get_programiv(program, glw::GL_INFO_LOG_LENGTH, &raw mut length);
         if length <= 0 {
             return String::new();
         }
         let mut buffer = vec![0u8; length as usize];
         let mut written = 0;
-        gl.get_program_info_log(program, length, &mut written, buffer.as_mut_ptr().cast::<glw::GLchar>());
+        gl.get_program_info_log(
+            program,
+            length,
+            &raw mut written,
+            buffer.as_mut_ptr().cast::<glw::GLchar>(),
+        );
         buffer.truncate(written.max(0) as usize);
         String::from_utf8_lossy(&buffer).into_owned()
     }

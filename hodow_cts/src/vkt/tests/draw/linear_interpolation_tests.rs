@@ -114,7 +114,7 @@ struct MultisampleLinearInterpolationTestInstance<'a> {
     group_params: GroupParams,
 }
 
-/// The copy of a colour image already in TRANSFER_SRC_OPTIMAL into `buffer`, visible to the host.
+/// The copy of a colour image already in `TRANSFER_SRC_OPTIMAL` into `buffer`, visible to the host.
 fn copy_transfer_src_image_to_buffer(
     device: &Device,
     cmd: vk::CommandBuffer,

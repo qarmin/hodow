@@ -23,17 +23,37 @@ rust_module = "image/mutable_tests"
 
 # (view format, components, class, channel size in bytes, image qualifier) of the formats of s_formats
 FORMATS = {
-    "r32g32b32a32_sfloat": (4, "float", 4, "rgba32f"), "r16g16b16a16_sfloat": (4, "float", 2, "rgba16f"), "r32g32_sfloat": (2, "float", 4, "rg32f"),
-    "r16g16_sfloat": (2, "float", 2, "rg16f"), "r32_sfloat": (1, "float", 4, "r32f"),
-    "r32g32b32a32_uint": (4, "uint", 4, "rgba32ui"), "r16g16b16a16_uint": (4, "uint", 2, "rgba16ui"), "r8g8b8a8_uint": (4, "uint", 1, "rgba8ui"),
-    "r32g32_uint": (2, "uint", 4, "rg32ui"), "r16g16_uint": (2, "uint", 2, "rg16ui"), "r32_uint": (1, "uint", 4, "r32ui"),
-    "r32g32b32a32_sint": (4, "int", 4, "rgba32i"), "r16g16b16a16_sint": (4, "int", 2, "rgba16i"), "r8g8b8a8_sint": (4, "int", 1, "rgba8i"),
-    "r32g32_sint": (2, "int", 4, "rg32i"), "r16g16_sint": (2, "int", 2, "rg16i"), "r32_sint": (1, "int", 4, "r32i"),
-    "r8g8b8a8_unorm": (4, "float", 1, "rgba8"), "r8g8b8a8_snorm": (4, "float", 1, "rgba8_snorm"), "r8g8b8a8_srgb": (4, "float", 1, None),
-    "b8g8r8a8_unorm": (4, "float", 1, None), "b8g8r8a8_snorm": (4, "float", 1, None), "b8g8r8a8_srgb": (4, "float", 1, None),
+    "r32g32b32a32_sfloat": (4, "float", 4, "rgba32f"),
+    "r16g16b16a16_sfloat": (4, "float", 2, "rgba16f"),
+    "r32g32_sfloat": (2, "float", 4, "rg32f"),
+    "r16g16_sfloat": (2, "float", 2, "rg16f"),
+    "r32_sfloat": (1, "float", 4, "r32f"),
+    "r32g32b32a32_uint": (4, "uint", 4, "rgba32ui"),
+    "r16g16b16a16_uint": (4, "uint", 2, "rgba16ui"),
+    "r8g8b8a8_uint": (4, "uint", 1, "rgba8ui"),
+    "r32g32_uint": (2, "uint", 4, "rg32ui"),
+    "r16g16_uint": (2, "uint", 2, "rg16ui"),
+    "r32_uint": (1, "uint", 4, "r32ui"),
+    "r32g32b32a32_sint": (4, "int", 4, "rgba32i"),
+    "r16g16b16a16_sint": (4, "int", 2, "rgba16i"),
+    "r8g8b8a8_sint": (4, "int", 1, "rgba8i"),
+    "r32g32_sint": (2, "int", 4, "rg32i"),
+    "r16g16_sint": (2, "int", 2, "rg16i"),
+    "r32_sint": (1, "int", 4, "r32i"),
+    "r8g8b8a8_unorm": (4, "float", 1, "rgba8"),
+    "r8g8b8a8_snorm": (4, "float", 1, "rgba8_snorm"),
+    "r8g8b8a8_srgb": (4, "float", 1, None),
+    "b8g8r8a8_unorm": (4, "float", 1, None),
+    "b8g8r8a8_snorm": (4, "float", 1, None),
+    "b8g8r8a8_srgb": (4, "float", 1, None),
 }
 
-COLOR_TABLE_FLOAT = [(0.00, 0.40, 0.80, 0.10), (0.50, 0.10, 0.90, 0.20), (0.20, 0.60, 1.00, 0.30), (0.30, 0.70, 0.00, 0.40)]
+COLOR_TABLE_FLOAT = [
+    (0.00, 0.40, 0.80, 0.10),
+    (0.50, 0.10, 0.90, 0.20),
+    (0.20, 0.60, 1.00, 0.30),
+    (0.30, 0.70, 0.00, 0.40),
+]
 COLOR_TABLE_INT = [
     (0x70707070, 0x3C3C3C3C, 0x65656565, 0x29292929),
     (0x3C3C3C3C, 0x65656565, 0x29292929, 0x70707070),
@@ -118,7 +138,8 @@ def load_comp(view, image_type):
     itype = image_type_str(cls, image_type)
     return (
         f"#version 450\n\nlayout (local_size_x = 1) in;\n\nlayout(binding=0, {qualifier}) readonly uniform {itype} in_image;\n"
-        f"layout(binding=1, {qualifier}) writeonly uniform {itype} out_image;\n\nvoid main(void)\n{{\n" + pos_lines(image_type)
+        f"layout(binding=1, {qualifier}) writeonly uniform {itype} out_image;\n\nvoid main(void)\n{{\n"
+        + pos_lines(image_type)
         + "    imageStore(out_image, pos, imageLoad(in_image, pos));\n}\n"
     )
 
@@ -127,7 +148,8 @@ def texture_comp(view, image_type):
     _, cls, _, qualifier = FORMATS[view]
     return (
         f"#version 450\n\nlayout (local_size_x = 1) in;\n\nlayout(binding=0) uniform {sampler_type(cls, image_type)} u_tex;\n"
-        f"layout(binding=1, {qualifier}) writeonly uniform {image_type_str(cls, image_type)} out_image;\n\nvoid main(void)\n{{\n" + pos_lines(image_type)
+        f"layout(binding=1, {qualifier}) writeonly uniform {image_type_str(cls, image_type)} out_image;\n\nvoid main(void)\n{{\n"
+        + pos_lines(image_type)
         + "    imageStore(out_image, pos, texelFetch(u_tex, pos, 0));\n}\n"
     )
 
@@ -173,7 +195,9 @@ def main():
                         out.append(f'    {{ name = "{name}", template = "{template}", stage = "{stage}" }},\n')
                     out.append("]\n")
                     if derived:
-                        out.append("derived = { " + ", ".join(f"{k} = {toml_literal(v)}" for k, v in derived.items()) + " }\n")
+                        out.append(
+                            "derived = { " + ", ".join(f"{k} = {toml_literal(v)}" for k, v in derived.items()) + " }\n"
+                        )
                     count += 1
     MANIFEST.write_text("".join(out))
     print(f"{count} entries")

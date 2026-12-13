@@ -72,7 +72,7 @@ fn write_storage_image(
 
 /// `vk::copyBufferToImage`, narrowed to the single-region 2D case these tests use.
 ///
-/// Transitions UNDEFINED -> TRANSFER_DST, copies, then TRANSFER_DST -> GENERAL, which
+/// Transitions UNDEFINED -> `TRANSFER_DST`, copies, then `TRANSFER_DST` -> GENERAL, which
 /// is the layout the compute shader reads and writes the image in.
 fn copy_buffer_to_image(
     vk: &Device,
@@ -614,7 +614,7 @@ impl TestInstance for CopySsboToImageInstance<'_> {
 
 /// Registers the image-backed cases of `createBasicComputeShaderTests`.
 ///
-/// ImageAtomicOpTest and ImageBarrierTest have their shaders generated already but
+/// `ImageAtomicOpTest` and `ImageBarrierTest` have their shaders generated already but
 /// their instances are not written yet, so they are absent rather than registered and
 /// failing.
 pub fn add_basic_compute_image_tests(group: &mut TestCaseGroup) {

@@ -122,7 +122,7 @@ pub fn run_parts(
         let tail = stderr.clone();
         std::thread::spawn(move || {
             for line in BufReader::new(pipe).lines().map_while(Result::ok) {
-                let mut tail = tail.lock().unwrap_or_else(|e| e.into_inner());
+                let mut tail = tail.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
                 if tail.len() == STDERR_TAIL {
                     tail.pop_front();
                 }
@@ -261,7 +261,7 @@ fn crashed(worker: &Running, status: ExitStatus) -> PartOutcome {
     result.samples = worker
         .stderr
         .lock()
-        .unwrap_or_else(|e| e.into_inner())
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
         .iter()
         .cloned()
         .collect();

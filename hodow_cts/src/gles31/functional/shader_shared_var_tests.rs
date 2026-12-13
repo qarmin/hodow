@@ -180,7 +180,9 @@ impl SharedBasicVarCase {
     /// # Safety
     /// `values` must hold `num_values * scalar_size` floats.
     unsafe fn uniform_matrix(&self, gl: &glw::Functions, location: GLint, num_values: i32, values: &[f32]) {
-        use DataType::*;
+        use DataType::{
+            FloatMat2, FloatMat2x3, FloatMat2x4, FloatMat3, FloatMat3x2, FloatMat3x4, FloatMat4x2, FloatMat4x3,
+        };
         let ptr = values.as_ptr();
         // SAFETY: the caller's contract, and the entry point matches `basic_type`.
         unsafe {

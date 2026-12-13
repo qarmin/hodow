@@ -134,7 +134,7 @@ impl VertexIdCase {
                 }
                 DrawMethod::DrawElementsRangedBaseVertex => {
                     let mut max_elements_vertices: GLint = 0;
-                    gl.get_integerv(glw::GL_MAX_ELEMENTS_VERTICES, &mut max_elements_vertices);
+                    gl.get_integerv(glw::GL_MAX_ELEMENTS_VERTICES, &raw mut max_elements_vertices);
                     gl.draw_range_elements_base_vertex(
                         glw::GL_TRIANGLES,
                         0,
@@ -190,7 +190,7 @@ impl VertexIdCase {
 }
 
 impl TestCase for VertexIdCase {
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "vertex_id"
     }
 

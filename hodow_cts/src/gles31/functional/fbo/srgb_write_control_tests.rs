@@ -53,7 +53,7 @@ fn colors_close(a: Vec4, b: Vec4) -> bool {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum TextureSourcesType {
     Rgba,
-    #[allow(dead_code)] // upstream declares it; no case selects it
+    #[expect(dead_code)] // upstream declares it; no case selects it
     Srgba,
     Both,
     None,
@@ -595,7 +595,9 @@ impl<'a> Renderer<'a> {
 
         self.create_fbo_with_color_attachment(&render_pass_config.fbo_config_list)?;
 
-        if render_pass_config.texture_sources_type != TextureSourcesType::None {
+        if render_pass_config.texture_sources_type == TextureSourcesType::None {
+            self.shader_program = None;
+        } else {
             self.samplers_required = match render_pass_config.texture_sources_type {
                 TextureSourcesType::Rgba | TextureSourcesType::Srgba => 1,
                 TextureSourcesType::Both => 2,
@@ -608,8 +610,6 @@ impl<'a> Renderer<'a> {
                 render_pass_config.test_function,
             )?);
             self.has_function = render_pass_config.test_function.is_some();
-        } else {
-            self.shader_program = None;
         }
         Ok(())
     }
@@ -940,8 +940,8 @@ impl<'a> Renderer<'a> {
                 target_type,
                 attachment,
                 glw::GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING,
-                &mut encoding_type,
-            )
+                &raw mut encoding_type,
+            );
         };
         glu::expect_no_error(self.gl, "glGetNamedFramebufferAttachmentParameteriv()")?;
 
@@ -1301,9 +1301,9 @@ impl TestCase for FboSrgbQueryCase {
                     // QUERYTYPE_BOOLEAN
                     1 => {
                         let mut enabled = [0u8; 2];
-                        gl.get_booleanv(glw::GL_FRAMEBUFFER_SRGB, &mut enabled[0]);
+                        gl.get_booleanv(glw::GL_FRAMEBUFFER_SRGB, &raw mut enabled[0]);
                         gl.disable(glw::GL_FRAMEBUFFER_SRGB);
-                        gl.get_booleanv(glw::GL_FRAMEBUFFER_SRGB, &mut enabled[1]);
+                        gl.get_booleanv(glw::GL_FRAMEBUFFER_SRGB, &raw mut enabled[1]);
 
                         message.push_str(&format!("{}{msg_part}{}", enabled[0] as f32, enabled[1] as f32));
                         enabled[0] != 0 && enabled[1] == 0
@@ -1311,9 +1311,9 @@ impl TestCase for FboSrgbQueryCase {
                     // QUERYTYPE_FLOAT
                     2 => {
                         let mut enabled = [0.0f32; 2];
-                        gl.get_floatv(glw::GL_FRAMEBUFFER_SRGB, &mut enabled[0]);
+                        gl.get_floatv(glw::GL_FRAMEBUFFER_SRGB, &raw mut enabled[0]);
                         gl.disable(glw::GL_FRAMEBUFFER_SRGB);
-                        gl.get_floatv(glw::GL_FRAMEBUFFER_SRGB, &mut enabled[1]);
+                        gl.get_floatv(glw::GL_FRAMEBUFFER_SRGB, &raw mut enabled[1]);
 
                         message.push_str(&format!("{}{msg_part}{}", enabled[0], enabled[1]));
                         (enabled[0] as i32) != 0 && (enabled[1] as i32) == 0
@@ -1321,9 +1321,9 @@ impl TestCase for FboSrgbQueryCase {
                     // QUERYTYPE_INT
                     3 => {
                         let mut enabled = [0i32; 2];
-                        gl.get_integerv(glw::GL_FRAMEBUFFER_SRGB, &mut enabled[0]);
+                        gl.get_integerv(glw::GL_FRAMEBUFFER_SRGB, &raw mut enabled[0]);
                         gl.disable(glw::GL_FRAMEBUFFER_SRGB);
-                        gl.get_integerv(glw::GL_FRAMEBUFFER_SRGB, &mut enabled[1]);
+                        gl.get_integerv(glw::GL_FRAMEBUFFER_SRGB, &raw mut enabled[1]);
 
                         message.push_str(&format!("{}{msg_part}{}", enabled[0] as f32, enabled[1] as f32));
                         enabled[0] != 0 && enabled[1] == 0
@@ -1331,9 +1331,9 @@ impl TestCase for FboSrgbQueryCase {
                     // QUERYTYPE_INT64
                     _ => {
                         let mut enabled = [0i64; 2];
-                        gl.get_integer_64v(glw::GL_FRAMEBUFFER_SRGB, &mut enabled[0]);
+                        gl.get_integer_64v(glw::GL_FRAMEBUFFER_SRGB, &raw mut enabled[0]);
                         gl.disable(glw::GL_FRAMEBUFFER_SRGB);
-                        gl.get_integer_64v(glw::GL_FRAMEBUFFER_SRGB, &mut enabled[1]);
+                        gl.get_integer_64v(glw::GL_FRAMEBUFFER_SRGB, &raw mut enabled[1]);
 
                         message.push_str(&format!("{}{msg_part}{}", enabled[0] as f32, enabled[1] as f32));
                         enabled[0] != 0 && enabled[1] == 0
@@ -1413,19 +1413,19 @@ impl TestCase for FboSrgbUnsupportedEnumCase {
             all_pass &= Self::is_invalid_enum(gl, "glIsEnabled()");
 
             let mut b_enabled = glw::FALSE;
-            gl.get_booleanv(glw::GL_FRAMEBUFFER_SRGB, &mut b_enabled);
+            gl.get_booleanv(glw::GL_FRAMEBUFFER_SRGB, &raw mut b_enabled);
             all_pass &= Self::is_invalid_enum(gl, "glGetBooleanv()");
 
             let mut f_enabled = 0.0f32;
-            gl.get_floatv(glw::GL_FRAMEBUFFER_SRGB, &mut f_enabled);
+            gl.get_floatv(glw::GL_FRAMEBUFFER_SRGB, &raw mut f_enabled);
             all_pass &= Self::is_invalid_enum(gl, "glGetFloatv()");
 
             let mut i_enabled = 0i32;
-            gl.get_integerv(glw::GL_FRAMEBUFFER_SRGB, &mut i_enabled);
+            gl.get_integerv(glw::GL_FRAMEBUFFER_SRGB, &raw mut i_enabled);
             all_pass &= Self::is_invalid_enum(gl, "glGetIntegerv()");
 
             let mut l_enabled = 0i64;
-            gl.get_integer_64v(glw::GL_FRAMEBUFFER_SRGB, &mut l_enabled);
+            gl.get_integer_64v(glw::GL_FRAMEBUFFER_SRGB, &raw mut l_enabled);
             all_pass &= Self::is_invalid_enum(gl, "glGetInteger64v()");
         }
 

@@ -150,8 +150,12 @@ def render():
         programs = []
         for stage, source in stages.items():
             files[SRC_DIR / f"{name}.{stage}"] = source
-            programs.append(f'{{ name = "{stage}", template = "mesh_shader/nv_api/{name}.{stage}", stage = "{stage}" }}')
-        manifest.append(f'\n[[case]]\nname = "{name}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [ {", ".join(programs)} ]\n')
+            programs.append(
+                f'{{ name = "{stage}", template = "mesh_shader/nv_api/{name}.{stage}", stage = "{stage}" }}'
+            )
+        manifest.append(
+            f'\n[[case]]\nname = "{name}"\nrust_const = "{const}"\nrust_type = "SharedProgram"\nprograms = [ {", ".join(programs)} ]\n'
+        )
     return files, "".join(manifest)
 
 

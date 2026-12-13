@@ -417,7 +417,7 @@ impl TestInstance for ImageMutableSparseInstance<'_> {
                 ));
             }
 
-            assert!(image_memory_requirements.size % image_memory_requirements.alignment == 0);
+            assert_eq!(image_memory_requirements.size % image_memory_requirements.alignment, 0);
 
             let memory_type = find_matching_memory_type(
                 instance,
@@ -446,7 +446,7 @@ impl TestInstance for ImageMutableSparseInstance<'_> {
             let image_granularity = aspect_requirements.format_properties.image_granularity;
 
             // Test implements only base mip level
-            assert!(image_create_info.mip_levels == 1);
+            assert_eq!(image_create_info.mip_levels, 1);
 
             // Metadata aspect
             let metadata_aspect_index =
@@ -461,20 +461,20 @@ impl TestInstance for ImageMutableSparseInstance<'_> {
                         .min(image_create_info.mip_levels)
                     {
                         let last_block_extent = [
-                            if !image_ext.width.is_multiple_of(image_granularity.width) {
-                                image_ext.width % image_granularity.width
-                            } else {
+                            if image_ext.width.is_multiple_of(image_granularity.width) {
                                 image_granularity.width
-                            },
-                            if !image_ext.height.is_multiple_of(image_granularity.height) {
-                                image_ext.height % image_granularity.height
                             } else {
+                                image_ext.width % image_granularity.width
+                            },
+                            if image_ext.height.is_multiple_of(image_granularity.height) {
                                 image_granularity.height
-                            },
-                            if !image_ext.depth.is_multiple_of(image_granularity.depth) {
-                                image_ext.depth % image_granularity.depth
                             } else {
+                                image_ext.height % image_granularity.height
+                            },
+                            if image_ext.depth.is_multiple_of(image_granularity.depth) {
                                 image_granularity.depth
+                            } else {
+                                image_ext.depth % image_granularity.depth
                             },
                         ];
 
@@ -733,7 +733,7 @@ impl TestInstance for ImageMutableSparseInstance<'_> {
                 0,
                 &[descriptor_set.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         {
@@ -766,7 +766,7 @@ impl TestInstance for ImageMutableSparseInstance<'_> {
                 image_ext.width,
                 image_ext.height,
                 image_ext.depth * image_create_info.array_layers,
-            )
+            );
         };
 
         {
@@ -866,7 +866,7 @@ impl TestInstance for ImageMutableSparseInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 output_buffer.get(),
                 &buffer_image_copy,
-            )
+            );
         };
         {
             let output_buffer_host_read_barrier = make_buffer_memory_barrier(
@@ -974,7 +974,7 @@ fn channel_count(format: vk::Format) -> usize {
         .count()
 }
 
-/// Formats the port registers but does not run: the YCbCr, multi-planar and `R10X6` family ones and the A8_UNORM extra format.
+/// Formats the port registers but does not run: the YCbCr, multi-planar and `R10X6` family ones and the `A8_UNORM` extra format.
 fn is_registered_only_format(format: vk::Format) -> bool {
     is_ycbcr_format(format) || format == vk::Format::A8_UNORM
 }
@@ -1223,7 +1223,7 @@ impl TestInstance for ImageSparseResidencyInstance<'_> {
             ));
         }
 
-        assert!(image_memory_requirements.size % image_memory_requirements.alignment == 0);
+        assert_eq!(image_memory_requirements.size % image_memory_requirements.alignment, 0);
 
         let memory_type = find_matching_memory_type(
             instance,
@@ -1269,20 +1269,20 @@ impl TestInstance for ImageSparseResidencyInstance<'_> {
                         get_plane_extent(&format_description, image_create_info.extent, 0, mip_level_ndx);
                     let num_sparse_binds = aligned_divide(plane_extent, image_granularity);
                     let last_block_extent = [
-                        if !plane_extent.width.is_multiple_of(image_granularity.width) {
-                            plane_extent.width % image_granularity.width
-                        } else {
+                        if plane_extent.width.is_multiple_of(image_granularity.width) {
                             image_granularity.width
-                        },
-                        if !plane_extent.height.is_multiple_of(image_granularity.height) {
-                            plane_extent.height % image_granularity.height
                         } else {
+                            plane_extent.width % image_granularity.width
+                        },
+                        if plane_extent.height.is_multiple_of(image_granularity.height) {
                             image_granularity.height
-                        },
-                        if !plane_extent.depth.is_multiple_of(image_granularity.depth) {
-                            plane_extent.depth % image_granularity.depth
                         } else {
+                            plane_extent.height % image_granularity.height
+                        },
+                        if plane_extent.depth.is_multiple_of(image_granularity.depth) {
                             image_granularity.depth
+                        } else {
+                            plane_extent.depth % image_granularity.depth
                         },
                     ];
 
@@ -1294,7 +1294,7 @@ impl TestInstance for ImageSparseResidencyInstance<'_> {
                                     + z * num_sparse_binds[0] * num_sparse_binds[1]
                                     + layer_ndx * num_sparse_binds[0] * num_sparse_binds[1] * num_sparse_binds[2];
 
-                                if linear_index % 2 == 0 {
+                                if linear_index.is_multiple_of(2) {
                                     let offset = vk::Offset3D {
                                         x: (x * image_granularity.width) as i32,
                                         y: (y * image_granularity.height) as i32,
@@ -1527,7 +1527,7 @@ impl TestInstance for ImageSparseResidencyInstance<'_> {
                 0,
                 &[descriptor_set.get()],
                 &[] as &[u32],
-            )
+            );
         };
 
         {
@@ -1631,7 +1631,7 @@ impl TestInstance for ImageSparseResidencyInstance<'_> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 output_buffer.get(),
                 &[buffer_image_copy],
-            )
+            );
         };
 
         {
@@ -1702,20 +1702,20 @@ impl TestInstance for ImageSparseResidencyInstance<'_> {
             if aspect_requirements.image_mip_tail_first_lod > 0 {
                 let num_sparse_binds = aligned_divide(plane_extent, compatible_image_granularity);
                 let last_block_extent = [
-                    if !plane_extent.width.is_multiple_of(compatible_image_granularity.width) {
-                        plane_extent.width % compatible_image_granularity.width
-                    } else {
+                    if plane_extent.width.is_multiple_of(compatible_image_granularity.width) {
                         compatible_image_granularity.width
-                    },
-                    if !plane_extent.height.is_multiple_of(compatible_image_granularity.height) {
-                        plane_extent.height % compatible_image_granularity.height
                     } else {
+                        plane_extent.width % compatible_image_granularity.width
+                    },
+                    if plane_extent.height.is_multiple_of(compatible_image_granularity.height) {
                         compatible_image_granularity.height
-                    },
-                    if !plane_extent.depth.is_multiple_of(compatible_image_granularity.depth) {
-                        plane_extent.depth % compatible_image_granularity.depth
                     } else {
+                        plane_extent.height % compatible_image_granularity.height
+                    },
+                    if plane_extent.depth.is_multiple_of(compatible_image_granularity.depth) {
                         compatible_image_granularity.depth
+                    } else {
+                        plane_extent.depth % compatible_image_granularity.depth
                     },
                 ];
 
@@ -1749,7 +1749,7 @@ impl TestInstance for ImageSparseResidencyInstance<'_> {
                                     + z * num_sparse_binds[0] * num_sparse_binds[1]
                                     + layer_ndx * num_sparse_binds[0] * num_sparse_binds[1] * num_sparse_binds[2];
 
-                                let resident = linear_index % 2 == 0;
+                                let resident = linear_index.is_multiple_of(2);
                                 if !resident
                                     && physical_device_properties
                                         .sparse_properties
@@ -1806,7 +1806,7 @@ impl TestInstance for ImageSparseResidencyInstance<'_> {
     }
 }
 
-/// `getSparseResidencyTestFormats` of the plain group: every test format and the A8_UNORM extra one.
+/// `getSparseResidencyTestFormats` of the plain group: every test format and the `A8_UNORM` extra one.
 fn get_test_formats_for_residency(image_type: ImageType) -> Vec<vk::Format> {
     let mut formats = get_test_formats(image_type);
     formats.push(vk::Format::A8_UNORM);
@@ -1823,11 +1823,12 @@ fn get_test_formats_for_mutable_sparse(image_type: ImageType) -> Vec<vk::Format>
 
 /// `formatsAreCompatible`
 fn formats_are_compatible(format0: vk::Format, format1: vk::Format) -> bool {
-    let pixel_size = |format: vk::Format| map_vk_format(format).and_then(|f| f.pixel_size());
+    let pixel_size =
+        |format: vk::Format| map_vk_format(format).and_then(hodow_cts_base::tcu::TextureFormat::pixel_size);
     format0 == format1 || pixel_size(format0) == pixel_size(format1)
 }
 
-/// `createImageSparseResidencyTestsCommon`, less the device group variant; the YCbCr formats and A8_UNORM are registered and stop with NotPorted.
+/// `createImageSparseResidencyTestsCommon`, less the device group variant; the YCbCr formats and `A8_UNORM` are registered and stop with `NotPorted`.
 pub fn create_image_sparse_residency_tests() -> TestCaseGroup {
     let mut test_group = TestCaseGroup::new("image_sparse_residency");
 

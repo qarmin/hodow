@@ -27,7 +27,16 @@ LAYOUT_COLUMN_MAJOR = 1 << 7
 LAYOUT_OFFSET = 1 << 8
 LAYOUT_STD430 = 1 << 9
 LAYOUT_SCALAR = 1 << 10
-LAYOUT_MASK = LAYOUT_SHARED | LAYOUT_PACKED | LAYOUT_STD140 | LAYOUT_STD430 | LAYOUT_SCALAR | LAYOUT_ROW_MAJOR | LAYOUT_COLUMN_MAJOR | LAYOUT_OFFSET
+LAYOUT_MASK = (
+    LAYOUT_SHARED
+    | LAYOUT_PACKED
+    | LAYOUT_STD140
+    | LAYOUT_STD430
+    | LAYOUT_SCALAR
+    | LAYOUT_ROW_MAJOR
+    | LAYOUT_COLUMN_MAJOR
+    | LAYOUT_OFFSET
+)
 DECLARE_VERTEX = 1 << 11
 DECLARE_FRAGMENT = 1 << 12
 DECLARE_COMPUTE = 1 << 13
@@ -81,7 +90,17 @@ class DataType:
         return 2 <= self.size <= 4 and not self.is_matrix
 
 
-SCALAR_BYTES = {"float": 4, "int": 4, "uint": 4, "bool": 4, "uint8_t": 1, "int8_t": 1, "uint16_t": 2, "int16_t": 2, "float16_t": 2}
+SCALAR_BYTES = {
+    "float": 4,
+    "int": 4,
+    "uint": 4,
+    "bool": 4,
+    "uint8_t": 1,
+    "int8_t": 1,
+    "uint16_t": 2,
+    "int16_t": 2,
+    "float16_t": 2,
+}
 EXPLICIT_PRECISION = {"uint8_t", "int8_t", "uint16_t", "int16_t", "float16_t"}
 
 TYPES: dict[str, DataType] = {}
@@ -101,16 +120,39 @@ for _prefix, _scalar in (("i", "int"), ("u", "uint"), ("b", "bool")):
     _add(DataType(_scalar, _scalar, 1))
     for _s in (2, 3, 4):
         _add(DataType(f"{_prefix}vec{_s}", _scalar, _s))
-for _prefix, _scalar in (("u8", "uint8_t"), ("i8", "int8_t"), ("u16", "uint16_t"), ("i16", "int16_t"), ("f16", "float16_t")):
+for _prefix, _scalar in (
+    ("u8", "uint8_t"),
+    ("i8", "int8_t"),
+    ("u16", "uint16_t"),
+    ("i16", "int16_t"),
+    ("f16", "float16_t"),
+):
     _add(DataType(_scalar, _scalar, 1))
     for _s in (2, 3, 4):
         _add(DataType(f"{_prefix}vec{_s}", _scalar, _s))
 
 FLOAT_VEC = {1: "float", 2: "vec2", 3: "vec3", 4: "vec4"}
 PROMOTE = {
-    "uint8_t": "uint", "u8vec2": "uvec2", "u8vec3": "uvec3", "u8vec4": "uvec4", "int8_t": "int", "i8vec2": "ivec2", "i8vec3": "ivec3", "i8vec4": "ivec4",
-    "uint16_t": "uint", "u16vec2": "uvec2", "u16vec3": "uvec3", "u16vec4": "uvec4", "int16_t": "int", "i16vec2": "ivec2", "i16vec3": "ivec3", "i16vec4": "ivec4",
-    "float16_t": "float", "f16vec2": "vec2", "f16vec3": "vec3", "f16vec4": "vec4",
+    "uint8_t": "uint",
+    "u8vec2": "uvec2",
+    "u8vec3": "uvec3",
+    "u8vec4": "uvec4",
+    "int8_t": "int",
+    "i8vec2": "ivec2",
+    "i8vec3": "ivec3",
+    "i8vec4": "ivec4",
+    "uint16_t": "uint",
+    "u16vec2": "uvec2",
+    "u16vec3": "uvec3",
+    "u16vec4": "uvec4",
+    "int16_t": "int",
+    "i16vec2": "ivec2",
+    "i16vec3": "ivec3",
+    "i16vec4": "ivec4",
+    "float16_t": "float",
+    "f16vec2": "vec2",
+    "f16vec3": "vec3",
+    "f16vec4": "vec4",
 }
 
 
@@ -337,7 +379,16 @@ def merge_layout_flags(prev: int, new: int) -> int:
     return merged
 
 
-def compute_reference_layout_type(layout: UniformLayout, block_ndx: int, base_offset: int, prefix: str, t: VarType, flags: int, interface: ShaderInterface, instance_ndx: int) -> int:
+def compute_reference_layout_type(
+    layout: UniformLayout,
+    block_ndx: int,
+    base_offset: int,
+    prefix: str,
+    t: VarType,
+    flags: int,
+    interface: ShaderInterface,
+    instance_ndx: int,
+) -> int:
     if flags & LAYOUT_SCALAR:
         base_alignment = scalar_block_alignment(t, flags)
     elif flags & LAYOUT_STD430:
@@ -348,7 +399,9 @@ def compute_reference_layout_type(layout: UniformLayout, block_ndx: int, base_of
 
     if t.is_basic:
         dt = TYPES[t.basic]
-        entry = UniformLayoutEntry(name=prefix, type=t.basic, array_size=1, array_stride=0, matrix_stride=0, block_ndx=block_ndx)
+        entry = UniformLayoutEntry(
+            name=prefix, type=t.basic, array_size=1, array_stride=0, matrix_stride=0, block_ndx=block_ndx
+        )
         if dt.is_matrix:
             row_major = bool(flags & LAYOUT_ROW_MAJOR)
             vec_size = dt.cols if row_major else dt.rows
@@ -371,7 +424,15 @@ def compute_reference_layout_type(layout: UniformLayout, block_ndx: int, base_of
             array_size = block.last_unsized[instance_ndx] if block else 0
         if elem.is_basic and not TYPES[elem.basic].is_matrix:
             stride = byte_size(elem.basic) if flags & LAYOUT_SCALAR else base_alignment
-            entry = UniformLayoutEntry(name=prefix + "[0]", type=elem.basic, block_ndx=block_ndx, offset=cur_offset, array_size=array_size, array_stride=stride, matrix_stride=0)
+            entry = UniformLayoutEntry(
+                name=prefix + "[0]",
+                type=elem.basic,
+                block_ndx=block_ndx,
+                offset=cur_offset,
+                array_size=array_size,
+                array_stride=stride,
+                matrix_stride=0,
+            )
             cur_offset += stride * array_size
             layout.uniforms.append(entry)
         elif elem.is_basic:
@@ -381,16 +442,28 @@ def compute_reference_layout_type(layout: UniformLayout, block_ndx: int, base_of
             vec_type = FLOAT_VEC[vec_size]
             num_vecs = dt.rows if row_major else dt.cols
             vec_stride = byte_size(vec_type) if flags & LAYOUT_SCALAR else base_alignment
-            entry = UniformLayoutEntry(name=prefix + "[0]", type=elem.basic, block_ndx=block_ndx, offset=cur_offset, array_size=array_size, array_stride=vec_stride * num_vecs,
-                                       matrix_stride=vec_stride, is_row_major=row_major)
+            entry = UniformLayoutEntry(
+                name=prefix + "[0]",
+                type=elem.basic,
+                block_ndx=block_ndx,
+                offset=cur_offset,
+                array_size=array_size,
+                array_stride=vec_stride * num_vecs,
+                matrix_stride=vec_stride,
+                is_row_major=row_major,
+            )
             cur_offset += entry.array_stride * array_size
             layout.uniforms.append(entry)
         else:
             for elem_ndx in range(array_size):
-                cur_offset += compute_reference_layout_type(layout, block_ndx, cur_offset, f"{prefix}[{elem_ndx}]", t.elem, flags, interface, instance_ndx)
+                cur_offset += compute_reference_layout_type(
+                    layout, block_ndx, cur_offset, f"{prefix}[{elem_ndx}]", t.elem, flags, interface, instance_ndx
+                )
     else:
         for member in t.struct.members:
-            cur_offset += compute_reference_layout_type(layout, block_ndx, cur_offset, prefix + "." + member.name, member.type, flags, interface, instance_ndx)
+            cur_offset += compute_reference_layout_type(
+                layout, block_ndx, cur_offset, prefix + "." + member.name, member.type, flags, interface, instance_ndx
+            )
         if not flags & LAYOUT_SCALAR:
             cur_offset = align32(cur_offset, base_alignment)
 
@@ -407,9 +480,23 @@ def compute_reference_layout(interface: ShaderInterface) -> UniformLayout:
             active_block_ndx = len(layout.blocks)
             first_uniform = len(layout.uniforms)
             for uniform in block.uniforms:
-                cur_offset += compute_reference_layout_type(layout, active_block_ndx, cur_offset, block_prefix + uniform.name, uniform.type,
-                                                            merge_layout_flags(block.flags, uniform.flags), interface, instance_ndx)
-            entry = BlockLayoutEntry(name=block.block_name, size=cur_offset, block_declaration_ndx=block_ndx, binding_ndx=block_ndx, instance_ndx=instance_ndx)
+                cur_offset += compute_reference_layout_type(
+                    layout,
+                    active_block_ndx,
+                    cur_offset,
+                    block_prefix + uniform.name,
+                    uniform.type,
+                    merge_layout_flags(block.flags, uniform.flags),
+                    interface,
+                    instance_ndx,
+                )
+            entry = BlockLayoutEntry(
+                name=block.block_name,
+                size=cur_offset,
+                block_declaration_ndx=block_ndx,
+                binding_ndx=block_ndx,
+                instance_ndx=instance_ndx,
+            )
             entry.active_uniform_indices = list(range(first_uniform, len(layout.uniforms)))
             if block.is_array:
                 entry.name += f"[{instance_ndx}]"
@@ -505,8 +592,14 @@ def generate_compare_funcs(interface: ShaderInterface) -> str:
 
 
 def layout_flags_fmt(flags: int, offset: int = 0) -> str:
-    bits = [(LAYOUT_STD140, "std140"), (LAYOUT_STD430, "std430"), (LAYOUT_SCALAR, "scalar"), (LAYOUT_ROW_MAJOR, "row_major"), (LAYOUT_COLUMN_MAJOR, "column_major"),
-            (LAYOUT_OFFSET, "offset")]
+    bits = [
+        (LAYOUT_STD140, "std140"),
+        (LAYOUT_STD430, "std430"),
+        (LAYOUT_SCALAR, "scalar"),
+        (LAYOUT_ROW_MAJOR, "row_major"),
+        (LAYOUT_COLUMN_MAJOR, "column_major"),
+        (LAYOUT_OFFSET, "offset"),
+    ]
     out = []
     for bit, token in bits:
         if flags & bit:
@@ -543,12 +636,16 @@ def generate_full_struct_declaration(st: StructType, indent_level: int) -> str:
         out += " " + st.name
     out += "\n" + indent(indent_level) + "{\n"
     for m in st.members:
-        out += indent(indent_level + 1) + generate_var_declaration(m.type, m.name, indent_level + 1, m.flags & UNUSED_BOTH, ~LAYOUT_OFFSET & 0xFFFFFFFF, 0)
+        out += indent(indent_level + 1) + generate_var_declaration(
+            m.type, m.name, indent_level + 1, m.flags & UNUSED_BOTH, ~LAYOUT_OFFSET & 0xFFFFFFFF, 0
+        )
     out += indent(indent_level) + "}"
     return out
 
 
-def generate_var_declaration(t: VarType, name: str, indent_level: int, unused_hints: int, flags_mask: int, offset: int) -> str:
+def generate_var_declaration(
+    t: VarType, name: str, indent_level: int, unused_hints: int, flags_mask: int, offset: int
+) -> str:
     out = layout_and_precision(t.flags & flags_mask, offset)
     if t.is_basic:
         out += t.basic + " " + name
@@ -570,7 +667,15 @@ def generate_var_declaration(t: VarType, name: str, indent_level: int, unused_hi
         out += t.struct.name + " " + name
     out += ";"
     if unused_hints:
-        out += " // unused in " + ("both shaders" if unused_hints == UNUSED_BOTH else "vertex shader" if unused_hints == UNUSED_VERTEX else "fragment shader" if unused_hints == UNUSED_FRAGMENT else "???")
+        out += " // unused in " + (
+            "both shaders"
+            if unused_hints == UNUSED_BOTH
+            else "vertex shader"
+            if unused_hints == UNUSED_VERTEX
+            else "fragment shader"
+            if unused_hints == UNUSED_FRAGMENT
+            else "???"
+        )
     out += "\n"
     return out
 
@@ -670,12 +775,28 @@ def generate_value_src(entry: UniformLayoutEntry, base: bytes, element_ndx: int)
     return out
 
 
-MATRIX_PER_VEC = {"mat2": (2, 2, "vec2"), "mat2x3": (2, 3, "vec3"), "mat2x4": (2, 4, "vec4"), "mat3x4": (3, 4, "vec4"), "mat4": (4, 4, "vec4"), "mat4x2": (4, 2, "vec2"),
-                  "mat4x3": (4, 3, "vec3")}
+MATRIX_PER_VEC = {
+    "mat2": (2, 2, "vec2"),
+    "mat2x3": (2, 3, "vec3"),
+    "mat2x4": (2, 4, "vec4"),
+    "mat3x4": (3, 4, "vec4"),
+    "mat4": (4, 4, "vec4"),
+    "mat4x2": (4, 2, "vec2"),
+    "mat4x3": (4, 3, "vec3"),
+}
 MATRIX_PER_ELEMENT = {k: (v[0], v[1]) for k, v in MATRIX_PER_VEC.items()}
 
 
-def write_matrix_type_src(column_count: int, row_count: int, compare: str, compare_type: str, src_name: str, base: bytes, entry: UniformLayoutEntry, vector: bool) -> str:
+def write_matrix_type_src(
+    column_count: int,
+    row_count: int,
+    compare: str,
+    compare_type: str,
+    src_name: str,
+    base: bytes,
+    entry: UniformLayoutEntry,
+    vector: bool,
+) -> str:
     out = ""
     if vector:
         for col in range(column_count):
@@ -704,7 +825,9 @@ def write_matrix_type_src(column_count: int, row_count: int, compare: str, compa
     return out
 
 
-def generate_single_compare(element_type: str, src_name: str, base: bytes, entry: UniformLayoutEntry, matrix_load: int) -> str:
+def generate_single_compare(
+    element_type: str, src_name: str, base: bytes, entry: UniformLayoutEntry, matrix_load: int
+) -> str:
     if matrix_load == LOAD_FULL_MATRIX:
         promote = PROMOTE.get(element_type, element_type)
         cast = promote if promote != element_type else ""
@@ -718,8 +841,18 @@ def generate_single_compare(element_type: str, src_name: str, base: bytes, entry
     return out
 
 
-def generate_compare_src_type(t: VarType, src_name: str, api_name: str, layout: UniformLayout, block_ndx: int, block: UniformBlock, instance_ndx: int, base: bytes, unused_mask: int,
-                              matrix_load: int) -> str:
+def generate_compare_src_type(
+    t: VarType,
+    src_name: str,
+    api_name: str,
+    layout: UniformLayout,
+    block_ndx: int,
+    block: UniformBlock,
+    instance_ndx: int,
+    base: bytes,
+    unused_mask: int,
+    matrix_load: int,
+) -> str:
     if t.is_basic or (t.is_array and t.elem.is_basic):
         is_array = t.is_array
         element_type = t.elem.basic if is_array else t.basic
@@ -731,23 +864,51 @@ def generate_compare_src_type(t: VarType, src_name: str, api_name: str, layout: 
         if is_array:
             array_size = block.last_unsized[instance_ndx] if t.size == UNSIZED_ARRAY else t.size
             for elem_ndx in range(array_size):
-                out += f"\tresult *= compare_{element_type}({cast}({src_name}[{elem_ndx}]), " + generate_value_src(entry, base, elem_ndx) + ");\n"
+                out += (
+                    f"\tresult *= compare_{element_type}({cast}({src_name}[{elem_ndx}]), "
+                    + generate_value_src(entry, base, elem_ndx)
+                    + ");\n"
+                )
         else:
             out += generate_single_compare(element_type, src_name, base, entry, matrix_load)
         return out
     out = ""
     if t.is_array:
         for elem_ndx in range(t.size):
-            out += generate_compare_src_type(t.elem, f"{src_name}[{elem_ndx}]", f"{api_name}[{elem_ndx}]", layout, block_ndx, block, instance_ndx, base, unused_mask, LOAD_FULL_MATRIX)
+            out += generate_compare_src_type(
+                t.elem,
+                f"{src_name}[{elem_ndx}]",
+                f"{api_name}[{elem_ndx}]",
+                layout,
+                block_ndx,
+                block,
+                instance_ndx,
+                base,
+                unused_mask,
+                LOAD_FULL_MATRIX,
+            )
     else:
         for m in t.struct.members:
             if m.flags & unused_mask:
                 continue
-            out += generate_compare_src_type(m.type, f"{src_name}.{m.name}", f"{api_name}.{m.name}", layout, block_ndx, block, instance_ndx, base, unused_mask, LOAD_FULL_MATRIX)
+            out += generate_compare_src_type(
+                m.type,
+                f"{src_name}.{m.name}",
+                f"{api_name}.{m.name}",
+                layout,
+                block_ndx,
+                block,
+                instance_ndx,
+                base,
+                unused_mask,
+                LOAD_FULL_MATRIX,
+            )
     return out
 
 
-def generate_compare_src(interface: ShaderInterface, layout: UniformLayout, check_flag: int, unused_mask: int, matrix_load: int) -> str:
+def generate_compare_src(
+    interface: ShaderInterface, layout: UniformLayout, check_flag: int, unused_mask: int, matrix_load: int
+) -> str:
     out = ""
     for block_ndx, block in enumerate(interface.blocks):
         if not block.flags & check_flag:
@@ -768,7 +929,18 @@ def generate_compare_src(interface: ShaderInterface, layout: UniformLayout, chec
             for u in block.uniforms:
                 if u.flags & unused_mask:
                     continue
-                out += generate_compare_src_type(u.type, src_prefix + u.name, api_prefix + u.name, layout, block_ndx, block, instance_ndx, b"", unused_mask, matrix_load)
+                out += generate_compare_src_type(
+                    u.type,
+                    src_prefix + u.name,
+                    api_prefix + u.name,
+                    layout,
+                    block_ndx,
+                    block,
+                    instance_ndx,
+                    b"",
+                    unused_mask,
+                    matrix_load,
+                )
     return out
 
 
@@ -804,7 +976,9 @@ def generate_vertex_shader(interface, layout, matrix_load, shuffle) -> str:
 
 def generate_fragment_shader(interface, layout, matrix_load, shuffle) -> str:
     src = shader_header(interface)
-    src += "layout(location = 0) in mediump float v_vtxResult;\nlayout(location = 0) out mediump vec4 dEQP_FragColor;\n\n"
+    src += (
+        "layout(location = 0) in mediump float v_vtxResult;\nlayout(location = 0) out mediump vec4 dEQP_FragColor;\n\n"
+    )
     src += struct_declarations(interface)
     for block_ndx, block in enumerate(interface.blocks):
         if block.flags & DECLARE_FRAGMENT:
@@ -828,7 +1002,9 @@ def generate_compute_shader(interface, layout, matrix_load, shuffle) -> str:
         if block.flags & DECLARE_COMPUTE:
             src += generate_block_declaration(block_ndx, block, layout, shuffle)
     src += "\n" + generate_compare_funcs(interface)
-    src += "\nvoid main (void)\n{\n    ivec2 coord = ivec2(gl_GlobalInvocationID.xy);\n    mediump float result = 1.0;\n"
+    src += (
+        "\nvoid main (void)\n{\n    ivec2 coord = ivec2(gl_GlobalInvocationID.xy);\n    mediump float result = 1.0;\n"
+    )
     src += generate_compare_src(interface, layout, DECLARE_COMPUTE, 0, matrix_load)
     src += "    imageStore(outImage, coord, vec4(result));\n}\n"
     return src
@@ -852,10 +1028,19 @@ class UboCase:
     def delayed_init(self):
         self.layout = compute_reference_layout(self.interface)
         if self.is_compute:
-            self.programs["comp"] = ("comp", generate_compute_shader(self.interface, self.layout, self.matrix_load, self.shuffle))
+            self.programs["comp"] = (
+                "comp",
+                generate_compute_shader(self.interface, self.layout, self.matrix_load, self.shuffle),
+            )
         else:
-            self.programs["vert"] = ("vert", generate_vertex_shader(self.interface, self.layout, self.matrix_load, self.shuffle))
-            self.programs["frag"] = ("frag", generate_fragment_shader(self.interface, self.layout, self.matrix_load, self.shuffle))
+            self.programs["vert"] = (
+                "vert",
+                generate_vertex_shader(self.interface, self.layout, self.matrix_load, self.shuffle),
+            )
+            self.programs["frag"] = (
+                "frag",
+                generate_fragment_shader(self.interface, self.layout, self.matrix_load, self.shuffle),
+            )
 
     @property
     def is_compute(self) -> bool:
@@ -868,7 +1053,13 @@ class UboCase:
     def requirements(self) -> int:
         """bit set of the flags checkSupport looks at"""
         mask = 0
-        for flag in (LAYOUT_16BIT_STORAGE, LAYOUT_8BIT_STORAGE, LAYOUT_STD430, LAYOUT_SCALAR, LAYOUT_DESCRIPTOR_INDEXING):
+        for flag in (
+            LAYOUT_16BIT_STORAGE,
+            LAYOUT_8BIT_STORAGE,
+            LAYOUT_STD430,
+            LAYOUT_SCALAR,
+            LAYOUT_DESCRIPTOR_INDEXING,
+        ):
             if self.uses(flag):
                 mask |= flag
         return mask
@@ -1169,7 +1360,11 @@ class RandomBuilder:
     def generate_block(self, rnd: Rnd, layout_flags: int):
         instance_array_weight = F32(0.3)
         block = self.interface.alloc_block("Block" + chr(ord("A") + self.block_ndx))
-        num_instances = rnd.get_int(0, self.max_instances) if (self.max_instances > 0 and rnd.get_float() < instance_array_weight) else 0
+        num_instances = (
+            rnd.get_int(0, self.max_instances)
+            if (self.max_instances > 0 and rnd.get_float() < instance_array_weight)
+            else 0
+        )
         num_uniforms = rnd.get_int(1, self.max_block_members)
 
         if self.features & FEATURE_DESCRIPTOR_INDEXING:
@@ -1206,7 +1401,7 @@ class RandomBuilder:
         block.flags = layout_flags
 
         for _ in range(num_uniforms):
-            self.generate_uniform(rnd, block, num_instances if num_instances else 1)
+            self.generate_uniform(rnd, block, num_instances or 1)
         self.block_ndx += 1
 
     def generate_uniform(self, rnd: Rnd, block: UniformBlock, complexity: int):
@@ -1253,9 +1448,32 @@ class RandomBuilder:
         if self.features & FEATURE_8BIT_STORAGE:
             candidates += ["uint8_t", "int8_t"]
         if self.features & FEATURE_VECTORS:
-            candidates += ["vec2", "vec3", "vec4", "ivec2", "ivec3", "ivec4", "uvec2", "uvec3", "uvec4", "bvec2", "bvec3", "bvec4"]
+            candidates += [
+                "vec2",
+                "vec3",
+                "vec4",
+                "ivec2",
+                "ivec3",
+                "ivec4",
+                "uvec2",
+                "uvec3",
+                "uvec4",
+                "bvec2",
+                "bvec3",
+                "bvec4",
+            ]
             if self.features & FEATURE_16BIT_STORAGE:
-                candidates += ["f16vec2", "f16vec3", "f16vec4", "i16vec2", "i16vec3", "i16vec4", "u16vec2", "u16vec3", "u16vec4"]
+                candidates += [
+                    "f16vec2",
+                    "f16vec3",
+                    "f16vec4",
+                    "i16vec2",
+                    "i16vec3",
+                    "i16vec4",
+                    "u16vec2",
+                    "u16vec3",
+                    "u16vec4",
+                ]
             if self.features & FEATURE_8BIT_STORAGE:
                 candidates += ["i8vec2", "i8vec3", "i8vec4", "u8vec2", "u8vec3", "u8vec4"]
         if self.features & FEATURE_MATRICES:
@@ -1276,9 +1494,53 @@ def random_case(path, buffer_mode, features: int, seed: int) -> UboCase:
 # The tree (UniformBlockTests::init)
 # ---------------------------------------------------------------------------------------------------------------------
 
-BASIC_TYPES = ["float", "vec2", "vec3", "vec4", "int", "ivec2", "ivec3", "ivec4", "uint", "uvec2", "uvec3", "uvec4", "bool", "bvec2", "bvec3", "bvec4", "mat2", "mat3", "mat4",
-               "mat2x3", "mat2x4", "mat3x2", "mat3x4", "mat4x2", "mat4x3", "uint8_t", "u8vec2", "u8vec3", "u8vec4", "int8_t", "i8vec2", "i8vec3", "i8vec4", "uint16_t", "u16vec2",
-               "u16vec3", "u16vec4", "int16_t", "i16vec2", "i16vec3", "i16vec4", "float16_t", "f16vec2", "f16vec3", "f16vec4"]
+BASIC_TYPES = [
+    "float",
+    "vec2",
+    "vec3",
+    "vec4",
+    "int",
+    "ivec2",
+    "ivec3",
+    "ivec4",
+    "uint",
+    "uvec2",
+    "uvec3",
+    "uvec4",
+    "bool",
+    "bvec2",
+    "bvec3",
+    "bvec4",
+    "mat2",
+    "mat3",
+    "mat4",
+    "mat2x3",
+    "mat2x4",
+    "mat3x2",
+    "mat3x4",
+    "mat4x2",
+    "mat4x3",
+    "uint8_t",
+    "u8vec2",
+    "u8vec3",
+    "u8vec4",
+    "int8_t",
+    "i8vec2",
+    "i8vec3",
+    "i8vec4",
+    "uint16_t",
+    "u16vec2",
+    "u16vec3",
+    "u16vec4",
+    "int16_t",
+    "i16vec2",
+    "i16vec3",
+    "i16vec4",
+    "float16_t",
+    "f16vec2",
+    "f16vec3",
+    "f16vec4",
+]
 PRECISION_FLAGS = [("lowp", PRECISION_LOW), ("mediump", PRECISION_MEDIUM), ("highp", PRECISION_HIGH)]
 LAYOUT_FLAGS = [("std140", LAYOUT_STD140), ("std430", LAYOUT_STD430), ("scalar", LAYOUT_SCALAR)]
 MATRIX_FLAGS = [("row_major", LAYOUT_ROW_MAJOR), ("column_major", LAYOUT_COLUMN_MAJOR)]
@@ -1291,22 +1553,80 @@ def prec_flags(name: str) -> int:
 
 def create_block_basic_type_cases(cases, group, name, type_, layout_flags, num_instances=0):
     path = group + [name]
-    cases.append(block_basic_type_case(path + ["vertex"], type_, layout_flags | DECLARE_VERTEX, num_instances, LOAD_FULL_MATRIX))
-    cases.append(block_basic_type_case(path + ["fragment"], type_, layout_flags | DECLARE_FRAGMENT, num_instances, LOAD_FULL_MATRIX))
-    cases.append(block_basic_type_case(path + ["compute"], type_, layout_flags | DECLARE_COMPUTE, num_instances, LOAD_FULL_MATRIX))
-    cases.append(block_basic_type_case(path + ["both"], type_, layout_flags | DECLARE_VERTEX | DECLARE_FRAGMENT, num_instances, LOAD_FULL_MATRIX))
-    cases.append(block_basic_type_case(path + ["vertex_comp_access"], type_, layout_flags | DECLARE_VERTEX, num_instances, LOAD_MATRIX_COMPONENTS))
-    cases.append(block_basic_type_case(path + ["fragment_comp_access"], type_, layout_flags | DECLARE_FRAGMENT, num_instances, LOAD_MATRIX_COMPONENTS))
-    cases.append(block_basic_type_case(path + ["compute_comp_access"], type_, layout_flags | DECLARE_COMPUTE, num_instances, LOAD_MATRIX_COMPONENTS))
-    cases.append(block_basic_type_case(path + ["both_comp_access"], type_, layout_flags | DECLARE_VERTEX | DECLARE_FRAGMENT, num_instances, LOAD_MATRIX_COMPONENTS))
+    cases.append(
+        block_basic_type_case(path + ["vertex"], type_, layout_flags | DECLARE_VERTEX, num_instances, LOAD_FULL_MATRIX)
+    )
+    cases.append(
+        block_basic_type_case(
+            path + ["fragment"], type_, layout_flags | DECLARE_FRAGMENT, num_instances, LOAD_FULL_MATRIX
+        )
+    )
+    cases.append(
+        block_basic_type_case(
+            path + ["compute"], type_, layout_flags | DECLARE_COMPUTE, num_instances, LOAD_FULL_MATRIX
+        )
+    )
+    cases.append(
+        block_basic_type_case(
+            path + ["both"], type_, layout_flags | DECLARE_VERTEX | DECLARE_FRAGMENT, num_instances, LOAD_FULL_MATRIX
+        )
+    )
+    cases.append(
+        block_basic_type_case(
+            path + ["vertex_comp_access"], type_, layout_flags | DECLARE_VERTEX, num_instances, LOAD_MATRIX_COMPONENTS
+        )
+    )
+    cases.append(
+        block_basic_type_case(
+            path + ["fragment_comp_access"],
+            type_,
+            layout_flags | DECLARE_FRAGMENT,
+            num_instances,
+            LOAD_MATRIX_COMPONENTS,
+        )
+    )
+    cases.append(
+        block_basic_type_case(
+            path + ["compute_comp_access"], type_, layout_flags | DECLARE_COMPUTE, num_instances, LOAD_MATRIX_COMPONENTS
+        )
+    )
+    cases.append(
+        block_basic_type_case(
+            path + ["both_comp_access"],
+            type_,
+            layout_flags | DECLARE_VERTEX | DECLARE_FRAGMENT,
+            num_instances,
+            LOAD_MATRIX_COMPONENTS,
+        )
+    )
 
 
 def create_unsized_array_test_cases(cases, group, name, type_, layout_flags, array_size, matrix_load=LOAD_FULL_MATRIX):
     suffix = "_comp_access" if matrix_load == LOAD_MATRIX_COMPONENTS else ""
-    cases.append(unsized_array_case(group + [name + "_vertex" + suffix], type_, array_size, layout_flags | DECLARE_VERTEX, matrix_load))
-    cases.append(unsized_array_case(group + [name + "_fragment" + suffix], type_, array_size, layout_flags | DECLARE_FRAGMENT, matrix_load))
-    cases.append(unsized_array_case(group + [name + "_compute" + suffix], type_, array_size, layout_flags | DECLARE_COMPUTE, matrix_load))
-    cases.append(unsized_array_case(group + [name + "_both" + suffix], type_, array_size, layout_flags | DECLARE_VERTEX | DECLARE_FRAGMENT, matrix_load))
+    cases.append(
+        unsized_array_case(
+            group + [name + "_vertex" + suffix], type_, array_size, layout_flags | DECLARE_VERTEX, matrix_load
+        )
+    )
+    cases.append(
+        unsized_array_case(
+            group + [name + "_fragment" + suffix], type_, array_size, layout_flags | DECLARE_FRAGMENT, matrix_load
+        )
+    )
+    cases.append(
+        unsized_array_case(
+            group + [name + "_compute" + suffix], type_, array_size, layout_flags | DECLARE_COMPUTE, matrix_load
+        )
+    )
+    cases.append(
+        unsized_array_case(
+            group + [name + "_both" + suffix],
+            type_,
+            array_size,
+            layout_flags | DECLARE_VERTEX | DECLARE_FRAGMENT,
+            matrix_load,
+        )
+    )
 
 
 def create_random_case_group(cases, group, group_name, buffer_mode, features, num_cases, base_seed):
@@ -1328,20 +1648,43 @@ def struct_family(cases, group, factory, multi=False):
                 n = 3 if is_array else 0
                 path = group + [mode_name]
                 if multi:
-                    variants = [("_vertex", DECLARE_VERTEX, DECLARE_VERTEX, LOAD_FULL_MATRIX), ("_fragment", DECLARE_FRAGMENT, DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
-                                ("_compute", DECLARE_COMPUTE, DECLARE_COMPUTE, LOAD_FULL_MATRIX), ("_both", DECLARE_VERTEX | DECLARE_FRAGMENT, DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
-                                ("_mixed", DECLARE_VERTEX, DECLARE_FRAGMENT, LOAD_FULL_MATRIX), ("_vertex_comp_access", DECLARE_VERTEX, DECLARE_VERTEX, LOAD_MATRIX_COMPONENTS),
-                                ("_fragment_comp_access", DECLARE_FRAGMENT, DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS),
-                                ("_compute_comp_access", DECLARE_COMPUTE, DECLARE_COMPUTE, LOAD_MATRIX_COMPONENTS),
-                                ("_both_comp_access", DECLARE_VERTEX | DECLARE_FRAGMENT, DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS),
-                                ("_mixed_comp_access", DECLARE_VERTEX, DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS)]
+                    variants = [
+                        ("_vertex", DECLARE_VERTEX, DECLARE_VERTEX, LOAD_FULL_MATRIX),
+                        ("_fragment", DECLARE_FRAGMENT, DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
+                        ("_compute", DECLARE_COMPUTE, DECLARE_COMPUTE, LOAD_FULL_MATRIX),
+                        (
+                            "_both",
+                            DECLARE_VERTEX | DECLARE_FRAGMENT,
+                            DECLARE_VERTEX | DECLARE_FRAGMENT,
+                            LOAD_FULL_MATRIX,
+                        ),
+                        ("_mixed", DECLARE_VERTEX, DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
+                        ("_vertex_comp_access", DECLARE_VERTEX, DECLARE_VERTEX, LOAD_MATRIX_COMPONENTS),
+                        ("_fragment_comp_access", DECLARE_FRAGMENT, DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS),
+                        ("_compute_comp_access", DECLARE_COMPUTE, DECLARE_COMPUTE, LOAD_MATRIX_COMPONENTS),
+                        (
+                            "_both_comp_access",
+                            DECLARE_VERTEX | DECLARE_FRAGMENT,
+                            DECLARE_VERTEX | DECLARE_FRAGMENT,
+                            LOAD_MATRIX_COMPONENTS,
+                        ),
+                        ("_mixed_comp_access", DECLARE_VERTEX, DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS),
+                    ]
                     for suffix, a, b, load in variants:
-                        cases.append(factory(path + [base_name + suffix], base_flags | a, base_flags | b, mode, n, load))
+                        cases.append(
+                            factory(path + [base_name + suffix], base_flags | a, base_flags | b, mode, n, load)
+                        )
                 else:
-                    variants = [("_vertex", DECLARE_VERTEX, LOAD_FULL_MATRIX), ("_fragment", DECLARE_FRAGMENT, LOAD_FULL_MATRIX), ("_compute", DECLARE_COMPUTE, LOAD_FULL_MATRIX),
-                                ("_both", DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_FULL_MATRIX), ("_vertex_comp_access", DECLARE_VERTEX, LOAD_MATRIX_COMPONENTS),
-                                ("_fragment_comp_access", DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS), ("_compute_comp_access", DECLARE_COMPUTE, LOAD_MATRIX_COMPONENTS),
-                                ("_both_comp_access", DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS)]
+                    variants = [
+                        ("_vertex", DECLARE_VERTEX, LOAD_FULL_MATRIX),
+                        ("_fragment", DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
+                        ("_compute", DECLARE_COMPUTE, LOAD_FULL_MATRIX),
+                        ("_both", DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
+                        ("_vertex_comp_access", DECLARE_VERTEX, LOAD_MATRIX_COMPONENTS),
+                        ("_fragment_comp_access", DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS),
+                        ("_compute_comp_access", DECLARE_COMPUTE, LOAD_MATRIX_COMPONENTS),
+                        ("_both_comp_access", DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS),
+                    ]
                     for suffix, d, load in variants:
                         cases.append(factory(path + [base_name + suffix], base_flags | d, mode, n, load))
 
@@ -1349,8 +1692,10 @@ def struct_family(cases, group, factory, multi=False):
 def all_cases() -> list:
     cases: list[UboCase] = []
 
-    for depth_name, make in (("2_level_array", lambda t: array(array(basic(t, prec_flags(t)), 4), 3)),
-                             ("3_level_array", lambda t: array(array(array(basic(t, prec_flags(t)), 2), 4), 3))):
+    for depth_name, make in (
+        ("2_level_array", lambda t: array(array(basic(t, prec_flags(t)), 4), 3)),
+        ("3_level_array", lambda t: array(array(array(basic(t, prec_flags(t)), 2), 4), 3)),
+    ):
         for layout_name, layout_flag in LAYOUT_FLAGS:
             group = [depth_name, layout_name]
             for type_name in BASIC_TYPES:
@@ -1358,7 +1703,9 @@ def all_cases() -> list:
                 create_block_basic_type_cases(cases, group, type_name, parent, layout_flag)
                 if TYPES[type_name].is_matrix:
                     for mat_name, mat_flag in MATRIX_FLAGS:
-                        create_block_basic_type_cases(cases, group, mat_name + "_" + type_name, parent, layout_flag | mat_flag)
+                        create_block_basic_type_cases(
+                            cases, group, mat_name + "_" + type_name, parent, layout_flag | mat_flag
+                        )
 
     # ubo.2_level_struct_array
     for mode_name, mode in BUFFER_MODES:
@@ -1369,10 +1716,17 @@ def all_cases() -> list:
                 base_name = layout_name + ("_instance_array" if is_array else "")
                 n = 3 if is_array else 0
                 path = ["2_level_struct_array", mode_name]
-                for suffix, d, load in (("_vertex", DECLARE_VERTEX, LOAD_FULL_MATRIX), ("_fragment", DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
-                                        ("_both", DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_FULL_MATRIX), ("_vertex_comp_access", DECLARE_VERTEX, LOAD_MATRIX_COMPONENTS),
-                                        ("_fragment_comp_access", DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS), ("_both_comp_access", DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS)):
-                    cases.append(block_2level_struct_array_case(path + [base_name + suffix], layout_flag | d, mode, n, load))
+                for suffix, d, load in (
+                    ("_vertex", DECLARE_VERTEX, LOAD_FULL_MATRIX),
+                    ("_fragment", DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
+                    ("_both", DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_FULL_MATRIX),
+                    ("_vertex_comp_access", DECLARE_VERTEX, LOAD_MATRIX_COMPONENTS),
+                    ("_fragment_comp_access", DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS),
+                    ("_both_comp_access", DECLARE_VERTEX | DECLARE_FRAGMENT, LOAD_MATRIX_COMPONENTS),
+                ):
+                    cases.append(
+                        block_2level_struct_array_case(path + [base_name + suffix], layout_flag | d, mode, n, load)
+                    )
 
     # ubo.single_basic_type
     for layout_name, layout_flag in LAYOUT_FLAGS:
@@ -1387,16 +1741,30 @@ def all_cases() -> list:
                     create_block_basic_type_cases(cases, pgroup, type_name, basic(type_name, prec_flag), layout_flag)
                 if TYPES[type_name].is_matrix:
                     for mat_name, mat_flag in MATRIX_FLAGS:
-                        create_block_basic_type_cases(cases, pgroup, mat_name + "_" + type_name, basic(type_name, prec_flag), layout_flag | mat_flag)
+                        create_block_basic_type_cases(
+                            cases,
+                            pgroup,
+                            mat_name + "_" + type_name,
+                            basic(type_name, prec_flag),
+                            layout_flag | mat_flag,
+                        )
 
     # ubo.single_basic_array
     for layout_name, layout_flag in LAYOUT_FLAGS:
         group = ["single_basic_array", layout_name]
         for type_name in BASIC_TYPES:
-            create_block_basic_type_cases(cases, group, type_name, array(basic(type_name, prec_flags(type_name)), 3), layout_flag)
+            create_block_basic_type_cases(
+                cases, group, type_name, array(basic(type_name, prec_flags(type_name)), 3), layout_flag
+            )
             if TYPES[type_name].is_matrix:
                 for mat_name, mat_flag in MATRIX_FLAGS:
-                    create_block_basic_type_cases(cases, group, mat_name + "_" + type_name, array(basic(type_name, PRECISION_HIGH), 3), layout_flag | mat_flag)
+                    create_block_basic_type_cases(
+                        cases,
+                        group,
+                        mat_name + "_" + type_name,
+                        array(basic(type_name, PRECISION_HIGH), 3),
+                        layout_flag | mat_flag,
+                    )
 
     # ubo.unsized_array
     for layout_name, layout_flag in LAYOUT_FLAGS:
@@ -1408,7 +1776,9 @@ def all_cases() -> list:
                 for mat_name, mat_flag in MATRIX_FLAGS:
                     mat = mat_name + "_" + type_name
                     create_unsized_array_test_cases(cases, group, mat, with_precision, layout_flag | mat_flag, 19)
-                    create_unsized_array_test_cases(cases, group, mat, with_precision, layout_flag | mat_flag, 19, LOAD_MATRIX_COMPONENTS)
+                    create_unsized_array_test_cases(
+                        cases, group, mat, with_precision, layout_flag | mat_flag, 19, LOAD_MATRIX_COMPONENTS
+                    )
 
     struct_family(cases, ["single_struct"], single_struct_case)
     struct_family(cases, ["single_struct_array"], single_struct_array_case)
@@ -1419,17 +1789,30 @@ def all_cases() -> list:
     for layout_name, layout_flag in LAYOUT_FLAGS:
         group = ["instance_array_basic_type", layout_name]
         for type_name in BASIC_TYPES:
-            create_block_basic_type_cases(cases, group, type_name, basic(type_name, prec_flags(type_name)), layout_flag, 3)
+            create_block_basic_type_cases(
+                cases, group, type_name, basic(type_name, prec_flags(type_name)), layout_flag, 3
+            )
             if TYPES[type_name].is_matrix:
                 for mat_name, mat_flag in MATRIX_FLAGS:
-                    create_block_basic_type_cases(cases, group, mat_name + "_" + type_name, basic(type_name, PRECISION_HIGH), layout_flag | mat_flag, 3)
+                    create_block_basic_type_cases(
+                        cases,
+                        group,
+                        mat_name + "_" + type_name,
+                        basic(type_name, PRECISION_HIGH),
+                        layout_flag | mat_flag,
+                        3,
+                    )
 
     struct_family(cases, ["multi_basic_types"], multi_basic_types_case, multi=True)
     struct_family(cases, ["multi_nested_struct"], multi_nested_struct_case, multi=True)
 
     # link_by_binding
-    for name, mode, n in (("single_buf_single_instance", BUFFERMODE_SINGLE, 0), ("single_buf_instance_array", BUFFERMODE_SINGLE, 2),
-                          ("per_block_buf_single_instance", BUFFERMODE_PER_BLOCK, 0), ("per_block_buf_instance_array", BUFFERMODE_PER_BLOCK, 2)):
+    for name, mode, n in (
+        ("single_buf_single_instance", BUFFERMODE_SINGLE, 0),
+        ("single_buf_instance_array", BUFFERMODE_SINGLE, 2),
+        ("per_block_buf_single_instance", BUFFERMODE_PER_BLOCK, 0),
+        ("per_block_buf_instance_array", BUFFERMODE_PER_BLOCK, 2),
+    ):
         cases.append(link_by_binding_case(["link_by_binding", name], mode, n))
 
     # ubo.random
@@ -1439,9 +1822,25 @@ def all_cases() -> list:
     all_basic = FEATURE_VECTORS | FEATURE_MATRICES
     unused = FEATURE_UNUSED_MEMBERS | FEATURE_UNUSED_UNIFORMS
     mat_flags = FEATURE_MATRIX_LAYOUT
-    all_features = (~FEATURE_OUT_OF_ORDER_OFFSETS & ~FEATURE_16BIT_STORAGE & ~FEATURE_8BIT_STORAGE & ~FEATURE_STD430_LAYOUT & ~FEATURE_SCALAR_LAYOUT & ~FEATURE_DESCRIPTOR_INDEXING) & MASK32
+    all_features = (
+        ~FEATURE_OUT_OF_ORDER_OFFSETS
+        & ~FEATURE_16BIT_STORAGE
+        & ~FEATURE_8BIT_STORAGE
+        & ~FEATURE_STD430_LAYOUT
+        & ~FEATURE_SCALAR_LAYOUT
+        & ~FEATURE_DESCRIPTOR_INDEXING
+    ) & MASK32
     all_scalar = (~all_layouts & ~FEATURE_16BIT_STORAGE & ~FEATURE_8BIT_STORAGE & ~FEATURE_DESCRIPTOR_INDEXING) & MASK32
-    descriptor_indexing = (FEATURE_STD140_LAYOUT | FEATURE_STD430_LAYOUT | FEATURE_SCALAR_LAYOUT | FEATURE_DESCRIPTOR_INDEXING | all_shaders | all_basic | unused | mat_flags)
+    descriptor_indexing = (
+        FEATURE_STD140_LAYOUT
+        | FEATURE_STD430_LAYOUT
+        | FEATURE_SCALAR_LAYOUT
+        | FEATURE_DESCRIPTOR_INDEXING
+        | all_shaders
+        | all_basic
+        | unused
+        | mat_flags
+    )
 
     for i in range(3):
         group = ["random"] + (["16bit"] if i == 1 else ["8bit"] if i == 2 else [])
@@ -1457,25 +1856,93 @@ def all_cases() -> list:
             ("basic_types", pb, all_graphics | all_layouts | unused | all_basic | mat_flags, 50),
             ("basic_types_compute", pb, all_shaders | all_layouts | unused | all_basic | mat_flags, 50),
             ("basic_arrays", pb, all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_ARRAYS, 50),
-            ("basic_arrays_compute", pb, all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_ARRAYS, 50),
-            ("basic_instance_arrays", pb, all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_INSTANCE_ARRAYS, 75),
-            ("basic_instance_arrays_compute", pb, all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_INSTANCE_ARRAYS, 75),
+            (
+                "basic_arrays_compute",
+                pb,
+                all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_ARRAYS,
+                50,
+            ),
+            (
+                "basic_instance_arrays",
+                pb,
+                all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_INSTANCE_ARRAYS,
+                75,
+            ),
+            (
+                "basic_instance_arrays_compute",
+                pb,
+                all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_INSTANCE_ARRAYS,
+                75,
+            ),
             ("nested_structs", pb, all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS, 100),
-            ("nested_structs_compute", pb, all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS, 100),
-            ("nested_structs_arrays", pb, all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_ARRAYS, 150),
-            ("nested_structs_arrays_compute", pb, all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_ARRAYS, 150),
-            ("nested_structs_instance_arrays", pb, all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_INSTANCE_ARRAYS, 125),
-            ("nested_structs_instance_arrays_compute", pb, all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_INSTANCE_ARRAYS, 125),
-            ("nested_structs_arrays_instance_arrays", pb, all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_INSTANCE_ARRAYS, 175),
-            ("nested_structs_arrays_instance_arrays_compute", pb, all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_ARRAYS | FEATURE_INSTANCE_ARRAYS, 175),
+            (
+                "nested_structs_compute",
+                pb,
+                all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS,
+                100,
+            ),
+            (
+                "nested_structs_arrays",
+                pb,
+                all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_ARRAYS,
+                150,
+            ),
+            (
+                "nested_structs_arrays_compute",
+                pb,
+                all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_ARRAYS,
+                150,
+            ),
+            (
+                "nested_structs_instance_arrays",
+                pb,
+                all_graphics | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_INSTANCE_ARRAYS,
+                125,
+            ),
+            (
+                "nested_structs_instance_arrays_compute",
+                pb,
+                all_shaders | all_layouts | unused | all_basic | mat_flags | FEATURE_STRUCTS | FEATURE_INSTANCE_ARRAYS,
+                125,
+            ),
+            (
+                "nested_structs_arrays_instance_arrays",
+                pb,
+                all_graphics
+                | all_layouts
+                | unused
+                | all_basic
+                | mat_flags
+                | FEATURE_STRUCTS
+                | FEATURE_ARRAYS
+                | FEATURE_INSTANCE_ARRAYS,
+                175,
+            ),
+            (
+                "nested_structs_arrays_instance_arrays_compute",
+                pb,
+                all_shaders
+                | all_layouts
+                | unused
+                | all_basic
+                | mat_flags
+                | FEATURE_STRUCTS
+                | FEATURE_ARRAYS
+                | FEATURE_INSTANCE_ARRAYS,
+                175,
+            ),
         ]
         for name, mode, features, seed in specs:
             create_random_case_group(cases, group, name, mode, base | features, 25, seed)
         create_random_case_group(cases, group, "all_per_block_buffers", pb, base | all_features, 50, 200)
         create_random_case_group(cases, group, "all_shared_buffer", BUFFERMODE_SINGLE, base | all_features, 50, 250)
-        create_random_case_group(cases, group, "all_out_of_order_offsets", pb, base | all_features | FEATURE_OUT_OF_ORDER_OFFSETS, 50, 300)
+        create_random_case_group(
+            cases, group, "all_out_of_order_offsets", pb, base | all_features | FEATURE_OUT_OF_ORDER_OFFSETS, 50, 300
+        )
         create_random_case_group(cases, group, "scalar", BUFFERMODE_SINGLE, base | all_scalar, 100, de_int32_hash(313))
-        create_random_case_group(cases, group, "descriptor_indexing", BUFFERMODE_SINGLE, base | descriptor_indexing, 50, 123)
+        create_random_case_group(
+            cases, group, "descriptor_indexing", BUFFERMODE_SINGLE, base | descriptor_indexing, 50, 123
+        )
 
     for case in cases:
         case.delayed_init()

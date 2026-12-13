@@ -162,7 +162,7 @@ fn run_copy_memory_indirect(context: &Context<'_>, params: &CopyParams) -> TestO
                     cmi_regions.as_ptr().cast::<u8>(),
                     host_ptr,
                     params.stride as usize * params.copy_count as usize,
-                )
+                );
             };
         } else if params.stride == LONG_STRIDE {
             // Create other indirect parameters
@@ -178,7 +178,7 @@ fn run_copy_memory_indirect(context: &Context<'_>, params: &CopyParams) -> TestO
                     cmi_long_regions.as_ptr().cast::<u8>(),
                     host_ptr,
                     params.stride as usize * params.copy_count as usize,
-                )
+                );
             };
         } else {
             return Err(TestError::InternalError("Unexpected stride".to_string()));
@@ -195,7 +195,7 @@ fn run_copy_memory_indirect(context: &Context<'_>, params: &CopyParams) -> TestO
                 allocation.get_host_ptr(),
                 0xFF,
                 params.copy_count.max(1) as usize * buffer_size,
-            )
+            );
         };
         flush_alloc(device, allocation)?;
     }
@@ -342,7 +342,7 @@ fn mandatory_formats(context: &Context<'_>) -> TestOutcome {
                 context.get_physical_device(),
                 format,
                 &mut format_props2,
-            )
+            );
         };
 
         if !format_props3

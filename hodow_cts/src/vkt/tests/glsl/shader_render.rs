@@ -411,7 +411,7 @@ impl TestCase for ShaderRenderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if demote_features.shader_demote_to_helper_invocation == vk::FALSE {
                 return Err(TestError::NotSupported(
@@ -446,7 +446,7 @@ impl TestCase for ShaderRenderCase {
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2)
+                    .get_physical_device_properties2(context.get_physical_device(), &mut properties2);
             };
             if !subgroup_properties
                 .supported_stages
@@ -944,7 +944,10 @@ impl ShaderRenderCaseInstance<'_> {
                     &[] as &[u32],
                 );
             }
-            let buffers: Vec<vk::Buffer> = vertex_buffers.iter().map(|buffer| buffer.get()).collect();
+            let buffers: Vec<vk::Buffer> = vertex_buffers
+                .iter()
+                .map(hodow_cts_base::vk::obj_util::BufferWithMemory::get)
+                .collect();
             device.cmd_bind_vertex_buffers(cmd, 0, &buffers, &[0; 4]);
             for (ndx, buffer) in user_buffers.iter().enumerate() {
                 device.cmd_bind_vertex_buffers(cmd, self.case.first_user_location + ndx as u32, &[buffer.get()], &[0]);
@@ -1103,7 +1106,7 @@ impl TestInstance for ShaderRenderCaseInstance<'_> {
             quad_grid.indices = geometry.indices.clone();
             quad_grid.unit_coords = vec![[0.0; 4]; count];
             quad_grid.attrib_one = vec![1.0; count];
-            for attribs in quad_grid.user_attribs.iter_mut() {
+            for attribs in &mut quad_grid.user_attribs {
                 *attribs = vec![[0.0; 4]; count];
             }
         }

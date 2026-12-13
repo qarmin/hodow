@@ -1164,7 +1164,7 @@ impl TestInstance for DescriptorCopyInstance<'_> {
             invalidate_alloc(device, buffer.get_allocation())?;
             let bytes = unsafe {
                 std::slice::from_raw_parts(
-                    buffer.get_allocation().get_host_ptr() as *const u8,
+                    buffer.get_allocation().get_host_ptr().cast_const().cast::<u8>(),
                     (RENDER_SIZE * RENDER_SIZE * 4) as usize,
                 )
             };
@@ -1621,7 +1621,7 @@ impl TestInstance for CopyImmutableSamplerInstance<'_> {
         invalidate_alloc(device, color_buffer.get_allocation())?;
         let bytes = unsafe {
             std::slice::from_raw_parts(
-                color_buffer.get_allocation().get_host_ptr() as *const u8,
+                color_buffer.get_allocation().get_host_ptr().cast_const().cast::<u8>(),
                 (fb_size * fb_size * 4) as usize,
             )
         };

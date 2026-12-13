@@ -11,6 +11,7 @@ upstream does, and writes
   src/khr_gl/gl_spirv_builtin_functions_table.rs       the table the test iterates
 Usage: python3 hodow_cts/scripts/gen_gl_spirv_builtin_functions.py [--upstream <gl4cGlSpirvTests.cpp>] [--check]
 """
+
 import argparse
 import re
 import subprocess
@@ -35,7 +36,7 @@ LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 
 def unescape(text):
-    return re.sub(r'\\(.)', lambda m: {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}[m.group(1)], text)
+    return re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}[m.group(1)], text)
 
 
 def statements(body):
@@ -87,7 +88,7 @@ def function_body(cpp, signature):
         elif c == "}":
             depth -= 1
             if depth == 0:
-                return cpp[open_brace + 1:i]
+                return cpp[open_brace + 1 : i]
         i += 1
 
 
@@ -100,15 +101,19 @@ def parse_init(cpp):
         return variables[expr] if expr in variables else literals_value(expr)
 
     for stmt in statements(body):
-        m = re.match(r"m_sources\.push_back\(\s*(\w+)Source\((.*)\)\s*\)$", stmt, re.S)
+        m = re.match(r"m_sources\.push_back\(\s*(\w+)Source\((.*)\)\s*\)$", stmt, re.DOTALL)
         if m:
             sources.append((m.group(1), value(m.group(2))))
             continue
-        m = re.match(r'commonUtils::replaceToken\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*,\s*(\w+)\s*\)$', stmt, re.S)
+        m = re.match(
+            r'commonUtils::replaceToken\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*,\s*(\w+)\s*\)$', stmt, re.DOTALL
+        )
         if m:
-            variables[m.group(3)] = variables[m.group(3)].replace(literals_value(m.group(1)), literals_value(m.group(2)))
+            variables[m.group(3)] = variables[m.group(3)].replace(
+                literals_value(m.group(1)), literals_value(m.group(2))
+            )
             continue
-        m = re.match(r"(?:const\s+)?(?:std::string\s+)?(\w+)\s*=\s*(.*)$", stmt, re.S)
+        m = re.match(r"(?:const\s+)?(?:std::string\s+)?(\w+)\s*=\s*(.*)$", stmt, re.DOTALL)
         if m and not stmt.startswith("spirvUtils"):
             variables[m.group(1)] = value(m.group(2))
     return variables["m_commonVertex"], variables["m_commonTessEval"], sources
@@ -142,14 +147,20 @@ def compile_shader(source, ext, out):
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / f"s.{ext}"
         src.write_text(source)
-        result = subprocess.run(["glslangValidator", "-G", "--target-env", "spirv1.0", "-S", ext, str(src), "-o", str(out)], capture_output=True, text=True)
+        result = subprocess.run(
+            ["glslangValidator", "-G", "--target-env", "spirv1.0", "-S", ext, str(src), "-o", str(out)],
+            capture_output=True,
+            text=True,
+        )
         if result.returncode != 0:
             sys.exit(f"glslangValidator failed:\n{result.stdout}\n{source}")
     subprocess.run(["spirv-val", "--target-env", "opengl4.5", str(out)], check=True)
 
 
 def disassemble(module):
-    return subprocess.run(["spirv-dis", "--no-header", "--raw-id", str(module)], check=True, capture_output=True, text=True).stdout
+    return subprocess.run(
+        ["spirv-dis", "--no-header", "--raw-id", str(module)], check=True, capture_output=True, text=True
+    ).stdout
 
 
 def main():
@@ -184,7 +195,12 @@ def main():
                 if problem:
                     sys.exit(f"{name}: mappings for shader failed: {problem}")
             if args.check:
-                if not glsl_path.exists() or glsl_path.read_text() != source or not spv_path.exists() or spv_path.read_bytes() != fresh.read_bytes():
+                if (
+                    not glsl_path.exists()
+                    or glsl_path.read_text() != source
+                    or not spv_path.exists()
+                    or spv_path.read_bytes() != fresh.read_bytes()
+                ):
                     print(f"stale: {name}", file=sys.stderr)
                     stale = True
             else:

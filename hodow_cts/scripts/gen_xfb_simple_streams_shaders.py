@@ -50,9 +50,7 @@ def multiquery_geometry(stream: int, point_size: bool, omit_write: bool) -> str:
         "\n"
         "layout(stream = 0, xfb_buffer = 0, xfb_offset = 0, xfb_stride = 16, location = 0) out vec4 out0;\n"
         f"layout(stream = {s}, xfb_buffer = 1, xfb_offset = 0, xfb_stride = 16, location = 1) out vec4 out1;\n"
-        "\n"
-        + ("out gl_PerVertex { float gl_PointSize; };\n\n" if point_size else "")
-        + "void main(void)\n"
+        "\n" + ("out gl_PerVertex { float gl_PointSize; };\n\n" if point_size else "") + "void main(void)\n"
         "{\n"
         "    const int   n0 = 3;\n"
         "    const int   n1 = 1;\n"
@@ -65,16 +63,13 @@ def multiquery_geometry(stream: int, point_size: bool, omit_write: bool) -> str:
     if not omit_write:
         src += "        out0 = vec4(c0);\n"
     src += (
-        ps
-        + "        EmitStreamVertex(0);\n"
+        ps + "        EmitStreamVertex(0);\n"
         "        EndStreamPrimitive(0);\n"
         "    }\n"
         "\n"
         "    for (int j = 0; j < n1; j++)\n"
         "    {\n"
-        "        out1 = vec4(c1);\n"
-        + ps
-        + f"        EmitStreamVertex({s});\n"
+        "        out1 = vec4(c1);\n" + ps + f"        EmitStreamVertex({s});\n"
         f"        EndStreamPrimitive({s});\n"
         "    }\n"
         "}\n"
@@ -111,9 +106,7 @@ def lines_triangles_geometry(line: bool, stream: int, point_size: bool) -> str:
         "\n"
         "    return c;\n"
         "}\n"
-        "\n"
-        + ("out gl_PerVertex { float gl_PointSize; };\n\n" if point_size else "")
-        + "void main(void)\n"
+        "\n" + ("out gl_PerVertex { float gl_PointSize; };\n\n" if point_size else "") + "void main(void)\n"
         "{\n"
         "    int vc = num_vertices_in_primitives();\n"
         "    int c0 = vc * gl_PrimitiveIDIn;\n"
@@ -126,14 +119,10 @@ def lines_triangles_geometry(line: bool, stream: int, point_size: bool) -> str:
         "        for (int j = 0; j < n; j++)\n"
         "        {\n"
         "            out0 = vec4(ivec4(c0, gl_PrimitiveIDIn, i, j));\n"
-        "            c0 = c0 + 1;\n"
-        + ps
-        + "            EmitStreamVertex(0);\n"
+        "            c0 = c0 + 1;\n" + ps + "            EmitStreamVertex(0);\n"
         "\n"
         "            out1 = vec4(ivec4(c1, gl_PrimitiveIDIn, i, j));\n"
-        "            c1 = c1 + 1;\n"
-        + ps
-        + f"            EmitStreamVertex({s});\n"
+        "            c1 = c1 + 1;\n" + ps + f"            EmitStreamVertex({s});\n"
         "        }\n"
         "\n"
         "        EndStreamPrimitive(0);\n"
@@ -156,9 +145,7 @@ def winding_vertex(point_size: bool) -> str:
         "\n"
         "void main(void)\n"
         "{\n"
-        "    idx_out = uInput.start + gl_VertexIndex;\n"
-        + ("    gl_PointSize = 1.0;\n" if point_size else "")
-        + "}\n"
+        "    idx_out = uInput.start + gl_VertexIndex;\n" + ("    gl_PointSize = 1.0;\n" if point_size else "") + "}\n"
     )
 
 
@@ -199,9 +186,7 @@ def patch_tese(point_size: bool) -> str:
         "\n"
         "void main (void)\n"
         "{\n"
-        "    idx_out = gl_PrimitiveID;\n"
-        + ("    gl_PointSize = 1.0;\n" if point_size else "")
-        + "}\n"
+        "    idx_out = gl_PrimitiveID;\n" + ("    gl_PointSize = 1.0;\n" if point_size else "") + "}\n"
     )
 
 
@@ -222,9 +207,7 @@ def multistreams_geometry(stream: int, point_size: bool) -> str:
         f"layout(stream = {s}, xfb_buffer = 1, xfb_offset = 0, xfb_stride = 16, location = 1) out vec4 out1;\n"
         "\n"
         "const int counts[] = int[](1, 1, 2, 4, 8);\n"
-        "\n"
-        + ("out gl_PerVertex { float gl_PointSize; };\n\n" if point_size else "")
-        + "void main(void)\n"
+        "\n" + ("out gl_PerVertex { float gl_PointSize; };\n\n" if point_size else "") + "void main(void)\n"
         "{\n"
         "    int c0 = 0;\n"
         "    int c1 = 0;\n"
@@ -241,18 +224,14 @@ def multistreams_geometry(stream: int, point_size: bool) -> str:
         "        for (int j = 0; j < n0; j++)\n"
         "        {\n"
         "            out0 = vec4(ivec4(c0, c0 + 1, c0 + 2, c0 + 3));\n"
-        "            c0 = c0 + 4;\n"
-        + ps
-        + "            EmitStreamVertex(0);\n"
+        "            c0 = c0 + 4;\n" + ps + "            EmitStreamVertex(0);\n"
         "            EndStreamPrimitive(0);\n"
         "        }\n"
         "\n"
         "        for (int j = 0; j < n1; j++)\n"
         "        {\n"
         "            out1 = vec4(ivec4(c1, c1 + 1, c1 + 2, c1 + 3));\n"
-        "            c1 = c1 + 4;\n"
-        + ps
-        + f"            EmitStreamVertex({s});\n"
+        "            c1 = c1 + 4;\n" + ps + f"            EmitStreamVertex({s});\n"
         f"            EndStreamPrimitive({s});\n"
         "        }\n"
         "    }\n"
@@ -261,15 +240,7 @@ def multistreams_geometry(stream: int, point_size: bool) -> str:
 
 
 def same_location_vertex() -> str:
-    return (
-        "#version 450\n"
-        "\n"
-        "layout(location=0) out uint id;"
-        "void main(void)\n"
-        "{\n"
-        "  id = gl_VertexIndex;"
-        "}\n"
-    )
+    return "#version 450\n\nlayout(location=0) out uint id;void main(void)\n{\n  id = gl_VertexIndex;}\n"
 
 
 def same_location_geometry(stream: int, point_size: bool) -> str:
@@ -285,18 +256,12 @@ def same_location_geometry(stream: int, point_size: bool) -> str:
         "layout(location=0) in uint id[1];"
         "layout(stream = 0, xfb_buffer = 0, xfb_offset = 0, xfb_stride = 4, location = 0, component = 0) out uint out0;\n"
         f"layout(stream = {s}, xfb_buffer = 1, xfb_offset = 0, xfb_stride = 4, location = 0, component = 1) out uint out1;\n"
-        "\n"
-        + ("out gl_PerVertex { float gl_PointSize; };\n\n" if point_size else "")
-        + "void main(void)\n"
+        "\n" + ("out gl_PerVertex { float gl_PointSize; };\n\n" if point_size else "") + "void main(void)\n"
         "{\n"
-        "    out0 = id[0] * 2 + 0;\n"
-        + ps
-        + "    EmitStreamVertex(0);\n"
+        "    out0 = id[0] * 2 + 0;\n" + ps + "    EmitStreamVertex(0);\n"
         "    EndStreamPrimitive(0);\n"
         "\n"
-        "    out1 = id[0] * 2 + 1;\n"
-        + ps
-        + f"    EmitStreamVertex({s});\n"
+        "    out1 = id[0] * 2 + 1;\n" + ps + f"    EmitStreamVertex({s});\n"
         f"    EndStreamPrimitive({s});\n"
         "}\n"
     )
@@ -359,13 +324,10 @@ def streams_geometry(kind: str, stream: int, point_size: int) -> str:
         "\n"
         f"layout(stream = {s}) out gl_PerVertex\n"
         "{\n"
-        "    vec4 gl_Position;\n"
-        + output_builtin
-        + "};\n"
+        "    vec4 gl_Position;\n" + output_builtin + "};\n"
         "\n"
         "void main(void)\n"
-        "{\n"
-        + STREAMS_CONSTANTS
+        "{\n" + STREAMS_CONSTANTS
     )
     end = f"        EndStreamPrimitive({s});\n"
 
@@ -375,9 +337,15 @@ def streams_geometry(kind: str, stream: int, point_size: int) -> str:
     if kind == "streams":
         src += (
             "    if (gl_PrimitiveIDIn == 0)\n    {\n"
-            + m("b") + m("y") + m("c") + end
+            + m("b")
+            + m("y")
+            + m("c")
+            + end
             + "    }\n    else\n    {\n"
-            + m("y") + m("c") + m("z") + end
+            + m("y")
+            + m("c")
+            + m("z")
+            + end
             + "    }\n"
         )
     elif kind == "pointsize":
@@ -400,9 +368,15 @@ def streams_geometry(kind: str, stream: int, point_size: int) -> str:
         n, p = d.format("-1.0"), d.format(" 1.0")
         src += (
             "    if (gl_PrimitiveIDIn == 0)\n    {\n"
-            + m("b", n) + m("c", n) + m("y", p) + end
+            + m("b", n)
+            + m("c", n)
+            + m("y", p)
+            + end
             + "    }\n    else\n    {\n"
-            + m("y", p) + m("c", n) + m("z", p) + end
+            + m("y", p)
+            + m("c", n)
+            + m("z", p)
+            + end
             + "    }\n"
         )
     else:
@@ -410,11 +384,23 @@ def streams_geometry(kind: str, stream: int, point_size: int) -> str:
         n, p = d.format("-1.0"), d.format(" 1.0")
         src += (
             "    if (gl_PrimitiveIDIn == 0)\n    {\n"
-            + m("b", n) + m("c", n) + m("j", n) + end
-            + m("j", n) + m("c", n) + m("k", n) + end
+            + m("b", n)
+            + m("c", n)
+            + m("j", n)
+            + end
+            + m("j", n)
+            + m("c", n)
+            + m("k", n)
+            + end
             + "    }\n    else\n    {\n"
-            + m("j", p) + m("k", p) + m("y", p) + end
-            + m("y", p) + m("k", p) + m("z", p) + end
+            + m("j", p)
+            + m("k", p)
+            + m("y", p)
+            + end
+            + m("y", p)
+            + m("k", p)
+            + m("z", p)
+            + end
             + "    }\n"
         )
     src += "}\n"
@@ -429,9 +415,7 @@ def indirect_vertex(point_size: bool) -> str:
         "\n"
         "void main(void)\n"
         "{\n"
-        "    gl_Position = in_position;\n"
-        + ("    gl_PointSize = 1.0;\n" if point_size else "")
-        + "}\n"
+        "    gl_Position = in_position;\n" + ("    gl_PointSize = 1.0;\n" if point_size else "") + "}\n"
     )
 
 
@@ -469,9 +453,7 @@ BACKWARD_VERTEX = (
 )
 
 BACKWARD_FRAGMENT = (
-    "#version 450\n"
-    "layout (location=0) out vec4 outColor;\n"
-    "void main (void) { outColor = vec4(0.0, 0.0, 1.0, 1.0); }\n"
+    "#version 450\nlayout (location=0) out vec4 outColor;\nvoid main (void) { outColor = vec4(0.0, 0.0, 1.0, 1.0); }\n"
 )
 
 
@@ -516,9 +498,7 @@ def depth_clip_vertex_vertex(point_size: bool) -> str:
         "\n"
         "layout(xfb_buffer = 0, xfb_offset = 0) out gl_PerVertex\n"
         "{\n"
-        "    vec4 gl_Position;\n"
-        + ("    float gl_PointSize;\n" if point_size else "")
-        + "};\n"
+        "    vec4 gl_Position;\n" + ("    float gl_PointSize;\n" if point_size else "") + "};\n"
         "\n"
         "void main(void)\n"
         "{\n"
@@ -552,9 +532,7 @@ def depth_clip_geometry(point_size: bool) -> str:
         "layout(points, max_vertices = 1) out;\n"
         "layout(xfb_buffer = 0, xfb_offset = 0) out gl_PerVertex\n"
         "{\n"
-        "    vec4 gl_Position;\n"
-        + ("    float gl_PointSize;\n" if point_size else "")
-        + "};\n"
+        "    vec4 gl_Position;\n" + ("    float gl_PointSize;\n" if point_size else "") + "};\n"
         "\n"
         "in gl_PerVertex\n"
         "{\n"
@@ -603,18 +581,14 @@ def depth_clip_tese(point_size: bool) -> str:
         "} gl_in[gl_MaxPatchVertices];\n"
         "layout(xfb_buffer = 0, xfb_offset = 0) out gl_PerVertex\n"
         "{\n"
-        "    vec4 gl_Position;\n"
-        + ("    float gl_PointSize;\n" if point_size else "")
-        + "};\n"
+        "    vec4 gl_Position;\n" + ("    float gl_PointSize;\n" if point_size else "") + "};\n"
         "\n"
         "void main (void)\n"
         "{\n"
         "    vec4 p0 = gl_TessCoord.x * gl_in[0].gl_Position;\n"
         "    vec4 p1 = gl_TessCoord.y * gl_in[1].gl_Position;\n"
         "    vec4 p2 = gl_TessCoord.z * gl_in[2].gl_Position;\n"
-        "    gl_Position = p0 + p1 + p2;\n"
-        + ("    gl_PointSize = 1.0;\n" if point_size else "")
-        + "}\n"
+        "    gl_Position = p0 + p1 + p2;\n" + ("    gl_PointSize = 1.0;\n" if point_size else "") + "}\n"
     )
 
 
@@ -639,9 +613,7 @@ def single_raster_geometry(non_zero_stream: bool) -> str:
         "in gl_PerVertex {\n"
         "    vec4 gl_Position;\n"
         "    float gl_PointSize;\n"
-        "} gl_in[1];\n"
-        + ("layout (stream=1) " if non_zero_stream else "")
-        + "out gl_PerVertex {\n"
+        "} gl_in[1];\n" + ("layout (stream=1) " if non_zero_stream else "") + "out gl_PerVertex {\n"
         "    vec4 gl_Position;\n"
         "    float gl_PointSize;\n"
         "};\n"
@@ -749,9 +721,17 @@ def main() -> int:
     for stream in STREAMS:
         for ps in (0, 1):
             for omit in (False, True):
-                emit(f"multiquery_geom_s{stream}_ps{ps}" + ("_omit" if omit else ""), "geom", multiquery_geometry(stream, bool(ps), omit))
+                emit(
+                    f"multiquery_geom_s{stream}_ps{ps}" + ("_omit" if omit else ""),
+                    "geom",
+                    multiquery_geometry(stream, bool(ps), omit),
+                )
             for line in (True, False):
-                emit(f"lines_triangles_geom_{'line' if line else 'tri'}_s{stream}_ps{ps}", "geom", lines_triangles_geometry(line, stream, bool(ps)))
+                emit(
+                    f"lines_triangles_geom_{'line' if line else 'tri'}_s{stream}_ps{ps}",
+                    "geom",
+                    lines_triangles_geometry(line, stream, bool(ps)),
+                )
 
     lines = [
         "# Shader manifest for the multiquery, multiquery_omit_write, lines_or_triangles, winding, multistreams, multistreams_same_location, streams*, draw_indirect*, backward_dependency*, basic_triangles, depth_clip_control_*, multi_stream_single_raster* and shader_object_rebind cases of dEQP-VK.transform_feedback.simple.*",

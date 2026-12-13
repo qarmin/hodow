@@ -377,7 +377,7 @@ impl<'a> StorageImage2D<'a> {
                 self.image.get(),
                 vk::ImageLayout::TRANSFER_DST_OPTIMAL,
                 &[copy_region],
-            )
+            );
         };
 
         {
@@ -463,7 +463,7 @@ impl<'a> StorageImage2D<'a> {
                 vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
                 self.buffer.get_buffer(),
                 &[copy_region],
-            )
+            );
         };
 
         {
@@ -531,7 +531,7 @@ struct Params {
     vk_format: vk::Format,
     texture_width: u32,
     texture_height: u32,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     spirv_format: vk::Format,
 }
 
@@ -593,13 +593,13 @@ impl TestCase for MismatchedWriteOpTest {
             ));
         }
 
-        if let TestKind::VectorSizes { source_width: 5 } = self.kind {
+        if self.kind == (TestKind::VectorSizes { source_width: 5 }) {
             let mut long_vector = vk::PhysicalDeviceShaderLongVectorFeaturesEXT::default();
             let mut features2 = vk::PhysicalDeviceFeatures2::builder().push_next(&mut long_vector);
             unsafe {
                 context
                     .get_instance()
-                    .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                    .get_physical_device_features2(context.get_physical_device(), &mut features2);
             };
             if long_vector.long_vector == vk::FALSE {
                 return Err(TestError::NotSupported(

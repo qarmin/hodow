@@ -216,7 +216,7 @@ fn get_input_buffers() -> Vec<Vec<i32>> {
 
 fn struct_bytes<T: Copy>(value: &T) -> &[u8] {
     // SAFETY: `value` is a live value of `size_of::<T>()` bytes; the Vulkan command structures have no padding.
-    unsafe { std::slice::from_raw_parts((value as *const T).cast::<u8>(), std::mem::size_of::<T>()) }
+    unsafe { std::slice::from_raw_parts(std::ptr::from_ref::<T>(value).cast::<u8>(), std::mem::size_of::<T>()) }
 }
 
 struct SequenceInfo<'a> {
@@ -480,7 +480,7 @@ impl TestInstance for DrawCountInstance<'_> {
                     let alloc = buffer.get_allocation();
                     // SAFETY: the buffer was created with `buffer_size` bytes.
                     unsafe {
-                        std::ptr::copy_nonoverlapping(buffer_data.as_ptr(), alloc.get_host_ptr(), buffer_data.len())
+                        std::ptr::copy_nonoverlapping(buffer_data.as_ptr(), alloc.get_host_ptr(), buffer_data.len());
                     };
                     flush_alloc(device, alloc)?;
                 }
@@ -908,7 +908,7 @@ impl TestInstance for DrawCountInstance<'_> {
                     dgc_data.as_ptr().cast::<u8>(),
                     alloc.get_host_ptr(),
                     dgc_buffer_size as usize,
-                )
+                );
             };
             flush_alloc(device, alloc)?;
         }
@@ -1005,7 +1005,7 @@ impl TestInstance for DrawCountInstance<'_> {
 
             if state_cmd_buffer != null_cmd_buffer {
                 unsafe {
-                    device.cmd_preprocess_generated_commands_ext(rec_cmd_buffer, cmds_info.get(), state_cmd_buffer)
+                    device.cmd_preprocess_generated_commands_ext(rec_cmd_buffer, cmds_info.get(), state_cmd_buffer);
                 };
                 // Delete separate state command buffer right away.
                 separate_state_cmd_buffer = None;
@@ -1042,7 +1042,7 @@ impl TestInstance for DrawCountInstance<'_> {
             unsafe { device.cmd_bind_vertex_buffers(rec_cmd_buffer, 0, &[vertex_buffer.get()], &[0]) };
             if params.test_type == TestType::DrawIndexedCount {
                 unsafe {
-                    device.cmd_bind_index_buffer(rec_cmd_buffer, index_buffers[0].get(), 0, vk::IndexType::UINT32)
+                    device.cmd_bind_index_buffer(rec_cmd_buffer, index_buffers[0].get(), 0, vk::IndexType::UINT32);
                 };
             }
 
@@ -1112,7 +1112,7 @@ impl TestInstance for DrawCountInstance<'_> {
                     &[] as &[vk::MemoryBarrier],
                     &[] as &[vk::BufferMemoryBarrier],
                     &[to_attachment],
-                )
+                );
             };
             begin_rendering(
                 device,

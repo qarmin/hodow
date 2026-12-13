@@ -211,7 +211,7 @@ impl TestInstance for ShaderInvocationInstance<'_> {
                 MemoryRequirement::HOST_VISIBLE,
             )?;
             unsafe {
-                std::ptr::copy_nonoverlapping(values.as_ptr(), buffer.get_allocation().get_host_ptr(), values.len())
+                std::ptr::copy_nonoverlapping(values.as_ptr(), buffer.get_allocation().get_host_ptr(), values.len());
             };
             flush_alloc(device, buffer.get_allocation())?;
             Ok(buffer)

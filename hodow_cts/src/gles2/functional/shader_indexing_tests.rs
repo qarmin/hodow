@@ -235,7 +235,7 @@ fn get_matrix_subscript_eval_func(data_type: DataType) -> ShaderEvalFunc {
 }
 
 /// `RequirementFlags` - what a driver has to support for the case's shader to compile.
-/// ES 2.0 leaves all three optional, so a compile failure there is NotSupported.
+/// ES 2.0 leaves all three optional, so a compile failure there is `NotSupported`.
 #[derive(Clone, Copy, Default)]
 struct Requirements {
     uniform_indexing: bool,
@@ -268,7 +268,7 @@ impl ShaderRenderCaseSpec for ShaderIndexingCaseSpec {
     }
 
     fn evaluate(&self, ctx: &mut ShaderEvalContext) {
-        (self.eval_func)(ctx)
+        (self.eval_func)(ctx);
     }
 
     fn use_level(&self) -> bool {

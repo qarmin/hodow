@@ -274,7 +274,7 @@ fn check_fan(context: &Context<'_>) -> Result<(), TestError> {
         unsafe {
             context
                 .get_instance()
-                .get_physical_device_features2(context.get_physical_device(), &mut features2)
+                .get_physical_device_features2(context.get_physical_device(), &mut features2);
         };
         if features.triangle_fans == vk::FALSE {
             return Err(TestError::NotSupported(
@@ -348,7 +348,7 @@ fn create_init_buffer_with_predicate<'a>(
             predicate.to_ne_bytes().as_ptr(),
             buffer.get_allocation().get_host_ptr().add(offset as usize),
             std::mem::size_of::<u32>(),
-        )
+        );
     };
     flush_alloc(device, buffer.get_allocation())?;
 
@@ -471,7 +471,7 @@ fn create_render_pass(
 }
 
 /// `imageMemoryBarrier`
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn image_memory_barrier(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -541,7 +541,7 @@ fn buffer_memory_barrier(
     }
 }
 
-/// `clearWithClearColorImage` and `clearWithClearDepthStencilImage`, on an image in TRANSFER_DST_OPTIMAL.
+/// `clearWithClearColorImage` and `clearWithClearDepthStencilImage`, on an image in `TRANSFER_DST_OPTIMAL`.
 fn clear_target_image(
     device: &Device,
     cmd_buffer: vk::CommandBuffer,
@@ -654,7 +654,7 @@ fn copy_result_image_to_buffer(
             vk::ImageLayout::TRANSFER_SRC_OPTIMAL,
             result_buffer,
             &[region_all],
-        )
+        );
     };
     buffer_memory_barrier(
         device,
@@ -703,7 +703,7 @@ fn colors_match(result: &[u8], expected: impl Fn(u32, u32) -> [f32; 4]) -> bool 
     })
 }
 
-/// Compares a D32_SFLOAT result against per-pixel expected depths.
+/// Compares a `D32_SFLOAT` result against per-pixel expected depths.
 fn depths_match(result: &[u8], expected: impl Fn(u32, u32) -> f32) -> bool {
     (0..HEIGHT).all(|y| {
         (0..WIDTH).all(|x| {
@@ -1009,7 +1009,7 @@ struct DrawObjects<'a> {
     // Fields drop in order: framebuffer before render pass, view before image.
     framebuffer: Unique<'a, vk::Framebuffer>,
     render_pass: Unique<'a, vk::RenderPass>,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     target_view: Unique<'a, vk::ImageView>,
     target_image: ImageWithMemory<'a>,
 }
@@ -1043,7 +1043,7 @@ impl<'a> DrawObjects<'a> {
     }
 }
 
-/// Clears the colour target to `clear_color` and leaves it in COLOR_ATTACHMENT_OPTIMAL.
+/// Clears the colour target to `clear_color` and leaves it in `COLOR_ATTACHMENT_OPTIMAL`.
 fn clear_color_target(device: &Device, cmd: vk::CommandBuffer, image: vk::Image, clear_color: [f32; 4]) {
     image_memory_barrier(
         device,
@@ -1107,13 +1107,13 @@ fn create_vertex_buffer<'a>(context: &'a Context<'a>) -> Result<BufferWithMemory
 }
 
 /// `createPipeline`: a triangle fan with no vertex input.
-fn create_fan_pipeline<'a>(
-    device: &'a Device,
+fn create_fan_pipeline(
+    device: &Device,
     layout: vk::PipelineLayout,
     render_pass: vk::RenderPass,
     vertex_module: vk::ShaderModule,
     fragment_module: vk::ShaderModule,
-) -> Result<Unique<'a, vk::Pipeline>, TestError> {
+) -> Result<Unique<'_, vk::Pipeline>, TestError> {
     let state = DrawPipelineState::new(vk::PrimitiveTopology::TRIANGLE_FAN).with_full_viewport(WIDTH, HEIGHT);
     create_draw_pipeline(
         device,
@@ -1332,7 +1332,7 @@ impl TestInstance for DrawInstance<'_> {
                         predicate.offset,
                         std::mem::size_of::<u32>() as u64,
                         new_predicate,
-                    )
+                    );
                 };
                 buffer_memory_barrier(
                     device,
@@ -1353,7 +1353,7 @@ impl TestInstance for DrawInstance<'_> {
                     size: std::mem::size_of::<u32>() as u64,
                 };
                 unsafe {
-                    device.cmd_copy_buffer(cmd, predicate_for_copy.buffer.get(), predicate.buffer.get(), &[region])
+                    device.cmd_copy_buffer(cmd, predicate_for_copy.buffer.get(), predicate.buffer.get(), &[region]);
                 };
                 buffer_memory_barrier(
                     device,
@@ -1385,13 +1385,13 @@ impl TestInstance for DrawInstance<'_> {
             if is_bit_set(params.begin_sequence_bits, draw_ndx) {
                 match &address_commands {
                     None => unsafe {
-                        device.cmd_begin_conditional_rendering_ext(cmd, &conditional_rendering_begin_info)
+                        device.cmd_begin_conditional_rendering_ext(cmd, &conditional_rendering_begin_info);
                     },
                     Some(commands) => {
                         let begin_conditional_rendering2 = commands.begin_conditional_rendering2.ok_or_else(|| {
                             TestError::NotSupported("vkCmdBeginConditionalRendering2EXT is not exposed".to_string())
                         })?;
-                        unsafe { begin_conditional_rendering2(cmd, &conditional_rendering_begin_info2) };
+                        unsafe { begin_conditional_rendering2(cmd, &raw const conditional_rendering_begin_info2) };
                     }
                 }
             }

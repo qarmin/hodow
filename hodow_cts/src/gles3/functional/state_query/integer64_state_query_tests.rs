@@ -120,15 +120,15 @@ fn max_combined_stage_uniform_components(
 
     let mut uniform_block_size = 0;
     // SAFETY: one GLint out.
-    unsafe { gl.get_integerv(glw::GL_MAX_UNIFORM_BLOCK_SIZE, &mut uniform_block_size) };
+    unsafe { gl.get_integerv(glw::GL_MAX_UNIFORM_BLOCK_SIZE, &raw mut uniform_block_size) };
     case.expect_error(glw::GL_NO_ERROR);
 
     let mut max_uniform_blocks = 0;
     let mut max_uniform_components = 0;
     // SAFETY: one GLint out each.
     unsafe {
-        gl.get_integerv(target_max_uniform_blocks, &mut max_uniform_blocks);
-        gl.get_integerv(target_max_uniform_components, &mut max_uniform_components);
+        gl.get_integerv(target_max_uniform_blocks, &raw mut max_uniform_blocks);
+        gl.get_integerv(target_max_uniform_components, &raw mut max_uniform_components);
     }
     case.expect_error(glw::GL_NO_ERROR);
 
