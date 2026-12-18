@@ -216,3 +216,13 @@ Missing:
 - A foreground service and wake lock so a long burn or bench survives the screen going off.
 - Vulkan and `hodow cts` in the Android build (the Vulkan build is heavy; deferred).
 - An app icon (`res/mipmap-*`) and a `Dialog` WebView that handles inset/keyboard.
+
+## Rendering benchmark (`hodow render`)
+
+Order: core (scene description, reference rasterizer, the three diff levels, blob detection, report) -> OpenGL and OpenGL ES backend with exact scenes, the 3D scene and `verify` -> `bench` and `soak` -> Vulkan graphics -> Windows: Direct3D 11 and 12, then 9. Details in `DECISIONS.md`.
+
+- First find out why drawing into the EGL pbuffer reads back black in the Android emulator (15 of 66 GL tests, see "Android"): the emulator's translator or the config chosen in `context.rs`. The benchmark builds on that path.
+- Texture formats: RGBA8, BGRA, RGB565, R, RG, f16, f32, sRGB, and the compressed ones (ETC2, BC, ASTC) where the driver has them; times filtering, wrapping, mip levels, 2D, array, 3D and cube.
+- Pipeline state: depth functions and writes, stencil, every blend factor and equation, MSAA 1/4/8, scissor, draw order, transparency.
+- Verify: Direct3D 11, 12 and 9; the swapchain readback (level B) on every API; level C (compositor capture).
+- Missing: a worker inside the Android app process for level B; the `zelazo` renderers as a backend.
