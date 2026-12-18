@@ -277,6 +277,7 @@ pub fn test_all_opengl(opts: &GpuOptions) -> GLTestResult {
 
 // The GUI module should be compiled together with the `gpu` feature.
 
+#[cfg(not(target_os = "android"))]
 pub mod gui {
     use std::error::Error;
     use std::num::NonZeroU32;
@@ -874,6 +875,46 @@ pub mod gui {
                 .or_else(|_| gl_display.create_context(gl_config, &fallback_context_attributes))
                 .or_else(|_| gl_display.create_context(gl_config, &legacy_context_attributes))
                 .map_err(|e| e.into())
+        }
+    }
+}
+
+/// Android has no window for a plain executable: the same API, but a window is never available (run with `--no-window`).
+#[cfg(target_os = "android")]
+pub mod gui {
+    use std::error::Error;
+
+    const NO_WINDOW: &str = "no window on Android";
+
+    #[derive(Debug, Clone)]
+    pub struct WindowSpec {
+        pub title: Option<String>,
+        pub width: u32,
+        pub height: u32,
+    }
+
+    pub trait StatefulRunner {
+        fn init(&mut self) -> Result<(), Box<dyn Error>>;
+        fn update(&mut self, delta_ms: u64) -> Result<bool, Box<dyn Error>>;
+        fn get_result(&self) -> (usize, usize, usize);
+    }
+
+    pub struct GuiRuntimeHandle;
+
+    impl GuiRuntimeHandle {
+        pub fn with_window<F, T>(_spec: Option<WindowSpec>, _f: F) -> Result<T, Box<dyn Error>>
+        where
+            F: FnOnce() -> Result<T, String> + 'static,
+            T: 'static,
+        {
+            Err(NO_WINDOW.into())
+        }
+
+        pub fn with_window_stateful<F>(_spec: Option<WindowSpec>, _f: F) -> Result<(usize, usize, usize), Box<dyn Error>>
+        where
+            F: FnOnce() -> Box<dyn StatefulRunner> + 'static,
+        {
+            Err(NO_WINDOW.into())
         }
     }
 }

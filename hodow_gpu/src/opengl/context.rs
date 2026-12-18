@@ -9,6 +9,8 @@ use glutin::context::{ContextApi, ContextAttributesBuilder, PossiblyCurrentConte
 use glutin::display::{Display, DisplayApiPreference};
 use glutin::prelude::*;
 use glutin::surface::{PbufferSurface, SurfaceAttributesBuilder};
+#[cfg(target_os = "android")]
+use raw_window_handle::AndroidDisplayHandle;
 #[cfg(target_os = "macos")]
 use raw_window_handle::AppKitDisplayHandle;
 #[cfg(windows)]
@@ -230,7 +232,19 @@ impl OpenGLMode {
             let (inner, display) = finish_context_on_display(display, opts)?;
             Ok(OpenGLMode { inner, display })
         }
-        #[cfg(not(any(target_os = "linux", windows, target_os = "macos")))]
+        #[cfg(target_os = "android")]
+        {
+            let display = unsafe {
+                Display::new(
+                    RawDisplayHandle::Android(AndroidDisplayHandle::new()),
+                    DisplayApiPreference::Egl,
+                )
+                .map_err(|e| OpenGlError::Other(Box::new(e)))?
+            };
+            let (inner, display) = finish_context_on_display(display, opts)?;
+            Ok(OpenGLMode { inner, display })
+        }
+        #[cfg(not(any(target_os = "linux", windows, target_os = "macos", target_os = "android")))]
         {
             let preference = DisplayApiPreference::Egl;
             let headless = XlibBorrowedDisplay { ptr: None };
