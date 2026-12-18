@@ -127,6 +127,8 @@ test('arguments are built from the choices, and the server is trusted to refuse 
   assert.deepEqual(argsOf('gpu-memtest', 0, { mb: 128 }), ['gpu', '--memtest', '--memtest-mb', '128']);
   assert.deepEqual(argsOf('bench', 2), ['bench', '--full']);
   assert.deepEqual(argsOf('bench', 0, { kernel: 'blur, r=8', backend: 'cpu' }), ['bench', '--quick', '-k', 'blur,r=8', '-b', 'cpu']);
+  assert.deepEqual(argsOf('render', 0), ['render']);
+  assert.deepEqual(argsOf('render', 0, { api: 'gl-default', scene: 'quad, 3d', frames: 5, blob: 0.01 }), ['render', '--api', 'gl-default', '-s', 'quad,3d', '--frames', '5', '--blob-fraction', '0.01']);
   assert.deepEqual(argsOf('gl', 0, { api: 'gles:3.0', software: true }), ['test', 'gl', '--isolate', '--no-window', '--force-software', '--gl-api', 'gles:3.0']);
 });
 
@@ -342,4 +344,14 @@ test('a dialog never hides its close button: the body scrolls, the footer and th
   for (const rule of css.matchAll(/(^|\n)(dialog[^{]*)\{([^}]*)\}/g)) {
     assert.doesNotMatch(rule[3], /overflow\s*:\s*(auto|scroll)/, `${rule[2].trim()} must not scroll itself`);
   }
+});
+
+test('the pictures of a failed frame are shown together and only the names of this form become images', () => {
+  const files = ['objects_3d_f59.diff.png', 'objects_3d_f59.got.png', 'objects_3d_f59.ref.png', 'quad_grid_f0.got.png', 'notes.txt', '"><x.got.png'];
+  const html = ui.framesHtml('20261218-1-render', files);
+  assert.equal((html.match(/<figure>/g) ?? []).length, 5);
+  assert.ok(html.indexOf('Drawn') < html.indexOf('Expected') && html.indexOf('Expected') < html.indexOf('Difference'));
+  assert.ok(html.includes('/api/runs/20261218-1-render/files/objects_3d_f59.diff.png'));
+  assert.ok(!html.includes('<x'), 'a file name is escaped');
+  assert.equal(ui.framesHtml('x', ['events.txt']), '');
 });

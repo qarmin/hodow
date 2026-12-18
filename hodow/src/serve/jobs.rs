@@ -140,6 +140,24 @@ mod tests {
         assert_eq!(check(&["bench", "--quick", "-k", "eye"]).unwrap().module, "bench");
     }
 
+    #[cfg(feature = "render")]
+    #[test]
+    fn a_render_job_is_accepted_but_not_its_worker_flags() {
+        assert_eq!(
+            check(&["render", "--api", "gl-default", "-s", "quad", "--frames", "2"])
+                .unwrap()
+                .module,
+            "render"
+        );
+        for bad in [
+            &["render", "--worker"][..],
+            &["render", "--worker", "--frame", "1"],
+            &["render", "--worker", "--out-dir", "/etc"],
+        ] {
+            assert!(check(bad).is_err(), "{bad:?} must be refused");
+        }
+    }
+
     #[cfg(any(feature = "cts_opengles", feature = "cts_vulkan"))]
     #[test]
     fn a_conformance_run_needs_a_case_and_may_not_write_files_or_start_other_modes() {

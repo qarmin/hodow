@@ -62,6 +62,11 @@ const MODULES: &[(&str, &str, &str)] = &[
         "Image kernels timed on the CPU and every GPU API, checked against a reference",
     ),
     (
+        "render",
+        "Rendering",
+        "Scenes drawn by a graphics API and compared with a CPU reference, frame by frame",
+    ),
+    (
         "gpu-memtest",
         "GPU memory",
         "Bit patterns written to GPU memory and read back",

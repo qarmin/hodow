@@ -309,6 +309,15 @@ const HELP = {
       <p>Rows run alone, since timings are only meaningful when nothing else is using the machine: do not start other jobs meanwhile. Not available on Windows.</p>`,
     related: ['runs'],
   },
+  'module-render': {
+    group: 'The checks',
+    title: 'Rendering',
+    short: 'Scenes drawn by a graphics API and compared with a CPU reference',
+    body: `<p><strong>What it finds.</strong> A driver that draws wrongly: black rectangles or points where something should be, textures with odd colours, a lost triangle, a depth or blend error. Every scene has an answer that a small CPU rasterizer computes, and every frame the driver draws is compared with it.</p>
+      <p><strong>How strict.</strong> Scenes made of pixel-aligned rectangles and flat or one-to-one textured colours must match to within 1 level. The gradient is allowed small differences. The 3D scene is judged by the size of the largest connected area that is wrong, because a healthy driver differs only at the edges of triangles while a broken one leaves large black areas or stretched polygons.</p>
+      <p><strong>Safety.</strong> Every frame is drawn by its own process, so a crash or a hang is that frame's result. A frame that is wrong keeps three pictures in the files of the run: what was drawn, what was expected and where they differ.</p>`,
+    related: ['module-gl', 'verdict-crashed'],
+  },
   'module-gpu-memtest': {
     group: 'The checks',
     title: 'GPU memory',

@@ -213,6 +213,22 @@ function runsHtml(state) {
 const VERDICT_LABEL = { notable: 'everything except passed', all: 'all' };
 const VERDICTS = ['notable', 'all', 'failed', 'crashed', 'timed_out', 'panicked', 'unverified', 'skipped', 'not_supported', 'passed'];
 
+/* A failed frame of a rendering run leaves `<scene>_f<N>.got.png`, `.ref.png` and `.diff.png`: shown side by side. */
+const FRAME_PICTURE = /^(.+)\.(got|ref|diff)\.png$/;
+const FRAME_PARTS = [['got', 'Drawn'], ['ref', 'Expected'], ['diff', 'Difference']];
+
+function framesHtml(id, files) {
+  const frames = new Map();
+  for (const f of files) {
+    const m = FRAME_PICTURE.exec(f);
+    if (m) frames.set(m[1], { ...frames.get(m[1]), [m[2]]: f });
+  }
+  const url = (f) => `/api/runs/${encodeURIComponent(id)}/files/${encodeURIComponent(f)}`;
+  return [...frames].map(([stem, parts]) => `<div class="frame"><p class="mono small">${esc(stem)}</p><div class="pictures">${
+    FRAME_PARTS.filter(([part]) => parts[part]).map(([part, label]) =>
+      `<figure><a href="${url(parts[part])}" target="_blank"><img loading="lazy" src="${url(parts[part])}" alt="${label}"></a><figcaption class="muted small">${label}</figcaption></figure>`).join('')}</div></div>`).join('');
+}
+
 function detailHtml(detail, view) {
   const { meta, pinned, files } = detail;
   const fileLinks = files.map((f) => `<a href="/api/runs/${encodeURIComponent(meta.id)}/files/${encodeURIComponent(f)}" target="_blank">${esc(f)}</a>`).join(' · ');
@@ -239,6 +255,7 @@ function detailHtml(detail, view) {
     <p class="mono small">${esc((meta.args ?? []).join(' '))}</p>
     <div class="chips">${countChips(meta.summary)}</div>
     ${fileLinks ? `<p class="small">Files: ${fileLinks}</p>` : ''}
+    ${framesHtml(meta.id, files)}
     <div class="tools">
       <span class="grp"><button data-action="pin-run" data-id="${esc(meta.id)}" data-pinned="${pinned ? 0 : 1}">${pinned ? 'Unpin (may be trimmed)' : 'Pin (never trimmed)'}</button>${helpBtn('pin', 'pinning')}</span>
       <span class="grp"><button class="danger" data-action="delete-run" data-id="${esc(meta.id)}" ${pinned || meta.status === 'running' ? 'disabled' : ''}>Delete</button></span></div>
@@ -315,6 +332,19 @@ const START = {
         about: 'Stops the run early to protect the hardware.' },
       { id: 'hang', type: 'number', label: 'Hang limit (seconds)', arg: '--hang-timeout', min: 1, placeholder: '30',
         about: 'A sub-test that shows no progress for this long counts as hung.' }] },
+  render: { presets: [
+    { label: 'Every scene, one process per frame', args: ['render'],
+      about: 'Draws each scene with the chosen API and compares every frame with a CPU reference. A frame that is wrong keeps its picture, the reference and the difference.' }],
+    fields: [
+      { id: 'api', type: 'select', label: 'Which API', arg: '--api', value: 'gl', dflt: 'gl',
+        options: [['gl', 'OpenGL ES, into a framebuffer object'], ['gl-default', 'OpenGL ES, into the context\'s own surface']],
+        about: 'The same scenes through each way of drawing; a driver can be right in one and wrong in the other.' },
+      { id: 'scene', type: 'text', label: 'Only these scenes', arg: '-s', join: ',', placeholder: 'quad_grid, objects_3d',
+        about: 'Part of a scene name, separated by commas. Empty: all of them.' },
+      { id: 'frames', type: 'number', label: 'Frames of an animated scene', arg: '--frames', min: 1, placeholder: '3',
+        about: 'How many frames of the 3D scene are checked, spread from the first to the last.' },
+      { id: 'blob', type: 'number', label: 'Largest wrong area allowed (fraction of the frame)', arg: '--blob-fraction', min: 0, placeholder: '0.005',
+        about: 'For the 3D scene: a connected area of wrong pixels larger than this fails the frame. A healthy driver only differs at edges.' }] },
   bench: { presets: [
     { label: 'Quick: a few minutes', args: ['bench', '--quick'], about: 'The camera pipeline and the best-known variants only.' },
     { label: 'Default', args: ['bench'], about: 'A broad set of kernels and backends.' },
@@ -611,5 +641,5 @@ if (typeof document !== 'undefined') {
 
 if (typeof module !== 'undefined') {
   module.exports = { esc, fmtDur, fmtMicros, recheckHtml, initialForm, disabledFields, problem, startFieldsHtml, whenOfId, statusChip, countChips, stepsHtml, visibleSteps, runHtml, liveHtml, queueHtml, modulesHtml, runsHtml,
-    detailHtml, buildArgs, START, availabilityHtml, stepText, helpBtn, helpHtml, glossaryHtml, verdictLabel, TOPICS };
+    detailHtml, framesHtml, buildArgs, START, availabilityHtml, stepText, helpBtn, helpHtml, glossaryHtml, verdictLabel, TOPICS };
 }

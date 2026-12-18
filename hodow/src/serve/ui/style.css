@@ -122,3 +122,8 @@ dialog label.ctl { display: block; margin: 0; }
 th button.sort { border: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
 th button.sort:hover, th button.sort.on { color: var(--text); }
 .pager { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 10px; }
+
+.frame { margin: 0.6em 0; }
+.pictures { display: flex; flex-wrap: wrap; gap: 0.6em; }
+.pictures figure { margin: 0; }
+.pictures img { max-width: 20em; height: auto; image-rendering: pixelated; border: 1px solid var(--line, #ccc); background: #000; }

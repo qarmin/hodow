@@ -121,7 +121,20 @@ fn set_static_probes(state: &AppState) {
     } else {
         Availability::ok(format!("{} compiled in", halves.join(", ")), Vec::new())
     };
+    let render = if cfg!(feature = "render") {
+        Availability::ok(
+            "OpenGL ES scenes, each frame in its own process".to_string(),
+            Vec::new(),
+        )
+    } else {
+        Availability {
+            state: "not_built".into(),
+            detail: "built without the `render` feature".into(),
+            devices: Vec::new(),
+        }
+    };
     let mut live = state.live();
+    live.probes.insert("render".into(), render);
     live.probes.insert("cts".into(), cts);
     live.probes.insert("cpu".into(), cpu.clone());
     live.probes.insert("stress".into(), cpu);
