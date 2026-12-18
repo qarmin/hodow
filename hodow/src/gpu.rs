@@ -34,6 +34,7 @@ pub fn process_gpu(args: &GpuArgs) {
             display_api,
             gl_api,
             force_software: args.force_software,
+            ..Default::default()
         };
 
         if let Some(index) = args.gpu_worker {

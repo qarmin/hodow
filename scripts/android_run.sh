@@ -11,7 +11,7 @@ ROOT=$PWD
 NIGHTLY=$(sed -n 's/^NIGHTLY := "\(.*\)"/\1/p' justfile)
 PACKAGE=io.github.qarmin.hodow
 API=26
-EXEC_FEATURES=cpu_suite,serve,gpu
+EXEC_FEATURES=cpu_suite,serve,gpu,render
 LOGS=$ROOT/tmp/logs/android
 mkdir -p "${LOGS}" "$ROOT/tmp/screens"
 

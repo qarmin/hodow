@@ -3,6 +3,7 @@
 use std::path::Path;
 
 use hodow_render::diff::{self, Level};
+use hodow_render::gl::Framebuffer;
 use hodow_render::image::{self, Image};
 use hodow_render::scenes;
 use hodow_render::verify::{self, Backend};
@@ -86,8 +87,13 @@ pub fn run(args: &RenderArgs) -> i32 {
 
 fn open_backend(api: RenderApi) -> Result<Box<dyn Backend>, String> {
     match api {
-        RenderApi::Gl => hodow_render::gl::Session::open().map(|s| Box::new(s) as Box<dyn Backend>),
+        RenderApi::Gl => open_gl(Framebuffer::Offscreen),
+        RenderApi::GlDefault => open_gl(Framebuffer::Default),
     }
+}
+
+fn open_gl(kind: Framebuffer) -> Result<Box<dyn Backend>, String> {
+    hodow_render::gl::Session::open(kind).map(|s| Box::new(s) as Box<dyn Backend>)
 }
 
 fn save_failure(dir: &Path, stem: &str, got: &Image, reference: &Image) {

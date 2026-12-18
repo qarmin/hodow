@@ -208,7 +208,7 @@ These ruff rules are in the `ignore` list of `pyproject.toml` because they fire 
 ## Android (hodow_android)
 
 Verify (only run in the x86_64 emulator, never on a phone):
-- Every OpenGL ES 3.0 test that draws and reads back (`ES30_Draw`, `ES30_Blend`, `ES30_Texture`, `GL30_FBO`, ...) reads black on the emulator's SwiftShader translator (15 errors of 66 run); the non-drawing ones pass. Find out on a real GPU whether the pbuffer/config choice in `context.rs` (Android branch) is at fault or only the emulator.
+- 15 of the 66 OpenGL ES 3.0 tests that run (`ES30_Draw`, `ES30_Blend`, `ES30_Texture`, `GL30_FBO`, ...) read black pixels in the emulator, while every `hodow render` scene draws correctly there into a framebuffer object and into the context's own 512 px pbuffer (`--api gl` and `--api gl-default`): the EGL config is fine, so find what those tests do differently (their shaders, framebuffer setup or state) and whether a phone shows it too.
 - Executing `libhodow_exec.so` from `nativeLibraryDir` (extractNativeLibs) on a phone with a newer SELinux policy; `/proc` and `/sys` readers (`info`, burn sensors) are restricted for apps.
 - `armeabi-v7a` and `arm64-v8a` builds (only compiled/checked, never installed).
 
@@ -225,7 +225,6 @@ Order: `bench` and `soak` modes -> Vulkan graphics -> Windows: Direct3D 11 and 1
 - Run `hodow render` in the Android emulator and on a phone, and add `render` to the Android exec features in `scripts/android_run.sh`.
 - More scenes: texture formats and filtering, mipmaps, depth functions, stencil, every blend factor, MSAA, scissor, the empty-pass and resolve cases of godot#84783.
 
-- First find out why drawing into the EGL pbuffer reads back black in the Android emulator (15 of 66 GL tests, see "Android"): the emulator's translator or the config chosen in `context.rs`. The benchmark builds on that path.
 - Texture formats: RGBA8, BGRA, RGB565, R, RG, f16, f32, sRGB, and the compressed ones (ETC2, BC, ASTC) where the driver has them; times filtering, wrapping, mip levels, 2D, array, 3D and cube.
 - Pipeline state: depth functions and writes, stencil, every blend factor and equation, MSAA 1/4/8, scissor, draw order, transparency.
 - Verify: Direct3D 11, 12 and 9; the swapchain readback (level B) on every API; level C (compositor capture).

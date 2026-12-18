@@ -21,6 +21,8 @@ use raw_window_handle::{
 
 use crate::opengl::{DisplayApiHint, GlApiHint, GpuOptions};
 
+const DEFAULT_PBUFFER_SIDE: u32 = 128;
+
 /// GLX error hook registrar callback expected by `DisplayApiPreference::Glx`.
 type GlxErrorHookRegistrar = Box<dyn Fn(Box<dyn Fn(*mut c_void, *mut c_void) -> bool + Send + Sync>)>;
 
@@ -383,12 +385,13 @@ fn finish_context_on_display(
                 .map_err(|e| OpenGlError::Other(Box::new(e)))?,
         }
     };
+    let side = opts.pbuffer_side.filter(|&s| s > 0).unwrap_or(DEFAULT_PBUFFER_SIDE);
     let pbuffer = {
         let attrs = SurfaceAttributesBuilder::<PbufferSurface>::new()
             .with_largest_pbuffer(false)
             .build(
-                NonZeroU32::new(128).expect("valid pbuffer width"),
-                NonZeroU32::new(128).expect("valid pbuffer height"),
+                NonZeroU32::new(side).expect("valid pbuffer width"),
+                NonZeroU32::new(side).expect("valid pbuffer height"),
             );
         unsafe {
             display

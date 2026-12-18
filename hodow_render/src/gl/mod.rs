@@ -13,7 +13,19 @@ const FLOATS_PER_VERTEX: usize = 10;
 const GLES_MAJOR: u8 = 3;
 const GLES_MINOR: u8 = 0;
 
+/// Where a frame is drawn
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Framebuffer {
+    /// A framebuffer object with its own colour and depth renderbuffers
+    Offscreen,
+    /// The surface the context was made current on (the pbuffer of a headless context), as an application that presents draws
+    Default,
+}
+
+const DEFAULT_SURFACE_SIDE: u32 = 512;
+
 pub struct Session {
+    kind: Framebuffer,
     _context: OpenGLMode,
     pub label: String,
     plain: program::Program,
@@ -38,9 +50,10 @@ impl crate::verify::Backend for Session {
 }
 
 impl Session {
-    pub fn open() -> Result<Self, String> {
+    pub fn open(kind: Framebuffer) -> Result<Self, String> {
         let options = GpuOptions {
             no_window: true,
+            pbuffer_side: Some(DEFAULT_SURFACE_SIDE),
             gl_api: GlApiHint::Gles {
                 major: GLES_MAJOR,
                 minor: GLES_MINOR,
@@ -53,6 +66,7 @@ impl Session {
         let plain = program::Program::build(&translated.vertex, &translated.plain)?;
         let textured = program::Program::build(&translated.vertex, &translated.textured)?;
         Ok(Self {
+            kind,
             _context: context,
             label,
             plain,
@@ -61,7 +75,18 @@ impl Session {
     }
 
     pub fn render(&self, scene: &Scene) -> Result<Image, String> {
-        let target = Target::new(scene.width, scene.height)?;
+        let target = match self.kind {
+            Framebuffer::Offscreen => Some(Target::new(scene.width, scene.height)?),
+            Framebuffer::Default => {
+                if scene.width > DEFAULT_SURFACE_SIDE || scene.height > DEFAULT_SURFACE_SIDE {
+                    return Err(format!(
+                        "the scene is larger than the {DEFAULT_SURFACE_SIDE} px surface"
+                    ));
+                }
+                unsafe { gl::BindFramebuffer(gl::FRAMEBUFFER, 0) };
+                None
+            }
+        };
         unsafe {
             gl::Viewport(0, 0, scene.width as i32, scene.height as i32);
             gl::Disable(gl::SCISSOR_TEST);
@@ -87,7 +112,8 @@ impl Session {
             let texture = draw.texture.map(|i| textures[i]);
             draw_one(program, draw, texture)?;
         }
-        let image = target.read(scene.width, scene.height)?;
+        let image = read_pixels(scene.width, scene.height)?;
+        drop(target);
         unsafe { gl::DeleteTextures(textures.len() as i32, textures.as_ptr()) };
         check("frame")?;
         Ok(image)
@@ -163,6 +189,25 @@ fn draw_one(program: &program::Program, draw: &Draw, texture: Option<u32>) -> Re
     check("draw")
 }
 
+fn read_pixels(width: u32, height: u32) -> Result<Image, String> {
+    let mut bytes = vec![0_u8; width as usize * height as usize * 4];
+    unsafe {
+        gl::PixelStorei(gl::PACK_ALIGNMENT, 1);
+        gl::ReadPixels(
+            0,
+            0,
+            width as i32,
+            height as i32,
+            gl::RGBA,
+            gl::UNSIGNED_BYTE,
+            bytes.as_mut_ptr().cast(),
+        );
+    }
+    check("read back")?;
+    let bottom_up = Image::from_rgba_bytes(width, height, &bytes).ok_or("read back has the wrong size")?;
+    Ok(bottom_up.flipped_vertically())
+}
+
 /// The colour and depth attachments a frame is drawn into
 struct Target {
     framebuffer: u32,
@@ -193,25 +238,6 @@ impl Target {
                 status => Err(format!("framebuffer incomplete: {status:#06x}")),
             }
         }
-    }
-
-    fn read(&self, width: u32, height: u32) -> Result<Image, String> {
-        let mut bytes = vec![0_u8; width as usize * height as usize * 4];
-        unsafe {
-            gl::PixelStorei(gl::PACK_ALIGNMENT, 1);
-            gl::ReadPixels(
-                0,
-                0,
-                width as i32,
-                height as i32,
-                gl::RGBA,
-                gl::UNSIGNED_BYTE,
-                bytes.as_mut_ptr().cast(),
-            );
-        }
-        check("read back")?;
-        let bottom_up = Image::from_rgba_bytes(width, height, &bytes).ok_or("read back has the wrong size")?;
-        Ok(bottom_up.flipped_vertically())
     }
 }
 

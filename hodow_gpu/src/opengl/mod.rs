@@ -122,6 +122,8 @@ impl std::str::FromStr for GlApiHint {
 pub struct GpuOptions {
     /// If true, run tests without creating a visible window (headless)
     pub no_window: bool,
+    /// Side of the square pbuffer a headless context draws into by default (128 when `None`)
+    pub pbuffer_side: Option<u32>,
     /// Per-test time limit in milliseconds (None = default 1000 ms)
     pub time_limit_ms: Option<u64>,
     /// Per-test frame limit (None / 0 = unlimited)

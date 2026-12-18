@@ -573,6 +573,8 @@ pub struct GpuArgs {
 pub enum RenderApi {
     /// OpenGL ES 3.0 on the headless EGL context
     Gl,
+    /// OpenGL ES 3.0 drawing into the context's own surface (the pbuffer) instead of a framebuffer object
+    GlDefault,
 }
 
 #[cfg(feature = "render")]
@@ -580,12 +582,14 @@ impl RenderApi {
     pub const fn key(self) -> &'static str {
         match self {
             Self::Gl => "gl",
+            Self::GlDefault => "gl-default",
         }
     }
 
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Gl => "OpenGL ES",
+            Self::Gl => "OpenGL ES (framebuffer object)",
+            Self::GlDefault => "OpenGL ES (default framebuffer)",
         }
     }
 }
