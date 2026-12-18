@@ -15,3 +15,8 @@ androidd *args:
 [group('run-android')]
 android-build:
     scripts/run_logged.sh android-build scripts/android_run.sh --build
+
+# OpenGL ES conformance cases (hodow cts) inside the running app; `just android-cts 'dEQP-GLES3.functional.*'`. Start the app first (`just androidd`). Vulkan CTS is not in the Android build.
+[group('run-android')]
+android-cts *args:
+    scripts/run_logged.sh android-cts scripts/android_cts.sh {{args}}

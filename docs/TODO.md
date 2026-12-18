@@ -214,7 +214,7 @@ Verify (only run in the x86_64 emulator, never on a phone):
 
 Missing:
 - A foreground service and wake lock so a long burn or bench survives the screen going off.
-- `hodow cts` and `hodow test vulkan` in the Android build (the Vulkan CTS build is heavy; deferred). `hodow render --api vulkan` is in.
+- `hodow test vulkan` and the Vulkan CTS in the Android build (heavy; deferred). The OpenGL ES CTS is in (`just android-cts`). `hodow render --api vulkan` is in.
 - An app icon (`res/mipmap-*`) and a `Dialog` WebView that handles inset/keyboard.
 
 ## Rendering benchmark (`hodow render`)
