@@ -1,0 +1,57 @@
+[package]
+name = "hodow_android"
+version = "0.1.0"
+authors = ["Rafał Mikrut <mikrutrafal@protonmail.com>"]
+edition = "2024"
+rust-version = "1.98"
+description = "Android app of hodow: a NativeActivity that runs the bundled hodow binary as `hodow serve` and shows its dashboard in a WebView"
+license = "Apache-2.0"
+repository = "https://github.com/qarmin/hodow"
+build = "build.rs"
+
+[lib]
+name = "hodow_android"
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+hodow_common = { path = "../hodow_common" }
+log = "0.4.35"
+libc = "0.2"
+android-activity = { version = "0.6", features = ["native-activity"] }
+jni-high = { version = "0.2.0", features = ["native-activity"] }
+android_logger = "0.15.1"
+
+[build-dependencies]
+android-build = "0.1.4"
+
+# The `hodow` binary for the ABI is copied to runtime_libs/<abi>/libhodow_exec.so by `just android` (see scripts/android_build_exec.sh)
+[package.metadata.android]
+package = "io.github.qarmin.hodow"
+runtime_libs = "runtime_libs"
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 34
+
+[package.metadata.android.application]
+label = "Hodow"
+# The dashboard is plain http on 127.0.0.1 and WebView refuses cleartext by default.
+uses_cleartext_traffic = true
+
+[package.metadata.android.application.activity]
+name = "android.app.NativeActivity"
+config_changes = "orientation|keyboardHidden|screenSize|smallestScreenSize|navigation|uiMode|screenLayout|locale|density|fontScale"
+launch_mode = "singleTop"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.INTERNET"
+
+[[package.metadata.android.uses_permission]]
+name = "android.permission.WAKE_LOCK"
+
+[package.metadata.android.signing.dev]
+path = "tmp/hodow.keystore"
+keystore_password = "android"
+
+[lints]
+workspace = true

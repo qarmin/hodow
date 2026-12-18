@@ -204,3 +204,15 @@ These ruff rules are in the `ignore` list of `pyproject.toml` because they fire 
 ## Python type checking
 
 - `uv run pyrefly check` reports 847 errors (count at adoption of pyrefly); fix them and keep it at zero.
+
+## Android (hodow_android)
+
+Verify (only run in the x86_64 emulator, never on a phone):
+- Every OpenGL ES 3.0 test that draws and reads back (`ES30_Draw`, `ES30_Blend`, `ES30_Texture`, `GL30_FBO`, ...) reads black on the emulator's SwiftShader translator (15 errors of 66 run); the non-drawing ones pass. Find out on a real GPU whether the pbuffer/config choice in `context.rs` (Android branch) is at fault or only the emulator.
+- Executing `libhodow_exec.so` from `nativeLibraryDir` (extractNativeLibs) on a phone with a newer SELinux policy; `/proc` and `/sys` readers (`info`, burn sensors) are restricted for apps.
+- `armeabi-v7a` and `arm64-v8a` builds (only compiled/checked, never installed).
+
+Missing:
+- A foreground service and wake lock so a long burn or bench survives the screen going off.
+- Vulkan and `hodow cts` in the Android build (the Vulkan build is heavy; deferred).
+- An app icon (`res/mipmap-*`) and a `Dialog` WebView that handles inset/keyboard.

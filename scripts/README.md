@@ -8,6 +8,7 @@ The repository provides a set of helper scripts grouped into two categories:
 Plus these at the top level:
 
 - `fetch_angle.sh` - fetches the ANGLE DLLs that the Windows builds ship next to the executables.
+- `android_run.sh [--emulator|--detach|--build]` - builds `hodow` for the ABI of the connected phone (or the headless `zelazo` emulator), packs it with `hodow_android` into an APK, installs, starts it and follows the log (`just android`, `androidd`, `android-build`).
 - `run_logged.sh <slug> <command> [args...]` - runs a command, tees its combined output to
   `tmp/logs/<slug>/<timestamp>.log` and points `tmp/<slug>-last.log` at it, then exits with
   the command's own status (not tee's - `hodow`/`hodow_cts` use exit 2 for "no driver").

@@ -6,7 +6,7 @@ Guidance for Claude Code in this repository: structure, principles and traps. Us
 
 Hodow is a hobby CLI tool with a web dashboard that validates specific CPU (x86_64/ARM SIMD) and GPU (OpenGL, Vulkan compute) instructions/functions by actually running them and checking results, to catch hardware/driver bugs rather than software bugs. It must stay cross-compilable without native (C/C++) dependencies. It relies heavily on AI-assisted code generation (README.md "AI usage").
 
-**Target platforms:** desktop and embedded devices running Linux (Yocto, ordinary distros, any architecture: x86, ARM, RISC-V, ...) or Windows; macOS only for the CPU tests, burn, bench and the dashboard (no GL, no CTS: no EGL, and glutin's CGL has no pbuffers). Nothing else is a target, so port no platform-specific code or variants for anything outside that list.
+**Target platforms:** desktop and embedded devices running Linux (Yocto, ordinary distros, any architecture: x86, ARM, RISC-V, ...) or Windows; macOS only for the CPU tests, burn, bench and the dashboard (no GL, no CTS: no EGL, and glutin's CGL has no pbuffers). Android is a target through the `hodow_android` app only (a NativeActivity with a WebView over the bundled `hodow serve`; CPU, OpenGL ES, burn, bench and the dashboard, no CTS and no Vulkan build yet; `just android`). Nothing else is a target, so port no platform-specific code or variants for anything outside that list.
 
 **Never open `/dev/mem`, `/dev/kmem`, `/dev/galcore` or map device registers** from any code, script or test: it causes problems on Vivante boards. Kernel and GPU state comes from /proc, /sys and the kernel log only (a `stat` of `/dev/galcore` to detect the driver is fine).
 
