@@ -910,7 +910,10 @@ pub mod gui {
             Err(NO_WINDOW.into())
         }
 
-        pub fn with_window_stateful<F>(_spec: Option<WindowSpec>, _f: F) -> Result<(usize, usize, usize), Box<dyn Error>>
+        pub fn with_window_stateful<F>(
+            _spec: Option<WindowSpec>,
+            _f: F,
+        ) -> Result<(usize, usize, usize), Box<dyn Error>>
         where
             F: FnOnce() -> Box<dyn StatefulRunner> + 'static,
         {

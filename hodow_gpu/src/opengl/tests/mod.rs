@@ -410,6 +410,9 @@ pub fn test_all_gl(opts: &crate::opengl::GpuOptions) -> GLTestResult {
     result.map_err(|e| format!("could not open a window ({e}) - use --no-window when there is no display"))
 }
 
+/// The first OpenGL major version with shaders; before it everything is the fixed-function pipeline.
+const FIRST_PROGRAMMABLE_GL_MAJOR: u8 = 2;
+
 /// What one test run amounted to.
 enum TestOutcome {
     Passed(String),
@@ -456,6 +459,14 @@ fn context_glsl() -> ContextGlsl {
     } else {
         ContextGlsl::Desktop(version)
     }
+}
+
+/// Fixed-function (GL 1.x) tests have nothing to run on an OpenGL ES 2+ context. The export check cannot tell: Android's
+/// `eglGetProcAddress` answers every name with a stub that jumps through a null table when no ES 1 context is current.
+fn fixed_function_on_es(test: &&'static dyn GLTest) -> Option<String> {
+    let is_fixed_function = test.gl_version().major < FIRST_PROGRAMMABLE_GL_MAJOR;
+    (is_fixed_function && matches!(context_glsl(), ContextGlsl::Es(_)))
+        .then(|| "fixed-function OpenGL 1.x; this is an OpenGL ES context".to_string())
 }
 
 /// Why this context cannot compile the test's shaders, if it cannot.
@@ -522,6 +533,9 @@ fn sanitize(msg: String) -> String {
 }
 
 fn run_one_test(test: &&'static dyn GLTest) -> TestOutcome {
+    if let Some(why) = fixed_function_on_es(test) {
+        return TestOutcome::Unsupported(why);
+    }
     if let Some(why) = glsl_shortfall(test) {
         return TestOutcome::Unsupported(why);
     }
