@@ -1,0 +1,23 @@
+[package]
+name = "hodow_render"
+version = "0.1.0"
+authors = ["Rafał Mikrut <mikrutrafal@protonmail.com>"]
+edition = "2024"
+rust-version = "1.98"
+description = "Rendering benchmark of hodow: identifiable scenes, a CPU reference rasterizer, frame comparison and the graphics backends"
+license = "Apache-2.0"
+repository = "https://github.com/qarmin/hodow"
+
+[dependencies]
+png = "0.18"
+hodow_gpu = { path = "../hodow_gpu", default-features = false, optional = true }
+gl = { version = "0.14", optional = true }
+naga = { version = "31", optional = true, features = ["wgsl-in", "glsl-out"] }
+
+[features]
+default = []
+# OpenGL and OpenGL ES backend, on the headless EGL context of hodow_gpu; its shaders are WGSL translated by naga
+gl = ["dep:hodow_gpu", "hodow_gpu/gpu", "dep:gl", "dep:naga"]
+
+[lints]
+workspace = true

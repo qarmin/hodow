@@ -15,6 +15,7 @@ members = [
     "hodow_cts/crates/vk_c",
     "hodow_cts/crates/vk_d",
     "hodow_android",
+    "hodow_render",
 ]
 exclude = ["tmp"]
 
