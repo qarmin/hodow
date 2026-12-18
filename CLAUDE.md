@@ -54,4 +54,5 @@ One logical change per commit; the message says what changed and why. End with t
 - `docs/BUILDING.md` building, installing, cross-compiling and building under a memory limit; `docs/TROUBLESHOOTING.md` build failures, OOM, hangs, crashes.
 - `scripts/README.md` the scripts.
 - `docs/DECISIONS.md` design decisions with the reason for each, non-goals and open questions; read before changing the design.
+- `docs/EXTERNAL_DEPS.md` problems and pitfalls in external projects (with our workarounds); write an entry as soon as you hit one.
 - `docs/TODO.md` what is missing, to fix or to verify, grouped by area; update it in the same commit as the work.
