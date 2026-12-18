@@ -150,6 +150,7 @@ pub fn snapshot(state: &AppState) -> Value {
         "version": env!("CARGO_PKG_VERSION"),
         "data_dir": state.data_dir.root().display().to_string(),
         "modules": modules,
+        "cts_halves": crate::cts::built_in_keys(),
         "probe": { "running": live.probing, "finished_ms": live.probed_ms },
         "queue": live.queue,
         "active": active,

@@ -37,6 +37,22 @@ pub fn built_in() -> Vec<&'static str> {
     halves
 }
 
+/// The same halves under the keys the dashboard's start form uses to hide what cannot run
+#[cfg(feature = "serve")]
+pub fn built_in_keys() -> Vec<&'static str> {
+    let mut keys = Vec::new();
+    if cfg!(feature = "cts_opengles") {
+        keys.push("gles");
+    }
+    if cfg!(feature = "cts_opengl") {
+        keys.push("gl");
+    }
+    if cfg!(feature = "cts_vulkan") {
+        keys.push("vulkan");
+    }
+    keys
+}
+
 #[cfg(any(feature = "cts_opengles", feature = "cts_vulkan"))]
 fn verdict_of(status: hodow_cts::tcu::TestResult) -> hodow_common::Verdict {
     use hodow_common::Verdict;

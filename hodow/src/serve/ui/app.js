@@ -284,6 +284,7 @@ const WORKERS = { id: 'jobs', type: 'number', label: 'Parallel workers', arg: '-
   about: 'More workers finish sooner, but cases can disturb each other. Vulkan memory cases always run alone.' };
 
 const CTS_ROOTS = ['dEQP-GLES2.*', 'dEQP-GLES3.*', 'dEQP-GLES31.*', 'KHR-GL45.*', 'dEQP-VK.*'];
+const CTS_HALVES = ['gles', 'gles', 'gles', 'gl', 'vulkan'];
 const START = {
   cpu: { presets: [
     { label: 'Every test in its own process (recommended)', args: ['test', 'cpu', '--isolate'],
@@ -372,10 +373,10 @@ const START = {
     ...[['OpenGL ES 2.0 (dEQP-GLES2)', 'About 17,000 cases.'], ['OpenGL ES 3.0 (dEQP-GLES3)', 'About 45,000 cases.'],
       ['OpenGL ES 3.1 (dEQP-GLES31)', 'About 38,000 cases.'], ['Desktop OpenGL 4.5 (KHR-GL45)', 'Needs a driver that gives a 4.5 core context.'],
       ['Vulkan (dEQP-VK), a very long run', 'Hundreds of thousands of cases: many hours.']]
-      .map(([label, about], i) => ({ label, about, args: ['cts', '--case', CTS_ROOTS[i]], off: ['case'] })),
+      .map(([label, about], i) => ({ label, about, half: CTS_HALVES[i], args: ['cts', '--case', CTS_ROOTS[i]], off: ['case'] })),
     { label: 'Only the cases I name below', args: ['cts'], requires: ['case'], about: 'For one group or a single case.' }],
     fields: [
-      { id: 'case', type: 'text', label: 'Cases to run', arg: '--case', repeat: true, placeholder: 'dEQP-VK.compute.*',
+      { id: 'case', type: 'text', label: 'Cases to run', arg: '--case', repeat: true, placeholder: 'dEQP-GLES2.functional.negative_api.*',
         about: 'Case names or patterns with *, separated by spaces.' },
       { id: 'slow', type: 'flag', label: 'Skip the very slow cases', args: ['--skip-slow'], checked: true,
         about: 'Two timing groups (flush_finish) that run for minutes on a slow driver and get killed by the time limit. They say nothing about conformance.' },
@@ -525,8 +526,16 @@ if (typeof document !== 'undefined') {
   };
 
   /* queue dialog */
-  function readForm() {
+  /* The start form of the open module; the conformance suite offers only the halves this build contains. */
+  function startDef() {
     const def = START[startModule];
+    if (startModule !== 'cts') return def;
+    const built = state.cts_halves ?? [];
+    return { ...def, presets: def.presets.filter((p) => !p.half || built.includes(p.half)) };
+  }
+
+  function readForm() {
+    const def = startDef();
     const values = {};
     for (const f of def.fields ?? []) {
       if (f.type === 'set') values[f.id] = [...document.querySelectorAll(`input[data-set="${f.id}"]`)].filter((c) => c.checked).map((c) => c.value);
@@ -539,7 +548,7 @@ if (typeof document !== 'undefined') {
   }
 
   function refreshForm() {
-    const def = START[startModule];
+    const def = startDef();
     const form = readForm();
     const off = disabledFields(def, form);
     document.querySelectorAll('#start-fields [data-for]').forEach((el) => {
@@ -555,7 +564,8 @@ if (typeof document !== 'undefined') {
 
   function openStart(key) {
     startModule = key;
-    const def = START[key];
+    startModule = key;
+    const def = startDef();
     const module = state.modules.find((m) => m.key === key);
     $('start-title').innerHTML = `${esc(module.title)}${helpBtn(`module-${key}`, module.title)}`;
     $('start-fields').innerHTML = startFieldsHtml(def, initialForm(def));
@@ -569,7 +579,7 @@ if (typeof document !== 'undefined') {
   $('start-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
-      await api('POST', '/api/jobs', { args: buildArgs(START[startModule], readForm()) });
+      await api('POST', '/api/jobs', { args: buildArgs(startDef(), readForm()) });
       $('start-dialog').close();
     } catch (err) {
       $('start-error').textContent = err.message;
