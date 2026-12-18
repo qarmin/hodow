@@ -9,7 +9,30 @@ use crate::scenes::SceneSpec;
 /// A graphics API that can draw a scene into an image
 pub trait Backend {
     fn label(&self) -> String;
-    fn render(&self, scene: &Scene) -> Result<Image, String>;
+
+    /// Uploads the scene once, so frames can then be drawn repeatedly and timed without the upload
+    fn prepare<'a>(&'a self, scene: &Scene) -> Result<Box<dyn Prepared + 'a>, String>;
+
+    fn render(&self, scene: &Scene) -> Result<Image, String> {
+        let mut prepared = self.prepare(scene)?;
+        prepared.draw_frame()?;
+        prepared.read()
+    }
+}
+
+/// How long one frame took
+#[derive(Clone, Copy, Debug)]
+pub struct FrameTime {
+    /// From the first command to the moment the GPU reported the work finished
+    pub cpu: std::time::Duration,
+    /// What the GPU says it spent, when the driver has timer queries
+    pub gpu: Option<std::time::Duration>,
+}
+
+pub trait Prepared {
+    /// Draws the whole scene once and waits until the GPU is done
+    fn draw_frame(&mut self) -> Result<FrameTime, String>;
+    fn read(&mut self) -> Result<Image, String>;
 }
 
 pub struct Outcome {
@@ -53,7 +76,30 @@ impl Backend for Cpu {
         "CPU reference".into()
     }
 
-    fn render(&self, scene: &Scene) -> Result<Image, String> {
-        Ok(reference::render(scene))
+    fn prepare<'a>(&'a self, scene: &Scene) -> Result<Box<dyn Prepared + 'a>, String> {
+        Ok(Box::new(CpuFrame {
+            scene: scene.clone(),
+            image: None,
+        }))
+    }
+}
+
+struct CpuFrame {
+    scene: Scene,
+    image: Option<Image>,
+}
+
+impl Prepared for CpuFrame {
+    fn draw_frame(&mut self) -> Result<FrameTime, String> {
+        let started = std::time::Instant::now();
+        self.image = Some(reference::render(&self.scene));
+        Ok(FrameTime {
+            cpu: started.elapsed(),
+            gpu: None,
+        })
+    }
+
+    fn read(&mut self) -> Result<Image, String> {
+        self.image.clone().ok_or_else(|| "nothing drawn yet".to_string())
     }
 }

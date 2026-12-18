@@ -595,8 +595,46 @@ impl RenderApi {
 }
 
 #[cfg(feature = "render")]
+#[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RenderMode {
+    /// Every scene drawn once (the animated one at a few frames) and judged
+    Verify,
+    /// Frame times at growing resolution and triangle counts, with a sample of the frames checked
+    Bench,
+    /// One scene drawn for a long time with a sample of the frames checked, to catch a corrupted frame now and then
+    Soak,
+}
+
+#[cfg(feature = "render")]
+impl RenderMode {
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Verify => "verify",
+            Self::Bench => "bench",
+            Self::Soak => "soak",
+        }
+    }
+}
+
+#[cfg(feature = "render")]
 #[derive(Args, Debug)]
 pub struct RenderArgs {
+    /// What to do with the scenes
+    #[arg(long = "mode", value_enum, default_value = "verify")]
+    pub mode: RenderMode,
+
+    /// With `--mode soak`: how many seconds to keep drawing
+    #[arg(long = "secs", default_value_t = 30)]
+    pub secs: u64,
+
+    /// With `--mode bench`: how many frames are timed at each step
+    #[arg(long = "bench-frames", default_value_t = 300)]
+    pub bench_frames: u32,
+
+    /// With `--mode bench` or `soak`: check every this many frames (0: never)
+    #[arg(long = "verify-every", default_value_t = 30)]
+    pub verify_every: u32,
+
     /// The graphics API to draw with
     #[arg(long = "api", value_enum, default_value = "gl")]
     pub api: RenderApi,

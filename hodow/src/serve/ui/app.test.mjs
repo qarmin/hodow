@@ -128,7 +128,9 @@ test('arguments are built from the choices, and the server is trusted to refuse 
   assert.deepEqual(argsOf('bench', 2), ['bench', '--full']);
   assert.deepEqual(argsOf('bench', 0, { kernel: 'blur, r=8', backend: 'cpu' }), ['bench', '--quick', '-k', 'blur,r=8', '-b', 'cpu']);
   assert.deepEqual(argsOf('render', 0), ['render']);
-  assert.deepEqual(argsOf('render', 0, { api: 'gl-default', scene: 'quad, 3d', frames: 5, blob: 0.01 }), ['render', '--api', 'gl-default', '-s', 'quad,3d', '--frames', '5', '--blob-fraction', '0.01']);
+  assert.deepEqual(argsOf('render', 0, { api: 'gl-default', scene: 'quad, 3d', frames: 5, blob: 0.01, secs: 9 }), ['render', '--api', 'gl-default', '-s', 'quad,3d', '--frames', '5', '--blob-fraction', '0.01']);
+  assert.deepEqual(argsOf('render', 1, { benchframes: 50, frames: 5 }), ['render', '--mode', 'bench', '--bench-frames', '50']);
+  assert.deepEqual(argsOf('render', 2, { secs: 600, every: 10, frames: 5 }), ['render', '--mode', 'soak', '--secs', '600', '--verify-every', '10']);
   assert.deepEqual(argsOf('gl', 0, { api: 'gles:3.0', software: true }), ['test', 'gl', '--isolate', '--no-window', '--force-software', '--gl-api', 'gles:3.0']);
 });
 

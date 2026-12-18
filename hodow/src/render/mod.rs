@@ -1,7 +1,8 @@
 //! `hodow render` - draws scenes with a graphics API and checks every frame against the CPU reference.
 //!
-//! Each frame is drawn by a worker process (`--worker`): a driver that crashes or hangs is a finding, not the end of the
-//! run. The worker saves the images of a failed frame into the run's folder and prints one `@render` line.
+//! Each case (a frame to verify, a benchmark step, a soak) is run by a worker process (`--worker`): a driver that crashes or
+//! hangs is a finding, not the end of the run. The worker saves the images of a wrong frame into the run's folder and prints
+//! one `@render` line.
 
 mod worker;
 
@@ -11,39 +12,57 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 use hodow_common::{Finding, Verdict};
-use hodow_render::scenes::{self, SceneSpec};
-use hodow_render::verify;
+use hodow_render::{scenes, verify};
 use log::{error, info};
 
-use crate::cli::{RenderApi, RenderArgs};
+use crate::cli::{RenderArgs, RenderMode};
 use crate::session::Session;
 
 const CASE_TIMEOUT: Duration = Duration::from_secs(60);
+/// Slack on top of the time a soak is asked to run, for the process to start and the last frame to be judged
+const SOAK_SLACK: Duration = Duration::from_secs(60);
+const BENCH_TIMEOUT: Duration = Duration::from_secs(180);
 const POLL: Duration = Duration::from_millis(20);
 const NOT_SUPPORTED_EXIT: i32 = 2;
+/// The scene a soak draws, by a part of its name
+const SOAK_SCENE: &str = "640x480";
+
+struct Case {
+    name: String,
+    scene: String,
+    frame: u32,
+    timeout: Duration,
+}
 
 pub fn process_render(args: &RenderArgs) {
     if args.worker {
         std::process::exit(worker::run(args));
     }
-    let specs = selected_scenes(&args.scenes);
-    if specs.is_empty() {
-        error!("no scene matches {:?}; they are: {}", args.scenes, scene_names());
+    let cases = cases(args);
+    if cases.is_empty() {
+        error!(
+            "no scene matches {:?}; they are: {}",
+            args.scenes,
+            scene_names(args.mode)
+        );
         std::process::exit(1);
     }
     let session = Session::start(
         "render",
-        &format!("Rendering: {} scenes through {}", specs.len(), args.api.label()),
+        &format!(
+            "Rendering ({}): {} cases through {}",
+            args.mode.key(),
+            cases.len(),
+            args.api.label()
+        ),
         &std::env::args().skip(1).collect::<Vec<_>>(),
     );
     let out_dir = session.run_dir();
     let mut failed = false;
-    for spec in &specs {
-        for frame in verify::sample_frames(spec, args.frames) {
-            let finding = run_case(args, spec, frame, out_dir.as_deref());
-            failed |= finding.verdict.is_failure();
-            emit(&session, finding);
-        }
+    for case in &cases {
+        let finding = run_case(args, case, out_dir.as_deref());
+        failed |= finding.verdict.is_failure();
+        emit(&session, finding);
     }
     session.finish(None);
     if failed {
@@ -51,35 +70,82 @@ pub fn process_render(args: &RenderArgs) {
     }
 }
 
-fn scene_names() -> String {
-    scenes::catalogue()
-        .iter()
-        .map(|s| s.name)
-        .collect::<Vec<_>>()
-        .join(", ")
+fn matches(name: &str, wanted: &[String]) -> bool {
+    wanted.is_empty() || wanted.iter().any(|w| name.contains(w.as_str()))
 }
 
-fn selected_scenes(wanted: &[String]) -> Vec<SceneSpec> {
-    scenes::catalogue()
-        .into_iter()
-        .filter(|s| wanted.is_empty() || wanted.iter().any(|w| s.name.contains(w.as_str())))
-        .collect()
-}
-
-fn case_name(api: RenderApi, scene: &str, frame: u32, frames: u32) -> String {
-    if frames > 1 {
-        format!("{}/{scene}#{frame}", api.key())
-    } else {
-        format!("{}/{scene}", api.key())
+fn scene_names(mode: RenderMode) -> String {
+    match mode {
+        RenderMode::Verify => scenes::catalogue()
+            .iter()
+            .map(|s| s.name.to_string())
+            .collect::<Vec<_>>()
+            .join(", "),
+        RenderMode::Bench | RenderMode::Soak => scenes::bench_catalogue()
+            .into_iter()
+            .map(|s| s.name)
+            .collect::<Vec<_>>()
+            .join(", "),
     }
 }
 
-fn run_case(args: &RenderArgs, spec: &SceneSpec, frame: u32, out_dir: Option<&Path>) -> Finding {
-    let name = case_name(args.api, spec.name, frame, spec.frames);
+fn cases(args: &RenderArgs) -> Vec<Case> {
+    let api = args.api.key();
+    match args.mode {
+        RenderMode::Verify => scenes::catalogue()
+            .into_iter()
+            .filter(|s| matches(s.name, &args.scenes))
+            .flat_map(|spec| {
+                verify::sample_frames(&spec, args.frames)
+                    .into_iter()
+                    .map(move |frame| Case {
+                        name: if spec.frames > 1 {
+                            format!("{api}/{}#{frame}", spec.name)
+                        } else {
+                            format!("{api}/{}", spec.name)
+                        },
+                        scene: spec.name.to_string(),
+                        frame,
+                        timeout: CASE_TIMEOUT,
+                    })
+            })
+            .collect(),
+        RenderMode::Bench => scenes::bench_catalogue()
+            .into_iter()
+            .filter(|s| matches(&s.name, &args.scenes))
+            .map(|s| Case {
+                name: format!("{api}/bench/{}", s.name),
+                scene: s.name,
+                frame: 0,
+                timeout: BENCH_TIMEOUT,
+            })
+            .collect(),
+        RenderMode::Soak => {
+            let wanted = if args.scenes.is_empty() {
+                vec![SOAK_SCENE.to_string()]
+            } else {
+                args.scenes.clone()
+            };
+            scenes::bench_catalogue()
+                .into_iter()
+                .find(|s| matches(&s.name, &wanted))
+                .map(|s| Case {
+                    name: format!("{api}/soak/{}", s.name),
+                    scene: s.name,
+                    frame: 0,
+                    timeout: Duration::from_secs(args.secs) + SOAK_SLACK,
+                })
+                .into_iter()
+                .collect()
+        }
+    }
+}
+
+fn run_case(args: &RenderArgs, case: &Case, out_dir: Option<&Path>) -> Finding {
     let started = Instant::now();
-    let mut finding = match spawn_worker(args, spec, frame, out_dir) {
-        Ok(result) => finding_of(&name, result),
-        Err(e) => Finding::new(&name, Verdict::Crashed).detail(e),
+    let mut finding = match spawn_worker(args, case, out_dir) {
+        Ok(end) => finding_of(case, end),
+        Err(e) => Finding::new(&case.name, Verdict::Crashed).detail(e),
     };
     finding.duration_us = Some(u64::try_from(started.elapsed().as_micros()).unwrap_or(u64::MAX));
     finding
@@ -92,7 +158,8 @@ enum WorkerEnd {
     Died(String),
 }
 
-fn finding_of(name: &str, end: WorkerEnd) -> Finding {
+fn finding_of(case: &Case, end: WorkerEnd) -> Finding {
+    let name = &case.name;
     match end {
         WorkerEnd::Line(report) => {
             let verdict = if report.passed {
@@ -100,17 +167,19 @@ fn finding_of(name: &str, end: WorkerEnd) -> Finding {
             } else {
                 Verdict::Failed
             };
-            Finding::new(name, verdict).detail(report.detail)
+            let mut finding = Finding::new(name, verdict).detail(report.detail);
+            finding.value = report.value;
+            finding
         }
         WorkerEnd::NotSupported(why) => Finding::new(name, Verdict::NotSupported).detail(why),
         WorkerEnd::TimedOut => {
-            Finding::new(name, Verdict::TimedOut).detail(format!("no answer in {} s", CASE_TIMEOUT.as_secs()))
+            Finding::new(name, Verdict::TimedOut).detail(format!("no answer in {} s", case.timeout.as_secs()))
         }
         WorkerEnd::Died(how) => Finding::new(name, Verdict::Crashed).detail(how),
     }
 }
 
-fn spawn_worker(args: &RenderArgs, spec: &SceneSpec, frame: u32, out_dir: Option<&Path>) -> Result<WorkerEnd, String> {
+fn spawn_worker(args: &RenderArgs, case: &Case, out_dir: Option<&Path>) -> Result<WorkerEnd, String> {
     let exe = std::env::current_exe().map_err(|e| format!("cannot find this program: {e}"))?;
     let mut command = Command::new(exe);
     command
@@ -119,11 +188,19 @@ fn spawn_worker(args: &RenderArgs, spec: &SceneSpec, frame: u32, out_dir: Option
             "--worker",
             "--api",
             args.api.key(),
+            "--mode",
+            args.mode.key(),
             "--scene",
-            spec.name,
-            "--frame",
-            &frame.to_string(),
+            &case.scene,
         ])
+        .args(["--frame", &case.frame.to_string()])
+        .args([
+            "--secs",
+            &args.secs.to_string(),
+            "--bench-frames",
+            &args.bench_frames.to_string(),
+        ])
+        .args(["--verify-every", &args.verify_every.to_string()])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::inherit());
@@ -145,7 +222,7 @@ fn spawn_worker(args: &RenderArgs, spec: &SceneSpec, frame: u32, out_dir: Option
         if let Some(status) = child.try_wait().map_err(|e| e.to_string())? {
             break status;
         }
-        if started.elapsed() > CASE_TIMEOUT {
+        if started.elapsed() > case.timeout {
             let _ = child.kill();
             let _ = child.wait();
             return Ok(WorkerEnd::TimedOut);

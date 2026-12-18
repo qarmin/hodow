@@ -333,8 +333,12 @@ const START = {
       { id: 'hang', type: 'number', label: 'Hang limit (seconds)', arg: '--hang-timeout', min: 1, placeholder: '30',
         about: 'A sub-test that shows no progress for this long counts as hung.' }] },
   render: { presets: [
-    { label: 'Every scene, one process per frame', args: ['render'],
-      about: 'Draws each scene with the chosen API and compares every frame with a CPU reference. A frame that is wrong keeps its picture, the reference and the difference.' }],
+    { label: 'Check every scene (recommended)', args: ['render'], off: ['secs', 'every', 'benchframes'],
+      about: 'Draws each scene once and compares the frame with a CPU reference. A frame that is wrong keeps its picture, the reference and the difference.' },
+    { label: 'Time the drawing', args: ['render', '--mode', 'bench'], off: ['frames', 'secs'],
+      about: 'Frame times at growing resolution and triangle counts: median, 95th and 99th percentile, the slowest frame and the stutters. A sample of the frames is checked too.' },
+    { label: 'Long run to catch a bad frame now and then', args: ['render', '--mode', 'soak'], off: ['frames', 'benchframes'],
+      about: 'Keeps drawing one scene for the time below and checks a sample of the frames. Corrupted frames that come once in a few seconds show up here, more under heat or load.' }],
     fields: [
       { id: 'api', type: 'select', label: 'Which API', arg: '--api', value: 'gl', dflt: 'gl',
         options: [['gl', 'OpenGL ES, into a framebuffer object'], ['gl-default', 'OpenGL ES, into the context\'s own surface']],
@@ -343,6 +347,12 @@ const START = {
         about: 'Part of a scene name, separated by commas. Empty: all of them.' },
       { id: 'frames', type: 'number', label: 'Frames of an animated scene', arg: '--frames', min: 1, placeholder: '3',
         about: 'How many frames of the 3D scene are checked, spread from the first to the last.' },
+      { id: 'benchframes', type: 'number', label: 'Frames timed at each step', arg: '--bench-frames', min: 1, placeholder: '300',
+        about: 'More frames make the percentiles steadier.' },
+      { id: 'secs', type: 'number', label: 'How long to keep drawing (seconds)', arg: '--secs', min: 1, placeholder: '30',
+        about: 'For the long run. An hour or more under load is what finds the rare bad frame.' },
+      { id: 'every', type: 'number', label: 'Check every this many frames', arg: '--verify-every', min: 0, placeholder: '30',
+        about: 'The frame is read back and compared outside the timed part. 0 checks none.' },
       { id: 'blob', type: 'number', label: 'Largest wrong area allowed (fraction of the frame)', arg: '--blob-fraction', min: 0, placeholder: '0.005',
         about: 'For the 3D scene: a connected area of wrong pixels larger than this fails the frame. A healthy driver only differs at edges.' }] },
   bench: { presets: [

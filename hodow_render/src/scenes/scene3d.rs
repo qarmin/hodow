@@ -50,12 +50,17 @@ fn normalize(v: [f32; 3]) -> [f32; 3] {
 }
 
 fn objects(frame: u32) -> Scene {
+    sized(frame, WIDTH, HEIGHT, 1)
+}
+
+/// The same scene at another resolution, with `density` times as many segments around every round object
+pub fn sized(frame: u32, width: u32, height: u32, density: u32) -> Scene {
     let angle = frame as f32 * TURN_PER_FRAME;
-    let projection = mesh::perspective(1.0, WIDTH as f32 / HEIGHT as f32, 0.5, 30.0);
+    let projection = mesh::perspective(1.0, width as f32 / height as f32, 0.5, 30.0);
     let view = mesh::mul(mesh::translate(0.0, 0.0, -7.0), mesh::rotate_x(0.35));
     let view_projection = mesh::mul(projection, view);
     let light = normalize(LIGHT);
-    let mut scene = Scene::new(WIDTH, HEIGHT, CLEAR);
+    let mut scene = Scene::new(width, height, CLEAR);
     scene.textures.push(checker());
 
     let white = |_: &MeshVertex| [1.0, 1.0, 1.0];
@@ -77,9 +82,19 @@ fn objects(frame: u32) -> Scene {
             Some(0),
             &white as &dyn Fn(&MeshVertex) -> [f32; 3],
         ),
-        (mesh::sphere(1.3, 32, 20), place(0.0, 0.0, 0.5), None, &by_latitude),
+        (
+            mesh::sphere(1.3, 32 * density, 20 * density),
+            place(0.0, 0.0, 0.5),
+            None,
+            &by_latitude,
+        ),
         (mesh::cube(0.7), place(0.4, 0.5, -1.3), Some(0), &white),
-        (mesh::torus(1.0, 0.4, 32, 16), place(2.8, 0.0, 0.8), None, &orange),
+        (
+            mesh::torus(1.0, 0.4, 32 * density, 16 * density),
+            place(2.8, 0.0, 0.8),
+            None,
+            &orange,
+        ),
     ];
     for (mesh, model, texture, color) in &objects {
         scene.draws.push(mesh::instantiate(

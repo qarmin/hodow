@@ -448,7 +448,9 @@ pub unsafe fn gl_string(name: u32) -> String {
     }
 }
 
-unsafe fn has_extension(name: &str) -> bool {
+/// # Safety
+/// A GL context must be current and its function pointers loaded.
+pub unsafe fn has_extension(name: &str) -> bool {
     unsafe {
         let mut count = 0;
         gl::GetIntegerv(gl::NUM_EXTENSIONS, &mut count);

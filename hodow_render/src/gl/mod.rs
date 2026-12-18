@@ -1,17 +1,23 @@
-//! OpenGL ES 3.0 on the headless EGL context of `hodow_gpu`: a scene is drawn into a framebuffer object and read back.
+//! OpenGL ES 3.0 on the headless EGL context of `hodow_gpu`: a scene is uploaded once, drawn into a framebuffer object (or
+//! the context's own surface) as often as asked, and read back.
 
 mod program;
 mod shaders;
+mod timer;
+
+use std::time::Instant;
 
 use hodow_gpu::opengl::burn::gl_string;
 use hodow_gpu::opengl::{GlApiHint, GpuOptions, OpenGLMode, init_opengl};
 
 use crate::image::Image;
-use crate::scene::{Blend, Draw, Scene};
+use crate::scene::{Blend, Draw, Scene, unorm};
+use crate::verify::{Backend, FrameTime, Prepared};
 
 const FLOATS_PER_VERTEX: usize = 10;
 const GLES_MAJOR: u8 = 3;
 const GLES_MINOR: u8 = 0;
+const DEFAULT_SURFACE_SIDE: u32 = 512;
 
 /// Where a frame is drawn
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -22,14 +28,13 @@ pub enum Framebuffer {
     Default,
 }
 
-const DEFAULT_SURFACE_SIDE: u32 = 512;
-
 pub struct Session {
     kind: Framebuffer,
     _context: OpenGLMode,
     pub label: String,
     plain: program::Program,
     textured: program::Program,
+    timer: Option<timer::GpuTimer>,
 }
 
 fn check(what: &str) -> Result<(), String> {
@@ -39,13 +44,13 @@ fn check(what: &str) -> Result<(), String> {
     }
 }
 
-impl crate::verify::Backend for Session {
+impl Backend for Session {
     fn label(&self) -> String {
         self.label.clone()
     }
 
-    fn render(&self, scene: &Scene) -> Result<Image, String> {
-        Session::render(self, scene)
+    fn prepare<'a>(&'a self, scene: &Scene) -> Result<Box<dyn Prepared + 'a>, String> {
+        Ok(Box::new(Frame::new(self, scene)?))
     }
 }
 
@@ -71,11 +76,35 @@ impl Session {
             label,
             plain,
             textured,
+            timer: timer::GpuTimer::new(),
         })
     }
+}
 
-    pub fn render(&self, scene: &Scene) -> Result<Image, String> {
-        let target = match self.kind {
+/// One draw call's data, uploaded
+struct GpuDraw {
+    vao: u32,
+    buffers: [u32; 2],
+    count: i32,
+    texture: Option<u32>,
+    depth: bool,
+    blend: Blend,
+}
+
+/// A scene uploaded to the context, ready to be drawn
+struct Frame<'a> {
+    session: &'a Session,
+    _target: Option<Target>,
+    textures: Vec<u32>,
+    draws: Vec<GpuDraw>,
+    width: u32,
+    height: u32,
+    clear: [f32; 4],
+}
+
+impl<'a> Frame<'a> {
+    fn new(session: &'a Session, scene: &Scene) -> Result<Self, String> {
+        let target = match session.kind {
             Framebuffer::Offscreen => Some(Target::new(scene.width, scene.height)?),
             Framebuffer::Default => {
                 if scene.width > DEFAULT_SURFACE_SIDE || scene.height > DEFAULT_SURFACE_SIDE {
@@ -87,40 +116,81 @@ impl Session {
                 None
             }
         };
+        let mut frame = Self {
+            session,
+            _target: target,
+            textures: Vec::new(),
+            draws: Vec::new(),
+            width: scene.width,
+            height: scene.height,
+            clear: scene.clear.map(unorm),
+        };
+        for texture in &scene.textures {
+            frame.textures.push(program::upload_texture(texture)?);
+        }
+        for draw in &scene.draws {
+            let uploaded = upload(draw, draw.texture.map(|i| frame.textures[i]))?;
+            frame.draws.push(uploaded);
+        }
+        check("upload")?;
+        Ok(frame)
+    }
+
+    fn issue(&self) -> Result<(), String> {
         unsafe {
-            gl::Viewport(0, 0, scene.width as i32, scene.height as i32);
+            gl::Viewport(0, 0, self.width as i32, self.height as i32);
             gl::Disable(gl::SCISSOR_TEST);
             gl::Disable(gl::CULL_FACE);
             gl::DepthMask(gl::TRUE);
             gl::ColorMask(gl::TRUE, gl::TRUE, gl::TRUE, gl::TRUE);
-            let [r, g, b, a] = scene.clear.map(crate::scene::unorm);
+            let [r, g, b, a] = self.clear;
             gl::ClearColor(r, g, b, a);
             gl::ClearDepthf(1.0);
             gl::Clear(gl::COLOR_BUFFER_BIT | gl::DEPTH_BUFFER_BIT);
         }
-        let textures = scene
-            .textures
-            .iter()
-            .map(program::upload_texture)
-            .collect::<Result<Vec<_>, _>>()?;
-        for draw in &scene.draws {
+        for draw in &self.draws {
             let program = if draw.texture.is_some() {
-                &self.textured
+                &self.session.textured
             } else {
-                &self.plain
+                &self.session.plain
             };
-            let texture = draw.texture.map(|i| textures[i]);
-            draw_one(program, draw, texture)?;
+            issue_draw(program, draw);
         }
-        let image = read_pixels(scene.width, scene.height)?;
-        drop(target);
-        unsafe { gl::DeleteTextures(textures.len() as i32, textures.as_ptr()) };
-        check("frame")?;
-        Ok(image)
+        check("draw")
     }
 }
 
-fn draw_one(program: &program::Program, draw: &Draw, texture: Option<u32>) -> Result<(), String> {
+impl Prepared for Frame<'_> {
+    fn draw_frame(&mut self) -> Result<FrameTime, String> {
+        let started = Instant::now();
+        let gpu = self.session.timer.as_ref().map(timer::GpuTimer::begin);
+        self.issue()?;
+        let gpu = gpu.and_then(timer::Started::end);
+        unsafe { gl::Finish() };
+        Ok(FrameTime {
+            cpu: started.elapsed(),
+            gpu,
+        })
+    }
+
+    fn read(&mut self) -> Result<Image, String> {
+        read_pixels(self.width, self.height)
+    }
+}
+
+impl Drop for Frame<'_> {
+    fn drop(&mut self) {
+        unsafe {
+            for draw in &self.draws {
+                gl::DeleteBuffers(2, draw.buffers.as_ptr());
+                gl::DeleteVertexArrays(1, &draw.vao);
+            }
+            gl::DeleteTextures(self.textures.len() as i32, self.textures.as_ptr());
+        }
+    }
+}
+
+fn upload(draw: &Draw, texture: Option<u32>) -> Result<GpuDraw, String> {
     let data: Vec<f32> = draw
         .vertices
         .iter()
@@ -157,8 +227,23 @@ fn draw_one(program: &program::Program, draw: &Draw, texture: Option<u32>) -> Re
                 (offset * 4) as *const _,
             );
         }
+        gl::BindVertexArray(0);
+        Ok(GpuDraw {
+            vao,
+            buffers,
+            count: draw.indices.len() as i32,
+            texture,
+            depth: draw.depth,
+            blend: draw.blend,
+        })
+    }
+}
+
+fn issue_draw(program: &program::Program, draw: &GpuDraw) {
+    unsafe {
+        gl::BindVertexArray(draw.vao);
         gl::UseProgram(program.id);
-        if let (Some(texture), Some(location)) = (texture, program.sampler_location) {
+        if let (Some(texture), Some(location)) = (draw.texture, program.sampler_location) {
             gl::ActiveTexture(gl::TEXTURE0);
             gl::BindTexture(gl::TEXTURE_2D, texture);
             gl::Uniform1i(location, 0);
@@ -177,16 +262,8 @@ fn draw_one(program: &program::Program, draw: &Draw, texture: Option<u32>) -> Re
                 gl::BlendEquation(gl::FUNC_ADD);
             }
         }
-        gl::DrawElements(
-            gl::TRIANGLES,
-            draw.indices.len() as i32,
-            gl::UNSIGNED_INT,
-            std::ptr::null(),
-        );
-        gl::DeleteBuffers(2, buffers.as_ptr());
-        gl::DeleteVertexArrays(1, &vao);
+        gl::DrawElements(gl::TRIANGLES, draw.count, gl::UNSIGNED_INT, std::ptr::null());
     }
-    check("draw")
 }
 
 fn read_pixels(width: u32, height: u32) -> Result<Image, String> {

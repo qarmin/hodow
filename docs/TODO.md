@@ -219,13 +219,13 @@ Missing:
 
 ## Rendering benchmark (`hodow render`)
 
-Order: `bench` and `soak` modes -> Vulkan graphics -> Windows: Direct3D 11 and 12, then 9 (the core, the OpenGL ES backend and `verify` exist). Details in `DECISIONS.md`.
+Order: Vulkan graphics -> Windows: Direct3D 11 and 12, then 9 (the core, the OpenGL ES backend and the `verify`, `bench` and `soak` modes exist). Details in `DECISIONS.md`.
 
-- Dashboard: a "Render" module card (the job validation already accepts `render`) and a view of the `got`, `ref` and `diff` images of a failed frame.
 - Run `hodow render` in the Android emulator and on a phone, and add `render` to the Android exec features in `scripts/android_run.sh`.
 - More scenes: texture formats and filtering, mipmaps, depth functions, stencil, every blend factor, MSAA, scissor, the empty-pass and resolve cases of godot#84783.
 
 - Texture formats: RGBA8, BGRA, RGB565, R, RG, f16, f32, sRGB, and the compressed ones (ETC2, BC, ASTC) where the driver has them; times filtering, wrapping, mip levels, 2D, array, 3D and cube.
 - Pipeline state: depth functions and writes, stencil, every blend factor and equation, MSAA 1/4/8, scissor, draw order, transparency.
 - Verify: Direct3D 11, 12 and 9; the swapchain readback (level B) on every API; level C (compositor capture).
-- Missing: a worker inside the Android app process for level B; the `zelazo` renderers as a backend.
+- Verify: GPU frame times from `EXT_disjoint_timer_query` (`hodow_render/src/gl/timer.rs`) were never read from a driver that is known to support it correctly (llvmpipe reports it); the dashboard card and the pictures were not looked at in a browser; `bench` and `soak` on the emulator and a phone.
+- Missing: the soak draws one still frame, so a corruption that depends on the picture changing is not covered (an animated soak needs a reference per frame); a worker inside the Android app process for level B; the `zelazo` renderers as a backend.

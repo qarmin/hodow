@@ -3,7 +3,7 @@ use crate::image::{Image, Rgba8};
 use crate::reference::render;
 use crate::scene::Scene;
 use crate::scenes::{self, build};
-use crate::verify::{self, Backend};
+use crate::verify::{self, Backend, FrameTime, Prepared};
 
 fn scene_image(name: &str, frame: u32) -> Image {
     render(&(scenes::find(name).unwrap().build)(frame))
@@ -150,15 +150,39 @@ impl Backend for Faulty {
         "faulty".into()
     }
 
-    fn render(&self, scene: &Scene) -> Result<Image, String> {
-        let mut image = render(scene);
-        let (x0, y0, x1, y1) = self.area;
+    fn prepare<'a>(&'a self, scene: &Scene) -> Result<Box<dyn Prepared + 'a>, String> {
+        Ok(Box::new(FaultyFrame {
+            faulty: self,
+            scene: scene.clone(),
+            image: None,
+        }))
+    }
+}
+
+struct FaultyFrame<'a> {
+    faulty: &'a Faulty,
+    scene: Scene,
+    image: Option<Image>,
+}
+
+impl Prepared for FaultyFrame<'_> {
+    fn draw_frame(&mut self) -> Result<FrameTime, String> {
+        let mut image = render(&self.scene);
+        let (x0, y0, x1, y1) = self.faulty.area;
         for y in y0..y1 {
             for x in x0..x1 {
-                image.set(x, y, self.fault);
+                image.set(x, y, self.faulty.fault);
             }
         }
-        Ok(image)
+        self.image = Some(image);
+        Ok(FrameTime {
+            cpu: std::time::Duration::ZERO,
+            gpu: None,
+        })
+    }
+
+    fn read(&mut self) -> Result<Image, String> {
+        self.image.clone().ok_or_else(|| "nothing drawn".to_string())
     }
 }
 
@@ -216,4 +240,41 @@ fn sampled_frames_are_the_first_the_middle_and_the_last() {
         verify::sample_frames(&spec, 3),
         [0, (spec.frames - 1) / 2, spec.frames - 1]
     );
+}
+
+#[test]
+fn a_timed_run_reports_its_statistics_and_catches_the_wrong_frames_among_them() {
+    use crate::bench::{self, Options, Stop};
+    let spec = scenes::find("objects_3d").unwrap();
+    let scene = (spec.build)(0);
+    let options = Options {
+        stop: Stop::Frames(10),
+        verify_every: 2,
+    };
+    let clean = bench::run(&verify::Cpu, &scene, spec.level, &options).unwrap();
+    assert!(clean.passed(), "{}", clean.summary());
+    assert_eq!((clean.cpu.frames, clean.verified), (10, 5));
+    assert!(clean.cpu.median <= clean.cpu.p95 && clean.cpu.p95 <= clean.cpu.max);
+
+    let black = Faulty {
+        area: (60, 60, 160, 160),
+        fault: [0, 0, 0, 255],
+    };
+    let broken = bench::run(&black, &scene, spec.level, &options).unwrap();
+    assert!(!broken.passed());
+    assert_eq!(broken.wrong_count, 5);
+    assert!(broken.summary().contains("first wrong frame 2"));
+}
+
+#[test]
+fn the_benchmark_scenes_grow_in_resolution_and_triangles() {
+    let steps = scenes::bench_catalogue();
+    assert_eq!(steps.len(), 4);
+    let triangles = |s: &scenes::BenchScene| s.scene.draws.iter().map(|d| d.indices.len() / 3).sum::<usize>();
+    assert!(
+        steps
+            .windows(2)
+            .all(|w| triangles(&w[0]) < triangles(&w[1]) && w[0].scene.width < w[1].scene.width)
+    );
+    assert!(scenes::find_bench(&steps[2].name).is_some());
 }
