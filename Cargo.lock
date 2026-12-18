@@ -1247,6 +1247,7 @@ dependencies = [
 name = "hodow_render"
 version = "0.1.0"
 dependencies = [
+ "ash",
  "gl",
  "hodow_gpu",
  "naga",

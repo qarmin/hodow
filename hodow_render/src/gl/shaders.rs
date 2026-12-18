@@ -2,31 +2,7 @@
 
 use naga::back::glsl;
 
-const SOURCE: &str = "
-struct Varyings {
-    @builtin(position) position: vec4<f32>,
-    @location(0) color: vec4<f32>,
-    @location(1) uv: vec2<f32>,
-};
-
-@vertex
-fn vs_main(@location(0) clip: vec4<f32>, @location(1) color: vec4<f32>, @location(2) uv: vec2<f32>) -> Varyings {
-    return Varyings(clip, color, uv);
-}
-
-@group(0) @binding(0) var image: texture_2d<f32>;
-@group(0) @binding(1) var image_sampler: sampler;
-
-@fragment
-fn fs_plain(@location(0) color: vec4<f32>, @location(1) uv: vec2<f32>) -> @location(0) vec4<f32> {
-    return color;
-}
-
-@fragment
-fn fs_textured(@location(0) color: vec4<f32>, @location(1) uv: vec2<f32>) -> @location(0) vec4<f32> {
-    return color * textureSample(image, image_sampler, uv);
-}
-";
+use crate::shaders::WGSL;
 
 const GLES_VERSION: u16 = 300;
 
@@ -43,7 +19,7 @@ pub struct Translated {
 }
 
 fn translate(stage: naga::ShaderStage, entry: &str) -> Result<Glsl, String> {
-    let module = naga::front::wgsl::parse_str(SOURCE).map_err(|e| e.emit_to_string(SOURCE))?;
+    let module = naga::front::wgsl::parse_str(WGSL).map_err(|e| e.emit_to_string(WGSL))?;
     let info = naga::valid::Validator::new(naga::valid::ValidationFlags::all(), naga::valid::Capabilities::all())
         .validate(&module)
         .map_err(|e| format!("WGSL: {e}"))?;

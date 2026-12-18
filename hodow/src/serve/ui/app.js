@@ -341,7 +341,7 @@ const START = {
       about: 'Keeps drawing one scene for the time below and checks a sample of the frames. Corrupted frames that come once in a few seconds show up here, more under heat or load.' }],
     fields: [
       { id: 'api', type: 'select', label: 'Which API', arg: '--api', value: 'gl', dflt: 'gl',
-        options: [['gl', 'OpenGL ES, into a framebuffer object'], ['gl-default', 'OpenGL ES, into the context\'s own surface']],
+        options: [['gl', 'OpenGL ES, into a framebuffer object'], ['gl-default', 'OpenGL ES, into the context\'s own surface'], ['vulkan', 'Vulkan, into an offscreen image']],
         about: 'The same scenes through each way of drawing; a driver can be right in one and wrong in the other.' },
       { id: 'scene', type: 'text', label: 'Only these scenes', arg: '-s', join: ',', placeholder: 'quad_grid, objects_3d',
         about: 'Part of a scene name, separated by commas. Empty: all of them.' },

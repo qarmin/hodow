@@ -7,10 +7,15 @@ pub mod image;
 pub mod reference;
 pub mod scene;
 pub mod scenes;
+#[cfg(any(feature = "gl", feature = "vulkan"))]
+mod shaders;
 pub mod verify;
 
 #[cfg(feature = "gl")]
 pub mod gl;
+
+#[cfg(feature = "vulkan")]
+pub mod vulkan;
 
 #[cfg(test)]
 mod tests;

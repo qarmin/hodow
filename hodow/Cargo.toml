@@ -57,7 +57,7 @@ cts_opengles = ["dep:hodow_cts", "hodow_cts/gles"]
 cts_opengl = ["cts_opengles", "hodow_cts/gl"]
 cts_vulkan = ["dep:hodow_cts", "hodow_cts/vulkan"]
 # `hodow render`: scenes drawn by a graphics API and checked against a CPU reference
-render = ["gpu", "dep:hodow_render", "hodow_render/gl"]
+render = ["gpu", "dep:hodow_render", "hodow_render/gl", "hodow_render/vulkan"]
 # Job-queue server (`hodow serve`) + remote job submission (`--submit-to`)
 serve = ["dep:tokio", "dep:axum", "dep:ureq"]
 

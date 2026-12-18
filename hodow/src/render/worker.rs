@@ -147,6 +147,7 @@ fn open_backend(api: RenderApi) -> Result<Box<dyn Backend>, String> {
     match api {
         RenderApi::Gl => open_gl(Framebuffer::Offscreen),
         RenderApi::GlDefault => open_gl(Framebuffer::Default),
+        RenderApi::Vulkan => hodow_render::vulkan::Session::open().map(|s| Box::new(s) as Box<dyn Backend>),
     }
 }
 

@@ -575,6 +575,8 @@ pub enum RenderApi {
     Gl,
     /// OpenGL ES 3.0 drawing into the context's own surface (the pbuffer) instead of a framebuffer object
     GlDefault,
+    /// Vulkan graphics into an offscreen image (software devices such as lavapipe count when there is no other)
+    Vulkan,
 }
 
 #[cfg(feature = "render")]
@@ -583,6 +585,7 @@ impl RenderApi {
         match self {
             Self::Gl => "gl",
             Self::GlDefault => "gl-default",
+            Self::Vulkan => "vulkan",
         }
     }
 
@@ -590,6 +593,7 @@ impl RenderApi {
         match self {
             Self::Gl => "OpenGL ES (framebuffer object)",
             Self::GlDefault => "OpenGL ES (default framebuffer)",
+            Self::Vulkan => "Vulkan",
         }
     }
 }

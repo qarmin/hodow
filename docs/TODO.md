@@ -214,14 +214,15 @@ Verify (only run in the x86_64 emulator, never on a phone):
 
 Missing:
 - A foreground service and wake lock so a long burn or bench survives the screen going off.
-- Vulkan and `hodow cts` in the Android build (the Vulkan build is heavy; deferred).
+- `hodow cts` and `hodow test vulkan` in the Android build (the Vulkan CTS build is heavy; deferred). `hodow render --api vulkan` is in.
 - An app icon (`res/mipmap-*`) and a `Dialog` WebView that handles inset/keyboard.
 
 ## Rendering benchmark (`hodow render`)
 
-Order: Vulkan graphics -> Windows: Direct3D 11 and 12, then 9 (the core, the OpenGL ES backend and the `verify`, `bench` and `soak` modes exist). Details in `DECISIONS.md`.
+Order: Windows: Direct3D 11 and 12, then 9 (the core, the OpenGL ES and Vulkan backends and the `verify`, `bench` and `soak` modes exist). Details in `DECISIONS.md`.
 
-- Run `hodow render` in the Android emulator and on a phone, and add `render` to the Android exec features in `scripts/android_run.sh`.
+- Run `hodow render` (`gl` and `vulkan`) on a phone; it runs in the emulator.
+- Vulkan backend: swapchain readback (level B) needs a surface; textures and vertex data sit in host-visible memory (no staging to device-local), so upload cost is not what a game pays; the GPU time comes from timestamp queries that were only read from lavapipe.
 - More scenes: texture formats and filtering, mipmaps, depth functions, stencil, every blend factor, MSAA, scissor, the empty-pass and resolve cases of godot#84783.
 
 - Texture formats: RGBA8, BGRA, RGB565, R, RG, f16, f32, sRGB, and the compressed ones (ETC2, BC, ASTC) where the driver has them; times filtering, wrapping, mip levels, 2D, array, 3D and cube.
