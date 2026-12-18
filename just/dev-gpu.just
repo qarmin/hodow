@@ -95,3 +95,8 @@ test-gpu-matrix sanitizer="false":
     just test-gpu-all {{sanitizer}}
     @echo ""
     just test-gpu-window {{sanitizer}}
+
+# Unit tests of the rendering benchmark: the reference rasterizer, the comparison levels and backends that are broken on purpose; no GPU needed except for the shader translation.
+[group('dev-gpu')]
+render-test:
+    CARGO_BUILD_JOBS=4 cargo +{{NIGHTLY}} test -p hodow_render --features gl,vulkan

@@ -85,3 +85,23 @@ net-listen *args:
 [group('run')]
 net-peer ip *args:
     @scripts/run_logged.sh net-peer cargo +{{NIGHTLY}} run -p hodow --features vulkan --release -- net --peer {{ip}}:7979 {{args}}
+
+# Rendering check: every scene drawn by a graphics API and compared with the CPU reference. `--api gl|gl-default|vulkan`, `-s scene`, `--frames N`.
+[group('run')]
+render *args:
+    @scripts/run_logged.sh render cargo +{{NIGHTLY}} run -p hodow -- render --mode verify {{args}}
+
+# Rendering benchmark: frame times of the 3D scene at four sizes, with a sample of the frames checked.
+[group('run')]
+render-bench *args:
+    @scripts/run_logged.sh render-bench cargo +{{NIGHTLY}} run -p hodow -- render --mode bench {{args}}
+
+# Rendering soak: one scene drawn for `--secs` (default 30) with a sample of the frames checked, to catch a corrupted frame now and then.
+[group('run')]
+render-soak *args:
+    @scripts/run_logged.sh render-soak cargo +{{NIGHTLY}} run -p hodow -- render --mode soak {{args}}
+
+# The rendering check through every API this build has, one after another (a failing API does not stop the others).
+[group('run')]
+render-all *args:
+    @scripts/run_logged.sh render-all bash -c 'rc=0; for api in gl gl-default vulkan; do cargo +{{NIGHTLY}} run -p hodow -- render --mode verify --api "$api" {{args}} || rc=$?; done; exit $rc'
