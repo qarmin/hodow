@@ -67,6 +67,9 @@ pub enum Commands {
     /// Time image-processing kernels and building blocks on the CPU and every GPU API,
     /// end to end with upload/compute/download broken out, every result checked
     Bench(BenchArgs),
+    /// Draw scenes with a graphics API and check every frame against a CPU reference, to find drivers that draw wrongly
+    #[cfg(feature = "render")]
+    Render(RenderArgs),
     /// Check the network: data integrity and throughput over loopback or against another machine, UDP loss, NIC error counters
     Net(NetArgs),
     /// List the runs kept in the results directory, or show one
@@ -561,4 +564,58 @@ pub struct GpuArgs {
     /// GPU memory test buffer size in megabytes (default: 64).
     #[arg(long = "memtest-mb", value_name = "MB")]
     pub memtest_mb: Option<usize>,
+}
+
+// ── Render ──────────────────────────────────────────────────────────────────
+
+#[cfg(feature = "render")]
+#[derive(clap::ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RenderApi {
+    /// OpenGL ES 3.0 on the headless EGL context
+    Gl,
+}
+
+#[cfg(feature = "render")]
+impl RenderApi {
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Gl => "gl",
+        }
+    }
+
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Gl => "OpenGL ES",
+        }
+    }
+}
+
+#[cfg(feature = "render")]
+#[derive(Args, Debug)]
+pub struct RenderArgs {
+    /// The graphics API to draw with
+    #[arg(long = "api", value_enum, default_value = "gl")]
+    pub api: RenderApi,
+
+    /// Only scenes whose name contains one of these (comma-separated); without it every scene
+    #[arg(short = 's', long = "scene", value_delimiter = ',', value_name = "NAME")]
+    pub scenes: Vec<String>,
+
+    /// How many frames of an animated scene to check (first, middle, last)
+    #[arg(long = "frames", default_value_t = 3)]
+    pub frames: u32,
+
+    /// The largest connected area of wrong pixels a 3D scene may have, as a fraction of the frame
+    #[arg(long = "blob-fraction", value_name = "FRACTION")]
+    pub blob_fraction: Option<f64>,
+
+    /// Draw one frame and print the result (what the run starts for every frame)
+    #[arg(long = "worker", hide = true)]
+    pub worker: bool,
+
+    #[arg(long = "frame", hide = true, requires = "worker")]
+    pub frame: Option<u32>,
+
+    #[arg(long = "out-dir", hide = true, requires = "worker")]
+    pub out_dir: Option<std::path::PathBuf>,
 }

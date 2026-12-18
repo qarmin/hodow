@@ -1063,6 +1063,7 @@ dependencies = [
  "hodow_cts",
  "hodow_gpu",
  "hodow_net",
+ "hodow_render",
  "indicatif",
  "libc",
  "log",

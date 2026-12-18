@@ -48,7 +48,11 @@ fn delta(a: Rgba8, b: Rgba8) -> u8 {
 }
 
 pub fn deltas(got: &Image, reference: &Image) -> Vec<u8> {
-    got.pixels.iter().zip(&reference.pixels).map(|(&a, &b)| delta(a, b)).collect()
+    got.pixels
+        .iter()
+        .zip(&reference.pixels)
+        .map(|(&a, &b)| delta(a, b))
+        .collect()
 }
 
 pub fn compare(got: &Image, reference: &Image) -> Result<Diff, String> {
@@ -128,7 +132,10 @@ impl Diff {
         let failure = match level {
             Level::Exact => (self.max_delta > EXACT_MAX_DELTA).then(|| {
                 let (x, y) = self.first_bad.unwrap_or_default();
-                format!("{} px differ by more than {EXACT_MAX_DELTA}, the first at ({x}, {y})", self.over_1)
+                format!(
+                    "{} px differ by more than {EXACT_MAX_DELTA}, the first at ({x}, {y})",
+                    self.over_1
+                )
             }),
             Level::Approximate => (self.max_delta > APPROX_MAX_DELTA
                 || self.fraction(self.over_24) >= APPROX_FRACTION_OVER_24
@@ -150,7 +157,13 @@ impl Diff {
 pub fn diff_image(got: &Image, reference: &Image) -> Image {
     let pixels = deltas(got, reference)
         .into_iter()
-        .map(|d| if d <= EXACT_MAX_DELTA { [0, 0, 0, 255] } else { [d.saturating_mul(4).max(96), 0, 0, 255] })
+        .map(|d| {
+            if d <= EXACT_MAX_DELTA {
+                [0, 0, 0, 255]
+            } else {
+                [d.saturating_mul(4).max(96), 0, 0, 255]
+            }
+        })
         .collect();
     Image {
         width: got.width,

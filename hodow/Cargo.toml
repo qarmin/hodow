@@ -18,6 +18,7 @@ hodow_cpu = { path = "../hodow_cpu", default-features = false }
 hodow_gpu = { path = "../hodow_gpu", default-features = false }
 hodow_bench = { path = "../hodow_bench", default-features = false }
 hodow_net = { path = "../hodow_net" }
+hodow_render = { path = "../hodow_render", optional = true }
 hodow_cts = { path = "../hodow_cts", default-features = false, optional = true }
 log = "0.4.35"
 sysinfo = { version = "0.40", default-features = false, features = ["system"] }
@@ -35,7 +36,7 @@ ureq = { version = "3", default-features = false, features = ["json"], optional 
 libc = "0.2"
 
 [features]
-default = ["cpu_suite", "avx512", "gpu", "serve", "opencl", "bench_gles", "tflite"]
+default = ["cpu_suite", "avx512", "gpu", "serve", "opencl", "bench_gles", "tflite", "render"]
 # The generated CPU instruction tests; see hodow_cpu
 cpu_suite = ["hodow_cpu/cpu_suite"]
 avx512 = ["hodow_cpu/avx512"]
@@ -55,6 +56,8 @@ cts_opengles = ["dep:hodow_cts", "hodow_cts/gles"]
 # Desktop OpenGL (KHR-GL30..KHR-GL46); the desktop groups share code with the ES ones, so it brings the ES half along.
 cts_opengl = ["cts_opengles", "hodow_cts/gl"]
 cts_vulkan = ["dep:hodow_cts", "hodow_cts/vulkan"]
+# `hodow render`: scenes drawn by a graphics API and checked against a CPU reference
+render = ["gpu", "dep:hodow_render", "hodow_render/gl"]
 # Job-queue server (`hodow serve`) + remote job submission (`--submit-to`)
 serve = ["dep:tokio", "dep:axum", "dep:ureq"]
 

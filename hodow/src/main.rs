@@ -22,6 +22,8 @@ mod info;
 mod isolate;
 mod net;
 mod probe;
+#[cfg(feature = "render")]
+mod render;
 mod run_log;
 mod runs;
 #[cfg(feature = "serve")]
@@ -251,6 +253,8 @@ fn main() {
         Commands::Info(args) => info::process_info(args),
         Commands::Coverage(args) => coverage::process_coverage(args),
         Commands::Net(args) => net::process_net(args),
+        #[cfg(feature = "render")]
+        Commands::Render(args) => render::process_render(args),
         Commands::Runs(args) => runs::process_runs(args),
         Commands::Probe(args) => probe::process_probe(args),
         Commands::Cts(args) => std::process::exit(cts::process_cts(args)),

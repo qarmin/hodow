@@ -6,6 +6,7 @@ pub mod image;
 pub mod reference;
 pub mod scene;
 pub mod scenes;
+pub mod verify;
 
 #[cfg(feature = "gl")]
 pub mod gl;

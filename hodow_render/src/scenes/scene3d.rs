@@ -30,7 +30,11 @@ fn checker() -> Texture {
     let texels = (0..CHECKER_SIZE * CHECKER_SIZE)
         .map(|i| {
             let (x, y) = (i % CHECKER_SIZE / CHECKER_CELL, i / CHECKER_SIZE / CHECKER_CELL);
-            if (x + y) % 2 == 0 { [235, 235, 235, 255] } else { [40 + (x * 12) as u8, 90, 200 - (y * 12) as u8, 255] }
+            if (x + y) % 2 == 0 {
+                [235, 235, 235, 255]
+            } else {
+                [40 + (x * 12) as u8, 90, 200 - (y * 12) as u8, 255]
+            }
         })
         .collect();
     Texture {
@@ -55,13 +59,24 @@ fn objects(frame: u32) -> Scene {
     scene.textures.push(checker());
 
     let white = |_: &MeshVertex| [1.0, 1.0, 1.0];
-    let by_latitude = |v: &MeshVertex| [0.5 + 0.5 * v.normal[1], 0.9 - 0.5 * v.normal[1], 0.3 + 0.4 * v.normal[0]];
+    let by_latitude = |v: &MeshVertex| {
+        [
+            0.5 + 0.5 * v.normal[1],
+            0.9 - 0.5 * v.normal[1],
+            0.3 + 0.4 * v.normal[0],
+        ]
+    };
     let orange = |_: &MeshVertex| [0.95, 0.55, 0.1];
     let spin = |speed: f32| mesh::mul(mesh::rotate_y(angle * speed), mesh::rotate_x(angle * speed * 0.7));
     let place = |x: f32, y: f32, speed: f32| mesh::mul(mesh::translate(x, y, 0.0), spin(speed));
 
     let objects = [
-        (mesh::cube(1.0), place(-2.6, 0.0, 1.0), Some(0), &white as &dyn Fn(&MeshVertex) -> [f32; 3]),
+        (
+            mesh::cube(1.0),
+            place(-2.6, 0.0, 1.0),
+            Some(0),
+            &white as &dyn Fn(&MeshVertex) -> [f32; 3],
+        ),
         (mesh::sphere(1.3, 32, 20), place(0.0, 0.0, 0.5), None, &by_latitude),
         (mesh::cube(0.7), place(0.4, 0.5, -1.3), Some(0), &white),
         (mesh::torus(1.0, 0.4, 32, 16), place(2.8, 0.0, 0.8), None, &orange),

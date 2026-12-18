@@ -24,7 +24,8 @@ pub fn render(scene: &Scene) -> Image {
     let mut depth = vec![1.0_f32; image.pixels.len()];
     for draw in &scene.draws {
         for triangle in draw.indices.chunks_exact(3) {
-            let corners = [triangle[0], triangle[1], triangle[2]].map(|i| project(draw.vertices[i as usize], scene.width, scene.height));
+            let corners = [triangle[0], triangle[1], triangle[2]]
+                .map(|i| project(draw.vertices[i as usize], scene.width, scene.height));
             if let [Some(a), Some(b), Some(c)] = corners {
                 fill(&mut image, &mut depth, scene, draw, [a, b, c]);
             }
@@ -106,8 +107,10 @@ fn shade(t: &[Projected; 3], l: [f64; 3], texture: Option<&Texture>) -> [f32; 4]
     let weights = [l[0] * t[0].inv_w, l[1] * t[1].inv_w, l[2] * t[2].inv_w];
     let sum = weights[0] + weights[1] + weights[2];
     let mix = |pick: &dyn Fn(&Vertex) -> f32| {
-        ((weights[0] * f64::from(pick(&t[0].vertex)) + weights[1] * f64::from(pick(&t[1].vertex)) + weights[2] * f64::from(pick(&t[2].vertex))) / sum)
-            as f32
+        ((weights[0] * f64::from(pick(&t[0].vertex))
+            + weights[1] * f64::from(pick(&t[1].vertex))
+            + weights[2] * f64::from(pick(&t[2].vertex)))
+            / sum) as f32
     };
     let mut color = [0, 1, 2, 3].map(|i| mix(&|v| v.color[i]));
     if let Some(texture) = texture {

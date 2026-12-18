@@ -83,7 +83,11 @@ fn unique_texture(size: u32) -> Texture {
 fn texel_identity(_: u32) -> Scene {
     let mut scene = Scene::new(WIDTH, HEIGHT, CLEAR);
     scene.textures = vec![unique_texture(64), unique_texture(16)];
-    for (texture, rectangle) in [(0, (8.0, 8.0, 72.0, 72.0)), (0, (80.0, 8.0, 208.0, 136.0)), (1, (8.0, 140.0, 88.0, 220.0))] {
+    for (texture, rectangle) in [
+        (0, (8.0, 8.0, 72.0, 72.0)),
+        (0, (80.0, 8.0, 208.0, 136.0)),
+        (1, (8.0, 140.0, 88.0, 220.0)),
+    ] {
         let mut d = rect_draw(rectangle, 0.0, WHITE);
         d.texture = Some(texture);
         scene.draws.push(d);
@@ -111,7 +115,9 @@ fn depth_order(_: u32) -> Scene {
 
 fn blend_alpha(_: u32) -> Scene {
     let mut scene = Scene::new(WIDTH, HEIGHT, CLEAR);
-    scene.draws.push(rect_draw((16.0, 16.0, 240.0, 240.0), 0.0, opaque([200, 200, 40])));
+    scene
+        .draws
+        .push(rect_draw((16.0, 16.0, 240.0, 240.0), 0.0, opaque([200, 200, 40])));
     for (rectangle, rgb, alpha) in [
         ((32.0, 32.0, 160.0, 160.0), [220, 30, 30], 64),
         ((96.0, 64.0, 224.0, 192.0), [30, 30, 220], 128),
@@ -127,15 +133,24 @@ fn blend_alpha(_: u32) -> Scene {
 /// Nothing may show for the rectangle beyond the frame, the one that straddles an edge is cut, a huge triangle covers it all
 fn outside_viewport(_: u32) -> Scene {
     let mut scene = Scene::new(WIDTH, HEIGHT, CLEAR);
-    scene.draws.push(rect_draw((300.0, 20.0, 420.0, 140.0), 0.0, opaque([255, 0, 0])));
-    scene.draws.push(rect_draw((-60.0, 150.0, 40.0, 250.0), 0.0, opaque([0, 255, 0])));
-    scene.draws.push(rect_draw((200.0, -50.0, 300.0, 40.0), 0.0, opaque([0, 0, 255])));
+    scene
+        .draws
+        .push(rect_draw((300.0, 20.0, 420.0, 140.0), 0.0, opaque([255, 0, 0])));
+    scene
+        .draws
+        .push(rect_draw((-60.0, 150.0, 40.0, 250.0), 0.0, opaque([0, 255, 0])));
+    scene
+        .draws
+        .push(rect_draw((200.0, -50.0, 300.0, 40.0), 0.0, opaque([0, 0, 255])));
     let huge = |x: f32, y: f32| Vertex {
         clip: [x, y, 0.5, 1.0],
         color: opaque([90, 90, 90]),
         uv: [0.0, 0.0],
     };
-    let mut d = draw(vec![huge(-20.0, -20.0), huge(20.0, -20.0), huge(0.0, 20.0)], vec![0, 1, 2]);
+    let mut d = draw(
+        vec![huge(-20.0, -20.0), huge(20.0, -20.0), huge(0.0, 20.0)],
+        vec![0, 1, 2],
+    );
     d.depth = true;
     scene.draws.insert(0, d);
     scene
@@ -144,7 +159,10 @@ fn outside_viewport(_: u32) -> Scene {
 fn gradient(_: u32) -> Scene {
     let mut scene = Scene::new(WIDTH, HEIGHT, CLEAR);
     let (mut vertices, indices) = rect(WIDTH, HEIGHT, (16.0, 16.0, 240.0, 240.0), 0.0, WHITE);
-    for (vertex, rgb) in vertices.iter_mut().zip([[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0]]) {
+    for (vertex, rgb) in vertices
+        .iter_mut()
+        .zip([[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0]])
+    {
         vertex.color = opaque(rgb);
     }
     scene.draws.push(draw(vertices, indices));

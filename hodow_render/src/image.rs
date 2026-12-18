@@ -62,5 +62,7 @@ pub fn write_png(path: &std::path::Path, image: &Image) -> Result<(), String> {
     encoder.set_color(png::ColorType::Rgba);
     encoder.set_depth(png::BitDepth::Eight);
     let mut writer = encoder.write_header().map_err(|e| e.to_string())?;
-    writer.write_image_data(&image.to_rgba_bytes()).map_err(|e| e.to_string())
+    writer
+        .write_image_data(&image.to_rgba_bytes())
+        .map_err(|e| e.to_string())
 }

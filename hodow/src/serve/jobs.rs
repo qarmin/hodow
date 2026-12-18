@@ -96,7 +96,14 @@ pub fn validate(args: &[String]) -> Result<Validated, String> {
             validate_cts(&a.args)?;
             "cts"
         }
-        _ => return Err("only test, burn, bench, net and cts can be queued".into()),
+        #[cfg(feature = "render")]
+        Commands::Render(a) => {
+            if a.worker || a.frame.is_some() || a.out_dir.is_some() {
+                return Err("--worker, --frame and --out-dir are not accepted in a job".into());
+            }
+            "render"
+        }
+        _ => return Err("only test, burn, bench, net, render and cts can be queued".into()),
     };
     Ok(Validated { module, args })
 }

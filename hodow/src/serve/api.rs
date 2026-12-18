@@ -313,6 +313,7 @@ async fn get_file(State(state): State<Arc<AppState>>, Path((id, name)): Path<(St
     let kind = match name.rsplit('.').next() {
         Some("html") => "text/html; charset=utf-8",
         Some("json") => "application/json",
+        Some("png") => "image/png",
         _ => "text/plain; charset=utf-8",
     };
     match std::fs::read(dir.join(&name)) {

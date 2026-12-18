@@ -219,7 +219,11 @@ Missing:
 
 ## Rendering benchmark (`hodow render`)
 
-Order: core (scene description, reference rasterizer, the three diff levels, blob detection, report) -> OpenGL and OpenGL ES backend with exact scenes, the 3D scene and `verify` -> `bench` and `soak` -> Vulkan graphics -> Windows: Direct3D 11 and 12, then 9. Details in `DECISIONS.md`.
+Order: `bench` and `soak` modes -> Vulkan graphics -> Windows: Direct3D 11 and 12, then 9 (the core, the OpenGL ES backend and `verify` exist). Details in `DECISIONS.md`.
+
+- Dashboard: a "Render" module card (the job validation already accepts `render`) and a view of the `got`, `ref` and `diff` images of a failed frame.
+- Run `hodow render` in the Android emulator and on a phone, and add `render` to the Android exec features in `scripts/android_run.sh`.
+- More scenes: texture formats and filtering, mipmaps, depth functions, stencil, every blend factor, MSAA, scissor, the empty-pass and resolve cases of godot#84783.
 
 - First find out why drawing into the EGL pbuffer reads back black in the Android emulator (15 of 66 GL tests, see "Android"): the emulator's translator or the config chosen in `context.rs`. The benchmark builds on that path.
 - Texture formats: RGBA8, BGRA, RGB565, R, RG, f16, f32, sRGB, and the compressed ones (ETC2, BC, ASTC) where the driver has them; times filtering, wrapping, mip levels, 2D, array, 3D and cube.

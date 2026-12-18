@@ -7,7 +7,12 @@ use crate::scene::{Blend, Draw, Vertex};
 pub type Mat4 = [[f32; 4]; 4];
 
 pub fn identity() -> Mat4 {
-    [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
+    [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+    ]
 }
 
 pub fn mul(a: Mat4, b: Mat4) -> Mat4 {
@@ -120,7 +125,8 @@ fn parametric(columns: u32, rows: u32, point: impl Fn(f32, f32) -> ([f32; 3], [f
     for row in 0..rows {
         for column in 0..columns {
             let i = row * stride + column;
-            mesh.indices.extend([i, i + 1, i + stride + 1, i, i + stride + 1, i + stride]);
+            mesh.indices
+                .extend([i, i + 1, i + stride + 1, i, i + stride + 1, i + stride]);
         }
     }
     mesh
@@ -138,7 +144,11 @@ pub fn torus(major: f32, minor: f32, columns: u32, rows: u32) -> Mesh {
     parametric(columns, rows, |u, v| {
         let (a, b) = (u * TAU, v * TAU);
         let n = [b.cos() * a.cos(), b.sin(), b.cos() * a.sin()];
-        let position = [(major + minor * b.cos()) * a.cos(), minor * b.sin(), (major + minor * b.cos()) * a.sin()];
+        let position = [
+            (major + minor * b.cos()) * a.cos(),
+            minor * b.sin(),
+            (major + minor * b.cos()) * a.sin(),
+        ];
         (position, n)
     })
 }
